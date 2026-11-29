@@ -1262,7 +1262,11 @@
       "source": "https://zenodo.org/records/16883403",
       "doi": "10.5281/zenodo.16883403",
       "intendedUse": "Mask metadata/reference only; do not assume all masks belong to the Algeria image archive.",
-      "notes": "The archive spans multiple source collections. Its master datasheet contains 481 Algeria component rows across 477 distinct source paths in the audited copy; this is not 24,900 Algeria masks. No gold-mask review is established. Large mask archives were not copied to GitHub."
+      "notes": "The archive spans multiple source collections. Its master datasheet contains 481 Algeria component rows across 477 distinct source paths in the audited copy; this is not 24,900 Algeria masks. No gold-mask review is established. Large mask archives were not copied to GitHub.",
+      "classes": [
+        "leaf-mask components",
+        "multi-source mask annotations"
+      ]
     },
     {
       "id": "algeria-grape-detect-leaves-pseudomasks-2026",
@@ -1275,7 +1279,11 @@
       "source": "https://zenodo.org/records/20090333",
       "doi": "10.5281/zenodo.20090333",
       "intendedUse": "Candidate segmentation pre-processing only after visual review; not disease labels or verified gold masks.",
-      "notes": "Summary reports 476 processed images and 477 predicted leaf crops. The audited metadata has 478 rows including one NONE_DETECTED row, 477 crop records and 476 distinct nonblank paths. One input image is missing; one near-identical crop pair (IoU 0.9826) needs review. These are model-predicted pseudo-masks, not human-reviewed gold."
+      "notes": "Summary reports 476 processed images and 477 predicted leaf crops. The audited metadata has 478 rows including one NONE_DETECTED row, 477 crop records and 476 distinct nonblank paths. One input image is missing; one near-identical crop pair (IoU 0.9826) needs review. These are model-predicted pseudo-masks, not human-reviewed gold.",
+      "classes": [
+        "predicted leaf crop",
+        "NONE_DETECTED"
+      ]
     }
   ],
   "contributions": [],
