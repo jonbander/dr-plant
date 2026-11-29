@@ -1211,6 +1211,51 @@
         "Compare SHA-256/pHash with existing grapevine sources and FieldVitis",
         "Retain natural field photos separately from any training-time augmented views"
       ]
+    },
+    {
+      "id": "peru-lemon-leafminer-1134-2026",
+      "name": "Early detection of citrus leafminer (Phyllocnistis citrella) in lemon trees using artificial intelligence",
+      "scope": {
+        "images": 1134,
+        "crops": 1,
+        "classes": 4,
+        "classCounts": "class totals not exposed in retrieved article extract",
+        "severityLevels": [
+          "No visible leafminer damage",
+          "Stage 1",
+          "Stage 2",
+          "Stage 3"
+        ],
+        "split": {
+          "train": 924,
+          "validation": 210
+        }
+      },
+      "cropNames": [
+        "Lemon (Citrus aurantifolia)"
+      ],
+      "organ": "Leaf",
+      "region": "Valher farm, Tambogrande, Piura, Peru",
+      "license": {
+        "article": "CC-BY-4.0",
+        "imageArchive": "available upon request to authors",
+        "status": "article_open_license_does_not_prove_public_image_archive_access"
+      },
+      "sources": [
+        "https://www.scielo.br/j/cagro/a/LVx33GyS6Ff9YHGfxGWVHpn/?format=html&lang=en&ilang=pt_BR",
+        "https://doi.org/10.1590/1413-7054202649012425"
+      ],
+      "provenance": "1,134 field-acquired lemon leaf images collected at 30-40 cm under natural light between 08:00 and 11:00 using a Canon EOS Rebel T7 and smartphones. A plant pathologist visually classified leaves into no leafminer damage and three damage stages. Augmentation was applied only to the training subset. The article states data are available upon request to the authors.",
+      "fieldSuitability": "High relevance to lemon leafminer severity and field imaging, but Peruvian orchard conditions differ from Syrian coast and the image archive is not directly downloadable.",
+      "currentDecision": "HIGH_PRIORITY_LEMON_LEAFMINER_ACCESS_REQUEST_ONLY",
+      "evidenceNote": "The article reports expert plant-pathologist visual classification; retain as reported pending image-level annotation protocol and access review.",
+      "blockers": [
+        "Original image archive requires author request; do not infer the article CC BY license grants automatic access to unpublished images",
+        "Obtain class counts and image-level labels from authors",
+        "Inspect image files and metadata after authorized access",
+        "Compare with existing Lemon V3, citrus field Morocco and all lemon manifests",
+        "Keep the severity levels separate from causal diagnosis"
+      ]
     }
   ],
   "overlapRisks": [
