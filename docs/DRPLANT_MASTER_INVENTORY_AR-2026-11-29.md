@@ -24,7 +24,7 @@
 
 الأرقام التالية من `data/model-evidence-registry.json` كما هي، وليست مقارنة عادلة بين النماذج؛ اختلاف البيانات والمهام والتقسيمات يمنع ترتيبها على أنها منافسة واحدة.
 
-| المعرف | المهمة | صور التدريب/التقييم المسجلة | الفئات | Test accuracy | Macro-F1 | الحالة | مسار النتائج/الأصول |
+| المعرف | المهمة | حجم مجموعة البيانات المسجل | الفئات | Test accuracy | Macro-F1 | الحالة | مسار النتائج/الأصول |
 |---|---|---:|---:|---:|---:|---|---|
 | `plantvillage-full-v2` | multi-crop leaf disease classification | 54304 | 38 | 89.36% | 86.68% | `research_only_source_domain` | `results/multicrop-plantvillage-v2/model-output-refined/` |
 | `plantvillage-subset-v1` | multi-crop leaf disease classification | 2660 | 38 | 79.08% | 78.30% | `research_only_superseded_baseline` | `results/multicrop-plantvillage-v1/model-output/` |
@@ -37,7 +37,7 @@
 | `vitis-morphology-pilot` | French grape cultivar/morphology recognition, not disease diagnosis | 127 | 14 | — | — | `research_only_controlled_image_domain` | `research pilot documented in training coverage; not an app disease model` |
 | `citrus-leaf-disease-zenodo-v1-image-split-2026-11-22` | citrus leaf abnormality classification (three abnormal classes; no healthy class) | 1863 | 3 فئات | 98.93% | 98.01% | `research_only_license_unverified_artifact_not_redistributed` | `results/citrus-leaf-disease-zenodo-v1/metrics.json (aggregate metrics only; weights/ONNX withheld)` |
 | `esca-mendeley-v1-image-split-2026-11-22` | grape Esca vs healthy source-specific classification | 1768 | 2 فئات | 99.62% | 99.62% | `research_only_image_level_no_biological_groups` | `results/esca-mendeley-v1/` |
-| `multi-fruit-original-v1-image-split-2026-11-22` | mixed multi-crop leaf condition/state classification | 2080 | 1 فئات | 91.96% | 90.52% | `research_only_mixed_taxonomy_image_level` | `results/multi-fruit-original-v1/` |
+| `multi-fruit-original-v1-image-split-2026-11-22` | mixed multi-crop leaf condition/state classification | 2080 | 18 فئة موصوفة نصياً | 91.96% | 90.52% | `research_only_mixed_taxonomy_image_level` | `results/multi-fruit-original-v1/` |
 | `ngld-mendeley-v5-image-split-2026-11-22` | Niphad grape leaf four-class source classification | 2389 | 4 فئات | 98.29% | 97.96% | `research_only_image_level_not_vineyard_independent` | `results/ngld-mendeley-v5/` |
 | `plasmopara-zenodo-v2-image-split-2026-11-22` | grape Plasmopara-like disease vs healthy source classification | 280 | 2 فئات | 95.24% | 95.23% | `research_only_license_unverified_artifact_not_redistributed` | `results/plasmopara-zenodo-v2/metrics.json (aggregate metrics only; weights/ONNX withheld)` |
 
@@ -121,7 +121,7 @@
 | Vitis French morphology pilot | مدرّب — 127 من 504 صور، 14 صنفاً | مهمة شكل/صنف وليست مرضاً؛ 377 صورة لم تدخل ذلك الـpilot |
 | Plasmopara V2 | تجربة مقاييس استكشافية — 280 صورة | لا أوزان موزعة؛ التحيز المصدر/EXIF والترخيص يحتاجان حسم |
 | Citrus Zenodo V1 | لا تدريب معتمد | 1,944 ملفاً/1,863 بصمة فريدة؛ ترخيص إعادة الاستخدام ومصدر الصور غير محسومين |
-| ESCA Mendeley V1 | تدريب تشخيصي صارم محجوب | 1,770 صورة؛ الكاميرا مت confounded تماماً مع الفئة؛ توجد نتائج image-split وأصول تاريخية لا تصلح دليلاً على استقلال بيولوجي |
+| ESCA Mendeley V1 | تدريب تشخيصي صارم محجوب | 1,770 صورة؛ نوع الكاميرا مرتبط بالكامل بالفئة؛ توجد نتائج image-split وأصول تاريخية لا تصلح دليلاً على استقلال بيولوجي |
 | FieldVitis V2 | محجوب | 555 صورة؛ ربط المصدر وهوية النبات/الموقع ومراجعة الوسوم غير مكتملة |
 | GVLiD full 4-class | محجوب | تعارضات metadata/المجلدات وتكرارات عابرة للكروم؛ لا تقسيم بيولوجي صالح حالياً |
 | Walnut | غير مدرّب | لا نموذج مخصص ولا مجموعة بيانات مؤهلة مثبتة |
