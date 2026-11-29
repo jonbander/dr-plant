@@ -1183,7 +1183,23 @@
           "Viosinho": 223,
           "MalvasiaFina": 405
         },
-        "augmentation": "none in stored original dataset"
+        "augmentation": "none in stored original dataset",
+        "archiveFiles": [
+          {
+            "name": "Resized 1024 × 1024.zip",
+            "bytes": 770067930,
+            "checksum": "md5:5bbf77c467d471480c36c79f8b8cdf9d"
+          },
+          {
+            "name": "Original Resolution.zip",
+            "bytes": 16686536332,
+            "checksum": "md5:62d8ba271bc7955710e971ed98f55882"
+          }
+        ],
+        "archiveResolution": [
+          "1024x1024",
+          "3000x3000"
+        ]
       },
       "cropNames": [
         "Grapevine"
@@ -1191,27 +1207,30 @@
       "organ": "Leaf",
       "region": "Vila Real and Ponte de Lima, Vinho Verde and Douro regions, northern Portugal",
       "license": {
-        "article": "CC-BY-4.0",
-        "datasetImageLicense": "not_verified_from_accessible_Zenodo_record",
-        "status": "article_CC_BY_4_0_does_not_establish_image_archive_license_Zenodo_record_resolution_pending"
+        "dataset": "CC-BY-4.0",
+        "status": "verified_from_published_open_Zenodo_record_17343474"
       },
       "sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/",
         "https://www.sciencedirect.com/science/article/pii/S2352340926002969",
-        "https://doi.org/10.5281/zenodo.17343473",
-        "https://doi.org/10.5281/zenodo.17343474"
+        "https://zenodo.org/records/17343474",
+        "https://zenodo.org/api/records/17343474",
+        "https://doi.org/10.5281/zenodo.17343474",
+        "https://doi.org/10.5281/zenodo.17343473"
       ],
-      "provenance": "5,267 original RGB smartphone images acquired in situ in experimental and commercial vineyards during 2024-2025 under natural daylight and environmental conditions, at approximately 20-40 cm. Five classes include healthy, downy mildew, powdery mildew, Esca complex and erineum mite. One operator performed acquisition and initial classification; an independent second reviewer performed final quality control. Disease labels are based on visible symptoms without laboratory confirmation. Augmentation was applied dynamically during training, not added to the stored original count.",
+      "provenance": "5,267 original RGB smartphone images acquired in situ in experimental and commercial vineyards during 2024-2025 under natural daylight and environmental conditions, at approximately 20-40 cm. Five classes include healthy, downy mildew, powdery mildew, Esca complex and erineum mite. One operator performed acquisition and initial classification; an independent second reviewer performed final quality control. Disease labels are based on visible symptoms without laboratory confirmation. Augmentation was applied dynamically during training, not added to the stored original count. Zenodo v1 record 17343474 confirms open access and CC BY 4.0; it provides 1024×1024 resized archive (770,067,930 bytes; MD5 5bbf77c467d471480c36c79f8b8cdf9d) and original-resolution archive (16,686,536,332 bytes; MD5 62d8ba271bc7955710e971ed98f55882). The parent concept record 17343473 is deleted (HTTP 410); version 17343474 is the active record.",
       "fieldSuitability": "Very high for field-domain grape leaf symptoms and especially erineum mite coverage; Portugal is a Mediterranean reference, not proof of occurrence or validation in Syria.",
-      "currentDecision": "TOP_PRIORITY_GRAPEVINE_ERINEUM_MITE_AND_MULTIDISEASE_FIELD_CANDIDATE_ACCESS_VERIFY",
+      "currentDecision": "TOP_PRIORITY_GRAPEVINE_ERINEUM_MITE_AND_MULTIDISEASE_FIELD_DATASET_OPEN_LICENSE_HASH_VERIFIED",
       "evidenceNote": "Do not mark disease labels expert_confirmed: the paper reports symptom-based visual classification and independent QC, without laboratory confirmation. Treat as reported visual labels pending independent plant-pathologist review.",
       "blockers": [
         "The linked Zenodo DOI returned Page not found during this audit; verify repository access and archive checksum before download",
         "Audit per-vine, vineyard, date and cultivar identifiers to prevent split leakage",
         "Review symptom-only labels and distinguish confirmed pathogen from lookalike symptoms",
         "Compare SHA-256/pHash with existing grapevine sources and FieldVitis",
-        "Retain natural field photos separately from any training-time augmented views"
-      ]
+        "Retain natural field photos separately from any training-time augmented views",
+        "Download only the 770 MB resized archive first for controlled audit; preserve the 16.7 GB original archive unless higher resolution is specifically needed"
+      ],
+      "availability": "Open access; active published version 17343474. Parent concept DOI 17343473 currently returns 410/deleted; use version DOI 17343474."
     },
     {
       "id": "peru-lemon-leafminer-1134-2026",
