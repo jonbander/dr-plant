@@ -109,7 +109,8 @@
         "manifest": "research/manifests/staging/grape-gvlid-v5-phash.csv",
         "report": "research/manifests/reports/grape-gvlid-v5-phash-audit.json",
         "scope": "Curated 1,323-image subset only; raw 3,001-row source still had 446 exact-SHA duplicate groups and 1,514 rows in those groups before quarantine."
-      }
+      },
+      "datasetId": "gvlid-2026"
     },
     {
       "id": "plasmopara-v2",
@@ -168,7 +169,8 @@
           "report": "research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json"
         },
         "interpretation": "Historical 86.57% accuracy / 85.76% macro-F1 remain descriptive source metrics only; split integrity is not cleared, so do not use these metrics for model acceptance or production promotion."
-      }
+      },
+      "datasetId": "morocco-field-citrus-v3-2026"
     },
     {
       "id": "lemon-v3",
