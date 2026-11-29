@@ -146,9 +146,9 @@
           "region": "Tanzania",
           "images": 34345,
           "crops": 2,
-          "license": "CC0-1.0 (Harvard Dataverse)",
+          "license": "Mixed component rights: banana Harvard Dataverse CC0-1.0; maize Mendeley package license not independently verified (related article CC BY 4.0 only).",
           "sourceUrl": "https://doi.org/10.7910/DVN/LQUWXW",
-          "notes": "The MLD two-crop mapping is supported by separate NMAIST records for banana (Harvard Dataverse) and maize (Mendeley Data). The maize dataset describes 18,148 original images and a later 9,356-image field-season expansion; the exact version/count included in MLD's 34,345-image group must be reconciled.",
+          "notes": "The MLD two-crop mapping is supported by separate NMAIST records for banana (Harvard Dataverse) and maize (Mendeley Data). The maize dataset describes 18,148 original images and a later 9,356-image field-season expansion; the exact version/count included in MLD's 34,345-image group must be reconciled. Do not treat the CC0 banana license or CC BY article license as a blanket license for the entire NMAIST source group.",
           "subdatasets": [
             {
               "crop": "Banana",
