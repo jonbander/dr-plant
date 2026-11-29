@@ -73,7 +73,8 @@
 - [ ] تجهيز قوالب تسجيل فارغة وجمع بيانات ميدانية للمحاصيل الثلاثة.
 - [ ] إنشاء مجموعة بيانات مستقلة للجوز.
 - [ ] اختبار النماذج على بيانات حقليّة خارجية مستقلة قبل أي تفعيل.
-- [ ] مراجعة ودمج PR المصالحة بعد نجاح CI؛ لا دمج PR #48 بصورته الحالية؛ PR #50 مغلق، PR #53 مدمج، وPR #54 قيد المراجعة.
+- [x] دمج PR #53 وPR #54 بعد نجاح CI.
+- [ ] إبقاء PR #48 مفتوحاً للمراجعة؛ لا دمج بصورته الحالية حتى إصلاح evidence-status وpHash/order tests.
 - [ ] حذف الفروع المرشحة فقط بعد توفر عملية حذف فعلية ومراجعة الأصول الفريدة.
 - [ ] حسم تعارض النشر: gh-pages يحتوي pilot مفعّلاً بينما main يحتوي placeholder معطلاً؛ يلزم قرار بشأن إبقاء pilot أو تعطيله.
 
@@ -89,17 +90,17 @@
 
 ## حالة السجل المركزي بعد المصالحة المقترحة
 
-يحتوي فرع PR #53 على 27 سجل مجموعة بيانات و16 سجل نموذج/تجربة، مع ربط النموذجين Citrus Field V3 وGVLiD بمجموعتي البيانات الصحيحـتين. تبقى هذه التحديثات في PR حتى نجاح CI والدمج.
+يحتوي main الآن على 27 سجل مجموعة بيانات/مورد و16 سجل نموذج/تجربة، مع ربط Citrus Field V3 وGVLiD بمجموعتي البيانات الصحيحـتين؛ PR #53 وPR #54 مدمجان.
 
 
 ## حالة الفروع الحالية
 
-61 فرعاً حالياً بعد إنشاء PR #53. المرشحون الأقوى للتنظيف بعد الدمج: `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, ومرجعا `research/source-of-truth` و`research/three-crop-v1-scope`. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
+62 فرعاً حالياً بعد دمج PR #53 وPR #54 (يتضمن فرع توثيق PR #55). مرشحو التنظيف الأقوى: `research/morphology-evidence-2026-11-29` (شجرة مطابقة لـmain)، `integration/reconciled-evidence-2026-11-29`، `integration/reference-refresh-2026-11-27`, `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, `research/three-crop-v1-scope-2026-11-29`, وفرع PR #50 المغلق. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
 
 
 ## Morphology V2 evidence
 
-The controlled Vitis V2 experiment and Algerian morphology reference assets are being consolidated in [Vitis Morphology V2 evidence](./VITIS_MORPHOLOGY_V2-2026-11-27.md) and the linked results directory. They are research-only and not disease models; zero gold masks were reviewed. See [training gate review](./TRAINING_GATE_REVIEW_AR-2026-11-29.md) for why no signed training gate is active in main.
+The controlled Vitis V2 experiment and Algerian morphology reference assets are now in main: [Vitis Morphology V2 evidence](./VITIS_MORPHOLOGY_V2-2026-11-27.md) and the linked results directory. They are research-only and not disease models; zero gold masks were reviewed. See [training gate review](./TRAINING_GATE_REVIEW_AR-2026-11-29.md) for why no signed training gate is active in main.
 
 
 ## طلبات السحب الحالية
@@ -107,4 +108,7 @@ The controlled Vitis V2 experiment and Algerian morphology reference assets are 
 - PR #53 مدمج: تحديث سجل الحقيقة والـpHash audits.
 - PR #50 مغلق: فرع قديم ومتعارض، تم انتقاء التحديثات الآمنة فقط.
 - PR #48 مفتوح: مورفولوجيا وبوابات تدريب؛ غير جاهز للدمج.
-- PR #54 قيد المراجعة: نتائج Vitis Morphology V2 ومصادر الجزائر المرجعية، دون أوزان مرض أو تفعيل.
+- PR #54 مدمج: نتائج Vitis Morphology V2 ومصادر الجزائر المرجعية، دون أوزان مرض أو تفعيل.
+
+
+- PR #55: توثيق الحالة النهائية للفروع والطلبات بعد المصالحة؛ لا يغير النماذج أو التطبيق.
