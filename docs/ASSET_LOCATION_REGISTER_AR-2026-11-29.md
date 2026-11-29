@@ -108,3 +108,11 @@
 - `research/manifests/reports/citrus-field-v3-phash-audit.json` و`citrus-field-v3-phash-near-duplicates.csv` — FAIL: خمسة أزواج، واحد cross-split وواحد cross-label.
 - `research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json` — FAIL: 13 group-leakage conflicts.
 - `scripts/research/audit-phash.py` و`test_audit_phash.py` — أداة التدقيق واختباراتها. لا توجد صور أصلية في هذه الحزمة؛ هذه manifests وبصمات فقط.
+
+
+## Vitis Morphology V2 experiment artifacts
+
+- `results/vitis-morphology-v2-2026-11-27/`: metrics JSON, per-fold predictions, 100-row shape feature table, extraction audit, leaf-crop embeddings NPZ/JSON, contact sheet, README.
+- `results/vitis-morphology-gold-masks-2026-11-27/`: README, gold-mask review template and sample manifest. No human-reviewed gold masks; review.html could not be transferred (connector returned empty content), so no empty file was kept.
+- Source license: `research/licenses/vitis_morphology/LICENSE-CC0-1.0.txt`. Raw 2.32 GB archive is not in GitHub; Drive status not reverified.
+- Algeria source records/checksums: `research/licenses/algeria_grape_morphology_v1/`; image archive is 1.6 GB and not in GitHub. License metadata CC BY 4.0 declared; sample images are graph-paper controlled, not field. No disease labels.
