@@ -14,6 +14,7 @@
 - `review.html`: أداة رسم أقنعة يدوية تعمل محلياً داخل المتصفح، بلا مكتبات خارجية ولا رفع للصور.
 - `sample-manifest.json`: قائمة الصور، المجموعات، الأبعاد، وبصمات SHA-256 ومواقع الكروم الأصلية المطابقة للمفتاح.
 - `dryad-source-metadata.json`: سجل API يثبت الإصدار والترخيص CC0-1.0 ومعلومات الملفات.
+- [دفترية Colab لاستخراج الصور الـ24](https://colab.research.google.com/github/jonbander/dr-plant/blob/main/notebooks/DrPlant_GoldMask_24_Images_Colab.ipynb): تبث الأرشيف البالغ 2.32 GB دون حفظه، وتستخرج الصور المطلوبة فقط مع فحص SHA-256.
 - `gold-mask-review-template.csv`: قالب CSV تاريخي؛ التصدير المعتمد من الأداة هو JSON.
 - `../../scripts/research/compare_gold_mask_reviews.py`: حساب اتفاق مراجعين مستقلين.
 - `../../scripts/research/test_compare_gold_mask_reviews.py`: اختبارات حساب الاتفاق والتحقق.
@@ -21,7 +22,7 @@
 
 ## طريقة التنفيذ
 
-1. استخرج صور العينة الـ24 من أرشيف Dryad الأصلي، مع إبقاء مساراتها وأسمائها دون تغيير.
+1. إذا لم تكن الصور الـ24 متاحة محلياً، شغّل [دفترية Colab](https://colab.research.google.com/github/jonbander/dr-plant/blob/main/notebooks/DrPlant_GoldMask_24_Images_Colab.ipynb) من الهاتف؛ ستبث أرشيف Dryad وتستخرج الملفات المحددة فقط، دون تخزين الأرشيف الكامل. أو استخرجها من الأرشيف الأصلي مع إبقاء المسارات والأسماء دون تغيير.
 2. افتح `review.html` في متصفح حديث، وأدخل معرف المراجع وصفته.
 3. اختر الصور الـ24. تفحص الأداة SHA-256 لكل صورة مقابل manifest؛ لا تبدأ إذا فشلت أي بصمة.
 4. ارسم حدود silhouette لكل ورقة على الصورة الأصلية. لا تظهر الأقنعة الآلية ولا ملفات المراجع الآخر؛ هذه مراجعة مستقلة معماة.
