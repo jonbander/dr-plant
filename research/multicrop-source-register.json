@@ -678,25 +678,35 @@
           "images",
           "labeled classes",
           "unlabeled field images"
+        ],
+        "existingSourceImages": 180143,
+        "fieldCollectedImages": 41800,
+        "onlineSourceShare": "80.1%",
+        "fieldShare": "19.9%",
+        "onlineConstituents": [
+          "New Plant Diseases Dataset",
+          "IP102",
+          "PlantVillage"
         ]
       },
       "license": {
-        "paper": "CC BY 4.0 article",
-        "dataset": "no explicit dataset license located in GitHub README or repository root",
-        "status": "DATA_LICENSE_UNVERIFIED"
+        "article": "CC-BY-4.0",
+        "dataset": "no explicit dataset license file located in repository README/root",
+        "status": "public_data_availability_but_image_reuse_license_unresolved"
       },
       "sources": [
         "https://github.com/hwzhanng/DLCPD-25-Dataset",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC12656478/"
       ],
-      "provenance": "Combines online sources and extensive field collections; long-tail distribution; repository README points to Baidu Netdisk download and has no visible LICENSE file. Crop counts include citrus, tomato, Vitis, corn, rice, wheat, potato, soybean, mango, apple, peach, etc.",
+      "provenance": "Article states 180,143 images (80.1%) come from existing sources (New Plant Diseases Dataset, IP102, PlantVillage) and 41,800 images (19.9%) were field-collected. GitHub README routes download to Baidu Netdisk and has no visible LICENSE file. Paper abstract says 203 classes; body/table says 210 conditions.",
       "fieldSuitability": "Mixed online and field images; useful broad pretraining candidate only after source-level provenance and rights audit.",
       "currentDecision": "BLOCKED_DATA_LICENSE_AND_COMPONENT_SOURCE_AUDIT",
       "blockers": [
-        "Repository has no explicit dataset license file; article CC BY 4.0 does not automatically license all images",
-        "Baidu Netdisk is the only download route stated in README; no direct archive checksum/manifest verified",
-        "Reconcile 203 classes in abstract with 210 conditions in body/table",
-        "Audit image-level source attribution, duplicate overlap, field subset and group IDs"
+        "No explicit dataset image license in GitHub repository; article CC BY 4.0 is not sufficient to license the image files",
+        "Baidu Netdisk archive not downloaded or checksum verified",
+        "Deduplicate against DrPlant PlantVillage 54,304 images and other source assets",
+        "Reconcile 203 abstract classes vs 210 conditions in article body",
+        "Obtain source IDs and separate the 41,800 field images from online sources"
       ]
     },
     {
@@ -711,7 +721,23 @@
         "regions": "multiregional",
         "paperReportedPairs": 255855,
         "paperReportedCrops": 37,
-        "paperReportedClasses": 197
+        "paperReportedClasses": 197,
+        "sourceDatasets": 29,
+        "constituentSourceLicenseSummary": {
+          "CC-BY-4.0": "majority of listed sources",
+          "CC-BY-SA-3.0": [
+            "PlantVillage"
+          ],
+          "CC-BY-NC-3.0": [
+            "MangoLeafBD; non-commercial only"
+          ],
+          "GPL-2.0": [
+            "Black Pepper Leaf Blight and Yellow Mottle Virus"
+          ],
+          "CC0-1.0": [
+            "Maize Leaf Dataset"
+          ]
+        }
       },
       "license": {
         "images": "retain each source dataset license; no single relicensing",
@@ -724,15 +750,15 @@
         "https://huggingface.co/datasets/enalis/LeafNet2.0/blob/main/LICENSE.txt",
         "https://www.biorxiv.org/content/10.64898/2026.07.01.735881v1"
       ],
-      "provenance": "Multiregional image-text resource. Captions link literature-based symptom references, disease stage, pathogen type, scientific names, leaf shape/status, background and lesion/deformation descriptors. Access requires accepting HF conditions. The current dataset card and paper report different counts/crop/class totals.",
+      "provenance": "License.txt lists 29 constituent sources and says images retain each original source license. Image-level source mapping is possible through metadata/country_info.csv and Supplementary Data S1. Overlaps include PlantVillage, PlantDoc, Grape Leaf dataset DOI 378c69nwk5.1 and Citrus Disease Dataset, all relevant to DrPlant's existing assets. All images within a class share a caption; 1,156 images in two classes currently have no caption.",
       "fieldSuitability": "Strong multimodal morphology/symptom reasoning reference; source images are mixed-source and must be separated by original license and region.",
       "currentDecision": "REFERENCE_ONLY_UNTIL_TERMS_ACCEPTED_AND_SOURCE_LICENSE_MATRIX_AUDITED",
       "blockers": [
-        "Accept HF access terms before file access",
-        "Reconcile 216,815 current images / 215,659 pairs with paper's 255,855 pairs and 37 vs 38 crops",
-        "Preserve source-specific image licenses and attributions; no blanket CC BY image use",
-        "Exclude MangoLeafBD images from any commercial training or deployment unless rights change",
-        "Use author-created captions/metadata only under CC BY 4.0 and retain attribution"
+        "Accept HF conditions before access",
+        "Audit all 29 source licenses; PlantVillage CC BY-SA 3.0, MangoLeafBD CC BY-NC 3.0 (non-commercial only), Black Pepper source GPL 2.0, others include CC BY 4.0 and CC0",
+        "Map image-level source metadata and compare exact/perceptual hashes with DrPlant PlantVillage, PlantDoc, grape and citrus manifests",
+        "Reconcile paper 255,855 pairs/37 crops/197 classes vs current card 216,815 images/38 crops/190 classes",
+        "Note captions are class-shared, not fully image-specific; 1,156 images currently lack captions"
       ]
     },
     {
