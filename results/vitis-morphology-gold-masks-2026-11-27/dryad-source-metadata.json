@@ -1,0 +1,40 @@
+{
+  "schema_version": "drplant-source-metadata/1.0",
+  "source": "Dryad",
+  "dataset_title": "Data from: Vitis vinifera leaf images",
+  "doi": "10.5061/dryad.g79cnp5mn",
+  "api_record_url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.g79cnp5mn",
+  "api_version": "2.1.0",
+  "dataset_version": 3,
+  "curation_status": "Published",
+  "visibility": "public",
+  "publication_date": "2020-05-08",
+  "license": "CC0-1.0",
+  "license_url": "https://spdx.org/licenses/CC0-1.0.html",
+  "storage_size_bytes": 2323456295,
+  "file_records": [
+    {
+      "filename": "key.csv",
+      "file_stream_id": 314848,
+      "role": "original cultivar and vineyard-position key"
+    },
+    {
+      "filename": "README.txt",
+      "file_stream_id": 314847,
+      "role": "dataset methods and filename convention"
+    },
+    {
+      "filename": "Vitis_vinifera_images.tgz",
+      "file_stream_id": 314849,
+      "role": "original image archive",
+      "size_label": "2.32 GB"
+    }
+  ],
+  "provenance_notes": [
+    "The API explicitly reports CC0-1.0; the HTML landing page does not display the license field.",
+    "The README states filenames encode block (K or L), row, vine, and an optional suffix; key.csv maps these locations to cultivar and country.",
+    "The sample manifest stores the exact source-key location and a verified_exact_location status for all 24 selected images.",
+    "This dataset consists of controlled-domain grape leaf photographs from Wolfskill USDA National Clonal Germplasm Repository in Winters, California; it is not Syrian field evidence.",
+    "The 2.32 GB image archive was not downloaded or redistributed by this PR."
+  ]
+}

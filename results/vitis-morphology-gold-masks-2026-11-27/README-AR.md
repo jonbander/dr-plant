@@ -6,13 +6,14 @@
 
 - 24 صورة من مجموعة الـ504 الفرنسية المستعادة من Dryad.
 - الاختيار الطبقي الحالي: 12 صورة أعطى فيها القناع الآلي مكوّنين، و11 صورة بمكوّن واحد، وصورة واحدة لم يُكتشف فيها مكوّن. تمت مطابقة أسماء المواقع والأصناف لكل صورة مع ملف Dryad الأصلي `key.csv`، وسُجل موقع الكرمة الأصلي وحالة التحقق في manifest. تُحجب أسماء الأصناف عن المراجع أثناء رسم القناع لتقليل الانحياز؛ استُبدلت GM-010 لأن `L1223B.jpg` لم يكن له صف مطابق للموقع في المفتاح، واستُخدمت بدلاً منه `K0118B.jpg` (Muscat St. Laurent، K/1/18).
-- المصدر: Dryad DOI [10.5061/dryad.g79cnp5mn](https://datadryad.org/dataset/doi:10.5061/dryad.g79cnp5mn)، والترخيص CC0-1.0 وفق سجل المشروع. مرجع أسماء الأصناف والمواقع: [key.csv](https://datadryad.org/downloads/file_stream/314848).
+- المصدر: Dryad DOI [10.5061/dryad.g79cnp5mn](https://datadryad.org/dataset/doi:10.5061/dryad.g79cnp5mn). تم التحقق من الترخيص CC0-1.0 مباشرة من [سجل Dryad API](https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.g79cnp5mn)، وليس من افتراض. مرجع أسماء الأصناف والمواقع: [key.csv](https://datadryad.org/downloads/file_stream/314848). سجل المصدر المنظم: `dryad-source-metadata.json`.
 - الصور ليست صوراً حقلية سورية؛ هي صور مورفولوجيا/أصناف بخلفية مضبوطة.
 
 ## ملفات المراجعة
 
 - `review.html`: أداة رسم أقنعة يدوية تعمل محلياً داخل المتصفح، بلا مكتبات خارجية ولا رفع للصور.
-- `sample-manifest.json`: قائمة الصور، المجموعات، الأبعاد، وبصمات SHA-256.
+- `sample-manifest.json`: قائمة الصور، المجموعات، الأبعاد، وبصمات SHA-256 ومواقع الكروم الأصلية المطابقة للمفتاح.
+- `dryad-source-metadata.json`: سجل API يثبت الإصدار والترخيص CC0-1.0 ومعلومات الملفات.
 - `gold-mask-review-template.csv`: قالب CSV تاريخي؛ التصدير المعتمد من الأداة هو JSON.
 - `../../scripts/research/compare_gold_mask_reviews.py`: حساب اتفاق مراجعين مستقلين.
 - `../../scripts/research/test_compare_gold_mask_reviews.py`: اختبارات حساب الاتفاق والتحقق.
