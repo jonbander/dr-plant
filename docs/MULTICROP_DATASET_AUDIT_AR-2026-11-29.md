@@ -70,6 +70,15 @@
 
 المصدر: https://data.mendeley.com/datasets/jsxkymctg8/1
 
+### مجموعة Multi-Crop Disease الأصلية — 21,875 صورة حقلية
+
+- السجل الأصلي في Mendeley يحمل CC BY 4.0، ويصف صوراً لخمس محاصيل: Banana وChilli وGroundnut وRadish وCauliflower.
+- صفحة المجموعة تصف جمعاً ميدانياً في مقاطعات Chengalpattu وKanchipuram وKrishnagiri في Tamil Nadu، الهند، مع bounding boxes بصيغة YOLO.
+- ورقة ARTEN اللاحقة تربط مجموعة الـ21,875 صورة بهذه المجموعة الأصلية. لا تظهر في صفحة المصدر التي فُحصت معرفات موثقة للنبات/الشجرة/المزرعة/جلسة التصوير؛ يجب عدم افتراض استقلال الصور بيولوجياً.
+- مفيدة كبيانات حقلية من منطقة أخرى، لا كدليل على وجود الأمراض في الساحل السوري. مربعات YOLO ليست leaf masks أو lesion masks.
+
+المصدر: https://data.mendeley.com/datasets/6243z8r6t6/1
+
 ### ARTEN-Enhanced — 21,875 صورة مشتقة
 
 - 21,875 صورة محسنة بدقة 640×640، وخمسة محاصيل: Banana وChilli وGroundnut وRadish وCauliflower، و30 فئة.
