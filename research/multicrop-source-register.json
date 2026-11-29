@@ -1192,7 +1192,8 @@
       "region": "Vila Real and Ponte de Lima, Vinho Verde and Douro regions, northern Portugal",
       "license": {
         "article": "CC-BY-4.0",
-        "status": "article_and_dataset_license_reported; Zenodo_record_resolution_pending"
+        "datasetImageLicense": "not_verified_from_accessible_Zenodo_record",
+        "status": "article_CC_BY_4_0_does_not_establish_image_archive_license_Zenodo_record_resolution_pending"
       },
       "sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/",
