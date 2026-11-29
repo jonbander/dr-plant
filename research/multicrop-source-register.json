@@ -1034,6 +1034,92 @@
         "Verify whether individual images are grouped by plant/date",
         "Do not mix growth-stage labels into disease classification"
       ]
+    },
+    {
+      "id": "mendeley-seven-crop-bangladesh-2026",
+      "name": "Leaf Image Dataset for Plant Disease Classification and Agricultural Analysis",
+      "scope": {
+        "originalImages": 1545,
+        "augmentedImages": 12360,
+        "crops": 7,
+        "classes": "class count not reliably established",
+        "archiveBytes": {
+          "original": 9919529,
+          "augmented": 0
+        }
+      },
+      "cropNames": [
+        "Bitter gourd",
+        "Brinjal (eggplant)",
+        "Okra (lady's finger)",
+        "Mung bean",
+        "Sesame",
+        "Snake gourd",
+        "Yardlong bean"
+      ],
+      "region": "Dhaka Division, Bangladesh",
+      "organ": "Leaf",
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "nlmCatalog": "CC-BY-4.0",
+        "status": "license_confirmed_at_Mendeley_and_NLM_catalog"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/hgshn2zg3t/1",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0003010273"
+      ],
+      "provenance": "Mendeley record version 1 (20 May 2026) reports 1,545 original leaf images from seven crops and a separate 12,360-image augmented archive. It states natural daylight capture with OnePlus 3 and expert-assisted label verification; most leaves were photographed on a plain white background. No associated publication is listed in the NLM catalog.",
+      "fieldSuitability": "Potentially useful for broad crop coverage and symptom classes, but much of the imagery is plain-white-background rather than natural in-situ orchard/field scenes.",
+      "currentDecision": "LOW_TO_MEDIUM_PRIORITY_CROP_EXPANSION_LABEL_AND_COUNT_AUDIT_REQUIRED",
+      "blockers": [
+        "Lady's finger class subtotals add to 199 while the crop total is reported as 252 (53-image discrepancy)",
+        "Caterpillar labels are described as Phaseolus vulgaris under both mung bean and sesame, requiring taxonomic/label correction",
+        "Do not count the 12,360 augmented images as independent biological samples",
+        "Inspect archive for duplicate/near-duplicate images and overlap with existing multi-crop datasets",
+        "Verify individual label evidence; expert names in collection description do not make every label expert_confirmed"
+      ]
+    },
+    {
+      "id": "figshare-multicrop-leaf-disease-2025",
+      "name": "Plant leaf diseases Dataset.zip (Figshare item 30061279)",
+      "scope": {
+        "archiveBytes": 311598883,
+        "archiveMiB": 297.16,
+        "cropsKnownFromTags": [
+          "Bell pepper",
+          "Tomato",
+          "Potato"
+        ],
+        "classesKnownFromTags": 15,
+        "images": null,
+        "crops": null,
+        "classes": null
+      },
+      "cropNames": [
+        "Bell pepper",
+        "Tomato",
+        "Potato"
+      ],
+      "organ": "Leaf",
+      "region": "Not specified",
+      "license": {
+        "figshareAPI": "CC-BY-4.0",
+        "status": "record_license_verified_image_provenance_and_archive_inventory_pending"
+      },
+      "sources": [
+        "https://figshare.com/articles/dataset/Plant_leaf_diseases_Dataset_zip/30061279",
+        "https://api.figshare.com/v2/articles/30061279",
+        "https://doi.org/10.6084/m9.figshare.30061279.v1"
+      ],
+      "provenance": "Public Figshare item posted 5 September 2025 by GOKILA M. API confirms one 311,598,883-byte ZIP and CC BY 4.0. Public metadata tags identify 15 disease/healthy labels across bell pepper, tomato and potato; total image count, complete crop list, class counts, original-versus-augmented status, capture geography and source provenance are not disclosed in the landing metadata.",
+      "fieldSuitability": "Unknown until archive inventory and image inspection; do not assume field imagery from the generic description.",
+      "currentDecision": "METADATA_ONLY_CANDIDATE_DO_NOT_IMPORT_UNTIL_ARCHIVE_INVENTORY",
+      "blockers": [
+        "Image count and full folder/class structure unknown",
+        "No collection location, camera, field/background conditions or source provenance in metadata",
+        "Check overlap with PlantVillage, PlantDoc, CCMT and existing Dr.Plant archives",
+        "Inspect archive file list and image hashes before considering import"
+      ]
     }
   ],
   "overlapRisks": [
