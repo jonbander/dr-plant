@@ -1,5 +1,7 @@
 # Dr Plant training-data readiness and split protocol
 
+> **Storage authority (2026-11-29):** GitHub is the single source of truth for code, reports, model cards, manifests, run metadata, and asset-location records. Google Drive is secondary backup storage for large source archives and model bundles only. Every Drive asset must have a GitHub register entry. Do not delete local or remote copies based on filename/visible size alone; verify SHA-256 and update `docs/ASSET_LOCATION_REGISTER_AR-2026-11-29.md`. See `docs/PROJECT_SOURCE_OF_TRUTH_AR.md`. Historical notes below that describe upload-to-Drive workflows are retained as records of past operations; this authority rule supersedes them for all new work.
+
 This protocol prepares a reproducible split manifest only after a dataset has passed its source, licensing, pairing, and label-review gates. It does **not** download data, create labels, copy images, train a model, or certify diagnostic performance.
 
 ## Required upstream work
