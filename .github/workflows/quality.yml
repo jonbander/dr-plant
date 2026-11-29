@@ -43,6 +43,6 @@ jobs:
       - name: Python training script syntax checks
         run: python -m py_compile scripts/audit_image_classification_dataset.py scripts/prepare_classification_splits.py scripts/prepare_exploratory_splits.py scripts/train_image_classifier.py scripts/research/audit-phash.py scripts/research/test_audit_phash.py
       - name: pHash duplicate-audit unit tests
-        run: python -m unittest scripts/research/test_audit_phash.py
+        run: python scripts/research/test_audit_phash.py
       - name: Production build
         run: bun run build
