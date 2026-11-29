@@ -826,6 +826,104 @@
         "No group/source metadata visible on page",
         "Confirm image capture conditions before calling it field data"
       ]
+    },
+    {
+      "id": "pomegranate-growth-stages-2023",
+      "name": "Pomegranate Images Dataset — Growth Stages",
+      "scope": {
+        "images": 5857,
+        "crops": 1,
+        "organ": "fruit/tree reproductive stages",
+        "classes": 5,
+        "classNames": [
+          "bud",
+          "flower",
+          "early-fruit",
+          "mid-growth",
+          "ripe"
+        ],
+        "collectionPeriod": "May–September"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/kgwsthf2w6/2"
+      ],
+      "provenance": "Images collected in an orchard at Henan Institute of Science and Technology, China, from May to September; fruit developmental stages; cultivar Wonderful reported in related description. Not a disease dataset.",
+      "fieldSuitability": "Orchard phenology reference for normal growth stages and fruit progression; not disease diagnosis.",
+      "currentDecision": "PHENOLOGY_REFERENCE_ONLY_GROUP_METADATA_AUDIT",
+      "blockers": [
+        "No disease labels; do not train as disease classes",
+        "Inspect tree/fruit identifiers and capture timestamps",
+        "Check whether multiple angles of the same fruit can leak across splits"
+      ]
+    },
+    {
+      "id": "pomegranate-canopy-timeseries-2024",
+      "name": "Dataset of Pomegranate Tree Image Time Series",
+      "scope": {
+        "images": "not stated",
+        "organ": "canopy",
+        "resolution": "640x480",
+        "captureFrequency": "daily 09:00",
+        "periods": [
+          "July–mid-October 2021",
+          "July–mid-October 2022"
+        ],
+        "archiveSize": "126.8 MB",
+        "camera": "Raspberry Pi OV5647 5MP"
+      },
+      "license": {
+        "zenodo": "not clearly stated on record page",
+        "status": "LICENSE_UNVERIFIED"
+      },
+      "sources": [
+        "https://zenodo.org/records/10829695",
+        "https://doi.org/10.5281/zenodo.10829695"
+      ],
+      "provenance": "Fixed camera platforms at approximately one metre from canopy, daily images at 09:00 local time over two growing seasons. Location and environmental data not stated in inspected record.",
+      "fieldSuitability": "Potential seasonal canopy/phenology baseline; not disease-labeled.",
+      "currentDecision": "REFERENCE_ONLY_UNTIL_LICENSE_AND_METADATA_VERIFIED",
+      "blockers": [
+        "License not stated on inspected Zenodo record page",
+        "Obtain README to determine location and exact image count",
+        "No disease labels; use only for phenology/context if rights permit",
+        "Check continuity and camera/site grouping"
+      ]
+    },
+    {
+      "id": "plant-leaf-disease-recognition-2024",
+      "name": "Plant Leaf Disease Recognition Dataset",
+      "scope": {
+        "originalImages": 4121,
+        "augmentedImages": 20956,
+        "crops": 4,
+        "cropCounts": {
+          "gourd": 1147,
+          "hibiscus": 1328,
+          "papaya": 547,
+          "zucchini": 1099
+        },
+        "classes": "multiple bacterial, fungal and viral disease categories"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "NLM_CATALOG_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/5g238dv4ht"
+      ],
+      "provenance": "4,121 original images across Gourd, Hibiscus, Papaya and Zucchini, expanded to 20,956 augmented images. Page describes controlled acquisition conditions and multiple disease types.",
+      "fieldSuitability": "Controlled-domain supplementary dataset; adds hibiscus and zucchini but is not field validation.",
+      "currentDecision": "RESEARCH_CANDIDATE_ORIGINALS_ONLY_CONTROLLED_DOMAIN",
+      "blockers": [
+        "Use original images only for independent samples",
+        "Inspect per-class counts and image acquisition setup",
+        "Check augmentation parent mapping and duplicates against other gourd/papaya datasets",
+        "Keep controlled-domain evaluation separate from field images"
+      ]
     }
   ],
   "implementationRules": [
