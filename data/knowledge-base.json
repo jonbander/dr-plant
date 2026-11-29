@@ -458,7 +458,18 @@
           "The 2,154 non-retained image files are not present in the active workspace; metadata rows alone do not permit visual re-review.",
           "Source image quality metadata marks all rows blurry, so the flag cannot discriminate quality.",
           "No new training or model promotion was performed."
-        ]
+        ],
+        "curatedSubsetPhashAudit": {
+          "status": "PASS",
+          "rows": 1323,
+          "uniquePhashes": 1323,
+          "nearDuplicatePairs": 0,
+          "crossSplitPairs": 0,
+          "crossLabelPairs": 0,
+          "manifest": "research/manifests/staging/grape-gvlid-v5-phash.csv",
+          "report": "research/manifests/reports/grape-gvlid-v5-phash-audit.json",
+          "scope": "Only the 1,323-image curated subset; does not override raw-source exact-duplicate audit of 3,001 rows."
+        }
       }
     },
     {
@@ -888,7 +899,7 @@
       "collectionPeriod": "Not stated on the landing page",
       "license": "Mendeley Data Version 1 landing page lists CC BY 4.0; individual file/image rights, embedded third-party content and attribution details have not been independently checked.",
       "intendedUse": "Metadata-only candidate until package and per-file rights are verified. If rights are confirmed, separate leaf photographs from fruit photographs before any model task; do not mix organs or assume class counts from the four class names. Audit the labels, annotation evidence, exact/near duplicates and class balance before creating group-aware splits.",
-      "notes": "The contributor reports 611 manually annotated images from Fes-Meknes, Morocco, covering healthy, greasy spot, greening and California red scale. The description explicitly says the collection contains both citrus fruits and leaves, despite the dataset title; no per-organ or per-class counts are provided on the landing page. Annotation is attributed to a named domain expert by the contributor, but the reviewer's credentials, method and laboratory confirmation are not independently documented here. Greening and scale labels should not be treated as confirmed causal diagnoses without checking the original annotation protocol. No images were downloaded or copied. A separate Mendeley record by the same contributor, from the same Fès-Meknès region, was published 2026-11-23 with 610 leaf-only images and the same four visual categories. It may be a repackage or overlapping subset; do not count both records as independent until image-level SHA-256/pHash overlap is checked.",
+      "notes": "The contributor reports 611 manually annotated images from Fes-Meknes, Morocco, covering healthy, greasy spot, greening and California red scale. The description explicitly says the collection contains both citrus fruits and leaves, despite the dataset title; no per-organ or per-class counts are provided on the landing page. Annotation is attributed to a named domain expert by the contributor, but the reviewer's credentials, method and laboratory confirmation are not independently documented here. Greening and scale labels should not be treated as confirmed causal diagnoses without checking the original annotation protocol. No images were downloaded or copied. A separate Mendeley record by the same contributor, from the same Fès-Meknès region, was published 2026-11-23 with 610 leaf-only images and the same four visual categories. It may be a repackage or overlapping subset; do not count both records as independent until image-level SHA-256/pHash overlap is checked. Distinguish this V1 metadata record from the separate V3 release used in the Citrus Field V3 research model; do not assume identical image files or split manifests.",
       "licenseEvidence": "Mendeley Data landing page lists CC BY 4.0; file-level review remains pending.",
       "relatedDatasetIds": [
         "morocco-citrus-leaves-fez-2026-11-23"
@@ -1134,6 +1145,54 @@
           "test": 515
         },
         "labelStatus": "folder_derived_not_expert_confirmed"
+      }
+    },
+    {
+      "id": "morocco-field-citrus-v3-2026",
+      "name": "Field-Based Citrus Leaf Disease Image Dataset V3",
+      "crop": "citrus",
+      "imageCount": 610,
+      "classes": [
+        "California red scale-like",
+        "greasy spot-like",
+        "greening-like",
+        "apparently healthy"
+      ],
+      "license": "CC BY 4.0 is recorded in the V3 training validation report; package/per-image upstream rights were not independently re-reviewed in this audit.",
+      "status": "previously_trained_research_only_split_integrity_fail",
+      "source": "https://data.mendeley.com/datasets/szsms728jf/3",
+      "doi": "10.17632/szsms728jf.3",
+      "region": "Fès-Meknès, Morocco",
+      "collectionPeriod": "Not stated in the available training record",
+      "intendedUse": "Historical Citrus Field V3 research benchmark only. Do not use its reported test metrics as leakage-cleared evidence until near-duplicate and group leakage issues are resolved.",
+      "splitCounts": {
+        "train": 332,
+        "validation": 144,
+        "test": 134
+      },
+      "sourceAudit": "V3 release used by the MobileNetV3-Small Citrus Field V3 experiment; 610 rows remained after one conflicting row was quarantined. Historical tree-held-out split reports 332/144/134 and test accuracy 86.57%, Macro-F1 85.76%. The 610-row DCT pHash audit returned FAIL: 609 unique hashes, 5 near-duplicate pairs, one cross-split pair and one cross-label pair. A separate 611-row recommended-partition audit found 13 group-leakage conflicts across 14 groups. These findings mean the historical metrics are provisional and not accepted as independent validation.",
+      "licenseEvidence": "Training validation report records CC BY 4.0 for DOI 10.17632/szsms728jf.3. No source image bytes are redistributed in this repository; per-image lineage and third-party rights remain outside this audit.",
+      "annotationStatus": "Visual symptom labels; not all laboratory-confirmed. The class names include '-like' categories.",
+      "audit": {
+        "phash": {
+          "status": "FAIL",
+          "algorithm": "drplant-dct-phash-v1",
+          "rows": 610,
+          "uniquePhashes": 609,
+          "nearDuplicatePairs": 5,
+          "crossSplitPairs": 1,
+          "crossLabelPairs": 1,
+          "report": "research/manifests/reports/citrus-field-v3-phash-audit.json",
+          "pairs": "research/manifests/reports/citrus-field-v3-phash-near-duplicates.csv",
+          "manifest": "research/manifests/staging/citrus-field-v3-phash.csv"
+        },
+        "recommendedPartition": {
+          "status": "FAIL",
+          "rows": 611,
+          "uniqueGroups": 14,
+          "groupLeakageCount": 13,
+          "report": "research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json"
+        }
       }
     }
   ],
