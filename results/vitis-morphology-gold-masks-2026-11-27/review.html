@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr.Plant — مراجعة أقنعة أوراق العنب</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17212b;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;padding:14px;max-width:1100px;margin-inline:auto}
+header,.panel{background:#fff;border:1px solid #dce2e8;border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font-size:1.25rem;margin:0 0 8px}h2{font-size:1rem;margin:0 0 10px}
+p{line-height:1.55;margin:6px 0}.muted{color:#536273;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+input,select,textarea,button{font:inherit}input[type=text],select,textarea{width:100%;padding:10px;border:1px solid #b9c4ce;border-radius:9px;background:#fff}
+input[type=file]{width:100%;padding:9px;border:1px dashed #98a5b2;border-radius:9px;background:#fafbfd}
+button{border:1px solid #9aa8b6;border-radius:9px;padding:10px 13px;background:#fff;color:#17212b;cursor:pointer}
+button.primary{background:#174f3a;color:#fff;border-color:#174f3a}button.warn{background:#fff5e6;border-color:#d9a24e}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#canvasWrap{background:#17212b;border-radius:12px;overflow:hidden;display:flex;justify-content:center;min-height:180px}
+canvas{max-width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.status{padding:8px 10px;background:#edf3f7;border-radius:8px;margin:8px 0;font-size:.9rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px}.pill{background:#edf3f7;border-radius:99px;padding:5px 9px;font-size:.85rem}
+.small{font-size:.82rem}.hidden{display:none}
+hr{border:0;border-top:1px solid #e3e8ed;margin:12px 0}
+@media(max-width:600px){body{padding:8px}.panel,header{padding:11px}button{padding:11px}}
+</style></head>
+<body>
+<header>
+<h1>مراجعة بشرية مستقلة لأقنعة أوراق العنب — Gold Mask V1</h1>
+<p>أداة محلية تعمل داخل المتصفح. ارسم حدود الورقة/الأوراق يدوياً على الصورة الأصلية. لا تعرض هذه الأداة القناع الآلي ولا قرارات المراجع الآخر، لتقليل الانحياز.</p>
+<p class="muted">المهمة مورفولوجيا أوراق/أصناف من صور Dryad المضبوطة، وليست تشخيص أمراض أو تحققاً حقلياً سورياً.</p>
+</header>
+<section class="panel">
+<h2>1) تعريف المراجع والملفات</h2>
+<div class="grid">
+<div><label for="reviewer">معرّف المراجع (إلزامي)</label><input id="reviewer" type="text" placeholder="مثال: reviewer_A"></div>
+<div><label for="role">صفة المراجع</label><input id="role" type="text" placeholder="مثال: botanist / plant pathologist"></div>
+<div><label for="images">صور العينة الـ24 (اختر الملفات)</label><input id="images" type="file" accept="image/*" multiple></div>
+<div><label for="resume">استيراد عمل سابق JSON (اختياري)</label><input id="resume" type="file" accept=".json,application/json"></div>
+</div>
+<p class="muted">يجب أن تكون الصور من أرشيف Dryad المستعاد، وأن تتطابق بصمة SHA-256 مع manifest. اختر الصور الـ24 أو مجموعة منها. لا ترفع صوراً إلى أي خادم؛ المعالجة محلية داخل المتصفح.</p>
+<div class="actions"><button id="loadBtn" class="primary">فحص الصور وبدء المراجعة</button><button id="exportBtn" disabled>تصدير العمل الحالي JSON</button></div>
+<div id="loadStatus" class="status">لم يتم تحميل الصور بعد.</div>
+</section>
+<section class="panel hidden" id="work">
+<div class="stats"><span class="pill" id="progress">0 / 24</span><span class="pill" id="sampleId">—</span><span class="pill" id="groupId">—</span><span class="pill" id="cultivar">—</span></div>
+<h2 id="filename" style="margin-top:10px">الصورة</h2>
+<p class="muted" id="imageInfo"></p>
+<div id="canvasWrap"><canvas id="canvas"></canvas></div>
+<div class="status" id="drawStatus">اختر قرار المراجعة ثم ارسم مضلع الورقة الأولى بالنقر على نقاط حدودها.</div>
+<div class="grid">
+<div><label for="decision">قرار المراجع</label><select id="decision">
+<option value="">— اختر —</option><option value="two_leaves">ورقتان واضحتان</option><option value="one_leaf">ورقة واحدة فقط</option><option value="no_leaf">لا توجد ورقة قابلة للتحديد</option><option value="unusable">الصورة غير صالحة</option><option value="uncertain">غير محسوم — يحتاج خبيراً ثانياً</option></select></div>
+<div><label for="leafSelect">المضلع الجاري رسمه</label><select id="leafSelect"><option value="leaf1">الورقة 1</option><option value="leaf2">الورقة 2</option></select></div>
+<div><label for="notes">ملاحظات</label><textarea id="notes" rows="2" placeholder="مثلاً: تداخل ورقتين، حافة محجوبة، ظل..."></textarea></div>
+</div>
+<div class="actions">
+<button id="finishPoly" class="primary">إنهاء المضلع الحالي</button><button id="undoPoint">تراجع عن آخر نقطة</button><button id="clearPoly" class="warn">مسح المضلع الحالي</button><button id="saveItem" class="primary">حفظ القرار والانتقال</button>
+</div>
+<div class="actions"><button id="prevBtn">السابق</button><button id="nextBtn">التالي دون حفظ</button></div>
+</section>
+<section class="panel">
+<h2>قواعد اعتماد القناع</h2>
+<ul class="small">
+<li>ارسم الحد الخارجي المرئي للورقة فقط؛ لا ترسم أعناقاً أو ظلالاً أو فراغات داخلية على أنها ورقة.</li>
+<li>لا تخمّن الجزء المحجوب: إذا كان الحد غير واضح فاختر «غير محسوم» وسجّل السبب.</li>
+<li>الورقة 1 والورقة 2 مضلعان منفصلان. إذا وجدت ورقة واحدة فقط اختر «ورقة واحدة فقط».</li>
+<li>لا تستخدم اسم الصنف لتعديل شكل القناع. المطلوب silhouette مرئي فقط، لا تشخيص مرض ولا تقدير تجعد ثلاثي الأبعاد.</li>
+<li>يجب أن يراجع شخصان مستقلان الصور نفسها دون الاطلاع على نتائج الآخر. لا تُسمَّ الأقنعة Gold Masks قبل حساب الاتفاق وحسم الخلافات.</li>
+</ul>
+</section>
+<script>
+const MANIFEST=[{"id":"GM-001","filename":"L0547A.jpg","relative_path":"Vitis vinifera IV/L0547A.jpg","group_id":"L0547","cultivar":"Grec Rouge","country":"FRANCE","sha256":"b6d933ed74c260643942e5d78b66100b93dd9a7790578e545435b1a8c8273bea","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-002","filename":"L1266A.jpg","relative_path":"Vitis vinifera V/L1266A.jpg","group_id":"L1266","cultivar":"Semillon","country":"FRANCE","sha256":"0e8a3a00416d4b641045428bdbc0ad378f01906cba24b4895cb727fd675a0b4b","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-003","filename":"L0321A.jpg","relative_path":"Vitis vinifera III/L0321A.jpg","group_id":"L0321","cultivar":"Aligote","country":"FRANCE","sha256":"930b52f527dd8805e620c2e705ddfb2b5a757fc19e41dd6698b3102076454a45","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-004","filename":"L0221B.jpg","relative_path":"Vitis vinifera III/L0221B.jpg","group_id":"L0221","cultivar":"Gamay Toma","country":"FRANCE","sha256":"324f4d5387d4b0eb55c98cf89b336997961317e532852080c7ddb259a32a297e","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-005","filename":"K0950B.jpg","relative_path":"Vitis vinifera II/K0950B.jpg","group_id":"K0950","cultivar":"Muscat Rouge Fouce","country":"FRANCE","sha256":"bc0aba2bbf9c57ea0c82c9aaec5134c85fd4bf6abb536835dbcdf51ceeb04ae0","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-006","filename":"L0253A.jpg","relative_path":"Vitis vinifera III/L0253A.jpg","group_id":"L0253","cultivar":"Juracon Noir","country":"FRANCE","sha256":"404ebd3d634412013f87223bc965c835fdba3428bb751af96d36e3e7964a88f5","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-007","filename":"L0866A.jpg","relative_path":"Vitis vinifera IV/L0866A.jpg","group_id":"L0866","cultivar":"Pinot Fin","country":"FRANCE","sha256":"6be5ed2d750dfaedffe40490c56eb173baa652faff112b9178fb86b42fa050f6","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-008","filename":"L0419A.jpg","relative_path":"Vitis vinifera III/L0419A.jpg","group_id":"L0419","cultivar":"Cabernet Franc","country":"FRANCE","sha256":"b71f40ae1f046327696787f925f56622c359221ef865b50de28ef31f0233d534","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-009","filename":"L0441A.jpg","relative_path":"Vitis vinifera III/L0441A.jpg","group_id":"L0441","cultivar":"Unkown Cultivar","country":"FRANCE","sha256":"c972683cd8be49c1205668140ce9e1ccf1f8a882b1f1bb855f478629911339f1","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-010","filename":"L1223B.jpg","relative_path":"Vitis vinifera V/L1223B.jpg","group_id":"L1223","cultivar":"Unknown Cultivar","country":"FRANCE","sha256":"1d3cad174f1c89da9a9fbdb7504bb7b3506c46507aa39f865293a7d8e698cb35","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-011","filename":"K0628A.jpg","relative_path":"Vitis vinifera I/K0628A.jpg","group_id":"K0628","cultivar":"Olivette Blanche","country":"FRANCE","sha256":"e7de64e550dc12397afc1be4a6d6f374108845267bc648ed4230bfa5f0d7c373","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-012","filename":"K0454A.jpg","relative_path":"Vitis vinifera I/K0454A.jpg","group_id":"K0454","cultivar":"Chasselas Musque","country":"FRANCE","sha256":"ea647634b5cff09344fd224a99a1a1139b2bf4edb5f130cd470c273b526c189e","auto_status":"two_component_candidate","component_count":2,"width":512,"height":384},{"id":"GM-013","filename":"L1432C.jpg","relative_path":"Vitis vinifera V/L1432C.jpg","group_id":"L1432","cultivar":"Carignane","country":"FRANCE","sha256":"b1e7e355d05f9899758e3d528c482486ed691dea2dd5929a129e1e0ae75d88d5","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-014","filename":"L0512C.jpg","relative_path":"Vitis vinifera III/L0512C.jpg","group_id":"L0512","cultivar":"Folle Blanche","country":"FRANCE","sha256":"ca493d04df68415c461c05fcb8f456612b84a953cc7107e43aff66424f9fd60a","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-015","filename":"L0717D.jpg","relative_path":"Vitis vinifera IV/L0717D.jpg","group_id":"L0717","cultivar":"Merlot","country":"FRANCE","sha256":"978b1b38341d506e8eb12393d59a4a5cb919b51a757003b17802f14ded39c0ce","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-016","filename":"L0715A.jpg","relative_path":"Vitis vinifera IV/L0715A.jpg","group_id":"L0715","cultivar":"Melon","country":"FRANCE","sha256":"1dcd288295454977fb82da72e3d82e25e4da65ae9d6b2e18698373383763011a","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-017","filename":"K0604B.jpg","relative_path":"Vitis vinifera I/K0604B.jpg","group_id":"K0604","cultivar":"Muscat Gros Noir Hatif","country":"FRANCE","sha256":"106c8cdd530bcca9c42c58b3168004c87c7f24911f99da92ae7c73ca75d3fe62","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-018","filename":"K1004A.jpg","relative_path":"Vitis vinifera II/K1004A.jpg","group_id":"K1004","cultivar":"Olivette Noir","country":"FRANCE","sha256":"8ee69b27379ac3c833d1f880701cd052787b053886ba063fe9f3a19583205c14","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-019","filename":"L1426B.jpg","relative_path":"Vitis vinifera V/L1426B.jpg","group_id":"L1426","cultivar":"Cinsaut","country":"FRANCE","sha256":"6ed70ce05a3804000742ff66a80abaf93d7834573dd9921e603bb7cc8f6a8aaa","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-020","filename":"K1209B.jpg","relative_path":"Vitis vinifera II/K1209B.jpg","group_id":"K1209","cultivar":"Royale 4x","country":"FRANCE","sha256":"a2cf645404a1d81fb71217aa08a0798a9490feeade19d123fb20325dded4b29a","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-021","filename":"K0501C.jpg","relative_path":"Vitis vinifera I/K0501C.jpg","group_id":"K0501","cultivar":"Duc De Malakoff","country":"FRANCE","sha256":"2a8c2c3d020c8416d8c6bf89cd6b8038b90c9e1d51da7aa4ee5d482a5b5e11bc","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-022","filename":"K0246B.jpg","relative_path":"Vitis vinifera I/K0246B.jpg","group_id":"K0246","cultivar":"Perbos 205","country":"FRANCE","sha256":"7584757091d2f3dde203c6976e747e5993daaa8f0acc08b382362cc7c39ffb0a","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-023","filename":"L0420B.jpg","relative_path":"Vitis vinifera III/L0420B.jpg","group_id":"L0420","cultivar":"Cabernet Franc","country":"FRANCE","sha256":"327f55de1ea5e2adda767a2ac3362ba16e6c53e89fd8e2a5677d559c1be0d047","auto_status":"component_count_1","component_count":1,"width":512,"height":384},{"id":"GM-024","filename":"L1446A.jpg","relative_path":"Vitis vinifera V/L1446A.jpg","group_id":"L1446","cultivar":"Ciminnita","country":"FRANCE","sha256":"737bb87f19d3d01f14fb896c3498dd5d654362af556d7b59a99c26c22a5cfdda","auto_status":"component_count_0","component_count":0,"width":512,"height":384}];
+const $=id=>document.getElementById(id);
+const state={files:new Map(),records:new Map(),index:0,current:{leaf1:[],leaf2:[]},finished:{leaf1:false,leaf2:false},image:null,canvas:null,ctx:null};
+const canvas=$('canvas');state.canvas=canvas;state.ctx=canvas.getContext('2d');
+function setStatus(s){$('loadStatus').textContent=s}
+function keyFor(m){return m.id}
+function draw(){
+ const c=canvas,ctx=state.ctx;if(!state.image)return;
+ ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(state.image,0,0,c.width,c.height);
+ const colors={leaf1:'#ff4545',leaf2:'#30a7ff'};
+ for(const k of ['leaf1','leaf2']){
+  const rec=state.current[k];if(rec.length){ctx.beginPath();ctx.moveTo(rec[0][0]*c.width,rec[0][1]*c.height);for(let i=1;i<rec.length;i++)ctx.lineTo(rec[i][0]*c.width,rec[i][1]*c.height);if(state.finished[k])ctx.closePath();ctx.strokeStyle=colors[k];ctx.lineWidth=Math.max(2,c.width/250);ctx.stroke();if(state.finished[k]){ctx.fillStyle=k==='leaf1'?'rgba(255,69,69,.18)':'rgba(48,167,255,.18)';ctx.fill();}}
+ }
+}
+function currentManifest(){return MANIFEST[state.index]}
+function currentRecord(){return state.records.get(keyFor(currentManifest()))||null}
+function loadCurrent(){
+ const m=currentManifest(),file=state.files.get(m.filename);if(!file)return;
+ if(state.image)URL.revokeObjectURL(state.image.src);
+ const img=new Image();img.onload=()=>{state.image=img;const max=1000,scale=Math.min(1,max/img.width);canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);draw();};
+ img.src=URL.createObjectURL(file);
+ const r=currentRecord();state.current=r?JSON.parse(JSON.stringify(r.polygons||{leaf1:[],leaf2:[]})):{leaf1:[],leaf2:[]};
+ state.finished={leaf1:!!r?.polygon_finished?.leaf1,leaf2:!!r?.polygon_finished?.leaf2};
+ $('sampleId').textContent=m.id;$('groupId').textContent='كرمة '+m.group_id;$('cultivar').textContent=m.cultivar;
+ $('filename').textContent=m.filename;$('imageInfo').textContent=m.relative_path+' — '+m.width+'×'+m.height;
+ $('decision').value=r?.decision||'';$('notes').value=r?.notes||'';
+ $('progress').textContent=(state.index+1)+' / '+MANIFEST.length;
+ $('drawStatus').textContent='انقر نقاطاً حول حافة الورقة. أنهِ كل مضلع قبل الانتقال إلى الورقة التالية.';
+ draw();
+}
+function updateProgress(){const n=state.records.size;$('exportBtn').disabled=n===0;$('progress').textContent=(state.index+1)+' / '+MANIFEST.length+' — محفوظ '+n;}
+function exportJSON(){
+ const reviewer=$('reviewer').value.trim(),role=$('role').value.trim();if(!reviewer){alert('أدخل معرّف المراجع أولاً');return;}
+ const out={schema_version:'drplant-gold-mask-review/1.0',dataset:{name:'Dryad Vitis vinifera French subset',doi:'10.5061/dryad.g79cnp5mn',license:'CC0-1.0'},task:'leaf_silhouette_mask',annotation_mode:'blind_independent_review',reviewer:{id:reviewer,role},created_at:new Date().toISOString(),records:[...state.records.values()]};
+ const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gold-mask-review-'+reviewer+'.json';a.click();URL.revokeObjectURL(url);
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!state.image)return;const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height,k=$('leafSelect').value;
+ if(state.finished[k]){ $('drawStatus').textContent='هذا المضلع منتهٍ. اختر الورقة الأخرى أو امسحه لإعادة الرسم.';return;}
+ state.current[k].push([+x.toFixed(6),+y.toFixed(6)]);draw();
+});
+$('finishPoly').onclick=()=>{const k=$('leafSelect').value;if(state.current[k].length<3){alert('المضلع يحتاج ثلاث نقاط على الأقل');return;}state.finished[k]=true;draw();};
+$('undoPoint').onclick=()=>{const k=$('leafSelect').value;if(state.finished[k])state.finished[k]=false;state.current[k].pop();draw();};
+$('clearPoly').onclick=()=>{const k=$('leafSelect').value;state.current[k]=[];state.finished[k]=false;draw();};
+$('saveItem').onclick=()=>{
+ const reviewer=$('reviewer').value.trim(),decision=$('decision').value;if(!reviewer){alert('أدخل معرّف المراجع');return;}if(!decision){alert('اختر قرار المراجعة');return;}
+ const k=currentManifest().id,valid=state.current.leaf1.length>=3&&state.finished.leaf1,valid2=state.current.leaf2.length>=3&&state.finished.leaf2;
+ if(decision==='two_leaves'&&(!valid||!valid2)){alert('قرار ورقتين يتطلب مضلعين مكتملين');return;}
+ if(decision==='one_leaf'&&!(valid||valid2)){alert('قرار ورقة واحدة يتطلب مضلعاً واحداً مكتملاً');return;}
+ state.records.set(k,{sample_id:k,filename:currentManifest().filename,relative_path:currentManifest().relative_path,source_sha256:currentManifest().sha256,group_id:currentManifest().group_id,cultivar:currentManifest().cultivar,review_decision:decision,polygons:state.current,polygon_finished:state.finished,notes:$('notes').value.trim(),reviewer_id:reviewer,reviewer_role:$('role').value.trim(),reviewed_at:new Date().toISOString()});
+ updateProgress();if(state.index<MANIFEST.length-1){state.index++;loadCurrent();}else{exportJSON();alert('انتهت صور العينة. صدّر JSON واحفظه خارج المتصفح.');}
+};
+$('prevBtn').onclick=()=>{if(state.index>0){state.index--;loadCurrent();}};
+$('nextBtn').onclick=()=>{if(state.index<MANIFEST.length-1){state.index++;loadCurrent();}};
+$('loadBtn').onclick=async()=>{
+ const imgs=[...$('images').files];if(!imgs.length){setStatus('اختر صور العينة أولاً.');return;}
+ state.files.clear();for(const f of imgs)state.files.set(f.name,f);
+ const missing=MANIFEST.filter(m=>!state.files.has(m.filename)).map(m=>m.filename);
+ const extra=imgs.filter(f=>!MANIFEST.some(m=>m.filename===f.name)).map(f=>f.name);
+ if(missing.length){setStatus('لم تُعثر على '+missing.length+' صورة مطلوبة: '+missing.slice(0,6).join(', '));return;}
+ setStatus('فحص بصمات SHA-256 للصور الـ24…');
+ for(const m of MANIFEST){const f=state.files.get(m.filename),buf=await f.arrayBuffer(),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==m.sha256){setStatus('فشل تطابق البصمة: '+m.filename+' — أوقفنا المراجعة.');return;}}
+ $('work').classList.remove('hidden');state.index=0;loadCurrent();updateProgress();
+ setStatus('نجح التحقق من SHA-256 لكل الصور. '+(extra.length?'تم تجاهل '+extra.length+' ملفاً إضافياً.':''));
+};
+$('exportBtn').onclick=exportJSON;
+$('resume').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.schema_version!=='drplant-gold-mask-review/1.0')throw Error('نسخة ملف غير مدعومة');for(const r of data.records||[])state.records.set(r.sample_id,r);$('reviewer').value=data.reviewer?.id||'';$('role').value=data.reviewer?.role||'';updateProgress();setStatus('تم استيراد '+state.records.size+' قراراً سابقاً. أعد اختيار الصور ثم ابدأ.');}catch(err){setStatus('تعذر استيراد JSON: '+err.message);}
+};
+</script></body></html>

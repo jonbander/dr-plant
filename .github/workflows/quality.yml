@@ -55,5 +55,7 @@ jobs:
         run: python scripts/research/test_training_entrypoint_guards.py
       - name: Legacy Colab notebook fail-closed tests
         run: python scripts/research/test_notebook_training_gates.py
+      - name: Gold Mask reviewer agreement tests
+        run: python scripts/research/test_compare_gold_mask_reviews.py
       - name: Production build
         run: bun run build
