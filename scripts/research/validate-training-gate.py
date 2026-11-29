@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fail-closed Phase 0 data gate for a dataset-specific Dr.Plant training profile."""
-import argparse, csv, hashlib, json, shutil, subprocess, sys
+import argparse, csv, hashlib, json, math, shutil, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -141,26 +141,34 @@ def verify_group_identity_evidence(row, image_root, grouping_unit, row_number):
 
 
 
-def compute_phash(image_path):
-    """Recompute DCT pHash from decoded image bytes; do not trust a manifest value."""
-    try:
-        import numpy as np
-        from PIL import Image
-        with Image.open(image_path) as source:
-            pixels=np.asarray(source.convert('L').resize((32,32),Image.Resampling.LANCZOS),dtype=np.float64)
-    except Exception as exc:
-        raise GateFailure(f'phash_decode_or_dependency_failure:{image_path}:{exc}')
-    n=32
-    indices=np.arange(n,dtype=np.float64)
-    basis=np.cos((np.pi/n)*(indices[:,None]+0.5)*indices[None,:])
-    dct=basis.T @ pixels @ basis
-    dct[0,:] *= 1.0/(2.0**0.5)
-    dct[:,0] *= 1.0/(2.0**0.5)
-    low=dct[:8,:8]
-    median=float(np.median(low))
-    bits=''.join('1' if value > median else '0' for value in low.flatten())
-    return f'{int(bits,2):016x}'
+def dct_vector(values):
+    n=len(values)
+    return [2.0*sum(values[j]*math.cos(math.pi*(2*j+1)*k/(2*n)) for j in range(n)) for k in range(n)]
 
+
+def compute_phash(image_path):
+    """Recompute the repository's exact drplant-dct-phash-v1 from image bytes."""
+    if shutil.which('convert') is None:
+        raise GateFailure('imagemagick_convert_required_for_phash_verification')
+    command=['convert',str(image_path),'-auto-orient','-background','white','-alpha','remove',
+             '-colorspace','Gray','-filter','Lanczos','-resize','32x32!','-depth','8','gray:-']
+    result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if result.returncode:
+        raise GateFailure(f'phash_image_decode_failed:{image_path}:{result.stderr.decode(errors="replace")[:200]}')
+    if len(result.stdout)!=32*32:
+        raise GateFailure(f'phash_unexpected_pixel_buffer:{image_path}:{len(result.stdout)}')
+    pixels=[list(result.stdout[i*32:(i+1)*32]) for i in range(32)]
+    rows=[dct_vector(row) for row in pixels]
+    cols=[[rows[y][x] for y in range(32)] for x in range(32)]
+    transformed=[dct_vector(col) for col in cols]
+    coeff=[[transformed[x][y] for x in range(32)] for y in range(32)]
+    low=[coeff[y][x] for y in range(8) for x in range(8)]
+    ordered=sorted(low)
+    median=(ordered[31]+ordered[32])/2.0
+    bits=0
+    for value in low:
+        bits=(bits<<1)|int(value>median)
+    return f'{bits:016x}'
 
 def verify_label_evidence(row, image_root, row_number, task):
     status=str(row.get('label_evidence_status','')).strip().lower()
@@ -256,7 +264,7 @@ def verify_splits(path, near_path, image_root, grouping_unit, task):
     if near.get('audited_manifest_sha256') != split_hash: raise GateFailure('near_duplicate_audit_manifest_hash_mismatch')
     pairs=int(near.get('near_duplicate_pairs',0))
     if pairs and (near.get('reviewed_pairs')!=pairs or not str(near.get('review_resolution_ref','')).strip()): raise GateFailure('near_duplicate_pairs_not_fully_reviewed')
-    if near.get('status') != 'PASS' or near.get('cross_split_pairs') != 0 or near.get('unresolved_pairs',0) != 0 or not near.get('algorithm') or not near.get('implementation') or not isinstance(near.get('threshold_hamming'),int):
+    if near.get('status') != 'PASS' or near.get('cross_split_pairs') != 0 or near.get('unresolved_pairs',0) != 0 or not near.get('algorithm') or not near.get('implementation') or not isinstance(near.get('threshold_hamming'),int) or near.get('algorithm') != 'drplant-dct-phash-v1':
         raise GateFailure('near_duplicate_audit_not_pass_or_incomplete')
     return {'rows':len(rows),'unique_groups':len(groups),'group_identity_evidence_verified':len(identity_evidence_rows),'grouping_unit':grouping_unit,'splits':sorted({r['split'].strip().lower() for r in rows}),'near_duplicate_algorithm':near['algorithm']}
 
