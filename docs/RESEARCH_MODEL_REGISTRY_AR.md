@@ -66,3 +66,10 @@
 The historical source benchmark reports 86.57% accuracy and 85.76% Macro-F1 on a 134-image test split, but two audits failed: the 610-row pHash manifest has 5 near-duplicate pairs (1 cross-split, 1 cross-label), and the alternative 611-row partition audit reports 13 group-leakage conflicts across 14 tree groups. Keep the metrics as historical source results only. Rebuild a clean partition and rerun before acceptance; do not promote this model or use the score as Syrian-field evidence.
 
 The curated GVLiD 1,323-image subset separately passed pHash review (1,323 unique hashes, no near-duplicate pairs). This does not erase the raw-source exact-duplicate audit: 446 groups/1,514 rows were quarantined before the curated subset was formed.
+
+
+## Vitis Morphology V2 — negative fusion result (29 November 2026)
+
+A 100-image, 59-vine-group, 14-cultivar paired experiment on controlled Dryad images found that automatic leaf cropping helped the cultivar task (Macro-F1 59.43% full image → 64.98% crop), but adding 38 geometric features changed Macro-F1 only to 65.10% (+0.12). Shape-only features scored 20.58%. This is not disease recognition, the masks are automatic candidates, and zero gold masks were reviewed. V2 has no distributable model weights; metrics, predictions, features and embeddings are in `results/vitis-morphology-v2-2026-11-27/`.
+
+The Algeria morphology archive is a separate CC BY 4.0 declared reference candidate (477 images/eight varieties); its audited sample shows graph-paper backgrounds, no disease labels, and pseudo-masks only. Keep it reference-only.

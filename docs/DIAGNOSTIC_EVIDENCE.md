@@ -252,3 +252,10 @@ Existing FieldVitis and northern-Portugal records retain the more recent main-br
 ### GVLiD curated subset pHash
 
 فحص pHash للجزء المنقح من GVLiD (1,323 صورة) أعطى PASS: 1,323 بصمة فريدة ولا أزواج متقاربة. هذا لا يلغي تدقيق المصدر الخام: 446 مجموعة تكرار SHA-256 شملت 1,514 صفاً قبل الاستبعاد، مع ثلاث مجموعات متعارضة الوسوم.
+
+
+## Morphology evidence — controlled references only
+
+- Dryad Vitis morphology V2 (CC0-1.0): 100 paired images from 59 vine groups and 14 cultivars. Leaf-crop CNN Macro-F1 64.98% versus 59.43% full-image CNN; adding 38 geometric features gives 65.10% (+0.12). Shape-only 20.58%. The measurable gain came from isolating the leaf crop, not from the handcrafted shape fusion. This is controlled cultivar recognition, not disease detection.
+- No human-reviewed gold masks were available (zero). Automatic masks remain pseudo-labels. No V2 disease model weights were produced.
+- Algeria grape morphology archive (Zenodo DOI 10.5281/zenodo.16883367, CC BY 4.0 declared): 477 images/eight varieties, but the audited sample uses graph-paper backgrounds and has no disease labels. It is not a field dataset. The companion mask resources include predicted pseudo-masks and unresolved missing/duplicate crops; not gold labels.

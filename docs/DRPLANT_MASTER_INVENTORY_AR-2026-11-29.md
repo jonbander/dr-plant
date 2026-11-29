@@ -163,7 +163,7 @@
 
 ## 8. الفروع وطلبات السحب — تدقيق 29 تشرين الثاني 2026
 
-أعاد التدقيق الحي جرد **59 فرعاً** على GitHub قبل إنشاء فرع المصالحة؛ العدد الحالي **60** شاملاً main. مقارنة الفروع الأصلية مع `main` أعطت 55 فرعاً متباعداً، 2 خلف main، وgh-pages بلا سلف مشترك؛ إضافة PR #53 رفعت المتباعد إلى 56.
+أعاد التدقيق الحي جرد **61 فرعاً** على GitHub قبل إنشاء فرع المصالحة؛ العدد الحالي **60** شاملاً main. مقارنة الفروع الأصلية مع `main` أعطت 56 فرعاً متباعداً، 2 خلف main، وgh-pages بلا سلف مشترك؛ إضافة PR #53 رفعت المتباعد إلى 56.
 - **55 فرعاً متباعداً** ولديها التزامات فريدة.
 - **فرعان متأخران فقط** بلا التزامات متقدمة: `integration/phase1-close-2026-11-27` (15 وراء main) و`training/multisymptom-multidisease-v1` (19 وراء main).
 - `gh-pages` لا يملك سلفاً مشتركاً مع `main` ويحتوي 30 مسار نشر فريداً؛ manifest فيه يفعّل pilot بحثياً بثلاثة مسارات، بينما main معطل. لا يُحذف أو يُعطل تلقائياً.
@@ -205,3 +205,18 @@
 ### مرشحو حذف الفروع بعد الدمج
 
 أقوى المرشحين: `docs/master-inventory-2026-11-29` (شجرة مطابقة تماماً لـmain)، `integration/phase1-close-2026-11-27` (15 خلفاً، بلا مسارات فريدة)، `training/multisymptom-multidisease-v1` (19 خلفاً، بلا مسارات فريدة)، ومرجعا `research/source-of-truth` و`research/three-crop-v1-scope` بعد PR #51. لم يتم حذفها لأن أداة حذف الفروع غير متاحة.
+
+
+## Vitis Morphology V2 artifacts imported — 29 November 2026
+
+- Source: Dryad CC0-1.0, 504 controlled images from 272 vine-position groups; French-origin cultivar subset, captured at a California light-box repository, not Syrian field photos.
+- V2 paired experiment: 100 images, 59 vine groups, 14 cultivars, 3 grouped folds. Full-image CNN Macro-F1 59.43%; leaf-crop CNN 64.98% (+5.55); leaf-crop + geometric features 65.10% (+0.12 only); shape-only 20.58%.
+- This is cultivar/morphology research, not disease diagnosis. No model weights were produced in V2; embeddings and feature tables are research artifacts. Gold masks reviewed: zero.
+- Assets: `results/vitis-morphology-v2-2026-11-27/` and `results/vitis-morphology-gold-masks-2026-11-27/` (README/template/sample manifest only; large embedded review.html could not be transferred and no empty placeholder was retained).
+- Algeria reference candidate: 477 images, eight varieties, CC BY 4.0 declared; sample audit shows graph-paper backgrounds, not field photos. Companion masks are pseudo-labels, not gold. No disease labels and no training performed.
+- Raw Vitis (2.32 GB) and Algeria (1.6 GB) archives are not in GitHub. Historical Drive backup statements have not been reverified in this session.
+
+
+## عدد السجلات المركزي بعد PR #54
+
+فرع المصالحة المقترح يضم **27 مجموعة بيانات** و**16 نموذجاً/تجربة**. أضيفت ثلاثة سجلات مستقلة لمصادر morphology الجزائرية (صور ALGERIA، أرشيف FINAL_MASKS متعدد المصادر، وDETECT LEAVES pseudo-masks) مع بقاءها reference-only؛ كما أضيفت نتائج Vitis Morphology V2 إلى سجل Dryad القائم دون اعتبارها نموذج مرض.

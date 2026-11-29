@@ -754,7 +754,7 @@
       "source": "https://doi.org/10.5061/dryad.g79cnp5mn",
       "intendedUse": "Controlled-image reference for grape-leaf morphology and an experimental cultivar-similarity feature only; not for plant-disease classification or diagnosis.",
       "doi": "10.5061/dryad.g79cnp5mn",
-      "notes": "The French-origin subset contains 504 readable images from 272 vine-position groups and 125 cultivar names. The first supervised morphology pilot used 127 images from 63 vine groups across 14 cultivars, with 3-fold StratifiedGroupKFold by block-row-vine. Mean grouped CV: accuracy 71.72%, balanced accuracy 70.44%, macro-F1 66.23%, top-3 accuracy 84.29%. Images were captured under controlled light-box/backlit conditions at the USDA Wolfskill repository in California, not in Syrian vineyards. The source has no disease labels; the model is experimental, not field validated, and must not be activated as a disease diagnostic model. Model artifact: DrPlant-Vitis-French-Morphology-Model-2026-11-24-v1.zip in Google Drive. Audit and metrics are retained in data/vitis-morphology/.",
+      "notes": "The French-origin subset contains 504 readable images from 272 vine-position groups and 125 cultivar names. The first supervised morphology pilot used 127 images from 63 vine groups across 14 cultivars, with 3-fold StratifiedGroupKFold by block-row-vine. Mean grouped CV: accuracy 71.72%, balanced accuracy 70.44%, macro-F1 66.23%, top-3 accuracy 84.29%. Images were captured under controlled light-box/backlit conditions at the USDA Wolfskill repository in California, not in Syrian vineyards. The source has no disease labels; the model is experimental, not field validated, and must not be activated as a disease diagnostic model. Historical V1 model artifact was recorded in Drive; current Drive presence is not reverified. V2 metrics/features/embeddings are now retained in results/vitis-morphology-v2-2026-11-27/ on GitHub. Morphology V2 paired experiment (100 images, 59 vine groups, 14 cultivars) found leaf-crop CNN Macro-F1 64.98% versus 59.43% full-image CNN; adding geometric features reached only 65.10% (+0.12). Automatic masks are not gold; zero human-reviewed gold masks. No disease labels.",
       "sources": [
         {
           "title": "Dryad dataset record — Vitis vinifera leaf images",
@@ -765,7 +765,36 @@
           "url": "https://zenodo.org/records/5001792"
         }
       ],
-      "licenseEvidence": "CC0-1.0 recorded for the dataset; the source README and NLM catalog were retained with the audit artifacts."
+      "licenseEvidence": "CC0-1.0 recorded for the dataset; the source README and NLM catalog were retained with the audit artifacts.",
+      "morphologyV2Experiment": {
+        "status": "research_only_no_disease_labels_no_gold_masks",
+        "sourceImages": 504,
+        "pairedSampleImages": 100,
+        "vineGroups": 59,
+        "cultivars": 14,
+        "folds": 3,
+        "metrics": {
+          "fullImageCNN": {
+            "accuracy": 0.6402,
+            "macroF1": 0.5943
+          },
+          "leafCropCNN": {
+            "accuracy": 0.6705,
+            "macroF1": 0.6498
+          },
+          "leafCropPlusShape": {
+            "accuracy": 0.6702,
+            "macroF1": 0.651
+          },
+          "shapeOnly": {
+            "accuracy": 0.2296,
+            "macroF1": 0.2058
+          }
+        },
+        "interpretation": "Leaf cropping improved Macro-F1 by 5.55 points over full-image CNN; adding 38 geometric features improved only 0.12 points. Controlled cultivar recognition, not disease detection.",
+        "goldMasksReviewed": 0,
+        "artifacts": "results/vitis-morphology-v2-2026-11-27/"
+      }
     },
     {
       "id": "citrus-disease-zenodo-10450043-v1",
@@ -1194,6 +1223,67 @@
           "report": "research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json"
         }
       }
+    },
+    {
+      "id": "algeria-grape-morphology-v1-2026-11",
+      "name": "ALGERIA grapevine leaf morphology archive",
+      "crop": "grape",
+      "imageCount": 477,
+      "classes": [
+        "Ichmoul",
+        "Tizi Ouinine",
+        "Bouabane des Aures",
+        "Louali",
+        "Amer Bouamar",
+        "Babari",
+        "Ahmeur Bou Ahmeur",
+        "Ichmoul Bacha"
+      ],
+      "license": "CC BY 4.0 (Zenodo record metadata for DOI 10.5281/zenodo.16883367; uploader chain of title not independently audited).",
+      "status": "morphology_reference_only_controlled_domain_no_disease_labels",
+      "source": "https://zenodo.org/records/16883367",
+      "doi": "10.5281/zenodo.16883367",
+      "region": "Algeria",
+      "intendedUse": "Leaf silhouette/shape representation research only; not disease classification or Syrian field validation.",
+      "notes": "477 images across eight named varieties. A 24-image visual sample audit found graph-paper backgrounds; this is not field imagery. No disease labels. DETECT LEAVES reported 476 processed images and 477 predicted leaf crops; one input path missing and one duplicate-crop candidate. Predicted masks are pseudo-labels, not gold. Archive is about 1.6 GB and is not stored in GitHub; the historical Drive backup claim dated 2026-11-27 has not been rechecked because Drive access is unavailable.",
+      "relatedDatasetIds": [
+        "algeria-grape-final-mask-resource-2026",
+        "algeria-grape-detect-leaves-pseudomasks-2026"
+      ],
+      "licenseEvidence": "Zenodo API snapshot retrieved 2026-11-27 records license_id=cc-by-4.0, file ALGERIA.zip size 1,604,868,626 bytes, MD5 c37cdd4954aa6d7f3abd47bd06d139a7. Snapshot and SHA256 sums stored under research/licenses/algeria_grape_morphology_v1/."
+    },
+    {
+      "id": "algeria-grape-final-mask-resource-2026",
+      "name": "FINAL_MASKS multi-source grape leaf mask archive",
+      "crop": "grape",
+      "maskCount": 24900,
+      "license": "CC BY 4.0 (Zenodo record metadata for DOI 10.5281/zenodo.16883403; upstream image rights remain source-specific).",
+      "status": "multi_source_mask_reference_metadata_only_not_gold",
+      "source": "https://zenodo.org/records/16883403",
+      "doi": "10.5281/zenodo.16883403",
+      "intendedUse": "Mask metadata/reference only; do not assume all masks belong to the Algeria image archive.",
+      "notes": "The archive spans multiple source collections. Its master datasheet contains 481 Algeria component rows across 477 distinct source paths in the audited copy; this is not 24,900 Algeria masks. No gold-mask review is established. Large mask archives were not copied to GitHub.",
+      "classes": [
+        "leaf-mask components",
+        "multi-source mask annotations"
+      ]
+    },
+    {
+      "id": "algeria-grape-detect-leaves-pseudomasks-2026",
+      "name": "DETECT LEAVES predicted grape leaf crops and masks",
+      "crop": "grape",
+      "predictedLeafCrops": 477,
+      "processedSourceImages": 476,
+      "license": "CC BY 4.0 (Zenodo record metadata for DOI 10.5281/zenodo.20090333; uploader chain of title not independently audited).",
+      "status": "pseudo_labels_not_gold_not_for_supervised_disease_training",
+      "source": "https://zenodo.org/records/20090333",
+      "doi": "10.5281/zenodo.20090333",
+      "intendedUse": "Candidate segmentation pre-processing only after visual review; not disease labels or verified gold masks.",
+      "notes": "Summary reports 476 processed images and 477 predicted leaf crops. The audited metadata has 478 rows including one NONE_DETECTED row, 477 crop records and 476 distinct nonblank paths. One input image is missing; one near-identical crop pair (IoU 0.9826) needs review. These are model-predicted pseudo-masks, not human-reviewed gold.",
+      "classes": [
+        "predicted leaf crop",
+        "NONE_DETECTED"
+      ]
     }
   ],
   "contributions": [],

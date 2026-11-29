@@ -27,3 +27,10 @@
 
 - Citrus Field V3: بقيت نتائج المصدر التاريخية 86.57% Accuracy و85.76% Macro-F1، لكن تدقيق 610 صفوف pHash فشل (5 أزواج، 1 عبر التقسيم و1 عبر الوسم)، كما فشل تدقيق التقسيم البديل بـ13 تعارض مجموعة أشجار. لا تُعامل النتيجة كاختبار مستقل خالٍ من التسرب، ويلزم إعادة التقسيم والتقييم.
 - GVLiD curated 1,323: فحص pHash ناجح دون أزواج متقاربة؛ يخص الجزء المنقح فقط ولا يلغي تكرارات المصدر الخام التي عولجت قبل تكوينه.
+
+
+### Morphology V2 — research-only, not disease training
+
+- Dryad Vitis reference: 504 controlled images; V2 paired subset 100 images / 59 vine groups / 14 cultivars / 3 grouped folds.
+- Full-image CNN Macro-F1 59.43%; leaf-crop CNN 64.98% (+5.55 points); crop + 38 geometric features 65.10% (+0.12 only); shape-only 20.58%.
+- Zero human-reviewed gold masks. V2 created embeddings/features and predictions, not a disease model or app weights. Algerian 477-image CC BY 4.0 archive is graph-paper morphology reference only; no disease labels and no training.
