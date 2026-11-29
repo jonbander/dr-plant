@@ -100,3 +100,11 @@
 ## تحديث 29-11-2026 — العنب الخماسي
 
 أُدرج المعلم الخماسي ومرشح fine-tuning في سجل النماذج المركزي. ملفات GitHub المرجعية: `results/grape-morphology-fusion-2026-11-26/grape-leaf-health-teacher-best.pt`, `grape-leaf-continual-finetune-candidate.pt`, و`grape-leaf-continual-finetune-candidate-160.onnx` مع `manifest.json` و`onnx-validation-report.json`. لا يوجد تحقق حي لنسخ Drive أو بصماتها في هذه اللقطة؛ تبقى حالة Drive `not_checked`.
+
+
+## Citrus Field V3 pHash audit artifacts
+
+- `research/manifests/staging/citrus-field-v3-phash.csv` — 610 صفوف تتضمن SHA-256 وpHash وgroup/split metadata.
+- `research/manifests/reports/citrus-field-v3-phash-audit.json` و`citrus-field-v3-phash-near-duplicates.csv` — FAIL: خمسة أزواج، واحد cross-split وواحد cross-label.
+- `research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json` — FAIL: 13 group-leakage conflicts.
+- `scripts/research/audit-phash.py` و`test_audit_phash.py` — أداة التدقيق واختباراتها. لا توجد صور أصلية في هذه الحزمة؛ هذه manifests وبصمات فقط.
