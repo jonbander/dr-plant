@@ -236,6 +236,12 @@
 
 المصدر: https://www.scidb.cn/en/detail?dataSetId=633694461276192770
 
+### مراجع الرمان الموسمية ومجموعة خضرية إضافية
+
+- **Pomegranate Images Dataset — Growth Stages:** 5,857 صورة من بستان في Henan بالصين، بخمس مراحل طبيعية: bud وflower وearly-fruit وmid-growth وripe، CC BY 4.0. هذه ليست فئات مرض؛ فائدتها بناء baseline للظواهر الموسمية ونمو الثمرة حتى لا يخلط Dr.Plant الطبيعي بالمرض.
+- **Pomegranate Tree Image Time Series:** كاميرا ثابتة تلتقط صورة للمظلة يومياً الساعة 9 صباحاً في موسمي 2021 و2022، بدقة 640×480؛ الأرشيف 126.8 MB. لم يظهر ترخيص واضح في صفحة Zenodo التي فُحصت، وعدد الصور والموقع غير مذكورين؛ بقيت مرجعاً فقط.
+- **Plant Leaf Disease Recognition Dataset:** 4,121 صورة أصلية من Gourd وHibiscus وPapaya وZucchini، مع 20,956 نسخة augmentation، CC BY 4.0 بحسب سجل NLM. المصدر يصف التقاطاً مضبوطاً، لذا هو توسعة تغطية إضافية لا بديل عن الصور الحقلية.
+
 ## 3. المطابقة مع ما هو موجود فعلياً في GitHub
 
 ### أصول وبيانات موثقة في الفرع الحالي
