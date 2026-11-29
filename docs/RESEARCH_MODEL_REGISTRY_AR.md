@@ -59,3 +59,10 @@
 - **GVLiD Esca/Healthy:** على 366 صورة لأمراض غير معروفة من مصدر خارجي، 26.8% صُنفت خطأً Esca عند العتبة الخام 0.5؛ AUROC لدرجة Esca = 0.624. القرار: فشل بوابة رفض الحالات غير المعروفة.
 - **المعلم الخماسي:** Temperature Scaling بدرجة T=1.439 خفّض ECE من 0.120 إلى 0.057 وNLL من 1.043 إلى 0.966، دون تغيير Accuracy 61.17% أو Macro-F1 55.08%. المعايرة خاصة بالمصدر والتقسيم ولا تنتج عتبة عامة.
 - لا توجد نتيجة تثبت رفضاً آمناً للأمراض غير المعروفة أو تحققاً حقلياً سورياً. تبقى جميع هذه النماذج بحثية.
+
+
+## Citrus Field V3 split integrity — 29 November 2026
+
+The historical source benchmark reports 86.57% accuracy and 85.76% Macro-F1 on a 134-image test split, but two audits failed: the 610-row pHash manifest has 5 near-duplicate pairs (1 cross-split, 1 cross-label), and the alternative 611-row partition audit reports 13 group-leakage conflicts across 14 tree groups. Keep the metrics as historical source results only. Rebuild a clean partition and rerun before acceptance; do not promote this model or use the score as Syrian-field evidence.
+
+The curated GVLiD 1,323-image subset separately passed pHash review (1,323 unique hashes, no near-duplicate pairs). This does not erase the raw-source exact-duplicate audit: 446 groups/1,514 rows were quarantined before the curated subset was formed.
