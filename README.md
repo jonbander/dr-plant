@@ -88,3 +88,11 @@ bun run build
 ## Training safety gate
 
 All maintained Python training entry points now require a signed Phase 0 dataset profile, trusted public key, exact data root, and exact signed split manifest. Legacy Colab notebooks are temporarily blocked until their signed-gate flow is implemented. No new training is authorized until a trusted key and complete licensed, image-level evidence package are approved.
+
+## تدقيق وتوسيع مصادر البيانات متعددة المحاصيل
+
+- [تقرير تدقيق المصادر والتراخيص والتداخل](./docs/MULTICROP_SOURCE_AUDIT_AR-2026-11-29.md).
+- [سجل مجموعات البيانات متعدد المحاصيل بصيغة JSON](./research/multicrop-source-register.json).
+- [ملحق التدقيق: مجموعة سبعة محاصيل ومصدر Figshare وتحديث تدقيق الزيتون](./docs/MULTICROP_SOURCE_AUDIT_ADDENDUM_AR-2026-11-29.md).
+
+يشمل السجل SAGE وMLD ومجموعات Mendeley متعددة المحاصيل، وبيانات ميدانية مغربية غير متاحة حالياً، مع تمييز الصور الأصلية عن الصور المحسّنة والمولّدة اصطناعياً. لا يعني إدراج مصدر أن تنزيله أو تدريبه أو تفعيله مسموح.
