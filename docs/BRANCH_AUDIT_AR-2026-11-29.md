@@ -2,12 +2,12 @@
 
 **المستودع:** jonbander/dr-plant  
 **main عند التدقيق:** 670a2ae039dedbb536cefb99906e3444375db510  
-**نطاق الفحص:** 61 فرعاً حالياً شاملاً main، بعد دمج PR #53 وPR #54؛ المقارنات موضحة حسب لقطة 2026-11-29.
+**نطاق الفحص:** 62 فرعاً حالياً شاملاً main، بعد دمج PR #53 وPR #54؛ المقارنات موضحة حسب لقطة 2026-11-29.
 
 ## النتيجة التنفيذية
 
 - عدد الفروع الحالي: **61** شاملاً main.
-- **57 فرعاً متباعداً**، وفرعان خلف main، و`gh-pages` بلا سلف مشترك.
+- **57 فرعاً متباعداً**، وفرع PR #55 ahead-only قبل الدمج، وفرعان خلف main، و`gh-pages` بلا سلف مشترك.
 - **فرعان متأخران** دون أي التزام متقدم أو ملف مختلف في مقارنة commit:
   - `integration/phase1-close-2026-11-27`: 17 التزاماً خلف main.
   - `training/multisymptom-multidisease-v1`: 21 التزاماً خلف main.
@@ -24,6 +24,7 @@
 - [PR #50](https://github.com/jonbander/dr-plant/pull/50) — **مغلق**: superseded by PR #53. فرعه لا يحتوي مسارات فريدة عن main بعد المصالحة، وبقيت فيه نسخ أقدم ومخاطر سجل النماذج والترخيص.
 - [PR #53](https://github.com/jonbander/dr-plant/pull/53) — **مدمج** في `e7a4adf9fe8906196da4206b1c0a63856c0f7fcb`: سجلات المعرفة والنماذج، pHash audits، وتدقيق الفروع.
 - [PR #54](https://github.com/jonbander/dr-plant/pull/54) — **مدمج** في `3a15f6f742cde4c7b082e20312bb362589175aa8`: ملفات Vitis Morphology V2 وAlgeria reference evidence؛ لا نموذج مرض ولا أوزان إنتاجية.
+- [PR #55](https://github.com/jonbander/dr-plant/pull/55) — توثيق نهائي لحالة الفروع والطلبات بعد PR #53/#54؛ لا يغير الكود أو الأوزان.
 
 ## مرشحو التنظيف — لا حذف منفذ
 
@@ -67,8 +68,8 @@
 ## Current status after PR #53 and PR #54 merge, PR #50 closure
 
 - Main commit: `e7a4adf9fe8906196da4206b1c0a63856c0f7fcb`.
-- PR #53 and PR #54 merged; PR #50 closed as superseded; PR #48 remains the only open PR for remaining unique morphology/gate work.
-- Current branch refs: 61 including main. At this snapshot: 57 diverged, 2 behind, and gh-pages unrelated.
+- PR #53 and PR #54 merged; PR #50 closed as superseded; PR #48 remains open for remaining unique morphology/gate work; PR #55 is this documentation finalization.
+- Current branch refs: 62 including main (this snapshot includes the documentation-only PR #55 branch). At this snapshot: 57 diverged, 1 ahead-only PR #55 branch, 2 behind, and gh-pages unrelated.
 - `research/morphology-evidence-2026-11-29` now has a tree identical to main (434 files; zero changed or unique paths) and is a strong deletion candidate after PR #54 merge.
 - `integration/reconciled-evidence-2026-11-29` has zero unique paths, 10 changed files, and 37 main-only paths (397 files total); strong deletion candidate after PR #53 merge.
 - `integration/reference-refresh-2026-11-27` has zero unique paths after PR #53 and PR #50 closure; its safe updates are in main. It has 15 older/different files and is a deletion candidate after final diff review.
@@ -97,3 +98,6 @@
 - `research/three-crop-v1-scope-2026-11-29`: بلا مسارات فريدة، 10 ملفات مختلفة أقدم.
 - فرع PR #50 المغلق: بلا مسارات فريدة، 15 ملفاً مختلفاً أقدم.
 لا حذف منفذ لعدم توفر delete-ref action.
+
+
+- `docs/finalize-audit-status-2026-11-29` is a documentation-only branch; after PR #55 merges its tree will match main and it becomes a cleanup candidate.
