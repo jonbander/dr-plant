@@ -70,7 +70,7 @@ class TrainingGateTests(unittest.TestCase):
                 near_data['audited_manifest_sha256']=hashlib.sha256(split.read_bytes()).hexdigest()
                 near.write_text(json.dumps(near_data),encoding='utf-8'); sign(priv,near,near_sig)
             write_split(valid_rows)
-            near=base/'near.json'; near.write_text(json.dumps({'status':'PASS','cross_split_pairs':0,'unresolved_pairs':0,'near_duplicate_pairs':0,'reviewed_pairs':0,'algorithm':'test-phash-v1','implementation':'test','threshold_hamming':6,'audited_manifest_sha256':hashlib.sha256(split.read_bytes()).hexdigest()}),encoding='utf-8')
+            near=base/'near.json'; near.write_text(json.dumps({'status':'PASS','cross_split_pairs':0,'unresolved_pairs':0,'near_duplicate_pairs':0,'reviewed_pairs':0,'algorithm':'drplant-dct-phash-v1','implementation':'test','threshold_hamming':6,'audited_manifest_sha256':hashlib.sha256(split.read_bytes()).hexdigest()}),encoding='utf-8')
             taxonomy=base/'taxonomy.json'; taxonomy.write_text(json.dumps({'classes':[{'source_class':'Disease A','decision':'MAP_EPPO','eppo_code':'ABCD01','eppo_rank':'species','eppo_reference_url':'https://gd.eppo.int/','eppo_validation_status':'verified','reviewer':'reviewer-1','review_date':'2026-11-27'}]}),encoding='utf-8')
             split_sig=base/'split.sig'; sign(priv,split,split_sig)
             near_sig=base/'near.sig'; sign(priv,near,near_sig)
