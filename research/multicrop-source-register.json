@@ -311,6 +311,218 @@
         "Keep source images separate from enhanced ARTEN derivatives across splits",
         "Do not treat bounding boxes as expert-confirmed lesion masks"
       ]
+    },
+    {
+      "id": "olive-leaf-turkey-2022",
+      "name": "Olive Leaf Image Dataset — Denizli, Turkey",
+      "scope": {
+        "images": 3400,
+        "crops": 1,
+        "classes": 3,
+        "classCounts": {
+          "healthy": 1050,
+          "olivePeacockSpot": 1460,
+          "aculusOlearius": 890
+        },
+        "organs": [
+          "leaf"
+        ]
+      },
+      "license": {
+        "kaggleRecord": "CC0-1.0",
+        "upstreamGitHub": "no LICENSE file located",
+        "status": "kaggle_cc0_claim_upstream_rights_unverified"
+      },
+      "sources": [
+        "https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset",
+        "https://github.com/sinanuguz/CNN_olive_dataset",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/"
+      ],
+      "provenance": "Kaggle card says 3,400 olive leaf images from Denizli, Turkey, spring/summer. The linked original GitHub repository also states 3,400 images and the same three classes, but no explicit LICENSE file was located there.",
+      "fieldSuitability": "Reported field-origin Turkish olive leaves; non-Syrian.",
+      "currentDecision": "BLOCKED_UPSTREAM_IMAGE_RIGHTS_AND_SOURCE_ID_AUDIT",
+      "blockers": [
+        "Kaggle CC0 declaration conflicts with missing explicit upstream license in the linked original repository",
+        "Verify that Kaggle archive matches upstream repository bytes and includes all images",
+        "Check overlap with DrPlant Multi-Fruit V1 olive subset",
+        "No plant/tree/farm IDs documented in the inspected source"
+      ]
+    },
+    {
+      "id": "pomegranate-halabja-2025",
+      "name": "Halabja Pomegranate Fruit Disease Image Dataset",
+      "scope": {
+        "originalImages": 2178,
+        "augmentedImages": 28314,
+        "trainingEligibleRawImages": "2178 originals only",
+        "crops": 1,
+        "classes": 4,
+        "organ": "fruit",
+        "archiveSizes": {
+          "original": "778.8 MB",
+          "augmented": "10.8 GB"
+        }
+      },
+      "license": {
+        "zenodo": "CC-BY-4.0",
+        "status": "CC_BY_4.0_confirmed_by_NLM_catalog_and_article"
+      },
+      "sources": [
+        "https://zenodo.org/records/15856012",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701976/",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0001363656"
+      ],
+      "provenance": "2,178 original high-resolution fruit images collected from natural outdoor orchards in Halabja, Kurdistan Region, Iraq; 28,314 augmented derivatives. Paper reports botanist validation of labels.",
+      "fieldSuitability": "Strong field fruit-image candidate from Iraq; fruit organ, not leaf; regional transfer still requires local validation.",
+      "currentDecision": "RESEARCH_CANDIDATE_ORIGINALS_ONLY_GROUP_AUDIT_REQUIRED",
+      "blockers": [
+        "Use originals only for independent evaluation; keep augmented derivatives linked to parent originals",
+        "No tree/farm group IDs confirmed in current manifest preview",
+        "Verify class-level original counts and any image overlap with other pomegranate sets",
+        "Do not infer local Syrian disease prevalence"
+      ]
+    },
+    {
+      "id": "pomegranate-fruit-mendeley-2023",
+      "name": "Pomegranate Fruit Diseases Dataset for Deep Learning Models",
+      "scope": {
+        "images": 5099,
+        "crops": 1,
+        "classes": 5,
+        "organ": "fruit",
+        "archiveSize": "4.19 GB",
+        "classNames": [
+          "Healthy",
+          "Bacterial blight",
+          "Anthracnose",
+          "Cercospora fruit spot",
+          "Alternaria fruit spot"
+        ]
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/b6s2rkpmvh/1",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11220843/"
+      ],
+      "provenance": "5,099 labeled fruit images from Ballari, Bengaluru and Bagalkote areas; source article describes images from farms, captured July–October 2023. No tree or fruit identity metadata verified.",
+      "fieldSuitability": "Reported farm-collected fruit images from India; not leaf diagnosis and not Syrian field evidence.",
+      "currentDecision": "BLOCKED_GROUP_METADATA_AND_CROSS_SOURCE_DUPLICATE_AUDIT",
+      "blockers": [
+        "No plant/tree/fruit/session identifiers documented on landing page",
+        "Check overlap with Halabja and other pomegranate fruit datasets",
+        "Reconcile per-class counts with archive contents",
+        "Maintain fruit-specific taxonomy separate from leaf diseases"
+      ]
+    },
+    {
+      "id": "pomegranate-timeseries-environment-2025",
+      "name": "Time-Series Image Dataset of Pomegranate Fruits with Corresponding Environmental Data",
+      "scope": {
+        "crops": 1,
+        "trees": 10,
+        "organ": "fruit",
+        "imageCount": "not stated on landing page",
+        "classes": "not stated on landing page",
+        "archiveSize": "7.83 GB",
+        "timeResolution": "weekly",
+        "environmentVariables": [
+          "temperature",
+          "relative humidity",
+          "dew point",
+          "solar radiation",
+          "wind speed",
+          "pressure",
+          "precipitation",
+          "visibility"
+        ]
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/8mcz3w2wxd/2"
+      ],
+      "provenance": "Natural orchard time-series in Goudwadi, Solapur, Maharashtra, India. Individual fruits tracked weekly from healthy to diseased stages across ten named trees (Tree 01–Tree 10), using Vivo V25 Pro 64MP; image names synchronized to weather records.",
+      "fieldSuitability": "High-value temporal/environmental field dataset for fruit progression and weather context; non-Syrian.",
+      "currentDecision": "RESEARCH_CANDIDATE_METADATA_RICH_NEEDS_MANIFEST_INSPECTION",
+      "blockers": [
+        "Extract exact image/record count and disease labels from archive manifest",
+        "Verify individual fruit IDs and repeated-image timeline",
+        "Use tree IDs for grouped splits; ten trees limit independent fold count",
+        "Do not mix fruit time-series task with leaf image classification"
+      ]
+    },
+    {
+      "id": "fig-sartak-sfld-2026",
+      "name": "Sartak Fig Leaf Dataset (SFLD)",
+      "scope": {
+        "totalImages": 10185,
+        "originalImages": 2037,
+        "augmentedImages": 8148,
+        "crops": 1,
+        "classes": 4,
+        "classCounts": {
+          "mosaic": 2755,
+          "anthracnose": 2240,
+          "cercosporaLeafSpot": 2625,
+          "healthy": 2565
+        },
+        "organ": "leaf",
+        "resolution": "512x512 PNG",
+        "archiveSize": "3.89 GB"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/sby6kvrvvv/1"
+      ],
+      "provenance": "2,037 original DSLR photos from real orchards in Sartak Valley, Kurdistan Region of Iraq, collected over three consecutive days 08:00–18:00; 8,148 augmented derivatives. Mendeley page says labels verified by a certified plant pathologist and package includes metadata.csv, dataset_manifest.json, README and LICENSE with source/augmentation/environmental fields.",
+      "fieldSuitability": "Strong field fig-leaf candidate with expert-reported label review; non-Syrian and only three collection days.",
+      "currentDecision": "RESEARCH_CANDIDATE_ORIGINALS_ONLY_MANIFEST_AUDIT_REQUIRED",
+      "blockers": [
+        "Train/evaluate on 2,037 original images, not 8,148 augmentations as independent observations",
+        "Inspect manifest for tree/orchard IDs and original-to-augmentation mapping",
+        "Audit exact and perceptual duplicates against existing fig sources",
+        "Verify certified pathologist review documentation and label protocol"
+      ]
+    },
+    {
+      "id": "fig-leafworm-iraq-2023",
+      "name": "Fig Leaves Dataset — Ficus Leafworm",
+      "scope": {
+        "images": 2321,
+        "crops": 1,
+        "classes": 2,
+        "classCounts": {
+          "infected": 1350,
+          "healthy": 971
+        },
+        "organ": "leaf",
+        "archiveSize": "629 MB"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/f7dk2yknff/2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847847/"
+      ],
+      "provenance": "2,321 images from different regions in Iraq (1,350 infected, 971 healthy), collected during the fruiting season; source article describes diverse fig trees and farm-owner consent.",
+      "fieldSuitability": "Field-origin pest/damage candidate; binary Ficus leafworm task.",
+      "currentDecision": "RESEARCH_CANDIDATE_GROUP_METADATA_AUDIT_REQUIRED",
+      "blockers": [
+        "Check tree/location/session metadata in the archive before splitting",
+        "Verify the pest label review protocol",
+        "Compare with Sartak Fig Leaf dataset and other fig sources for overlap",
+        "Keep pest damage distinct from fungal disease classes"
+      ]
     }
   ],
   "implementationRules": [
