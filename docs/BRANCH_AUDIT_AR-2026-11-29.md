@@ -55,3 +55,12 @@
 4. لا حذف للأفرع أو الأصول قبل إثبات عدم وجود نسخة فريدة وبصمة قابلة للاسترجاع.
 5. إعادة فحص GitHub Actions ودمج فرع المصالحة فقط بعد نجاح التحقق.
 
+
+
+## أصول تدقيق pHash التي أُنقذت من PR #48
+
+نُقلت إلى فرع المصالحة ملفات التدقيق النصية/الجدولية القابلة لإعادة الاستخدام فقط، دون دمج PR #48 كاملاً:
+- Citrus Field V3: report JSON، near-duplicate CSV، recommended partition tree audit، و610-row staging manifest مع SHA-256/pHash/group/split.
+- GVLiD V5 curated subset: report JSON، near-duplicate CSV، و1,323-row staging manifest.
+- أداة `scripts/research/audit-phash.py` واختباراتها `scripts/research/test_audit_phash.py`.
+هذه الملفات تحفظ نتيجة FAIL للحمضيات وPASS للجزء المنقح من GVLiD، ولا تحتوي صوراً أصلية.
