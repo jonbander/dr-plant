@@ -107,6 +107,20 @@
 - لا يوجد نموذج إنتاجي موحد متعدد المحاصيل في هذا المسار. النماذج البحثية في `results/` لا تصبح نماذج إنتاج بمجرد وجود أوزان أو ONNX.
 - صفحة اختبار HTML المحفوظة في Library تشير إلى 38 فئة PlantVillage و18 فئة Lemon V3 و4 فئات Citrus Field V3، وتعرض نتائج بحثية وحدودها؛ هذه صفحة اختبار وليست اعتماداً إنتاجياً.
 
+
+### جرد أوزان النماذج الموجودة في GitHub وقت التدقيق
+
+| المجموعة | ما هو موجود فعلياً في الفرع | الملاحظة |
+|---|---|---|
+| PlantVillage Full V2 | `best-model.pt` و`training-checkpoint.pt` وملفا ONNX، بينها نسخة 128×128 | نموذج بحثي 38 فئة؛ مصدره PlantVillage ولا يمثل حقلاً سورياً |
+| Lemon V3 | `best-model.pt` و`training-checkpoint.pt` وملفات ONNX، منها embedded ONNX بحجم 6,415,735 bytes وملف ONNX خارجي مع `.onnx.data` | 18 فئة؛ التقسيم image-level غير مستقل حسب الشجرة/المزرعة |
+| Citrus Field V3 | `best-model.pt` و`training-checkpoint.pt` وembedded ONNX بحجم 6,358,335 bytes | 4 فئات؛ مجموعة بستان مغربي واحد؛ pHash gate ما زال يحتاج مراجعة |
+| NGLD V5 | `best-model.pt` و`training-checkpoint.pt` وmetrics | بحثي فقط؛ تقسيم pHash لا يثبت استقلال المزرعة/النبات |
+| Multi-Fruit V1 | `best-model.pt` و`training-checkpoint.pt` وmetrics | 18 فئة مختلطة مرض/آفة/عمر/ضرر؛ لا يُعامل كتصنيف أمراض متجانس |
+| Plasmopara V2 | ملف `metrics.json` فقط داخل `model-output/`؛ لم يظهر `best-model.pt` أو checkpoint في الفرع | سجل Drive التاريخي يقول إن حزمة ZIP رُفعت وتحققت SHA؛ تحتاج استعادة مباشرة من Drive قبل استعمال الأوزان |
+
+**حالة الإنتاج:** `public/models/plant-disease/manifest.json` ما زال `enabled=false` و`reviewStatus=candidate`، و`labels.json` ما زال `[]`. وجود أوزان بحثية أو ONNX لا يعني أنها مفعلة في التطبيق.
+
 ## 4. المطابقة مع سجل Google Drive
 
 - راجعت ملف `docs/DRIVE_BACKUP_REGISTER.md` الموجود في GitHub. آخر رأس تحديث فيه 2026-11-24، ويحتوي إدخالات أحدث بتاريخ 2026-11-25.
