@@ -116,3 +116,11 @@
 - `results/vitis-morphology-gold-masks-2026-11-27/`: README, gold-mask review template and sample manifest. No human-reviewed gold masks; review.html could not be transferred (connector returned empty content), so no empty file was kept.
 - Source license: `research/licenses/vitis_morphology/LICENSE-CC0-1.0.txt`. Raw 2.32 GB archive is not in GitHub; Drive status not reverified.
 - Algeria source records/checksums: `research/licenses/algeria_grape_morphology_v1/`; image archive is 1.6 GB and not in GitHub. License metadata CC BY 4.0 declared; sample images are graph-paper controlled, not field. No disease labels.
+
+
+## Legacy DrPlant model-test HTML — Library only
+
+- Artifact name: `DrPlant-trained-model-test.html`; 13,231 bytes; created 2026-11-26. It is present in ChatGPT Library, not in the GitHub tree and not verified in Drive.
+- The page pins raw model downloads to commit `79839b87b06539d3c9d819ccf26a54a3ef9d9894` and exposes PlantVillage 38-class, Lemon 18-class, and Citrus Field V3 4-class routes.
+- It is a local-browser research harness, not the canonical app or a production route. It displays top-5 Softmax scores and explicitly lacks reliable out-of-distribution rejection/calibration. The Citrus Field V3 metric shown there (86.57%) is now marked split-integrity FAIL in main; do not use it as acceptance evidence.
+- Decision: leave this legacy HTML in Library for now; do not copy it into main unchanged because its pinned commit and model claims are stale. A revised research harness would need current asset pins and explicit abstention behavior.
