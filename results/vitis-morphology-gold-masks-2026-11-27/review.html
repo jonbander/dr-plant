@@ -39,7 +39,7 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:12px 0}
 <div><label for="images">صور العينة الـ24 (اختر الملفات)</label><input id="images" type="file" accept="image/*" multiple></div>
 <div><label for="resume">استيراد عمل سابق JSON (اختياري)</label><input id="resume" type="file" accept=".json,application/json"></div>
 </div>
-<p class="muted">يجب أن تكون الصور من أرشيف Dryad المستعاد، وأن تتطابق بصمة SHA-256 مع manifest. اختر الصور الـ24 أو مجموعة منها. لا ترفع صوراً إلى أي خادم؛ المعالجة محلية داخل المتصفح.</p>
+<p class="muted">يجب أن تكون الصور من أرشيف Dryad المستعاد، وأن تتطابق بصمة SHA-256 مع manifest. اختر الصور الـ24 كلها. لا ترفع صوراً إلى أي خادم؛ المعالجة محلية داخل المتصفح.</p>
 <div class="actions"><button id="loadBtn" class="primary">فحص الصور وبدء المراجعة</button><button id="exportBtn" disabled>تصدير العمل الحالي JSON</button></div>
 <div id="loadStatus" class="status">لم يتم تحميل الصور بعد.</div>
 </section>
@@ -96,7 +96,7 @@ function loadCurrent(){
  state.finished={leaf1:!!r?.polygon_finished?.leaf1,leaf2:!!r?.polygon_finished?.leaf2};
  $('sampleId').textContent=m.id;$('groupId').textContent='كرمة '+m.group_id;
  $('filename').textContent=m.filename;$('imageInfo').textContent=m.relative_path+' — '+m.width+'×'+m.height;
- $('decision').value=r?.decision||'';$('notes').value=r?.notes||'';
+ $('decision').value=r?.review_decision||'';$('notes').value=r?.notes||'';
  $('progress').textContent=(state.index+1)+' / '+MANIFEST.length;
  $('drawStatus').textContent='انقر نقاطاً حول حافة الورقة. أنهِ كل مضلع قبل الانتقال إلى الورقة التالية.';
  draw();
@@ -118,8 +118,10 @@ $('clearPoly').onclick=()=>{const k=$('leafSelect').value;state.current[k]=[];st
 $('saveItem').onclick=()=>{
  const reviewer=$('reviewer').value.trim(),decision=$('decision').value;if(!reviewer){alert('أدخل معرّف المراجع');return;}if(!decision){alert('اختر قرار المراجعة');return;}
  const k=currentManifest().id,valid=state.current.leaf1.length>=3&&state.finished.leaf1,valid2=state.current.leaf2.length>=3&&state.finished.leaf2;
- if(decision==='two_leaves'&&(!valid||!valid2)){alert('قرار ورقتين يتطلب مضلعين مكتملين');return;}
- if(decision==='one_leaf'&&!(valid||valid2)){alert('قرار ورقة واحدة يتطلب مضلعاً واحداً مكتملاً');return;}
+ const polygonCount=Number(valid)+Number(valid2);
+ if(decision==='two_leaves'&&polygonCount!==2){alert('قرار ورقتين يتطلب مضلعين مكتملين');return;}
+ if(decision==='one_leaf'&&polygonCount!==1){alert('قرار ورقة واحدة يتطلب مضلعاً واحداً فقط');return;}
+ if(['no_leaf','unusable'].includes(decision)&&polygonCount!==0){alert('امسح المضلعات قبل اختيار لا توجد ورقة أو صورة غير صالحة');return;}
  state.records.set(k,{sample_id:k,filename:currentManifest().filename,relative_path:currentManifest().relative_path,source_sha256:currentManifest().sha256,group_id:currentManifest().group_id,cultivar:currentManifest().cultivar,review_decision:decision,polygons:state.current,polygon_finished:state.finished,notes:$('notes').value.trim(),reviewer_id:reviewer,reviewer_role:$('role').value.trim(),reviewed_at:new Date().toISOString()});
  updateProgress();if(state.index<MANIFEST.length-1){state.index++;loadCurrent();}else{exportJSON();alert('انتهت صور العينة. صدّر JSON واحفظه خارج المتصفح.');}
 };
