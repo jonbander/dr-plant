@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-29",
   "purpose": "Central index of audited Dr.Plant research models and evidence. This registry is not an ensemble and does not authorize clinical/agricultural diagnosis.",
   "productionModel": {
     "enabled": false,
@@ -98,7 +98,19 @@
         "very high score requires independent replication and local expert review",
         "the original ZIP lacked per-image split assignments; the committed split manifest is reconstructed from documented vineyard IDs and reproduces reported counts",
         "not a production diagnostic claim; not enabled in the app router"
-      ]
+      ],
+      "phashAudit": {
+        "status": "PASS",
+        "rows": 1323,
+        "uniquePhashes": 1323,
+        "nearDuplicatePairs": 0,
+        "crossSplitPairs": 0,
+        "crossLabelPairs": 0,
+        "manifest": "research/manifests/staging/grape-gvlid-v5-phash.csv",
+        "report": "research/manifests/reports/grape-gvlid-v5-phash-audit.json",
+        "scope": "Curated 1,323-image subset only; raw 3,001-row source still had 446 exact-SHA duplicate groups and 1,514 rows in those groups before quarantine."
+      },
+      "datasetId": "gvlid-2026"
     },
     {
       "id": "plasmopara-v2",
@@ -124,7 +136,7 @@
     {
       "id": "citrus-field-v3",
       "task": "citrus leaf symptom classification",
-      "status": "research_only_tree_held_out_single_orchard",
+      "status": "research_only_split_integrity_fail_requires_reaudit",
       "datasetImages": 610,
       "classes": 4,
       "architecture": "MobileNetV3-Small",
@@ -135,8 +147,30 @@
       "limitations": [
         "single region and campaign",
         "labels include symptom-like categories",
-        "not Syrian field validation"
-      ]
+        "not Syrian field validation",
+        "pHash audit found 5 near-duplicate pairs in the 610-row training manifest, including 1 cross-split and 1 cross-label pair; recommended partition audit found 13 group-leakage conflicts."
+      ],
+      "splitAudit": {
+        "phash": {
+          "status": "FAIL",
+          "rows": 610,
+          "uniquePhashes": 609,
+          "nearDuplicatePairs": 5,
+          "crossSplitPairs": 1,
+          "crossLabelPairs": 1,
+          "report": "research/manifests/reports/citrus-field-v3-phash-audit.json",
+          "pairs": "research/manifests/reports/citrus-field-v3-phash-near-duplicates.csv"
+        },
+        "recommendedPartition": {
+          "status": "FAIL",
+          "rows": 611,
+          "uniqueGroups": 14,
+          "groupLeakageCount": 13,
+          "report": "research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json"
+        },
+        "interpretation": "Historical 86.57% accuracy / 85.76% macro-F1 remain descriptive source metrics only; split integrity is not cleared, so do not use these metrics for model acceptance or production promotion."
+      },
+      "datasetId": "morocco-field-citrus-v3-2026"
     },
     {
       "id": "lemon-v3",
@@ -294,6 +328,63 @@
         "Not an app route",
         "Zenodo Rights field could not be independently confirmed; model weights and ONNX are not redistributed."
       ]
+    },
+    {
+      "id": "grape-leaf-health-mendeley-v1-five-class-baseline",
+      "task": "grape leaf five-class classification",
+      "datasetId": "grape-leaf-health-mendeley-v1",
+      "status": "research_only_grouped_visual_similarity_split_single_source",
+      "datasetImages": 2574,
+      "classes": [
+        "Black Rot",
+        "Brown Spot",
+        "Downy Mildew",
+        "Healthy",
+        "Mites"
+      ],
+      "architecture": "MobileNetV3-Small",
+      "testAccuracy": 0.6116504854368932,
+      "testMacroF1": 0.5508464728139866,
+      "split": "pHash-group disjoint; train/validation/test 1647/412/515; no farm/site/plant/session metadata",
+      "artifacts": "results/grape-morphology-fusion-2026-11-26/grape-leaf-health-teacher-best.pt; research/training-results/2026-11-23/phase1-audit/grape-phase1-evaluation.json",
+      "limitations": [
+        "Bangladesh single-source domain; no Syrian coastal field validation.",
+        "Folder-derived labels not independently expert-reviewed.",
+        "pHash grouping is not biological vineyard/plant/site independence.",
+        "Open-set performance has not passed a rejection gate; do not treat raw softmax as calibrated confidence."
+      ]
+    },
+    {
+      "id": "grape-leaf-continual-finetune-candidate-2026-11-26",
+      "task": "grape leaf five-class incremental fine-tuning candidate",
+      "datasetId": "grape-leaf-health-mendeley-v1",
+      "status": "research_only_validation_only_no_independent_test",
+      "datasetImages": 2574,
+      "classes": [
+        "Black Rot",
+        "Brown Spot",
+        "Downy Mildew",
+        "Healthy",
+        "Mites"
+      ],
+      "architecture": "MobileNetV3-Small fine-tuned from the five-class teacher",
+      "validationAccuracy": 0.7063106796116505,
+      "validationMacroF1": 0.6532041735351958,
+      "split": "Validation-only candidate selection; pHash-group CV on train+validation; historical test set was not reloaded for the candidate.",
+      "artifacts": "results/grape-morphology-fusion-2026-11-26/grape-leaf-continual-finetune-candidate.pt; results/grape-morphology-fusion-2026-11-26/grape-leaf-continual-finetune-candidate-160.onnx; results/grape-morphology-fusion-2026-11-26/manifest.json; results/grape-morphology-fusion-2026-11-26/onnx-validation-report.json",
+      "onnxValidation": {
+        "status": "passed",
+        "opset": 17,
+        "validationImages": 412,
+        "pytorchOnnxPredictionAgreement": 1,
+        "maxAbsoluteLogitDifference": 0.00005233287811279297
+      },
+      "limitations": [
+        "No independent test score for this fine-tuned candidate; do not reuse the teacher's test metrics.",
+        "Validation domain is Bangladesh source data, not French grape leaves or Syrian coastal fields.",
+        "Folder-derived labels have not been expert-reviewed.",
+        "No Android runtime test, unknown-class rejection validation or production approval."
+      ]
     }
   ],
   "blockedDatasets": [
@@ -315,6 +406,63 @@
       "images": 1944,
       "status": "blocked_license_and_duplicate_provenance",
       "reason": "No explicit reuse license in record; 80 exact duplicate groups and missing independent plant/shoot/session IDs."
+    }
+  ],
+  "crossDatasetEvaluations": [
+    {
+      "id": "gvlid-esca-healthy-open-set-2026-11-23",
+      "modelId": "gvlid-v5-esca-healthy-curated",
+      "externalDataset": "Mendeley Grape Leaf Health V1, DOI 10.17632/378c69nwk5.1",
+      "evaluationType": "open_set_stress_test",
+      "images": 515,
+      "knownClassProxy": {
+        "label": "Healthy",
+        "count": 149,
+        "predictedHealthyFraction": 0.912751677852349
+      },
+      "unseenDiseaseClasses": {
+        "labels": [
+          "Black_Rot",
+          "Brown_Spot",
+          "Downy_Mildew",
+          "Mites"
+        ],
+        "count": 366,
+        "predictedEscaFractionAtRawThreshold0_5": 0.2677595628415301
+      },
+      "unknownScore": {
+        "score": "P(Esca)",
+        "auroc": 0.6236843070378113
+      },
+      "decision": "FAIL_OPEN_SET_REJECTION_GATE",
+      "limitations": [
+        "The four external disease folders are treated as unseen categories, not as Esca ground truth.",
+        "External source labels are folder-derived and not independently expert-confirmed.",
+        "Only one external dataset was evaluated.",
+        "No production rejection threshold was selected."
+      ],
+      "sourceArtifact": "research/training-results/2026-11-23/phase1-audit/gvlid-external-open-set-probe.json"
+    },
+    {
+      "id": "grape-five-class-temperature-scaling-2026-11-23",
+      "modelId": "grape-leaf-health-mendeley-v1-five-class-baseline",
+      "evaluationType": "in_domain_temperature_scaling",
+      "calibrationMethod": "Temperature scaling; T=1.439 fitted on validation NLL only",
+      "testImages": 515,
+      "testAccuracy": 0.6117,
+      "testMacroF1": 0.5508,
+      "testNllBefore": 1.043,
+      "testNllAfter": 0.966,
+      "testEce15BinsBefore": 0.12,
+      "testEce15BinsAfter": 0.057,
+      "accuracyChange": 0,
+      "decision": "SOURCE_SPECIFIC_CALIBRATION_ONLY",
+      "limitations": [
+        "Calibration does not improve classification accuracy.",
+        "Temperature is specific to this dataset and split; it is not a universal Dr.Plant threshold.",
+        "Does not establish Syrian coastal calibration or open-set rejection."
+      ],
+      "sourceArtifact": "research/training-results/2026-11-23/phase1-audit/grape-phase1-evaluation.json"
     }
   ]
 }

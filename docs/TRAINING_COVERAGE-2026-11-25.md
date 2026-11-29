@@ -3,9 +3,11 @@
 ## Already trained (do not repeat blindly)
 - PlantVillage full V2: 54,304 images; previous 38-class baseline.
 - Lemon V3: 17,586 images; exploratory image-level split.
-- Citrus Field V3: 610 images after one metadata/path conflict was quarantined; tree-held-out exploratory benchmark.
+- Citrus Field V3: 610 images after one metadata/path conflict was quarantined; historical tree-held-out benchmark, but subsequent pHash audit found 5 near-duplicate pairs (1 cross-split, 1 cross-label) and alternate partition audit found 13 group-leakage conflicts. Split integrity FAIL; rerun required before acceptance.
 - Plasmopara Zenodo V2: 280 original images; exploratory image-level baseline.
-- Grape Leaf Health Mendeley V1: 2,574 unique originals; grouped pHash split; weak 5-class exploratory baseline.
+- Grape Leaf Health Mendeley V1: 2,574 unique originals; grouped pHash split; five-class exploratory baseline (test accuracy 61.17%, macro-F1 55.08%).
+- Grape continual fine-tuning candidate: validation-only improvement (validation accuracy 70.63%, macro-F1 65.32%); ONNX opset 17 parity passed on 412 validation images, but the historical test set was not reloaded for this candidate, and no Android/Syrian field validation exists.
+- Vitis Morphology V2: paired leaf-crop/shape experiment on 100 images from 59 vine groups; leaf-crop CNN macro-F1 64.98%, adding geometric features 65.10% (+0.12 points only). Controlled cultivar-recognition task, not disease diagnosis.
 - Multi-Fruit V1: 2,308 images; new 18-class exploratory baseline completed 2026-11-25 (see `../results/multi-fruit-v1/`).
 - Vitis morphology cultivar pilot: 127 of 504 French cultivar images used in a 14-class morphology pilot; not disease diagnosis.
 
@@ -19,3 +21,9 @@
 
 ## Important interpretation
 “Not trained” does not automatically mean “safe to train.” The blocked sets need image/source/label resolution first. Keep separate task-specific models (leaf disease, pest/damage, fruit/bunch severity, cultivar morphology); do not merge incompatible label taxonomies. No research model in this snapshot is approved for production diagnosis or pesticide recommendations.
+
+
+### تحديث تدقيق الحمضيات — 29 تشرين الثاني 2026
+
+- Citrus Field V3: بقيت نتائج المصدر التاريخية 86.57% Accuracy و85.76% Macro-F1، لكن تدقيق 610 صفوف pHash فشل (5 أزواج، 1 عبر التقسيم و1 عبر الوسم)، كما فشل تدقيق التقسيم البديل بـ13 تعارض مجموعة أشجار. لا تُعامل النتيجة كاختبار مستقل خالٍ من التسرب، ويلزم إعادة التقسيم والتقييم.
+- GVLiD curated 1,323: فحص pHash ناجح دون أزواج متقاربة؛ يخص الجزء المنقح فقط ولا يلغي تكرارات المصدر الخام التي عولجت قبل تكوينه.

@@ -43,3 +43,26 @@
 - تغطية التدريب: `docs/TRAINING_COVERAGE-2026-11-25.md`
 - الأدلة التشخيصية: `docs/DIAGNOSTIC_EVIDENCE.md`
 - بوابة النموذج: `public/models/plant-disease/README.md`
+
+
+## تحديث النماذج والتقييمات — 29 تشرين الثاني 2026
+
+### خط أساس العنب الخماسي ومرشح fine-tuning
+
+- **المعلم الخماسي** (grape-leaf-health-mendeley-v1-five-class-baseline): MobileNetV3-Small على 2,574 صورة فريدة من مصدر Mendeley واحد، خمس فئات. اختبار المصدر: Accuracy 61.17% وMacro-F1 55.08%. التقسيم 1,647/412/515، مجمّع بصرياً بـpHash؛ لا توجد معرفات مزرعة/كرمة/موقع/جلسة، والوسوم موروثة من المجلدات.
+- **مرشح fine-tuning** (grape-leaf-continual-finetune-candidate-2026-11-26): استكمال من المعلم مع الحفاظ على أوزانه؛ Validation Accuracy 70.63% وMacro-F1 65.32%. لم يُعد تحميل الاختبار التاريخي لهذا المرشح، لذلك لا توجد له نتيجة Test مستقلة.
+- صُدّر المرشح إلى ONNX opset 17 واجتاز onnx.checker وتحقق تطابق PyTorch/ONNX Runtime على 412 صورة تحقق بنسبة 100%، وأقصى فرق logits نحو 0.0000523. هذا لا يعني اختبار Android أو اعتماد تشخيصي.
+- لم يتفوق دمج السمات الهندسية HOG/LBP مع المعلم على المعلم، ولم يُعتمد. تجربة فصل أوراق Dryad قبل CNN حسّنت Macro-F1 على 100 صورة مضبوطة من 59.43% إلى 64.98%، لكن السمات الهندسية المضافة لم تضف تحسناً ذا معنى؛ المهمة تمييز أصناف وليست كشف مرض.
+
+### تقييم الامتناع والمعايرة
+
+- **GVLiD Esca/Healthy:** على 366 صورة لأمراض غير معروفة من مصدر خارجي، 26.8% صُنفت خطأً Esca عند العتبة الخام 0.5؛ AUROC لدرجة Esca = 0.624. القرار: فشل بوابة رفض الحالات غير المعروفة.
+- **المعلم الخماسي:** Temperature Scaling بدرجة T=1.439 خفّض ECE من 0.120 إلى 0.057 وNLL من 1.043 إلى 0.966، دون تغيير Accuracy 61.17% أو Macro-F1 55.08%. المعايرة خاصة بالمصدر والتقسيم ولا تنتج عتبة عامة.
+- لا توجد نتيجة تثبت رفضاً آمناً للأمراض غير المعروفة أو تحققاً حقلياً سورياً. تبقى جميع هذه النماذج بحثية.
+
+
+## Citrus Field V3 split integrity — 29 November 2026
+
+The historical source benchmark reports 86.57% accuracy and 85.76% Macro-F1 on a 134-image test split, but two audits failed: the 610-row pHash manifest has 5 near-duplicate pairs (1 cross-split, 1 cross-label), and the alternative 611-row partition audit reports 13 group-leakage conflicts across 14 tree groups. Keep the metrics as historical source results only. Rebuild a clean partition and rerun before acceptance; do not promote this model or use the score as Syrian-field evidence.
+
+The curated GVLiD 1,323-image subset separately passed pHash review (1,323 unique hashes, no near-duplicate pairs). This does not erase the raw-source exact-duplicate audit: 446 groups/1,514 rows were quarantined before the curated subset was formed.

@@ -55,6 +55,7 @@
 | Lemon V3 | `results/lemon-v3/` | حزمة تدريب مذكورة في سجل Drive | `not_checked` | طابق ONNX والملف الخارجي `.onnx.data` والوسوم والبصمات |
 | Grape disease Mendeley | `results/` و`research/` ذات الصلة | حزم بحث/تدريب مذكورة تاريخياً | `not_checked` | افصل أصول المرض عن المورفولوجيا |
 | Grape morphology / Dryad | `data/vitis-morphology/` و`results/` | حزمة مورفولوجيا فرنسية مذكورة تاريخياً | `not_checked` | احتفظ بمهمة الصنف/الشكل منفصلة |
+| Grape Leaf Health Mendeley V1 teacher + continual candidate | `results/grape-morphology-fusion-2026-11-26/` (teacher `.pt`, candidate `.pt`, candidate ONNX + manifest + validation report) | غير محسوم في هذه اللقطة | `not_checked` | أوزان بحثية؛ ONNX parity على validation ناجح، لكن لا اختبار مستقل للمرشح ولا Android/Syria validation |
 | Walnut | لا يوجد نموذج مخصص مثبت في نقطة الأساس | لا يوجد عنصر محدد مثبت في السجل المتاح | `not_checked` | `NO MODEL / DATA REQUIRED`؛ لا تفترض خلو Drive قبل فحصه |
 | Plasmopara V2 | تقارير/نتائج بحثية مرتبطة | أرشيف Plasmopara مسجل تاريخياً | `not_checked` | لا تُفعّل؛ طابق حزمة المصدر والنتائج وسجل التدريب |
 | ESCA Mendeley V1 | تقارير تدقيق ضمن `data/` و`docs/` | أرشيف المصدر مسجل تاريخياً | `not_checked` | احتفظ بقرار إيقاف التدريب بسبب تسرب الكاميرا/الفئة |
@@ -94,3 +95,16 @@
 |---|---|---|
 | 2026-11-29 | إنشاء فهرس الأصول ومركز التحكم وسياسة مصدر الحقيقة على فرع مراجعة مستقل؛ لا مزامنة حية مع Drive | `research/source-of-truth-2026-11-29`؛ commit مركز التحكم `1ead11e40dc2abe0f2579d96b6db0a956e8a6591` |
 
+
+
+## تحديث 29-11-2026 — العنب الخماسي
+
+أُدرج المعلم الخماسي ومرشح fine-tuning في سجل النماذج المركزي. ملفات GitHub المرجعية: `results/grape-morphology-fusion-2026-11-26/grape-leaf-health-teacher-best.pt`, `grape-leaf-continual-finetune-candidate.pt`, و`grape-leaf-continual-finetune-candidate-160.onnx` مع `manifest.json` و`onnx-validation-report.json`. لا يوجد تحقق حي لنسخ Drive أو بصماتها في هذه اللقطة؛ تبقى حالة Drive `not_checked`.
+
+
+## Citrus Field V3 pHash audit artifacts
+
+- `research/manifests/staging/citrus-field-v3-phash.csv` — 610 صفوف تتضمن SHA-256 وpHash وgroup/split metadata.
+- `research/manifests/reports/citrus-field-v3-phash-audit.json` و`citrus-field-v3-phash-near-duplicates.csv` — FAIL: خمسة أزواج، واحد cross-split وواحد cross-label.
+- `research/manifests/reports/citrus-field-v3-recommended-partition-tree-audit.json` — FAIL: 13 group-leakage conflicts.
+- `scripts/research/audit-phash.py` و`test_audit_phash.py` — أداة التدقيق واختباراتها. لا توجد صور أصلية في هذه الحزمة؛ هذه manifests وبصمات فقط.
