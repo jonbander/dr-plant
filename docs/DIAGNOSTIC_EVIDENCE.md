@@ -228,3 +228,12 @@ These records are metadata-only until their exact archives, image-level rights, 
 - LeafNet/LeafBench: gated mixed-source vision-language/VQA resource; dataset-card license tags do not automatically clear every embedded image. [LeafNet](https://huggingface.co/datasets/enalis/LeafNet), [LeafBench](https://huggingface.co/datasets/enalis/LeafBench).
 
 Existing FieldVitis and northern-Portugal records retain the more recent main-branch archive/license audit status; older metadata from the November 22 branches was not allowed to overwrite those stronger audits. No images were added, no training was run, and no new record was promoted to `expert_confirmed`.
+
+
+## تقييمات الامتناع والمعايرة — 29 تشرين الثاني 2026
+
+هذه النتائج اختبارات بحثية خارجية/داخل المصدر وليست تشخيصاً محلياً:
+
+- **GVLiD Esca/Healthy:** اختبار open-set على 515 صورة من مجموعة عنب خارجية؛ 149 صورة سليمة و366 صورة من أربع فئات مرضية غير معروفة. صُنفت 26.8% من صور الأمراض غير المعروفة خطأً Esca عند العتبة الخام 0.5، وبلغ AUROC لدرجة Esca 0.624. **فشل بوابة رفض الحالات غير المعروفة**؛ لا تُستخدم درجة النموذج كاحتمال تشخيصي.
+- **مصنف العنب الخماسي:** Temperature Scaling (T=1.439) خفّض ECE من 0.120 إلى 0.057 وNLL من 1.043 إلى 0.966، لكن Accuracy بقيت 61.17% وMacro-F1 بقي 55.08%. هذه معايرة داخل المصدر نفسه وليست عتبة صالحة تلقائياً للمتوسط أو الساحل السوري.
+- لا توجد صور جديدة اجتازت بوابة الحقوق والمصدر والوسوم والتكرارات في دورة 29 تشرين الثاني؛ لا تدريب جديد ولا ترقية أوزان ولا تغيير في مسار التطبيق.
