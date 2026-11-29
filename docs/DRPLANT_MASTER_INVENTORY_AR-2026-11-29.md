@@ -31,7 +31,7 @@
 | `ngld-v5` | grape leaf disease classification | 2389 | 4 فئات | 74.06% | 66.93% | `research_only_grouped_visual_similarity_split` | `results/ngld-v5/` |
 | `gvlid-v5-esca-healthy-curated` | grape Esca vs healthy research classification | 1323 | 2 فئات | 99.43% | 99.29% | `research_only_source_specific_requires_replication` | `results/gvlid-v5-clean-2class/ (best-model.pt, ONNX + external .onnx.data, metrics, test report); per-image split reconstruction: research/2026-11/gvlid-v5/split-manifest.csv` |
 | `plasmopara-v2` | grape downy mildew-like disease vs healthy exploratory classification | 280 | 2 فئات | 73.81% | 73.79% | `research_only_license_unverified_source_confounding` | `aggregate metrics only; model weights and ONNX withheld pending Zenodo Rights confirmation` |
-| `citrus-field-v3` | citrus leaf symptom classification | 610 | 4 | 86.57% | 85.76% | `research_only_tree_held_out_single_orchard` | `results/citrus-field-v3/` |
+| `citrus-field-v3` | citrus leaf symptom classification | 610 | 4 | 86.57%* | 85.76%* | `research_only_split_integrity_fail_requires_reaudit` | `results/citrus-field-v3/` |
 | `lemon-v3` | lemon leaf disease/pest image classification | 17586 | 18 | 72.06% | 67.46% | `research_only_image_level_split_metrics_reconciliation_needed` | `results/lemon-v3/` |
 | `multi-fruit-v1` | mixed fruit leaf state/disease/pest exploratory classification | 2308 | 18 | 65.96% | 63.89% | `research_only_mixed_taxonomy` | `results/multi-fruit-v1/` |
 | `vitis-morphology-pilot` | French grape cultivar/morphology recognition, not disease diagnosis | 127 | 14 | — | — | `research_only_controlled_image_domain` | `research pilot documented in training coverage; not an app disease model` |
