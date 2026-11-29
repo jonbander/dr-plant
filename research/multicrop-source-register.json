@@ -808,7 +808,8 @@
       },
       "sources": [
         "https://datasetcatalog.nlm.nih.gov/dataset?q=0003330512",
-        "https://data.mendeley.com/datasets/b67kf865yr/3"
+        "https://data.mendeley.com/datasets/b67kf865yr/3",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0002939794"
       ],
       "provenance": "3,771 original 512×512 RGB images captured in natural outdoor orchard environments during summer 2025; labels described as visually verified with certified agricultural extension specialists. The NLM record links to Mendeley V3.",
       "fieldSuitability": "High-value field dataset from a neighboring Middle Eastern region, with walnut mite, fungal necrosis and insect damage categories.",
@@ -818,8 +819,14 @@
         "Verify current Mendeley V3 archive and exact license text",
         "Inspect original image counts and per-tree/orchard/session identifiers",
         "Review label taxonomy and expert review protocol",
-        "Check overlap with PlantCity and other walnut sources"
-      ]
+        "Check overlap with PlantCity and other walnut sources",
+        "Reconcile prior 5-class/128px/DCGAN catalog description with current 4-class/512px/3,771-original catalog record; use exact versioned archive only."
+      ],
+      "versionAudit": {
+        "currentCatalogRecord": "NLM catalog record updated September 2026 reports 3,771 original 512x512 RGB images and 4 classes.",
+        "earlierCatalogRecord": "A separate NLM catalog entry for the same Mendeley URI b67kf865yr, updated January 2026, describes 5 classes including iron deficiency and DCGAN-augmented 128x128 images.",
+        "decision": "Treat as version-specific metadata conflict. Do not merge labels or count synthetic samples until the current Mendeley V3 archive and version history are inspected."
+      }
     },
     {
       "id": "fig-leafworm-iraq-2321-2023",
