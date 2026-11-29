@@ -41,7 +41,7 @@ jobs:
       - name: Exploratory split regression tests
         run: bun run test:exploratory-splits
       - name: Python training script syntax checks
-        run: python -m py_compile scripts/audit_image_classification_dataset.py scripts/prepare_classification_splits.py scripts/prepare_exploratory_splits.py scripts/train_image_classifier.py scripts/research/audit-phash.py scripts/research/test_audit_phash.py scripts/research/evaluate_vitis_shape_fusion.py scripts/research/extract_vitis_leaf_crop_embeddings.py scripts/research/extract_vitis_leaf_shape.py scripts/test_extract_vitis_leaf_shape.py
+        run: python -m py_compile scripts/audit_image_classification_dataset.py scripts/prepare_classification_splits.py scripts/prepare_exploratory_splits.py scripts/train_image_classifier.py scripts/research/audit-phash.py scripts/research/test_audit_phash.py scripts/research/evaluate_vitis_shape_fusion.py scripts/research/extract_vitis_leaf_crop_embeddings.py scripts/research/extract_vitis_leaf_shape.py scripts/test_extract_vitis_leaf_shape.py scripts/research/extract_dryad_gold_mask_sample.py scripts/research/test_extract_dryad_gold_mask_sample.py
       - name: pHash duplicate-audit unit tests
         run: python scripts/research/test_audit_phash.py
       - name: Install Phase 0 gate test dependencies
@@ -57,5 +57,9 @@ jobs:
         run: python scripts/research/test_notebook_training_gates.py
       - name: Gold Mask reviewer agreement tests
         run: python scripts/research/test_compare_gold_mask_reviews.py
+      - name: Gold Mask review UI integrity tests
+        run: python scripts/research/test_gold_mask_review_ui.py
+      - name: Dryad selective Gold Mask extraction tests
+        run: python scripts/research/test_extract_dryad_gold_mask_sample.py
       - name: Production build
         run: bun run build

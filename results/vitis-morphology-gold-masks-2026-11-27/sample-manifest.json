@@ -10,7 +10,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 5 47",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-002",
@@ -23,7 +26,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 12 66",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-003",
@@ -36,7 +42,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 3 21",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-004",
@@ -49,7 +58,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 2 21",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-005",
@@ -62,7 +74,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 9 50",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-006",
@@ -75,7 +90,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 2 53",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-007",
@@ -88,7 +106,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 8 66",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-008",
@@ -101,7 +122,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 4 19",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-009",
@@ -114,20 +138,26 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 4 41",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-010",
-    "filename": "L1223B.jpg",
-    "relative_path": "Vitis vinifera V/L1223B.jpg",
-    "group_id": "L1223",
-    "cultivar": "Unknown Cultivar",
+    "filename": "K0118B.jpg",
+    "relative_path": "Vitis vinifera I/K0118B.jpg",
+    "group_id": "K0118",
+    "cultivar": "Muscat St. Laurent",
     "country": "FRANCE",
-    "sha256": "1d3cad174f1c89da9a9fbdb7504bb7b3506c46507aa39f865293a7d8e698cb35",
+    "sha256": "afd64f3197e7b6dd60be92bcc459ee62a5ecd3fcbd6209a6b7851ed47d781262",
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 1 18",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-011",
@@ -140,7 +170,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 6 28",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-012",
@@ -153,7 +186,10 @@
     "auto_status": "two_component_candidate",
     "component_count": 2,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 4 54",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-013",
@@ -166,7 +202,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 14 32",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-014",
@@ -179,7 +218,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 5 12",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-015",
@@ -192,7 +234,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 7 17",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-016",
@@ -205,7 +250,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 7 15",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-017",
@@ -218,7 +266,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 6 4",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-018",
@@ -231,7 +282,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 10 4",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-019",
@@ -244,7 +298,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 14 26",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-020",
@@ -257,7 +314,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 12 9",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-021",
@@ -270,7 +330,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 5 1",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-022",
@@ -283,7 +346,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "K 2 46",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-023",
@@ -296,7 +362,10 @@
     "auto_status": "component_count_1",
     "component_count": 1,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 4 20",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   },
   {
     "id": "GM-024",
@@ -309,6 +378,9 @@
     "auto_status": "component_count_0",
     "component_count": 0,
     "width": 512,
-    "height": 384
+    "height": 384,
+    "source_key_location": "L 14 46",
+    "source_key_status": "verified_exact_location",
+    "source_key_url": "https://datadryad.org/downloads/file_stream/314848"
   }
 ]
