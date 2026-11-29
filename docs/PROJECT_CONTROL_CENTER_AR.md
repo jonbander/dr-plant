@@ -95,3 +95,8 @@
 ## حالة الفروع الحالية
 
 60 فرعاً حالياً بعد إنشاء PR #53. المرشحون الأقوى للتنظيف بعد الدمج: `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, ومرجعا `research/source-of-truth` و`research/three-crop-v1-scope`. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
+
+
+## Morphology V2 evidence
+
+The controlled Vitis V2 experiment and Algerian morphology reference assets are being consolidated in [Vitis Morphology V2 evidence](./VITIS_MORPHOLOGY_V2-2026-11-27.md) and the linked results directory. They are research-only and not disease models; zero gold masks were reviewed. See [training gate review](./TRAINING_GATE_REVIEW_AR-2026-11-29.md) for why no signed training gate is active in main.
