@@ -7,6 +7,16 @@ contrastive invariance while distilling the teacher's class outputs. The held-ou
 test split is evaluated once after training to measure retention, not to claim
 field generalization. This script never modifies the teacher checkpoint.
 """
+import sys as _drplant_sys
+from pathlib import Path as _drplant_Path
+_drplant_file = _drplant_Path(__file__).resolve()
+_drplant_root = next((p for p in _drplant_file.parents if (p / 'AGENTS.md').is_file()), None)
+if _drplant_root is None:
+    raise SystemExit('NO-GO: cannot locate Dr.Plant repository root')
+_drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
+from training_gate_guard import extract_training_gate_args, enforce_training_gate
+_DRPLANT_GATE_ARGS = extract_training_gate_args()
+
 from __future__ import annotations
 
 import argparse
@@ -201,6 +211,7 @@ def main():
     p.add_argument("--image-size", type=int, default=160)
     p.add_argument("--seed", type=int, default=42)
     a = p.parse_args()
+    enforce_training_gate(_DRPLANT_GATE_ARGS, data_root=a.image_root, split_manifest=a.manifest)
     if a.epochs < 1 or a.batch_size < 2 or a.unfreeze_last_blocks < 1:
         p.error("epochs >= 1, batch-size >= 2 and unfreeze-last-blocks >= 1 are required")
     if a.temperature <= 0 or a.learning_rate <= 0:

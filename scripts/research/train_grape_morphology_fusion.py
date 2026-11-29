@@ -9,6 +9,16 @@ IMPORTANT: this run reads only train and validation images. The historical
 test split is intentionally untouched because it was already used by the
 previous baseline. No production claim is made.
 """
+import sys as _drplant_sys
+from pathlib import Path as _drplant_Path
+_drplant_file = _drplant_Path(__file__).resolve()
+_drplant_root = next((p for p in _drplant_file.parents if (p / 'AGENTS.md').is_file()), None)
+if _drplant_root is None:
+    raise SystemExit('NO-GO: cannot locate Dr.Plant repository root')
+_drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
+from training_gate_guard import extract_training_gate_args, enforce_training_gate
+_DRPLANT_GATE_ARGS = extract_training_gate_args()
+
 import argparse, csv, json, math, random, hashlib
 from pathlib import Path
 from collections import Counter
@@ -161,6 +171,7 @@ def main():
     p.add_argument("--batch-size",type=int,default=16)
     p.add_argument("--threads",type=int,default=4)
     a=p.parse_args()
+    enforce_training_gate(_DRPLANT_GATE_ARGS, data_root=a.dataset_root, split_manifest=a.manifest)
     random.seed(42); np.random.seed(42); torch.manual_seed(42)
     torch.set_num_threads(a.threads)
     device=torch.device("cpu")  # box currently has no CUDA device
