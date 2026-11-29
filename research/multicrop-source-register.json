@@ -1276,6 +1276,111 @@
         "Compare with existing Lemon V3, citrus field Morocco and all lemon manifests",
         "Keep the severity levels separate from causal diagnosis"
       ]
+    },
+    {
+      "id": "lemon-dhaka-2848-v4-2026",
+      "name": "Image Dataset of Healthy and Disease Lemon (Citrus limon) Leaves",
+      "scope": {
+        "images": 2848,
+        "crops": 1,
+        "classes": 10,
+        "classCounts": {
+          "Anthracnose": 275,
+          "Black Spot": 146,
+          "Citrus Canker": 326,
+          "Citrus Hindu Mite": 564,
+          "Citrus Leafminer": 116,
+          "Curl Leaf": 222,
+          "Dry leaf": 228,
+          "Greening": 574,
+          "Melanose": 176,
+          "Healthy": 221
+        },
+        "archiveFiles": [
+          {
+            "name": "BDLemonLeaf: Image Dataset of Healthy and Disease Lemon (Citrus limon) Leaves.zip",
+            "size": "38.1 MB"
+          },
+          {
+            "name": "Root.zip",
+            "size": "38.3 MB"
+          }
+        ]
+      },
+      "cropNames": [
+        "Lemon (Citrus limon)"
+      ],
+      "organ": "Leaf",
+      "region": "Various locations in Dhaka, Bangladesh",
+      "license": {
+        "dataset": "CC-BY-4.0",
+        "status": "Mendeley version 4 landing page reports CC BY 4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/643f5bbc2t/4",
+        "https://doi.org/10.17632/643f5bbc2t.4"
+      ],
+      "provenance": "2,848 colour images of lemon leaves, with 10 classes including Citrus Hindu Mite (564), Citrus Leafminer (116), anthracnose, melanose, greening and healthy. Collected from various locations in Dhaka; collection dates, camera, illumination and exact field-vs-controlled capture details are not specified on the landing page. Publicly downloadable archive files are listed.",
+      "fieldSuitability": "Potentially useful for mite and leafminer symptom coverage, but acquisition conditions and farm/tree/session identifiers are undocumented; not a Syrian validation set.",
+      "currentDecision": "HIGH_PRIORITY_LEMON_PEST_CANDIDATE_DOWNLOAD_AND_DEDUPE_REQUIRED",
+      "evidenceNote": "Treat source labels as reported visual categories. Citrus Hindu Mite and Citrus Leafminer classes are not independent expert confirmation of causal organisms without reviewing the labeling protocol.",
+      "blockers": [
+        "Check overlap with Lemon V3, 4,775-image LLD, and all existing citrus assets by SHA-256 and pHash",
+        "Inspect class folders and actual image count; do not infer labels from paper title alone",
+        "Recover source paper and capture protocol; dates/device/field status currently unspecified",
+        "Find tree/farm/session grouping metadata before any split"
+      ]
+    },
+    {
+      "id": "lemon-bangladesh-field-1959-v4-2026",
+      "name": "Lemon Leaf Disease and Pest Image Dataset from Bangladesh",
+      "scope": {
+        "images": 1959,
+        "crops": 1,
+        "classes": 5,
+        "classCounts": {
+          "Citrus Huanglongbing (HLB)": 147,
+          "Citrus Leafminer": 412,
+          "Citrus Leaf Curl": 278,
+          "Healthy Lemon Leaves": 618,
+          "Swallowtail Herbivory": 504
+        },
+        "archiveFiles": [
+          {
+            "name": "Lemon Leaf Disease and Pest Image Dataset from Bangladesh.zip",
+            "size": "54.9 MB"
+          },
+          {
+            "name": "Lemon_Leaf_Dataset.zip",
+            "size": "55.2 MB"
+          }
+        ]
+      },
+      "cropNames": [
+        "Lemon (Citrus limon)"
+      ],
+      "organ": "Leaf",
+      "region": "Agricultural laboratory field of Daffodil International University and nearby agricultural field, Bangladesh",
+      "collectionDates": "November 2024 and August 2025",
+      "license": {
+        "dataset": "CC-BY-4.0",
+        "status": "Mendeley version 4 landing page reports CC BY 4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/smz8ffbthy/4",
+        "https://doi.org/10.17632/smz8ffbthy.4"
+      ],
+      "provenance": "1,959 field-collected RGB images captured with Samsung Galaxy A55 smartphone camera with flash assistance. Leaf backgrounds were removed by a Python preprocessing workflow. Five classes: HLB 147, leafminer 412, leaf curl 278, healthy 618, swallowtail herbivory 504. Mendeley version 4 published 17 November 2026; two public archive variants are listed.",
+      "fieldSuitability": "Recent field-origin images and a useful leafminer/herbivory class; background removal reduces whole-scene and environmental context, so treat as leaf-centric supplementary data rather than natural-scene evidence.",
+      "currentDecision": "HIGH_PRIORITY_RECENT_LEMON_FIELD_CANDIDATE_BACKGROUND_REMOVED",
+      "evidenceNote": "Labels are reported dataset labels. Do not promote HLB or pest labels to expert_confirmed without reviewer protocol and independent evidence.",
+      "blockers": [
+        "Audit both archive variants for duplicates and determine whether they are mirrors or different encodings",
+        "Check overlap with Lemon V3, 4,775-image LLD, 2,848-image Dhaka set and existing citrus assets",
+        "Inspect effects of background removal on leaf edges, lesions and symptom morphology",
+        "Obtain farm/tree/session metadata to prevent leakage across splits",
+        "Review imbalance and visual label reliability"
+      ]
     }
   ],
   "overlapRisks": [
