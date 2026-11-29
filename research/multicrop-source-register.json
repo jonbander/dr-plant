@@ -273,6 +273,44 @@
         "Do not duplicate files",
         "Keep independent field evaluation separate"
       ]
+    },
+    {
+      "id": "multi-crop-disease-parent-2025",
+      "name": "Multi-Crop Disease Dataset (ARTEN parent)",
+      "scope": {
+        "images": 21875,
+        "crops": 5,
+        "classes": 30,
+        "resolution": "640x640",
+        "cropsNames": [
+          "Banana",
+          "Chilli",
+          "Groundnut",
+          "Radish",
+          "Cauliflower"
+        ]
+      },
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_confirmed"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/6243z8r6t6/1",
+        "https://www.nature.com/articles/s41597-026-08834-4"
+      ],
+      "provenance": "Nature Scientific Data paper identifies this as the original dataset for ARTEN and states 21,875 source images. Mendeley page describes field collection in Chengalpattu, Kanchipuram and Krishnagiri districts, Tamil Nadu, and YOLO bounding-box annotations.",
+      "fieldSuitability": "Field-collected in Tamil Nadu, India; useful as non-Syrian field domain, not evidence of Syrian disease prevalence.",
+      "annotations": [
+        "YOLO bounding boxes; not leaf masks or lesion masks"
+      ],
+      "currentDecision": "BLOCKED_PENDING_GROUP_METADATA_AND_IMAGE_AUDIT",
+      "blockers": [
+        "No verified plant/tree/farm/session IDs documented in the inspected landing page",
+        "Audit source labels and class taxonomy with crop experts",
+        "Run SHA-256 and pHash against existing DrPlant data and ARTEN derivatives",
+        "Keep source images separate from enhanced ARTEN derivatives across splits",
+        "Do not treat bounding boxes as expert-confirmed lesion masks"
+      ]
     }
   ],
   "implementationRules": [
