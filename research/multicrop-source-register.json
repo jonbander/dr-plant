@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-11-29",
+  "purpose": "Candidate inventory for expanding Dr.Plant to many plant species. This is not a training manifest and does not authorize downloading, redistribution, training, or production activation.",
+  "policy": {
+    "noDownloadUntil": "Verify the dataset landing page, package-level terms, component-source licenses, attribution, provenance, duplicates, and permitted reuse.",
+    "evidenceStatuses": [
+      "reference_only",
+      "suspected",
+      "reported",
+      "expert_confirmed"
+    ],
+    "noTrainingWithout": "Signed task-bound training profile, verified source files and labels, group-aware split, and mandatory training gate.",
+    "noProductionUntil": "Independent field validation, expert review, calibration, rejection thresholds, and production label mapping."
+  },
+  "candidates": [
+    {
+      "id": "sage-2026",
+      "name": "SAGE: Scalable Agentic Grounded Evaluation for Crop Disease Diagnosis",
+      "scope": {
+        "crops": 335,
+        "diseaseClasses": 1251,
+        "projectReportedImages": 838936,
+        "huggingFaceRows": 820502
+      },
+      "size": "20.5 GB",
+      "license": {
+        "datasetCard": "CC-BY-4.0",
+        "status": "candidate_only_component_audit_required"
+      },
+      "sources": [
+        "https://sage-dataset.github.io/",
+        "https://huggingface.co/datasets/tirtho149/SAGE",
+        "https://arxiv.org/abs/2605.09768"
+      ],
+      "provenance": "Aggregated from 32 constituent datasets; per-source licensing and redistribution conditions must be checked before any local copy or training use.",
+      "modality": [
+        "image",
+        "crop",
+        "disease",
+        "plant_organ",
+        "visual_symptoms",
+        "pathogen",
+        "symptom_source",
+        "symptom_quote",
+        "raw_label"
+      ],
+      "fieldSuitability": "Mixed-source; do not assume field-origin or Syrian relevance for each row.",
+      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "blockers": [
+        "Reconcile project and Hub image/row counts",
+        "Audit all 32 constituent dataset licenses and source provenance",
+        "Inspect duplicate/near-duplicate and split leakage",
+        "Determine which crops and organs have reliable annotations",
+        "Separate field images from controlled/background images"
+      ]
+    },
+    {
+      "id": "mld-2026",
+      "name": "Multi-Crop Leaf Disease Recognition: Unified Benchmark and Cross-Region Study",
+      "scope": {
+        "images": 167427,
+        "crops": 18,
+        "cropDiseaseClasses": 56,
+        "sourceDatasets": 6
+      },
+      "license": {
+        "status": "not_yet_verified"
+      },
+      "sources": [
+        "https://arxiv.org/abs/2610.04456",
+        "https://arxiv.org/html/2610.04456v1"
+      ],
+      "provenance": "Six public datasets from USA, Asia and Africa; the benchmark paper is a research source, not itself a blanket license grant for every source image.",
+      "fieldSuitability": "Multi-region domain-shift benchmark; source-specific acquisition conditions need audit.",
+      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "blockers": [
+        "Resolve official dataset/package location",
+        "Verify source-level licenses",
+        "Inspect crop taxonomy and canonical labels",
+        "Reconstruct group-aware split and duplicate audit",
+        "Confirm which regions and acquisition domains are represented"
+      ]
+    },
+    {
+      "id": "mendeley-15crop-45class-2026",
+      "name": "15 Crop and 45 Disease and Healthy dataset",
+      "scope": {
+        "crops": 15,
+        "classes": 45,
+        "archiveSize": "4.15 GB"
+      },
+      "cropNames": [
+        "Cashew",
+        "Cassava",
+        "Tomato",
+        "Potato",
+        "Maize",
+        "Papaya",
+        "Sugarcane",
+        "Rice",
+        "Chilli",
+        "Grapes",
+        "Citrus",
+        "Groundnut",
+        "Cotton",
+        "Wheat",
+        "Soybean"
+      ],
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_and_component_audit_required"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/8fr7grr73p/1"
+      ],
+      "provenance": "Description says it combines several public datasets with field image collection. Do not infer field provenance for every image.",
+      "fieldSuitability": "Potential mixed field and public-source data.",
+      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "blockers": [
+        "Inspect archive structure and per-image source attribution",
+        "Identify original source datasets and licenses",
+        "Find plant/farm/session identifiers",
+        "Check duplicate and label consistency"
+      ]
+    },
+    {
+      "id": "mendeley-17crop-67class-2026",
+      "name": "17C67DHC Dataset",
+      "scope": {
+        "crops": 17,
+        "classes": 67,
+        "archiveSize": "4.12 GB"
+      },
+      "cropNames": [
+        "Cashew",
+        "Cassava",
+        "Tomato",
+        "Potato",
+        "Corn",
+        "Strawberry",
+        "Papaya",
+        "Sugarcane",
+        "Peach",
+        "Chilli",
+        "Grapes",
+        "Citrus",
+        "Cherry",
+        "Bell pepper",
+        "Cotton",
+        "Apple",
+        "Soybean"
+      ],
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_and_component_audit_required"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/jsxkymctg8/1"
+      ],
+      "provenance": "Description says it combines multiple existing datasets. Component-level provenance must be checked.",
+      "fieldSuitability": "Unknown until source-level acquisition and provenance audit.",
+      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "blockers": [
+        "Inspect archive and source composition",
+        "Verify image-level reuse rights",
+        "Find group identifiers",
+        "Check overlap with PlantVillage, PlantDoc and 15-crop dataset",
+        "Audit class definitions"
+      ]
+    },
+    {
+      "id": "arten-enhanced-2026",
+      "name": "ARTEN-Enhanced Multi-Crop Disease Dataset",
+      "scope": {
+        "images": 21875,
+        "crops": 5,
+        "classes": 30,
+        "archiveSize": "1.71 GB"
+      },
+      "cropNames": [
+        "Banana",
+        "Chilli",
+        "Groundnut",
+        "Radish",
+        "Cauliflower"
+      ],
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "reported_in_open_access_data_descriptor_verify_mendeley_record"
+      },
+      "sources": [
+        "https://doi.org/10.1038/s41597-026-08834-4",
+        "https://data.mendeley.com/datasets/s2sxywhtx5/1"
+      ],
+      "provenance": "Enhanced derivative of the previously published Multi-Crop Disease Dataset; it does not add new biological observations.",
+      "fieldSuitability": "Inherited from original images; enhancement does not convert controlled images into field images.",
+      "currentDecision": "REFERENCE_ONLY_DERIVATIVE_NO_TRAINING_UNTIL_PARENT_LINKAGE_AUDIT",
+      "blockers": [
+        "Link each derivative to its original image",
+        "Avoid counting derivatives as independent samples",
+        "Audit enhancement artifacts that may alter symptom texture or lesion boundaries",
+        "Verify parent dataset image rights"
+      ]
+    },
+    {
+      "id": "plantvillage-full-v2-existing",
+      "name": "PlantVillage Full V2 — existing Dr.Plant asset",
+      "scope": {
+        "crops": 14,
+        "classes": 38
+      },
+      "license": {
+        "status": "see_existing_repo_asset_audit_do_not_assume_new_license"
+      },
+      "sources": [
+        "https://github.com/jonbander/dr-plant"
+      ],
+      "provenance": "Already represented in Dr.Plant research records; controlled/background images are bootstrap data only.",
+      "fieldSuitability": "Primarily controlled acquisition; not a substitute for field validation.",
+      "currentDecision": "EXISTING_ASSET_AUDIT_BEFORE_ANY_REIMPORT",
+      "blockers": [
+        "Use the existing manifest and audit",
+        "Do not duplicate files",
+        "Keep independent field evaluation separate"
+      ]
+    }
+  ],
+  "implementationRules": [
+    "Never merge model weights from incompatible label spaces.",
+    "Keep crop, organ, disease, pest, nutrient disorder, stress, cultivar, and phenology as distinct task concepts.",
+    "Keep unknown and mixed-cause outcomes available.",
+    "Use group-aware splits by plant/vine, farm/site, season, and capture session where metadata permits.",
+    "Do not treat dataset folder labels as expert-confirmed evidence.",
+    "No new source image is redistributed until reuse terms are verified."
+  ]
+}
