@@ -17,6 +17,7 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
   const selectedCrop = CROPS_DATABASE.find(c => c.id === selectedCropId) || CROPS_DATABASE[0];
 
   const handleFinish = () => {
+    const isSeasonalWalnutLeafFall = selectedCropId === 'walnut' && primaryPattern === 'seasonal_leaf_senescence';
     const candidateId = getSymptomCandidateId(selectedCropId, affectedPart, primaryPattern);
     const matchedDisease = candidateId
       ? DISEASES_DATABASE.find((disease) => disease.id === candidateId)
@@ -31,8 +32,8 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
     // Never force a disease name when the crop/organ/pattern combination is unsupported.
     const triageRecord: DiseasePest = matchedDisease ?? {
       id: 'unclassified_symptom',
-      nameAr: 'أعراض غير محددة — يلزم استكمال الفحص',
-      nameEn: 'Unclassified plant symptoms',
+      nameAr: isSeasonalWalnutLeafFall ? 'تساقط أوراق موسمي محتمل — لا يثبت مرضاً' : 'أعراض غير محددة — يلزم استكمال الفحص',
+      nameEn: isSeasonalWalnutLeafFall ? 'Possible seasonal walnut leaf senescence' : 'Unclassified plant symptoms',
       scientificName: 'لم يتم تحديد مسبب مرضي',
       category: 'undetermined',
       severity: 'low',
@@ -41,18 +42,26 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
         `الموضع الذي حددته: ${partLabel}`,
         `النمط الذي وصفته: ${patternLabel}`,
       ],
-      descriptionAr: 'لم يظهر تطابق محدد وموثوق بين المحصول والجزء المتأثر والنمط المختار. قد تكون الأسباب مرضية أو حشرية أو فسيولوجية أو مرتبطة بالطقس والري والتربة. لا تُنسب الحالة إلى مرض بعينه من هذه الإجابات وحدها.',
-      favorableConditionsAr: 'لم تُحدد ظروف الإصابة أو تاريخها؛ يلزم تسجيل الطقس والري والتسميد وتوزع الأعراض في الحقل.',
+      descriptionAr: isSeasonalWalnutLeafFall
+        ? 'الجوز شجرة متساقطة الأوراق، وتساقط الأوراق بعد الموسم قد يكون جزءاً طبيعياً من السكون. يختلف التوقيت حسب المنطقة والصنف والطقس. لا يُصنّف هذا النمط مرضاً من دون أعراض إضافية أو توقيت غير معتاد أو مراجعة مختص.'
+        : 'لم يظهر تطابق محدد وموثوق بين المحصول والجزء المتأثر والنمط المختار. قد تكون الأسباب مرضية أو حشرية أو فسيولوجية أو مرتبطة بالطقس والري والتربة. لا تُنسب الحالة إلى مرض بعينه من هذه الإجابات وحدها.',
+      favorableConditionsAr: isSeasonalWalnutLeafFall
+        ? 'مرحلة السكون تبدأ بعد تساقط الأوراق وتستمر حتى استئناف النمو؛ يختلف التوقيت حسب المنطقة والصنف والطقس.'
+        : 'لم تُحدد ظروف الإصابة أو تاريخها؛ يلزم تسجيل الطقس والري والتسميد وتوزع الأعراض في الحقل.',
       organicTreatmentAr: [],
       chemicalTreatments: [],
-      preventiveMeasuresAr: [
-        'وثّق الأعراض وصوّر أكثر من ورقة أو جزء مصاب مع صورة كاملة للنبات.',
-        'قارن النباتات المصابة والسليمة وسجّل تاريخ ظهور الأعراض والري والتسميد والرش.',
-      ],
-      identificationTipsAr: [
-        'افحص وجهي الورقة والأفرع والثمار بحسب موضع العرض.',
-        'اطلب مراجعة مهندس زراعي أو مختبر عند استمرار الأعراض أو انتشارها.',
-      ],
+      preventiveMeasuresAr: isSeasonalWalnutLeafFall
+        ? ['سجّل تاريخ بدء التساقط وهل يحدث تدريجياً بعد اكتمال الموسم.', 'قارن التوقيت بأشجار الجوز في المنطقة نفسها، وصوّر أي بقع أو تقرحات أو موت أفرع غير معتاد.']
+        : [
+          'وثّق الأعراض وصوّر أكثر من ورقة أو جزء مصاب مع صورة كاملة للنبات.',
+          'قارن النباتات المصابة والسليمة وسجّل تاريخ ظهور الأعراض والري والتسميد والرش.',
+        ],
+      identificationTipsAr: isSeasonalWalnutLeafFall
+        ? ['التساقط الخريفي المتدرج بعد انتهاء الموسم يتوافق مع السكون الطبيعي للجوز.', 'التساقط المفاجئ خارج الموسم، أو المصحوب ببقع/تقرحات/موت أفرع، يحتاج فحصاً منفصلاً.']
+        : [
+          'افحص وجهي الورقة والأفرع والثمار بحسب موضع العرض.',
+          'اطلب مراجعة مهندس زراعي أو مختبر عند استمرار الأعراض أو انتشارها.',
+        ],
       visionSignatures: {
         dominantHues: [],
         spotTexture: 'scorch',
@@ -73,6 +82,9 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
         'هذا فرز أولي مبني على إجاباتك فقط، وليس تشخيصاً مؤكداً.',
         `الموضع الذي حددته: ${partLabel}.`,
         `النمط الذي اخترته: ${patternLabel}.`,
+        ...(isSeasonalWalnutLeafFall
+          ? ['تساقط أوراق الجوز قد يكون طبيعياً بعد اكتمال الموسم؛ لا تعتبره مرضاً دون علامات إضافية أو سياق غير معتاد.']
+          : []),
         candidateId && matchedDisease
           ? 'اسم المرض المعروض سجل مرجعي محتمل للمقارنة، وليس تأكيداً لوجوده.'
           : 'لم يُفرض اسم مرض؛ السبب ما زال غير محدد.',
@@ -192,7 +204,7 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
         <div className="space-y-4 animate-fadeIn">
           <h3 className="text-xs font-bold text-stone-300">3. ما هو الشكل الأكثر مطابقة لما تراه بالعين؟</h3>
           <div className="space-y-2">
-            {SYMPTOM_PATTERN_OPTIONS.map((pattern) => (
+            {SYMPTOM_PATTERN_OPTIONS.filter((pattern) => pattern.id !== 'seasonal_leaf_senescence' || selectedCropId === 'walnut').map((pattern) => (
               <div
                 key={pattern.id}
                 onClick={() => setPrimaryPattern(pattern.id)}

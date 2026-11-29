@@ -404,11 +404,27 @@
       ],
       "scientificName": "Colomerus vitis (Eriophyidae)",
       "evidenceStatus": "reference_only",
-      "notes": "A grapevine eriophyid mite pest, not a fungal disease. The erineum strain produces roundish warty swellings on the upper leaf surface and corresponding discolored, felt-like patches (erinea) on the underside. The mites are minute (about 0.25 mm), and UC IPM notes that several strains occur and may represent different species; visible symptoms support a pest differential but do not always settle species identity. Keep this distinct from Tetranychid spider mites, thrips and fungal mildews. No Syrian coastal occurrence is asserted.",
+      "notes": "A grapevine eriophyid mite pest, not a fungal disease. INRAE describes spring galls as small, variably sized blisters on the upper leaf surface, deforming the blade, with hypertrophied whitish hairs on the underside that may later turn pink, red or brown; petioles, tendrils and flower buds can also show enlarged hairs. Severe attacks may blister much of a leaf; the relationship between leaf-damage severity and yield loss is described as controversial. These are reference symptoms, not evidence of occurrence or prevalence on the Syrian coast. The mite is minute and species-level confirmation may require magnification/expert examination. Do not confuse it with Tetranychid spider mites, thrips or fungal mildews. French phenology must not be transferred to Syria without local observations.",
       "sources": [
         {
           "title": "UC IPM – Grape erineum mite (Colomerus vitis)",
           "url": "https://ipm.ucanr.edu/home-and-landscape/grape-erineum-mite/"
+        },
+        {
+          "title": "INRAE ePhytia – Colomerus vitis: damage and nuisance",
+          "url": "https://ephytia.inrae.fr/en/C/7031/Grapevine-Damage-and-nuisance"
+        },
+        {
+          "title": "INRAE ePhytia – Colomerus vitis: description of the mite",
+          "url": "https://ephytia.inrae.fr/en/C/7033/Grapevine-Description-of-the-mite"
+        },
+        {
+          "title": "INRAE ePhytia – Colomerus vitis: life cycle and population dynamics",
+          "url": "https://ephytia.inrae.fr/en/C/7032/Grapevine-Life-cycle-population-dynamics"
+        },
+        {
+          "title": "Guedes et al. (2024) – Alterations induced by Colomerus vitis on the structural and physiological leaf features of two grape cultivars",
+          "url": "https://doi.org/10.1007/s10493-023-00884-2"
         }
       ]
     }
