@@ -45,6 +45,8 @@
 - [سجل النماذج والأدلة البحثية](./RESEARCH_MODEL_REGISTRY_AR.md)
 - [دليل الأدلة وحدود التشخيص](./DIAGNOSTIC_EVIDENCE.md)
 - [تحديث أدلة حلم إيرينيوم العنب — 29-11-2026](./GRAPE_ERINEUM_EVIDENCE_UPDATE-2026-11-29.md)
+- [حزمة مراجعة Gold Masks لعينة العنب الفرنسية](../results/vitis-morphology-gold-masks-2026-11-27/README-AR.md)
+- [دفترية Colab لاستخراج صور Gold Masks من Dryad](https://colab.research.google.com/github/jonbander/dr-plant/blob/main/notebooks/DrPlant_GoldMask_24_Images_Colab.ipynb)
 
 ### التدريب والأصول
 - [خط التدريب وتقسيم البيانات](./TRAINING_PIPELINE.md)
@@ -76,6 +78,8 @@
 - [ ] إنشاء مجموعة بيانات مستقلة للجوز.
 - [ ] اختبار النماذج على بيانات حقليّة خارجية مستقلة قبل أي تفعيل.
 - [ ] إكمال مراجعتين مستقلتين لعينة Gold Masks الـ24 وحسم جميع الخلافات قبل اعتماد أي قناع.
+- [x] دمج PR #61: أداة مراجعة مستقلة، وحساب IoU/Dice/Boundary-F1، واختبارات CI.
+- [x] دمج PR #62: مطابقة مواقع وأصناف الصور الـ24 مع Dryad key.csv، وتوثيق CC0-1.0 من API الرسمي، ودفترية Colab لاستخراج الصور المحددة فقط.
 - [x] دمج PR #53 وPR #54 بعد نجاح CI.
 - [x] دمج PR #56 بعد نجاح اختبارات النوع والوحدات والتحقق من قاعدة المعرفة والبناء.
 - [ ] إبقاء PR #48 مفتوحاً للمراجعة؛ لا دمج بصورته الحالية حتى إصلاح evidence-status وpHash/order tests.
@@ -125,4 +129,4 @@ The controlled Vitis V2 experiment and Algerian morphology reference assets are 
 
 ## المرحلة التالية — Gold Masks لعزل ورقة العنب
 
-أُضيفت أداة مراجعة مستقلة للـ24 صورة في [حزمة Gold Masks](../results/vitis-morphology-gold-masks-2026-11-27/README-AR.md). الأداة تتحقق من SHA-256 وتتيح رسم leaf silhouettes يدوياً، وتصدر ملف JSON منفصلاً لكل مراجع. أضيفت أداة مقارنة IoU/Dice/Boundary-F1 واختباراتها. هذه الأدوات لا تنشئ أقنعة معتمدة تلقائياً؛ التقرير يبقى REVIEW_REQUIRED حتى مراجعتين مستقلتين وحسم الخلافات واعتماد عتبات موثقة.
+دُمج PR #61 لإنشاء أداة مراجعة مستقلة للـ24 صورة تتحقق من SHA-256 وتتيح رسم leaf silhouettes يدوياً، وتصدر ملف JSON منفصلاً لكل مراجع. أُضيفت أداة مقارنة IoU/Dice/Boundary-F1 واختبارات CI. دُمج PR #62 لتدقيق هوية الصور الـ24 مع Dryad key.csv، وتسجيل مواقع الكروم ومصدر الترخيص CC0-1.0، وإضافة دفترية Colab تبث أرشيف Dryad وتستخرج الصور الـ24 فقط دون حفظ الأرشيف الكامل. لا توجد أقنعة يدوية معتمدة حتى الآن؛ التقرير يبقى REVIEW_REQUIRED حتى مراجعتين مستقلتين وحسم الخلافات واعتماد عتبات موثقة.
