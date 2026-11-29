@@ -523,6 +523,143 @@
         "Compare with Sartak Fig Leaf dataset and other fig sources for overlap",
         "Keep pest damage distinct from fungal disease classes"
       ]
+    },
+    {
+      "id": "walnut-halabja-2026",
+      "name": "A Labeled Walnut Leaf Disease Original Image Dataset",
+      "scope": {
+        "images": 3771,
+        "crops": 1,
+        "classes": 4,
+        "classCounts": {
+          "walnutBlisterMite": 848,
+          "healthy": 1032,
+          "macrophominaPhaseolina": 800,
+          "stephanitisPyri": 1091
+        },
+        "organ": "leaf",
+        "resolution": "512x512 RGB"
+      },
+      "license": {
+        "datasetCatalog": "CC-BY-4.0",
+        "status": "NLM_DATASET_CATALOG_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/b67kf865yr",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0003330512"
+      ],
+      "provenance": "3,771 images captured outdoors in natural orchard environments during summer 2025 across orchards in Hawraman–Halabja, Kurdistan Region of Iraq. Labels reportedly verified through expert visual inspection with certified agricultural extension specialists.",
+      "fieldSuitability": "Very relevant walnut leaf field data from Iraq; includes mite, fungal necrosis and lace bug. Not evidence of local Syrian prevalence.",
+      "currentDecision": "HIGH_PRIORITY_RESEARCH_CANDIDATE_GROUP_METADATA_AUDIT_REQUIRED",
+      "blockers": [
+        "Inspect package metadata for orchard/tree/collection session IDs before splitting",
+        "Check exact and perceptual overlap with any existing walnut images",
+        "Review class taxonomy and confirm scientific identity of symptoms with local experts",
+        "Keep seasonal senescence/normal leaf drop outside disease labels"
+      ]
+    },
+    {
+      "id": "seven-crop-mendeley-2026",
+      "name": "Leaf Image Dataset for Plant Disease Classification and Agricultural Analysis",
+      "scope": {
+        "originalImages": 1545,
+        "augmentedImages": 12360,
+        "crops": 7,
+        "classes": "multiple crop-specific classes",
+        "archiveSize": "80.2 MB",
+        "cropCounts": {
+          "bitterGourd": 303,
+          "brinjal": 298,
+          "ladiesFinger": 252,
+          "mungBean": 135,
+          "sesame": 222,
+          "snakeGourd": 153,
+          "yardLongBean": 182
+        },
+        "resolution": "256x256"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/hgshn2zg3t/1"
+      ],
+      "provenance": "1,545 original images from seven crops, expanded to 12,360 by augmentation. Field capture in Bangladesh under natural daylight is reported, but most samples were photographed on plain white backgrounds. Disease identification reportedly verified by an associate professor in plant pathology and a research officer.",
+      "fieldSuitability": "Mixed field and white-background acquisition; useful for adding seven crop species but weak for field generalization without stratified evaluation.",
+      "currentDecision": "RESEARCH_CANDIDATE_ORIGINALS_ONLY_AUGMENTATION_AND_GROUP_AUDIT",
+      "blockers": [
+        "Use 1,545 originals as the independent source set; map all 10,815 derivative rows to parents if the 12,360 total includes original copies",
+        "Inspect per-crop class counts and label quality",
+        "Check plant/site/session group identifiers",
+        "Evaluate white-background domain separately from field images"
+      ]
+    },
+    {
+      "id": "pomegranate-severity-mendeley-2026",
+      "name": "Pomegranate Fruit Image Dataset for Disease Detection and Severity Identification",
+      "scope": {
+        "crops": 1,
+        "organ": "fruit",
+        "classes": 3,
+        "classNames": [
+          "Healthy",
+          "Mildly Infected",
+          "Severely Infected"
+        ],
+        "imageCount": "not stated",
+        "archiveSize": "5.03 GB"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/hxwjmhr4r8/1"
+      ],
+      "provenance": "Images from different geographic locations and time periods, captured with digital or mobile cameras under natural varying conditions; manually reviewed and sorted into healthy/mild/severe classes.",
+      "fieldSuitability": "Multi-location fruit imagery claimed; location-specific metadata and image count not stated on landing page.",
+      "currentDecision": "BLOCKED_UNTIL_IMAGE_COUNT_AND_GROUP_METADATA_VERIFIED",
+      "blockers": [
+        "Obtain exact image count and per-class counts from archive manifest",
+        "Check location/time and fruit/tree group metadata",
+        "Severity labels are visual categories; verify agronomic criteria",
+        "Deduplicate against other pomegranate datasets"
+      ]
+    },
+    {
+      "id": "pomegranate-real-farm-2026",
+      "name": "Real-Farm Pomegranate Crop Dataset",
+      "scope": {
+        "crops": 1,
+        "organ": "fruit/crop",
+        "classes": 5,
+        "classNames": [
+          "Healthy Pomegranate",
+          "Alternaria",
+          "Anthracnose",
+          "Bacterial Blight",
+          "Cercospora"
+        ],
+        "imageCount": "not stated",
+        "archiveSize": "25.1 MB"
+      },
+      "license": {
+        "mendeley": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/p2b5w6v7xt/1"
+      ],
+      "provenance": "Mendeley page describes real-field images under natural agricultural conditions and multiple environmental backgrounds. It does not state exact image count in the inspected text.",
+      "fieldSuitability": "Potential field pomegranate dataset; source location, date, camera and biological grouping remain unclear.",
+      "currentDecision": "BLOCKED_UNTIL_SOURCE_METADATA_AND_IMAGE_COUNT_VERIFIED",
+      "blockers": [
+        "Confirm exact image count and class distribution",
+        "Obtain source location, date, camera and tree/fruit identifiers",
+        "Check if labels are expert-reviewed or folder-level visual labels",
+        "Deduplicate against other pomegranate collections"
+      ]
     }
   ],
   "implementationRules": [
