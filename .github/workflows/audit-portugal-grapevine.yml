@@ -1,0 +1,45 @@
+name: Audit Portuguese grapevine archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/portugal-grapevine-archive-audit-2026-11-29
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit dependencies
+        run: python -m pip install --disable-pip-version-check pillow numpy
+      - name: Test archive audit logic
+        run: python -m unittest scripts/test_audit_zenodo_image_zip.py -v
+      - name: Download, verify and inventory the licensed resized archive
+        run: |
+          python scripts/audit_zenodo_image_zip.py \
+            --url "https://zenodo.org/api/records/17343474/files/Resized%201024%20%C3%97%201024.zip/content" \
+            --expected-bytes 770067930 \
+            --expected-md5 5bbf77c467d471480c36c79f8b8cdf9d \
+            --expected-images 5267 \
+            --download-to /tmp/portugal-grapevine-1024.zip \
+            --out audit-output
+      - name: Upload audit reports only (never the source images)
+        uses: actions/upload-artifact@v4
+        with:
+          name: portugal-grapevine-archive-audit
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30
