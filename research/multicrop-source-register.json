@@ -494,6 +494,245 @@
       "provenance": "Already in Dr.Plant as data/plantvillage-full-v2 with manifest and group-aware source split; a multi-crop research model is already trained on it.",
       "fieldSuitability": "Primarily controlled acquisition; not field validation.",
       "currentDecision": "EXISTING_ASSET_NO_REIMPORT"
+    },
+    {
+      "id": "olive-leaf-3400-2025",
+      "name": "Olive Leaf Image Dataset (Aculus olearius / Peacock Spot / Healthy)",
+      "scope": {
+        "images": 3400,
+        "crops": 1,
+        "classes": 3,
+        "healthy": 1050,
+        "peacockSpot": 1460,
+        "aculusOlearius": 890
+      },
+      "cropNames": [
+        "Olive"
+      ],
+      "region": "Denizli, Turkey (Kaggle dataset description)",
+      "license": {
+        "landingPage": "CC0-1.0 (Kaggle uploader declaration)",
+        "originalCreatorPermission": "not independently confirmed against original authors",
+        "status": "uploader_declares_CC0_original_image_rights_need_confirmation"
+      },
+      "sources": [
+        "https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/"
+      ],
+      "provenance": "Kaggle page states 3,400 images collected in Denizli during spring/summer; the 2022 paper reports the same 3,400 images and class totals, assisted by an agricultural engineer. Exact identity of the Kaggle copy and original paper data should be confirmed.",
+      "fieldSuitability": "Potential field-derived Turkish olive images; exact orchard/tree/session metadata and acquisition backgrounds are not documented on the landing page.",
+      "currentDecision": "PROMISING_OLIVE_COVERAGE_RIGHTS_AND_GROUP_METADATA_REVIEW_REQUIRED",
+      "blockers": [
+        "Confirm Kaggle uploader has authority to grant CC0 for all images",
+        "Reconcile exact Kaggle archive with the 2022 paper source",
+        "Inspect raw images/backgrounds and per-tree metadata",
+        "Check overlap with any other olive dataset before training",
+        "Labels require independent review before expert_confirmed status"
+      ]
+    },
+    {
+      "id": "expert-grapevine-fd-confounders-v2",
+      "name": "An expertized grapevine disease image database focused on Flavescence dorée and its confounding diseases",
+      "scope": {
+        "images": 1483,
+        "crops": 1,
+        "grapeVarieties": 5,
+        "leafBoxAnnotatedImages": 744,
+        "shootAndBunchAnnotatedImages": 110,
+        "segmentationMasks": 128,
+        "classesAtLeafBoxLevel": 3,
+        "maskClasses": 4,
+        "archiveSize": "2.77 GB"
+      },
+      "cropNames": [
+        "Grapevine"
+      ],
+      "varieties": [
+        "Cabernet Sauvignon",
+        "Cabernet Franc",
+        "Merlot",
+        "Ugni Blanc",
+        "Sauvignon Blanc"
+      ],
+      "region": "Vineyard field locations not specified in the Mendeley landing-page description",
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_and_expert_annotation_metadata_audit_pending"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/3dr9r3w3jn",
+        "https://doi.org/10.17632/3dr9r3w3jn.2"
+      ],
+      "provenance": "RGB vineyard images collected in 2020-2021 by proximal sensing; dataset describes vine-scale diagnoses by scouting experts, leaf symptom boxes on 744 images, shoot/bunch annotations on 110 images, and 128 segmentation masks.",
+      "fieldSuitability": "High-value field/proximal vineyard source with multiple varieties and organ-level symptom annotations; not a substitute for Syrian French-grape validation.",
+      "currentDecision": "HIGH_PRIORITY_GRAPEVINE_MORPHOLOGY_AND_DIFFERENTIAL_RESEARCH_CANDIDATE",
+      "evidenceNote": "Dataset reports expert scouting and vine-level diagnoses; Dr.Plant must not promote labels to expert_confirmed until reviewer roles, dates, and verification protocol are audited.",
+      "blockers": [
+        "Inspect archive contents, split and per-vine identifiers",
+        "Check how many images contain leaves versus full vines and organs",
+        "Verify expert annotation metadata and class definitions",
+        "Review masks and bounding-box quality",
+        "Check overlap with GVLiD, NGLD, FieldVitis and Dr.Plant grape manifests"
+      ]
+    },
+    {
+      "id": "vineyard-multispectral-zenodo-2025",
+      "name": "A Dataset for Vineyard Disease Detection via Multispectral Imaging",
+      "scope": {
+        "archiveSizeBytes": 4806111022,
+        "archiveSize": "4.8 GB",
+        "imageCount": "not specified in record metadata",
+        "crops": 1,
+        "grapeVarieties": 3,
+        "spectralSensor": "MicaSense RedEdge-P"
+      },
+      "cropNames": [
+        "Grapevine"
+      ],
+      "varieties": [
+        "Ancellotta",
+        "Marani",
+        "Salamino"
+      ],
+      "region": "Lambrusco vineyard context; exact site not specified in record metadata",
+      "license": {
+        "zenodoRecord": "CC-BY-4.0",
+        "status": "record_license_verified_package_content_audit_pending"
+      },
+      "sources": [
+        "https://zenodo.org/records/14936376",
+        "https://zenodo.org/api/records/14936376"
+      ],
+      "provenance": "Raw and processed multispectral images, camera calibration images, annotations for Flavescence dorée and Esca, and Python usage examples.",
+      "fieldSuitability": "Field vineyard multispectral modality; useful for a separate sensor pathway and research on latent spectral signals, not directly interchangeable with RGB smartphone images.",
+      "currentDecision": "SECONDARY_MULTISPECTRAL_RESEARCH_TRACK_NOT_RGB_TRAINING",
+      "blockers": [
+        "Inspect archive and annotation structure",
+        "Verify image count, acquisition dates and vine/site grouping",
+        "Do not mix spectral bands with RGB inputs without an explicit model contract",
+        "Assess Android deployment feasibility separately"
+      ]
+    },
+    {
+      "id": "mendeley-lemon-4775-2025",
+      "name": "LLD: Lemon Leaf Disease Image Dataset for AI-Based Plant Health Detection",
+      "scope": {
+        "images": 4775,
+        "crops": 1,
+        "classes": 9,
+        "archiveSize": "985 MB"
+      },
+      "cropNames": [
+        "Lemon"
+      ],
+      "classes": [
+        "Algal Leaf Spot",
+        "Black Spot",
+        "Citrus Canker",
+        "Citrus Scab",
+        "Citrus Pest",
+        "Leaf Curl",
+        "Greening",
+        "Healthy Leaf",
+        "Yellow Spot"
+      ],
+      "region": "Kushtia and Khulna, Bangladesh",
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_and_image_group_audit_pending"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/9ywvpv3xtg/1",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0002927228"
+      ],
+      "provenance": "4,775 original photos collected August 20-28, 2023, natural light, iPhone XS Max; no augmentation reported. Page gives class counts and a public archive.",
+      "fieldSuitability": "Useful additional lemon symptom coverage, but capture context and tree/farm/session identifiers are not documented; not a Syrian field dataset.",
+      "currentDecision": "CANDIDATE_FOR_LEMON_V3_CROSS_SOURCE_EVALUATION_AFTER_DEDUPLICATION",
+      "blockers": [
+        "Inspect archive and source metadata",
+        "Check overlap against existing Lemon V3 (17,586 images, Mendeley DOI 10.17632/8d9fv6kpt3.3)",
+        "Check per-tree/farm/session identifiers before group split",
+        "Review labels and class definitions"
+      ]
+    },
+    {
+      "id": "lemon-v3-existing",
+      "name": "Large-Scale Lemon Leaf Disease and Pest Image Dataset from Bangladesh — already integrated as Lemon V3",
+      "scope": {
+        "images": 17586,
+        "crops": 1,
+        "classes": 18,
+        "archiveSize": "1.2 GB"
+      },
+      "cropNames": [
+        "Lemon"
+      ],
+      "region": "Four locations in Bangladesh",
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "existing_source_in_drplant_already_trained"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/8d9fv6kpt3/3",
+        "https://doi.org/10.17632/8d9fv6kpt3.3"
+      ],
+      "provenance": "Existing Dr.Plant results/lemon-v3 report cites this exact Mendeley V3 source. Original photos taken against plain white background using three smartphones; no synthetic augmentation.",
+      "fieldSuitability": "Source images collected from four farms but photographed individually against a white background; no per-tree/farm/session identifiers in the Dr.Plant split.",
+      "currentDecision": "EXISTING_ASSET_NO_REIMPORT",
+      "blockers": [
+        "Current Lemon V3 model is research-only; image-level split is not independent by tree/farm",
+        "Do not reimport or count the source again",
+        "Use the new 4,775-image LLD as an external cross-source test only after hash/pHash audit"
+      ]
+    },
+    {
+      "id": "citrus-field-v3-existing",
+      "name": "A Field-Based Dataset of Healthy and Damaged Citrus Leaves — existing Citrus Field V3",
+      "scope": {
+        "images": 610,
+        "crops": 1,
+        "classes": 4
+      },
+      "cropNames": [
+        "Citrus"
+      ],
+      "region": "Fez, Morocco",
+      "license": {
+        "status": "existing_in_drplant_source_package_and_rights_already_audited_in_project_records"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/szsms728jf/1"
+      ],
+      "provenance": "Existing Citrus Field V3 dataset and model in Dr.Plant; the current registry records 610 images and a tree-held-out split.",
+      "fieldSuitability": "Field/orchard images from one Moroccan orchard/campaign; limited geographic diversity.",
+      "currentDecision": "EXISTING_ASSET_NO_REIMPORT"
+    },
+    {
+      "id": "citrus-zenodo-1944-existing",
+      "name": "Citrus disease dataset — existing local audited asset",
+      "scope": {
+        "images": 1944,
+        "crops": 1,
+        "classes": 3
+      },
+      "cropNames": [
+        "Citrus"
+      ],
+      "sources": [
+        "https://zenodo.org/records/10450043"
+      ],
+      "license": {
+        "status": "blocked_no_explicit_reuse_license_found_in_reviewed_zenodo_record"
+      },
+      "provenance": "Existing Dr.Plant audit finds 1,944 images, 1,863 unique SHA-256 values and 80 exact-duplicate groups containing 161 files.",
+      "fieldSuitability": "Original collection from shoot; image capture and biological grouping are insufficiently documented.",
+      "currentDecision": "EXISTING_ASSET_BLOCKED_NO_REIMPORT_OR_TRAINING",
+      "blockers": [
+        "No explicit license in reviewed Zenodo Rights/License metadata",
+        "No plant/shoot/session IDs",
+        "Labels not expert-reviewed",
+        "Near-duplicate review incomplete"
+      ]
     }
   ],
   "overlapRisks": [
