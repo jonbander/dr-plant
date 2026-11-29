@@ -28,6 +28,10 @@
       "file_stream_id": 314849,
       "role": "original image archive",
       "size_label": "2.32 GB"
+    },
+    {
+      "filename": "dryad-key-verified-sample.csv",
+      "role": "24 exact source key.csv rows for selected image identities"
     }
   ],
   "provenance_notes": [
@@ -35,6 +39,7 @@
     "The README states filenames encode block (K or L), row, vine, and an optional suffix; key.csv maps these locations to cultivar and country.",
     "The sample manifest stores the exact source-key location and a verified_exact_location status for all 24 selected images.",
     "This dataset consists of controlled-domain grape leaf photographs from Wolfskill USDA National Clonal Germplasm Repository in Winters, California; it is not Syrian field evidence.",
-    "The 2.32 GB image archive was not downloaded or redistributed by this PR."
+    "The 2.32 GB image archive was not downloaded or redistributed by this PR.",
+    "The checked-in 24-row source-key extract is preserved verbatim from key.csv; CI checks each image filename's block/row/vine against the exact source cultivar and country."
   ]
 }

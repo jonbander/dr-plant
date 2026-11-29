@@ -14,6 +14,7 @@
 - `review.html`: أداة رسم أقنعة يدوية تعمل محلياً داخل المتصفح، بلا مكتبات خارجية ولا رفع للصور.
 - `sample-manifest.json`: قائمة الصور، المجموعات، الأبعاد، وبصمات SHA-256 ومواقع الكروم الأصلية المطابقة للمفتاح.
 - `dryad-source-metadata.json`: سجل API يثبت الإصدار والترخيص CC0-1.0 ومعلومات الملفات.
+- `dryad-key-verified-sample.csv`: الصفوف الأصلية الـ24 المنتقاة من `key.csv`، محفوظة كما وردت من المصدر. اختبار CI يطابق block/row/vine والصنف والبلد مع manifest.
 - [دفترية Colab لاستخراج الصور الـ24](https://colab.research.google.com/github/jonbander/dr-plant/blob/main/notebooks/DrPlant_GoldMask_24_Images_Colab.ipynb): تبث الأرشيف البالغ 2.32 GB دون حفظه، وتستخرج الصور المطلوبة فقط مع فحص SHA-256.
 - `gold-mask-review-template.csv`: قالب CSV تاريخي؛ التصدير المعتمد من الأداة هو JSON.
 - `../../scripts/research/compare_gold_mask_reviews.py`: حساب اتفاق مراجعين مستقلين.
