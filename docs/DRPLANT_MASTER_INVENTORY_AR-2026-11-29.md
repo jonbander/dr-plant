@@ -3,7 +3,7 @@
 **تاريخ اللقطة:** 2026-11-29  
 **المستودع:** `jonbander/dr-plant`  
 **الفرع المرجعي:** `main`  
-**Commit الأساس:** `65922eaec4dea663b44629728597251ecfd88d0b`  
+**Commit الأساس:** `670a2ae039dedbb536cefb99906e3444375db510`  
 **نطاق هذا الملف:** جرد GitHub الفعلي + حالة التدريب المسجلة؛ لا يدعي مطابقة Drive الحية.
 
 > هذه الوثيقة هي لوحة الجرد التنفيذية. سجل النماذج المنظم `data/model-evidence-registry.json` يبقى مرجع التفاصيل الآلية، وهذه الصفحة تربط نتائجه بملفات الأوزان الفعلية الموجودة في شجرة GitHub.
@@ -40,13 +40,15 @@
 | `multi-fruit-original-v1-image-split-2026-11-22` | mixed multi-crop leaf condition/state classification | 2080 | 18 فئة موصوفة نصياً | 91.96% | 90.52% | `research_only_mixed_taxonomy_image_level` | `results/multi-fruit-original-v1/` |
 | `ngld-mendeley-v5-image-split-2026-11-22` | Niphad grape leaf four-class source classification | 2389 | 4 فئات | 98.29% | 97.96% | `research_only_image_level_not_vineyard_independent` | `results/ngld-mendeley-v5/` |
 | `plasmopara-zenodo-v2-image-split-2026-11-22` | grape Plasmopara-like disease vs healthy source classification | 280 | 2 فئات | 95.24% | 95.23% | `research_only_license_unverified_artifact_not_redistributed` | `results/plasmopara-zenodo-v2/metrics.json (aggregate metrics only; weights/ONNX withheld)` |
+| `grape-leaf-health-mendeley-v1-five-class-baseline` | grape leaf five-class classification | 2,574 unique | 5 فئات | 61.17% | 55.08% | `research_only_grouped_visual_similarity_split_single_source` | `results/grape-morphology-fusion-2026-11-26/grape-leaf-health-teacher-best.pt` |
+| `grape-leaf-continual-finetune-candidate-2026-11-26` | grape leaf five-class incremental fine-tuning | 2,574 unique | 5 فئات | — (لم يُعد الاختبار) | — (لم يُعد الاختبار) | `research_only_validation_only_no_independent_test` | `results/grape-morphology-fusion-2026-11-26/grape-leaf-continual-finetune-candidate.pt` + ONNX opset 17 |
 
 **قراءة مهمة للحالات:**
 - `research_only` تعني تجربة بحثية وليست تشخيصاً معتمداً.
 - المقاييس المرتفعة على تقسيم صوري أو مصدر واحد لا تثبت التعميم على الساحل السوري.
 - `plasmopara-v2` و`citrus-leaf-disease-zenodo-v1-image-split` و`plasmopara-zenodo-v2-image-split` لها مقاييس مسجلة فقط؛ الأوزان محجوبة/غير موزعة بسبب حالة الترخيص أو التحيزات.
 - `vitis-morphology-pilot` مهمة صنف/مورفولوجيا وليست تشخيص مرض.
-- مرشح grape continual fine-tune موجود كأصل في GitHub لكنه لا يظهر كمسار إنتاجي ولا يجوز اعتباره معتمداً لمجرد وجوده.
+- مرشح grape continual fine-tune مسجل الآن كسجل مستقل؛ له وزن PyTorch وONNX مُصدّر ومتحقق parity على validation، لكن لا يملك اختباراً مستقلاً خاصاً به ولا اختبار Android أو تحققاً سورياً.
 
 ## 3. الملفات الثنائية الفعلية الموجودة في GitHub
 
@@ -114,6 +116,9 @@
 | PlantVillage Full V2 | مدرّب — 54,304 صورة، 38 فئة | مجال مضبوط/مصدر واحد؛ ليس بيانات ساحلية سورية |
 | Lemon V3 | مدرّب — 17,586 صورة، 18 فئة | تقسيم على مستوى الصورة؛ يحتاج حسم اختلاف المقاييس القديم/الجديد |
 | Citrus Field V3 | مدرّب — 610 صور، 4 فئات | شجرة محجوبة، لكن بستان/حملة واحدة في المغرب |
+| Grape Leaf Health Mendeley V1 | مدرّب — 2,574 صورة فريدة، 5 فئات؛ اختبار 61.17% / Macro-F1 55.08% | تقسيم pHash لا يثبت استقلال الكرمة/المزرعة؛ وسوم المجلدات غير مراجعة خبيرياً |
+| مرشح grape continual fine-tuning | Validation فقط — Accuracy 70.63% / Macro-F1 65.32% | لم يُعد اختبار تاريخي مستقل للمرشح؛ ONNX parity ناجح، لكن لا اختبار Android أو ساحلي |
+| Vitis Morphology V2 | تجربة قص ورقة/شكل على 100 صورة و59 مجموعة كرمة | تمييز أصناف مضبوطة؛ ليست تشخيص مرض، والأقنعة آلية غير ذهبية |
 | NGLD V5 | مدرّب — 2,389 صورة، 4 فئات | تجميع pHash لا يثبت استقلال الكرمة/المزرعة؛ بحثي |
 | GVLiD V5 Esca/Healthy | مدرّب — 1,323 صورة، فئتان | تقسيم بحسب الكرمات ضمن مصدر هندي واحد؛ يحتاج تكراراً مستقلاً |
 | Multi-Fruit V1 | مدرّب — 2,308 صورة، 18 فئة | تصنيفات مختلطة غير متجانسة |
@@ -156,14 +161,20 @@
 - [ ] اختبار مرشحي النماذج على بيانات ساحلية سورية مستقلة، ومراجعة خبير ومعايرة/امتناع واختبار Android.
 - [ ] ربط لوحة التحكم هذه تلقائياً أو إجرائياً بكل تحديث نموذج/أصل/تشغيل حتى لا تتقادم.
 
-## 8. الفروع وطلبات السحب
+## 8. الفروع وطلبات السحب — تدقيق 29 تشرين الثاني 2026
 
-في لقطة هذه المراجعة، GitHub يعرض 58 فرعاً إجمالاً، منها `main`، وطلبا سحب مفتوحان:
-- PR #50: تحديث المراجع المتوسطية.
-- PR #48: أبحاث Morphology V2 وبوابات البيانات.
+أعاد التدقيق الحي جرد **59 فرعاً** على GitHub. مقارنة جميع الفروع مع `main` أعطت:
+- **55 فرعاً متباعداً** ولديها التزامات فريدة.
+- **فرعان متأخران فقط** بلا التزامات متقدمة: `integration/phase1-close-2026-11-27` (15 وراء main) و`training/multisymptom-multidisease-v1` (19 وراء main).
+- `gh-pages` لا يملك سلفاً مشتركاً مع `main`؛ يُعامل كفرع نشر منفصل ولا يُحذف تلقائياً.
+- لم يُحذف أي فرع؛ أداة GitHub المتاحة لا تعرض عملية حذف ref/branch. لا تستخدم تحريك ref كبديل للحذف.
 
-لم يتم حذف أي فرع في هذه المراجعة. لا تعتبر مقارنة `ahead/behind` وحدها دليلاً على أن الفرع آمن للحذف؛ يجب فحص commits والملفات الفريدة وPRs والأصول التي قد تكون محفوظة فيه فقط.
+### طلبات السحب المفتوحة
+- [PR #48](https://github.com/jonbander/dr-plant/pull/48): فرع Morphology V1/V2. رأس الفرع 93 التزاماً أمام main و33 خلفه، و156 ملفاً متغيراً. مقارنة شجرتي الملفات أظهرت 118 مساراً خاصاً بالفرع، و30 مساراً مختلف المحتوى، و144 مساراً موجوداً في main وغير موجود في الفرع؛ من الأصول الثنائية الخاصة بالفرع ملف embeddings بصيغة NPZ وصورة contact sheet. توجد ملفات أوزان أخرى متطابقة البصمة مع main. لا توجد check-runs مسجلة لرأس PR، وحالة الدمج غير جاهزة؛ لا تدمجه كاملاً دون إعادة تأسيس ومراجعة.
+- [PR #50](https://github.com/jonbander/dr-plant/pull/50): تحديث المراجع المتوسطية. رأس الفرع 8 التزامات أمام main و31 خلفه. نسخته من سجل النماذج تحتوي 9 سجلات فقط مقابل 14 في main، وتحذف خمسة سجلات موجودة. كما أن نسخة سجل Plasmopara في الفرع ترفع الترخيص إلى CC BY 4.0 رغم أن وصف PR يصرّح بأن حقل الحقوق غير محسوم، وتضيف سجلاً ثانياً لنفس DOI. لا تدمجه كما هو.
+- يجري إعداد فرع مصالحة نظيف من main لإدخال التحديثات الآمنة فقط، مع الحفاظ على كل السجلات الأحدث ومنع تكرار Plasmopara.
 
+لا يُحذف فرع لمجرد أنه متأخر أو متباعد. يجب فحص الملفات الفريدة وطلبات السحب والأصول قبل أي حذف. راجع `docs/BRANCH_AUDIT_AR-2026-11-29.md` للتفاصيل.
 ## 9. المراجع التي يجب فتحها بعد هذه الصفحة
 
 - مركز التحكم: `docs/PROJECT_CONTROL_CENTER_AR.md`
@@ -172,6 +183,7 @@
 - تغطية التدريب: `docs/TRAINING_COVERAGE-2026-11-25.md`
 - فهرس مواقع الأصول: `docs/ASSET_LOCATION_REGISTER_AR-2026-11-29.md`
 - سجل Drive التاريخي: `docs/DRIVE_BACKUP_REGISTER.md`
+- تدقيق الفروع وطلبات السحب: `docs/BRANCH_AUDIT_AR-2026-11-29.md`
 - موجّه النماذج: `docs/MODEL_ROUTER_INTEGRATION_AR.md`
 - حالة الإنتاج: `public/models/plant-disease/manifest.json`
 
