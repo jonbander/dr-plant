@@ -226,3 +226,8 @@
 
 
 **PR #55:** تحديث توثيقي فقط لتثبيت حالة الفروع بعد دمج PR #53 و#54 وإغلاق PR #50؛ لا يغير الكود أو الأوزان.
+
+
+### Legacy research harness outside GitHub
+
+A 13,231-byte `DrPlant-trained-model-test.html` dated 2026-11-26 exists in ChatGPT Library only; it is not in main or verified in Drive. It pins commit `79839b87...`, exposes three research models, and has no reliable OOD rejection. Do not treat it as the canonical app or copy it unchanged. Its Citrus Field V3 score is now subject to the split-integrity failure recorded in main.
