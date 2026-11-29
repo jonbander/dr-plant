@@ -3,7 +3,7 @@
 ## Already trained (do not repeat blindly)
 - PlantVillage full V2: 54,304 images; previous 38-class baseline.
 - Lemon V3: 17,586 images; exploratory image-level split.
-- Citrus Field V3: 610 images after one metadata/path conflict was quarantined; tree-held-out exploratory benchmark.
+- Citrus Field V3: 610 images after one metadata/path conflict was quarantined; historical tree-held-out benchmark, but subsequent pHash audit found 5 near-duplicate pairs (1 cross-split, 1 cross-label) and alternate partition audit found 13 group-leakage conflicts. Split integrity FAIL; rerun required before acceptance.
 - Plasmopara Zenodo V2: 280 original images; exploratory image-level baseline.
 - Grape Leaf Health Mendeley V1: 2,574 unique originals; grouped pHash split; five-class exploratory baseline (test accuracy 61.17%, macro-F1 55.08%).
 - Grape continual fine-tuning candidate: validation-only improvement (validation accuracy 70.63%, macro-F1 65.32%); ONNX opset 17 parity passed on 412 validation images, but the historical test set was not reloaded for this candidate, and no Android/Syrian field validation exists.
