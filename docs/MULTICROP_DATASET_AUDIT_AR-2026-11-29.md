@@ -206,6 +206,21 @@
 
 المصادر: https://huggingface.co/datasets/enalis/LeafNet2.0 وhttps://huggingface.co/datasets/enalis/LeafNet2.0/blob/main/LICENSE.txt وhttps://www.biorxiv.org/content/10.64898/2026.07.01.735881v1
 
+### تدقيق تفصيلي لمنشأ DLCPD-25 وLeafNet 2.0
+
+**DLCPD-25:** يوضح متن المقال أن 180,143 صورة (80.1%) جاءت من مجموعات موجودة سابقاً هي New Plant Diseases Dataset وIP102 وPlantVillage، بينما 41,800 صورة (19.9%) جُمعت ميدانياً. هذا يجعل التداخل مع PlantVillage الموجود في Dr.Plant مؤكداً على مستوى المصدر، لكن حجم التداخل الفعلي بين الصور غير منشور؛ يجب حسابه بالبصمات بعد الحصول على الأرشيف. المستودع يحيل إلى Baidu Netdisk ولا يحتوي ملف ترخيص واضحاً للصور. كما يجب حسم فرق 203 فئات في الملخص مقابل 210 حالات في متن المقال.
+
+**LeafNet 2.0:** ملف LICENSE يسرد 29 مصدراً ويؤكد أن الصور لا يعاد ترخيصها ككتلة واحدة. من المصادر ذات الصلة المباشرة بـDr.Plant:
+- PlantVillage: CC BY-SA 3.0.
+- PlantDoc: CC BY 4.0 كما يصرح ملف LeafMD؛ تبقى حقوق الصور الأصلية التي جُمعت من الويب بحاجة إلى مراجعة مستقلة.
+- Grape Leaf dataset: Mendeley DOI 378c69nwk5.1، وهو موجود أصلاً في سجل Dr.Plant.
+- Citrus Disease Dataset.
+- MangoLeafBD: CC BY-NC 3.0، غير مسموح بالاستخدام التجاري.
+- Black Pepper Leaf Blight and Yellow Mottle Virus: GPL 2.0، مع شروط إعادة توزيع مشتقات GPL.
+- Maize Leaf Dataset: CC0 1.0.
+
+يمكن ربط الصور بمصادرها عبر `metadata/country_info.csv` وSupplementary Data S1. لذلك هذا مصدر مناسب جداً لمشروعنا البحثي، لكنه لا يسمح بخلط الصور كلها تحت رخصة واحدة. أوصاف المؤلفين وmetadata الخاصة بهم CC BY 4.0؛ أما الصور فلكل مصدر ترخيصه. كذلك أوصاف الصور تشترك فيها جميع صور الفئة الواحدة، وليست بالضرورة وصفاً مستقلاً لكل صورة، و1,156 صورة في فئتين ليس لها caption حالياً.
+
 ### IEEE DataPort — خمس محاصيل و40 فئة
 
 - 1,720 صورة ورقية من Cumin وCastor وPapaya وGuava وBrinjal، مع 40 فئة تشمل أمراضاً وآفات ونقص عناصر وأعراضاً متعددة.
