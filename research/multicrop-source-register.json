@@ -660,6 +660,146 @@
         "Check if labels are expert-reviewed or folder-level visual labels",
         "Deduplicate against other pomegranate collections"
       ]
+    },
+    {
+      "id": "dlcpd25-multicrop-2025",
+      "name": "DLCPD-25: Large-Scale Crop Disease and Pest Dataset",
+      "scope": {
+        "images": 221943,
+        "crops": 23,
+        "classes": {
+          "abstractReported": 203,
+          "bodyReportedConditions": 210
+        },
+        "organs": [
+          "leaf"
+        ],
+        "modalities": [
+          "images",
+          "labeled classes",
+          "unlabeled field images"
+        ]
+      },
+      "license": {
+        "paper": "CC BY 4.0 article",
+        "dataset": "no explicit dataset license located in GitHub README or repository root",
+        "status": "DATA_LICENSE_UNVERIFIED"
+      },
+      "sources": [
+        "https://github.com/hwzhanng/DLCPD-25-Dataset",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12656478/"
+      ],
+      "provenance": "Combines online sources and extensive field collections; long-tail distribution; repository README points to Baidu Netdisk download and has no visible LICENSE file. Crop counts include citrus, tomato, Vitis, corn, rice, wheat, potato, soybean, mango, apple, peach, etc.",
+      "fieldSuitability": "Mixed online and field images; useful broad pretraining candidate only after source-level provenance and rights audit.",
+      "currentDecision": "BLOCKED_DATA_LICENSE_AND_COMPONENT_SOURCE_AUDIT",
+      "blockers": [
+        "Repository has no explicit dataset license file; article CC BY 4.0 does not automatically license all images",
+        "Baidu Netdisk is the only download route stated in README; no direct archive checksum/manifest verified",
+        "Reconcile 203 classes in abstract with 210 conditions in body/table",
+        "Audit image-level source attribution, duplicate overlap, field subset and group IDs"
+      ]
+    },
+    {
+      "id": "leafnet2-leafmd-2026",
+      "name": "LeafNet 2.0 / LeafMD multimodal image-text dataset",
+      "scope": {
+        "currentHuggingFaceImages": 216815,
+        "currentCaptionPairs": 215659,
+        "expertEvaluatedCaptionSubset": 6015,
+        "crops": 38,
+        "cropDiseaseClasses": 190,
+        "regions": "multiregional",
+        "paperReportedPairs": 255855,
+        "paperReportedCrops": 37,
+        "paperReportedClasses": 197
+      },
+      "license": {
+        "images": "retain each source dataset license; no single relicensing",
+        "annotations": "authors' captions and metadata CC BY 4.0",
+        "specialRestriction": "MangoLeafBD source must not be used commercially unless excluded",
+        "status": "MULTI_SOURCE_LICENSES_REQUIRE_PER_SOURCE_COMPLIANCE"
+      },
+      "sources": [
+        "https://huggingface.co/datasets/enalis/LeafNet2.0",
+        "https://huggingface.co/datasets/enalis/LeafNet2.0/blob/main/LICENSE.txt",
+        "https://www.biorxiv.org/content/10.64898/2026.07.01.735881v1"
+      ],
+      "provenance": "Multiregional image-text resource. Captions link literature-based symptom references, disease stage, pathogen type, scientific names, leaf shape/status, background and lesion/deformation descriptors. Access requires accepting HF conditions. The current dataset card and paper report different counts/crop/class totals.",
+      "fieldSuitability": "Strong multimodal morphology/symptom reasoning reference; source images are mixed-source and must be separated by original license and region.",
+      "currentDecision": "REFERENCE_ONLY_UNTIL_TERMS_ACCEPTED_AND_SOURCE_LICENSE_MATRIX_AUDITED",
+      "blockers": [
+        "Accept HF access terms before file access",
+        "Reconcile 216,815 current images / 215,659 pairs with paper's 255,855 pairs and 37 vs 38 crops",
+        "Preserve source-specific image licenses and attributions; no blanket CC BY image use",
+        "Exclude MangoLeafBD images from any commercial training or deployment unless rights change",
+        "Use author-created captions/metadata only under CC BY 4.0 and retain attribution"
+      ]
+    },
+    {
+      "id": "ieee-multicrop-leaf-1720-2026",
+      "name": "Multi-Crop Leaf Disease Dataset (IEEE DataPort)",
+      "scope": {
+        "images": 1720,
+        "crops": 5,
+        "classes": 40,
+        "cropNames": [
+          "Cumin",
+          "Castor",
+          "Papaya",
+          "Guava",
+          "Brinjal"
+        ],
+        "organ": "leaf"
+      },
+      "license": {
+        "ieeeDataPort": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0"
+      },
+      "sources": [
+        "https://ieee-dataport.org/documents/multi-crop-leaf-disease-dataset",
+        "https://doi.org/10.21227/5rzy-py31"
+      ],
+      "provenance": "Dataset page reports 1,720 annotated images collected under natural field environments with variation in illumination, background, orientation and disease severity. Access to files requires IEEE DataPort login.",
+      "fieldSuitability": "Field-oriented, diverse backgrounds; small dataset, useful for expanding crop coverage and symptom categories.",
+      "currentDecision": "RESEARCH_CANDIDATE_LOGIN_AND_MANIFEST_AUDIT_REQUIRED",
+      "blockers": [
+        "Login required to obtain actual archive and inspect metadata",
+        "Verify per-crop and per-class counts and source/collection location",
+        "Check annotation type and label review protocol",
+        "Run SHA/pHash overlap against other multi-crop sources"
+      ]
+    },
+    {
+      "id": "scidb-field-crop-2019",
+      "name": "An Image Dataset for Field Crop Disease Identification",
+      "scope": {
+        "images": 17624,
+        "crops": 3,
+        "cropNames": [
+          "Rice",
+          "Wheat",
+          "Maize"
+        ],
+        "classes": 15,
+        "organ": "leaf"
+      },
+      "license": {
+        "scienceDataBank": "CC-BY-4.0",
+        "status": "landing_page_CC_BY_4.0_but_files_unavailable"
+      },
+      "sources": [
+        "https://www.scidb.cn/en/detail?dataSetId=633694461276192770",
+        "https://doi.org/10.11922/sciencedb.745"
+      ],
+      "provenance": "Science Data Bank page lists 17,624 JPG images in 15 disease folders (6 rice, 5 wheat, 4 maize). The current landing page reports data volume 0 bytes and file count 0, despite a download template link.",
+      "fieldSuitability": "Field crop dataset; field provenance not detailed on the page.",
+      "currentDecision": "REFERENCE_ONLY_DOWNLOAD_NOT_VERIFIED",
+      "blockers": [
+        "Landing page currently reports zero files and zero bytes",
+        "Verify the template download endpoint resolves to actual archive",
+        "No group/source metadata visible on page",
+        "Confirm image capture conditions before calling it field data"
+      ]
     }
   ],
   "implementationRules": [
