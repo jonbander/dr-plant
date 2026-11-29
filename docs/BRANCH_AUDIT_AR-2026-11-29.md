@@ -2,12 +2,12 @@
 
 **المستودع:** jonbander/dr-plant  
 **main عند التدقيق:** 670a2ae039dedbb536cefb99906e3444375db510  
-**نطاق الفحص:** 59 فرعاً، مع مقارنة كل فرع مع main وقراءة طلبات السحب المفتوحة.
+**نطاق الفحص:** 61 فرعاً حالياً شاملاً main، بعد PR #53 وفتح فرع PR #54؛ المقارنات موضحة حسب لقطة كل عملية.
 
 ## النتيجة التنفيذية
 
-- عدد الفروع عند بداية التدقيق: **59** شاملاً main. بعد إنشاء فرع المصالحة `integration/reconciled-evidence-2026-11-29` أصبح العدد الحالي **60** شاملاً main.
-- **55 فرعاً متباعداً** عند بداية التدقيق؛ أصبح العدد **56** بعد إضافة فرع المصالحة PR #53.
+- عدد الفروع الحالي: **61** شاملاً main.
+- **56 فرعاً متباعداً** بعد PR #53، وفرع PR #54 جديد ahead-only قبل الدمج، وفرعان خلف main، و`gh-pages` بلا سلف مشترك.
 - **فرعان متأخران** دون أي التزام متقدم أو ملف مختلف في مقارنة commit:
   - `integration/phase1-close-2026-11-27`: 15 التزاماً خلف main.
   - `training/multisymptom-multidisease-v1`: 19 التزاماً خلف main.
@@ -18,27 +18,12 @@
 - لا تُعطّل أو تحذف gh-pages بصمت؛ يلزم قرار صريح بشأن إبقاء pilot التجريبي أو تعطيله.
 - لا توجد عملية حذف فرع/ref متاحة في اتصال GitHub الحالي. لم يتم حذف أي فرع، ولم يُستخدم update_ref للتحايل على الحذف.
 
-## طلبات السحب المفتوحة
+## طلبات السحب والحالة الحالية
 
-### PR #48 — Morphology V1/V2 والبوابات
-
-- الفرع: `research/morphology-v1-repair-2026-11-27`
-- الرأس: `9090cc381bb28e4eb9e1ed861d85fbaa8ee2615b`
-- مقارنة commits: 93 ahead / 33 behind؛ 156 ملفاً متغيراً في PR.
-- مقارنة شجرة الملفات الحالية: 118 مساراً موجوداً في الفرع وغير موجود في main، و30 مساراً موجوداً في الاثنين لكن بمحتوى مختلف، و144 مساراً في main وغير موجود في الفرع.
-- من الأصول الثنائية الخاصة بالفرع: `results/vitis-morphology-v2-2026-11-27/leaf-crop-embeddings.npz` و`mask-preview-contact-sheet.jpg`. بقية ملفات الأوزان المعروفة في مجلد grape morphology لها Git blob SHA مطابق لما في main.
-- لا توجد check-runs مسجلة لرأس PR، وحالة status بلا نتائج، وGitHub لا يعتبره جاهزاً للدمج.
-- يتضمن عملاً بحثياً مفيداً: بوابة تدريب موقعة fail-closed، تدقيق هوية الكرمة، وأبحاث فصل الورقة. لكنه فرع قديم يفتقد ملفات أحدث في main؛ لا يدمج كاملاً قبل إعادة تأسيسه ومراجعة 30 ملفاً متغيراً وفحص البوابة والاختبارات.
-
-### PR #50 — Mediterranean evidence refresh
-
-- الفرع: `integration/reference-refresh-2026-11-27`
-- الرأس: `8a09d39164da508892bb75b067cfae7f3b2c90a2`
-- مقارنة commits: 8 ahead / 31 behind؛ ستة ملفات متغيرة.
-- سجل النماذج في الفرع يحتوي 9 سجلات فقط، مقابل 14 في main؛ الدمج المباشر يسقط خمسة سجلات موجودة.
-- سجل المعرفة في الفرع لا يحتوي سجل Citrus Zenodo V1 الموجود في main، ويضيف سجلاً آخر لـPlasmopara من DOI نفسه الموجود أصلاً في سجل main.
-- توجد مخالفة ترخيصية: فرع PR يكتب CC BY 4.0 لمجموعة Plasmopara بينما وصف PR نفسه يصرّح بأن حقل حقوق Zenodo غير محسوم. لذلك لم تُعتمد هذه القيمة.
-- تحديثات آمنة تم انتقاؤها إلى فرع مصالحة جديد: تدقيق GVLiD، تأكيد مستوى سجل ترخيص FieldVitis مع إبقاء حظر التدريب بسبب المصدر/EXIF، تفاصيل Portugal، سجل Fez citrus كـmetadata-only، سجل الصور المستخدمة وغير المستخدمة، ونتائج open-set والمعايرة. حُفظت سجلات main ولم يُكرر DOI الخاص بـPlasmopara.
+- [PR #48](https://github.com/jonbander/dr-plant/pull/48) — **مفتوح**: فرع Morphology V1/V2 والبوابات، 93 ahead / 34 behind، 109 مسارات فريدة، 33 مساراً مختلف المحتوى، 147 مساراً أحدث في main. لا توجد check-runs على رأسه؛ لا تدمجه كاملاً.
+- [PR #50](https://github.com/jonbander/dr-plant/pull/50) — **مغلق**: superseded by PR #53. فرعه لا يحتوي مسارات فريدة عن main بعد المصالحة، وبقيت فيه نسخ أقدم ومخاطر سجل النماذج والترخيص.
+- [PR #53](https://github.com/jonbander/dr-plant/pull/53) — **مدمج** في `e7a4adf9fe8906196da4206b1c0a63856c0f7fcb`: سجلات المعرفة والنماذج، pHash audits، وتدقيق الفروع.
+- [PR #54](https://github.com/jonbander/dr-plant/pull/54) — قيد الإنشاء/المراجعة: ملفات Morphology V2 وAlgeria reference evidence؛ لا يضيف نموذج مرض ولا أوزان إنتاجية.
 
 ## مرشحو التنظيف — لا حذف منفذ
 
@@ -71,20 +56,23 @@
 فحص شجرة الملفات مع مقارنة commit history أظهر المرشحين التاليين دون وجود ملفات فريدة عن main:
 
 - `docs/master-inventory-2026-11-29`: شجرة الملفات مطابقة تماماً لشجرة main (385 ملفاً، صفر اختلافات/ملفات فريدة)، وPR #52 الذي أنشأه مدمج. مرشح حذف قوي بعد التأكد من عدم وجود استخدام خارجي.
-- `integration/phase1-close-2026-11-27`: متأخر 15 التزاماً، صفر مسارات فريدة، و7 ملفات أقدم من main. لا يوجد PR مفتوح له.
-- `training/multisymptom-multidisease-v1`: متأخر 19 التزاماً، صفر مسارات فريدة، و16 ملفاً أقدم من main. لا يوجد PR مفتوح له.
+- `integration/phase1-close-2026-11-27`: متأخر 16 التزاماً، صفر مسارات فريدة، و7 ملفات أقدم من main. لا يوجد PR مفتوح له.
+- `training/multisymptom-multidisease-v1`: متأخر 20 التزاماً، صفر مسارات فريدة، و16 ملفاً أقدم من main. لا يوجد PR مفتوح له.
 - `research/source-of-truth-2026-11-29`: صفر مسارات فريدة واختلاف ملف واحد؛ المحتوى الأساسي ممثل في main بعد PR #51.
 - `research/three-crop-v1-scope-2026-11-29`: صفر مسارات فريدة وثلاثة ملفات مختلفة؛ البروتوكول موجود في main بعد PR #51.
 
 هذه قائمة مرشحين وليست حذفاً منفذاً. لم تتوفر عملية delete branch/ref؛ لا نغيّر SHA أو نحرك ref للتحايل. تبقى فروع archive/* محفوظة، كما تبقى الفروع التي تحتوي ملفات فريدة (خصوصاً morphology وpilot وNGLD وPlasmopara وthree-crop scout) حتى مراجعتها أو دمجها.
 
 
-## Current status after PR #53 merge and PR #50 closure
+## Current status after PR #53 merge, PR #50 closure, and PR #54 preparation
 
 - Main commit: `e7a4adf9fe8906196da4206b1c0a63856c0f7fcb`.
-- PR #53 merged; PR #50 closed as superseded; PR #48 remains open for unique morphology/gate work. New PR #54 branch `research/morphology-evidence-2026-11-29` is being prepared.
-- Current branch refs: 61 including main (the count includes PR #54 branch). The prior 60-branch snapshot had 56 diverged, 2 behind, and gh-pages unrelated; PR #54 adds one ahead-only branch before merge.
+- PR #53 merged; PR #50 closed as superseded; PR #48 remains open for unique morphology/gate work; PR #54 contains the selected Vitis/Algeria morphology evidence.
+- Current branch refs: 61 including main. At this snapshot: 56 diverged, 1 ahead-only PR #54 branch, 2 behind, and gh-pages unrelated.
 - `integration/reconciled-evidence-2026-11-29` now has a tree identical to main (397 files; zero changed or unique paths) and is a strong deletion candidate after PR #53 merge.
 - `integration/reference-refresh-2026-11-27` has zero unique paths after PR #53 and PR #50 closure; its safe updates are in main. It has 15 older/different files and is a deletion candidate after final diff review.
 - `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, and `research/three-crop-v1-scope-2026-11-29` have zero unique file paths relative to main; their tree content is older. They remain deletion candidates only.
 - No branch deletion was performed because no delete-ref action is exposed.
+
+
+**تنبيه:** لا توجد عملية حذف branch/ref في اتصال GitHub الحالي؛ هذه القائمة ترشح الفروع فقط ولا تدّعي حذفها.
