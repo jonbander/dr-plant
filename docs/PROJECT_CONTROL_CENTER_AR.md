@@ -74,7 +74,7 @@
 - [ ] مراجعة manifests والوسوم وترتيب الفئات لكل مرشح.
 - [ ] تجهيز قوالب تسجيل فارغة وجمع بيانات ميدانية للمحاصيل الثلاثة.
 - [ ] إنشاء مجموعة بيانات مستقلة للجوز.
-- [ ] اختبار النماذج على بيانات حقليّة خارجية مستقلة قبل أي تفعيل.
+- [ ] اختبار النماذج على بيانات حقليّة خارجية مستقلة قبل أي تفعيل.\n- [ ] إكمال مراجعتين مستقلتين لعينة Gold Masks الـ24 وحسم جميع الخلافات قبل اعتماد أي قناع.
 - [x] دمج PR #53 وPR #54 بعد نجاح CI.
 - [x] دمج PR #56 بعد نجاح اختبارات النوع والوحدات والتحقق من قاعدة المعرفة والبناء.
 - [ ] إبقاء PR #48 مفتوحاً للمراجعة؛ لا دمج بصورته الحالية حتى إصلاح evidence-status وpHash/order tests.
@@ -103,7 +103,7 @@
 
 ## Morphology V2 evidence
 
-The controlled Vitis V2 experiment and Algerian morphology reference assets are now in main: [Vitis Morphology V2 evidence](./VITIS_MORPHOLOGY_V2-2026-11-27.md) and the linked results directory. They are research-only and not disease models; zero gold masks were reviewed. See [training gate review](./TRAINING_GATE_REVIEW_AR-2026-11-29.md) for why no signed training gate is active in main.
+The controlled Vitis V2 experiment and Algerian morphology reference assets are now in main: [Vitis Morphology V2 evidence](./VITIS_MORPHOLOGY_V2-2026-11-27.md) and the linked results directory. They are research-only and not disease models; zero gold masks were reviewed. See [training gate review](./TRAINING_GATE_REVIEW_AR-2026-11-29.md): the fail-closed gate is merged, but no dataset has passed Phase 0 and no training is authorized.
 
 
 ## طلبات السحب الحالية
