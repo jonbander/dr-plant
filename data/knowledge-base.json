@@ -17,7 +17,7 @@
       ],
       "scientificName": "Plasmopara viticola",
       "evidenceStatus": "reference_only",
-      "notes": "Reference for symptom research; local field confirmation is still required. A 2026 FRAC monitoring report summarizes 2025 CAA fungicide-resistance findings in Plasmopara viticola populations across France, Italy, Spain, and Portugal; this is regional resistance surveillance, not evidence of disease prevalence or resistance in Syria, and the report notes that data were supplied by industry monitoring programs.",
+      "notes": "Reference for symptom research; local field confirmation is still required. A 2026 FRAC monitoring report summarizes 2025 CAA fungicide-resistance findings in Plasmopara viticola populations across France, Italy, Spain, and Portugal; this is regional resistance surveillance, not evidence of disease prevalence or resistance in Syria, and the report notes that data were supplied by industry monitoring programs. Penn State Extension's 2026-04-02 update also documents angular/yellow-to-oily lesions between veins, white cottony sporulation on the lower leaf surface, shoot-tip curling and berry symptoms; these are reference descriptions, not a local Syrian diagnosis.",
       "sources": [
         {
           "title": "UC IPM – Grape downy mildew",
@@ -38,6 +38,10 @@
         {
           "title": "Cattani et al. (2026) – Automated air-flow cytometry for vineyard Plasmopara sporangia monitoring",
           "url": "https://doi.org/10.1128/aem.02152-25"
+        },
+        {
+          "title": "Penn State Extension — Grape Disease: Downy Mildew (updated 2026-04-02)",
+          "url": "https://extension.psu.edu/grape-disease-downy-mildew"
         }
       ]
     },
