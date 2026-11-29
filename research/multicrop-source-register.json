@@ -733,6 +733,248 @@
         "Labels not expert-reviewed",
         "Near-duplicate review incomplete"
       ]
+    },
+    {
+      "id": "plantcity-12crop-pakistan-2026",
+      "name": "PlantCity: A Comprehensive Image Based on Multi Crop Leaves Disease in Pakistan",
+      "scope": {
+        "originalImages": 10667,
+        "crops": 12,
+        "classes": 52,
+        "diseaseClasses": 41,
+        "healthyClasses": 11,
+        "latestDatasetCardTotalAfterAugmentation": 52219,
+        "articleReportedTotalAfterAugmentation": 52273,
+        "archiveSize": "6.76 GB"
+      },
+      "cropNames": [
+        "Apple",
+        "Apricot",
+        "Bean",
+        "Cherry",
+        "Maize",
+        "Fig",
+        "Grape",
+        "Loquat",
+        "Pear",
+        "Tomato",
+        "Walnut",
+        "Persimmon"
+      ],
+      "region": "Charsadda and Chitral, Khyber Pakhtunkhwa, Pakistan",
+      "license": {
+        "mendeleyCurrentVersion": "CC-BY-4.0",
+        "article": "CC-BY-NC-4.0",
+        "status": "conflicting_dataset_card_and_article_licenses_clarify_before_commercial_use"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/w8kh2xkspx",
+        "https://doi.org/10.1016/j.dib.2025.112130",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550188/"
+      ],
+      "provenance": "Current Mendeley V4 reports 10,667 original field images, 12 crops and 52 classes; collected in real environments in Charsadda and Chitral. Mendeley page reports 52,219 total after augmentation, while the article reports 52,273. Dataset is smartphone-based; article describes field conditions and April-July 2023-2024 acquisition.",
+      "fieldSuitability": "Very high crop-coverage value: includes fig, loquat, walnut, grape and other crops important to the coastal Syrian expansion plan; Pakistan climate and crop cultivars are not Syrian validation.",
+      "currentDecision": "TOP_PRIORITY_BROAD_FIELD_COVERAGE_LICENSE_CONFLICT_BLOCKS_COMMERCIAL_USE",
+      "blockers": [
+        "Resolve CC-BY-4.0 dataset card versus CC-BY-NC-4.0 article license with authors",
+        "Reconcile 52,219 versus 52,273 augmented totals",
+        "Inspect archive, crop/class taxonomy and original-to-augmented mapping",
+        "Check per-tree/site/session IDs and duplicate leakage",
+        "Do not count augmented images as independent biological observations"
+      ]
+    },
+    {
+      "id": "walnut-3771-hawraman-halabja-2026",
+      "name": "A Labeled Walnut Leaf Disease Original Image Dataset",
+      "scope": {
+        "originalImages": 3771,
+        "crops": 1,
+        "classes": 4,
+        "archiveSize": "not captured in NLM record"
+      },
+      "cropNames": [
+        "Walnut"
+      ],
+      "region": "Hawraman-Halabja, Kurdistan Region of Iraq",
+      "classes": [
+        "Eriophyes tristriatus (Walnut Blister Mite)",
+        "Healthy",
+        "Macrophomina phaseolina (charcoal rot/necrosis)",
+        "Stephanitis pyri (Pear Lace Bug)"
+      ],
+      "license": {
+        "nlmCatalog": "CC-BY-4.0",
+        "status": "catalog_license_seen_direct_current_mendeley_page_needs_verification"
+      },
+      "sources": [
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0003330512",
+        "https://data.mendeley.com/datasets/b67kf865yr/3"
+      ],
+      "provenance": "3,771 original 512×512 RGB images captured in natural outdoor orchard environments during summer 2025; labels described as visually verified with certified agricultural extension specialists. The NLM record links to Mendeley V3.",
+      "fieldSuitability": "High-value field dataset from a neighboring Middle Eastern region, with walnut mite, fungal necrosis and insect damage categories.",
+      "currentDecision": "TOP_PRIORITY_WALNUT_FIELD_DATA_RIGHTS_AND_ANNOTATION_AUDIT",
+      "evidenceNote": "The dataset description reports expert/extension review; retain as source-reported expert labeling until reviewer roles and validation process are documented for Dr.Plant.",
+      "blockers": [
+        "Verify current Mendeley V3 archive and exact license text",
+        "Inspect original image counts and per-tree/orchard/session identifiers",
+        "Review label taxonomy and expert review protocol",
+        "Check overlap with PlantCity and other walnut sources"
+      ]
+    },
+    {
+      "id": "fig-leafworm-iraq-2321-2023",
+      "name": "Fig leaves dataset",
+      "scope": {
+        "images": 2321,
+        "crops": 1,
+        "classes": 2,
+        "infectedImages": 1350,
+        "healthyImages": 971,
+        "archiveSize": "629 MB"
+      },
+      "cropNames": [
+        "Fig"
+      ],
+      "region": "Multiple regions in Iraq",
+      "classes": [
+        "Fig leafworm affected",
+        "Healthy"
+      ],
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_and_metadata_audit_pending"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/f7dk2yknff/2",
+        "https://doi.org/10.17632/f7dk2yknff.2"
+      ],
+      "provenance": "Mendeley V2 describes 2,321 fig-leaf images photographed in different regions of Iraq, with 1,350 infected by fig leafworm and 971 healthy.",
+      "fieldSuitability": "Potentially useful neighboring-region field material for fig pest damage; tree/site/session grouping and image conditions are not specified.",
+      "currentDecision": "HIGH_PRIORITY_FIG_PEST_COVERAGE_AUDIT_BEFORE_TRAINING",
+      "blockers": [
+        "Inspect original image metadata and source locations",
+        "Verify no overlap with PlantCity fig subset",
+        "Check whether labels were expert reviewed",
+        "Create group-aware splits only if biological identifiers exist"
+      ]
+    },
+    {
+      "id": "pomegranate-halabja-fruit-2025",
+      "name": "Halabja Pomegranate Fruit Disease Image Dataset",
+      "scope": {
+        "originalImages": 2178,
+        "augmentedImages": 28314,
+        "crops": 1,
+        "classes": 4,
+        "originalArchiveBytes": 778818728,
+        "augmentedArchiveBytes": 10841644758
+      },
+      "cropNames": [
+        "Pomegranate"
+      ],
+      "organ": "Fruit",
+      "region": "Halabja Governorate, Kurdistan Region of Iraq",
+      "classes": [
+        "Healthy",
+        "Sunburn",
+        "Colletotrichum spp.",
+        "Ectomyelois ceratoniae"
+      ],
+      "license": {
+        "zenodoRecord": "CC-BY-4.0",
+        "status": "record_license_verified_original_and_augmented_archives_available"
+      },
+      "sources": [
+        "https://zenodo.org/records/15856012",
+        "https://doi.org/10.5281/zenodo.15856012",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12701976/"
+      ],
+      "provenance": "2,178 original orchard images collected in September 2023 with a Sony ILCE-7RM4 under natural outdoor lighting; a botanist assisted validation. 28,314 augmented images are derivatives, not new observations.",
+      "fieldSuitability": "High regional relevance for pomegranate fruit symptoms and neighboring Iraqi agroecology; this is fruit imaging, not leaf disease data.",
+      "currentDecision": "TOP_PRIORITY_REGIONAL_POMEGRANATE_FRUIT_DATA_ORIGINALS_ONLY_AFTER_AUDIT",
+      "blockers": [
+        "Use original archive as the biological sample count; separate augmented archive",
+        "Inspect image-level source and orchard/fruit/tree group identifiers",
+        "Review botanist validation details and class definitions",
+        "Do not use article narrative as a substitute for fruit-image diagnostic ground truth"
+      ]
+    },
+    {
+      "id": "pomegranate-fruit-5099-india-2023",
+      "name": "Pomegranate Fruit Diseases Dataset for Deep Learning Models",
+      "scope": {
+        "images": 5099,
+        "crops": 1,
+        "classes": 5,
+        "archiveSize": "4.19 GB"
+      },
+      "cropNames": [
+        "Pomegranate"
+      ],
+      "organ": "Fruit",
+      "region": "Ballari, Bengaluru and Bagalkote, Karnataka, India",
+      "classes": [
+        "Healthy",
+        "Bacterial blight",
+        "Anthracnose",
+        "Cercospora fruit spot",
+        "Alternaria fruit spot"
+      ],
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_article_CC_BY_4_0_package_audit_pending"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/b6s2rkpmvh/1",
+        "https://doi.org/10.1016/j.dib.2024.110284"
+      ],
+      "provenance": "5,099 pomegranate fruit images collected on farms from July to October 2023 using a Redmi 9 smartphone in natural outdoor conditions; article describes five classes.",
+      "fieldSuitability": "Field fruit images and broader class coverage; Indian conditions differ from Syrian orchards.",
+      "currentDecision": "SECONDARY_POMEGRANATE_FRUIT_COVERAGE_CANDIDATE",
+      "blockers": [
+        "Inspect original-versus-augmented counts and archive structure",
+        "Verify per-farm/tree/session grouping",
+        "Check overlap with Halabja pomegranate dataset",
+        "Review expert label protocol and class consistency"
+      ]
+    },
+    {
+      "id": "pomegranate-phenology-5857-china-2023",
+      "name": "Pomegranate Images Dataset — growth-stage phenology",
+      "scope": {
+        "images": 5857,
+        "crops": 1,
+        "classes": 5,
+        "archiveSize": "1.56 GB"
+      },
+      "cropNames": [
+        "Pomegranate"
+      ],
+      "organ": "Plant growth/fruit development stages",
+      "classes": [
+        "Bud",
+        "Flower",
+        "Early fruit",
+        "Mid-growth",
+        "Ripe"
+      ],
+      "region": "Henan Institute of Science and Technology orchard, China",
+      "license": {
+        "landingPage": "CC-BY-4.0",
+        "status": "landing_page_license_seen_package_audit_pending"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/kgwsthf2w6/5",
+        "https://doi.org/10.17632/kgwsthf2w6.5"
+      ],
+      "provenance": "5,857 images collected May-September in an orchard at Henan Institute of Science and Technology, labeled into five growth periods.",
+      "fieldSuitability": "Useful as a phenology/normal-development reference, not as disease-labeled data.",
+      "currentDecision": "PHENOLOGY_KNOWLEDGE_REFERENCE_NOT_DISEASE_TRAINING",
+      "blockers": [
+        "Inspect organ and image metadata",
+        "Verify whether individual images are grouped by plant/date",
+        "Do not mix growth-stage labels into disease classification"
+      ]
     }
   ],
   "overlapRisks": [
