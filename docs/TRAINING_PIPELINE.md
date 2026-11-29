@@ -1,3 +1,5 @@
+> **تحديث إلزامي 29-11-2026:** أصبحت بوابة Phase 0 مفعّلة على main عبر PR #58. أوامر التدريب التاريخية في هذا الملف لا تعمل الآن دون profile موقّع ومفتاح عام موثوق وجذر بيانات وsplit manifest مطابقين. المداخل الثلاثة التي تنشئ splits داخلياً محجوبة، ودفاتر Colab الستة القديمة محجوبة مؤقتاً. لا تتجاوز هذه الحماية ولا تستخدم نسخة قديمة من السكربت أو الدفتر.
+
 # Dr Plant training-data readiness and split protocol
 
 > **Storage authority (2026-11-29):** GitHub is the single source of truth for code, reports, model cards, manifests, run metadata, and asset-location records. Google Drive is secondary backup storage for large source archives and model bundles only. Every Drive asset must have a GitHub register entry. Do not delete local or remote copies based on filename/visible size alone; verify SHA-256 and update `docs/ASSET_LOCATION_REGISTER_AR-2026-11-29.md`. See `docs/PROJECT_SOURCE_OF_TRUTH_AR.md`. Historical notes below that describe upload-to-Drive workflows are retained as records of past operations; this authority rule supersedes them for all new work.
@@ -182,3 +184,23 @@ python scripts/train_image_classifier.py /data/images /data/splits.csv \
 ```
 
 The original teacher file remains untouched. Each run directory is an independent candidate; retain its manifest, checkpoint, metrics, and source audit. A successful resume or higher validation score is not evidence of field accuracy or production readiness.
+
+
+## بوابة Phase 0 الإلزامية بعد 29-11-2026
+
+قبل تشغيل أي مدخل تدريب محمي، يجب أن تتوفر مجموعة ملفات موقعة خاصة بالبيانات والمهمة. مثال الاستدعاء العام:
+
+```bash
+python scripts/train_image_classifier.py /path/to/images /path/to/split-manifest.csv \
+  --out /path/to/output \
+  --training-profile /path/to/profile.json \
+  --training-profile-signature /path/to/profile.json.sig \
+  --training-data-root /path/to/images \
+  --training-trusted-public-key /path/to/maintainer-public.pem
+```
+
+يجب أن يكون مسار split الذي يمرره المدرّب هو نفسه الموجود داخل profile الموقّع. لا تُنشئ split جديداً بعد توقيع profile. المهام التشخيصية الخاضعة للإشراف تحتاج حالة دليل expert_confirmed لكل صورة؛ أما self_supervised فيسمح بحالات الدليل الأربع مع منع استخدام الوسوم كحقيقة تشخيصية. يعاد حساب SHA-256 وpHash من الصورة نفسها أثناء الفحص.
+
+مداخل التدريب المحجوبة حتى إعادة تصميمها: `train_citrus_field_v3.py`, `train_lemon_v3_exploratory.py`, `train_vitis_morphology.py`. لا تشغّلها عبر دفاتر قديمة أو نسخ محلية.
+
+دفاتر Colab الستة القديمة موقوفة مؤقتاً. يجب إنشاء مسار جديد يقرأ الأسرار الموثوقة، ويفحص التوقيع والحقوق قبل الحصول على البيانات، ثم يعيد فحص التسليم بعد الاستخراج وقبل أي تحميل نموذج أو تدريب. لا ترفع الحظر عن الدفاتر بمجرد وجود متغيرات أسرار؛ يجب اختبار ترتيب التنفيذ أولاً.
