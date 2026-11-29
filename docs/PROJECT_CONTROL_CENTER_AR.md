@@ -95,7 +95,7 @@
 
 ## حالة الفروع الحالية
 
-61 فرعاً حالياً بعد دمج PR #53 وPR #54. مرشحو التنظيف الأقوى: `research/morphology-evidence-2026-11-29` (شجرة مطابقة لـmain)، `integration/reconciled-evidence-2026-11-29`، `integration/reference-refresh-2026-11-27`, `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, `research/three-crop-v1-scope-2026-11-29`, وفرع PR #50 المغلق. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
+62 فرعاً حالياً بعد دمج PR #53 وPR #54 (يتضمن فرع توثيق PR #55). مرشحو التنظيف الأقوى: `research/morphology-evidence-2026-11-29` (شجرة مطابقة لـmain)، `integration/reconciled-evidence-2026-11-29`، `integration/reference-refresh-2026-11-27`, `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, `research/three-crop-v1-scope-2026-11-29`, وفرع PR #50 المغلق. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
 
 
 ## Morphology V2 evidence
@@ -109,3 +109,6 @@ The controlled Vitis V2 experiment and Algerian morphology reference assets are 
 - PR #50 مغلق: فرع قديم ومتعارض، تم انتقاء التحديثات الآمنة فقط.
 - PR #48 مفتوح: مورفولوجيا وبوابات تدريب؛ غير جاهز للدمج.
 - PR #54 مدمج: نتائج Vitis Morphology V2 ومصادر الجزائر المرجعية، دون أوزان مرض أو تفعيل.
+
+
+- PR #55: توثيق الحالة النهائية للفروع والطلبات بعد المصالحة؛ لا يغير النماذج أو التطبيق.
