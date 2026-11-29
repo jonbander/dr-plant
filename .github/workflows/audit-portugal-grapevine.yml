@@ -2,6 +2,9 @@ name: Audit Portuguese grapevine archive
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - research/portugal-grapevine-archive-audit-2026-11-29
 
 permissions:
   contents: read
@@ -19,6 +22,8 @@ jobs:
           python-version: "3.12"
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check pillow numpy
+      - name: Test archive audit logic
+        run: python -m unittest scripts/test_audit_zenodo_image_zip.py -v
       - name: Download, verify and inventory the licensed resized archive
         run: |
           python scripts/audit_zenodo_image_zip.py \
