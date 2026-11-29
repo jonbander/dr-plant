@@ -187,17 +187,17 @@
       ],
       "license": {
         "landingPage": "CC-BY-4.0",
-        "status": "reported_in_open_access_data_descriptor_verify_mendeley_record"
+        "status": "landing_page_CC_BY_4.0_confirmed_parent_provenance_and_source_linkage_required"
       },
       "sources": [
         "https://doi.org/10.1038/s41597-026-08834-4",
         "https://data.mendeley.com/datasets/s2sxywhtx5/1"
       ],
-      "provenance": "Enhanced derivative of the previously published Multi-Crop Disease Dataset; it does not add new biological observations.",
+      "provenance": "Mendeley landing page states CC BY 4.0 and describes 21,875 enhanced images. The paper identifies the parent Multi-Crop Disease Dataset; derivative images are not new biological observations.",
       "fieldSuitability": "Inherited from original images; enhancement does not convert controlled images into field images.",
       "currentDecision": "REFERENCE_ONLY_DERIVATIVE_NO_TRAINING_UNTIL_PARENT_LINKAGE_AUDIT",
       "blockers": [
-        "Link each derivative to its original image",
+        "Link each derivative to its original image and parent record",
         "Avoid counting derivatives as independent samples",
         "Audit enhancement artifacts that may alter symptom texture or lesion boundaries",
         "Verify parent dataset image rights"
