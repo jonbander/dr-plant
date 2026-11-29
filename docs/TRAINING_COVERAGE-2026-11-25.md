@@ -21,3 +21,9 @@
 
 ## Important interpretation
 “Not trained” does not automatically mean “safe to train.” The blocked sets need image/source/label resolution first. Keep separate task-specific models (leaf disease, pest/damage, fruit/bunch severity, cultivar morphology); do not merge incompatible label taxonomies. No research model in this snapshot is approved for production diagnosis or pesticide recommendations.
+
+
+### تحديث تدقيق الحمضيات — 29 تشرين الثاني 2026
+
+- Citrus Field V3: بقيت نتائج المصدر التاريخية 86.57% Accuracy و85.76% Macro-F1، لكن تدقيق 610 صفوف pHash فشل (5 أزواج، 1 عبر التقسيم و1 عبر الوسم)، كما فشل تدقيق التقسيم البديل بـ13 تعارض مجموعة أشجار. لا تُعامل النتيجة كاختبار مستقل خالٍ من التسرب، ويلزم إعادة التقسيم والتقييم.
+- GVLiD curated 1,323: فحص pHash ناجح دون أزواج متقاربة؛ يخص الجزء المنقح فقط ولا يلغي تكرارات المصدر الخام التي عولجت قبل تكوينه.
