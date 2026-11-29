@@ -110,22 +110,61 @@
           "notes": "24,881 raw originals plus 102,976 augmented derivatives; MLD uses 24,881 raw images."
         },
         {
-          "name": "Makerere University Maize Image Dataset (MAK)",
+          "name": "Makerere AI Lab / Marconi Lab source group (MAK)",
           "region": "Uganda",
           "images": 46156,
           "crops": 3,
           "license": "CC0-1.0 (Harvard Dataverse)",
           "sourceUrl": "https://doi.org/10.7910/DVN/LPGHKK",
-          "notes": "Official title and description identify maize only and three maize classes; MLD table counts 3 crops and maps MAK to maize, cassava, and beans. Crop mapping conflict unresolved."
+          "notes": "The MLD three-crop mapping is supported by three separate Makerere/Marconi Lab source records: maize, beans and cassava. Exact per-source image counts and the exact versions/filters used to construct the 46,156-image MLD subset still need reconciliation.",
+          "subdatasets": [
+            {
+              "crop": "Maize",
+              "title": "Makerere University Maize Image Dataset",
+              "doi": "10.7910/DVN/LPGHKK",
+              "license": "CC0-1.0",
+              "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LPGHKK"
+            },
+            {
+              "crop": "Beans",
+              "title": "Makerere University Beans Image Dataset",
+              "doi": "10.7910/DVN/TCKVEW",
+              "license": "CC0-1.0",
+              "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/TCKVEW"
+            },
+            {
+              "crop": "Cassava",
+              "title": "Makerere University Cassava Image Dataset",
+              "doi": "10.7910/DVN/T4RB0B",
+              "license": "CC0-1.0",
+              "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/T4RB0B"
+            }
+          ]
         },
         {
-          "name": "The Nelson Mandela African Institution of Science and Technology Bananas dataset (NMAIST)",
+          "name": "Nelson Mandela African Institution of Science and Technology source group (NMAIST)",
           "region": "Tanzania",
           "images": 34345,
           "crops": 2,
           "license": "CC0-1.0 (Harvard Dataverse)",
           "sourceUrl": "https://doi.org/10.7910/DVN/LQUWXW",
-          "notes": "Official title and description identify banana imagery for Black Sigatoka and Fusarium Wilt Race 1; MLD table counts 2 crops and maps NMAIST to maize and banana. Crop mapping conflict unresolved."
+          "notes": "The MLD two-crop mapping is supported by separate NMAIST records for banana (Harvard Dataverse) and maize (Mendeley Data). The maize dataset describes 18,148 original images and a later 9,356-image field-season expansion; the exact version/count included in MLD's 34,345-image group must be reconciled.",
+          "subdatasets": [
+            {
+              "crop": "Banana",
+              "title": "The Nelson Mandela African Institution of Science and Technology Bananas dataset",
+              "doi": "10.7910/DVN/LQUWXW",
+              "license": "CC0-1.0",
+              "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LQUWXW"
+            },
+            {
+              "crop": "Maize",
+              "title": "Machine Learning Imagery Dataset for Maize Crop: A Case of Tanzania",
+              "doi": "10.17632/fkw49mz3xs.1",
+              "license": "Mendeley image-package license not independently confirmed; related data article is CC BY 4.0",
+              "url": "https://data.mendeley.com/datasets/fkw49mz3xs/1"
+            }
+          ]
         },
         {
           "name": "PSFD-Musa",
@@ -149,7 +188,7 @@
       "license": {
         "paper": "arXiv CC-BY-4.0",
         "imageRights": "Component licenses individually checked: PlantVillage CC-BY-SA-3.0; CCMT CC-BY-4.0; MAK CC0-1.0; NMAIST CC0-1.0; PSFD-Musa CC-BY-4.0; PlantDoc repository CC-BY-4.0. These do not create one uniform license for the combined benchmark.",
-        "status": "component_licenses_partially_verified_but_taxonomy_and_count_conflicts_block_import"
+        "status": "component_licenses_partially_verified_with_source_group_mapping_reconciled"
       },
       "sources": [
         "https://arxiv.org/abs/2610.04456",
@@ -157,26 +196,39 @@
       ],
       "provenance": "Six source datasets explicitly listed in the paper. The merged benchmark is not confirmed as a separate downloadable image archive in the reviewed paper.",
       "fieldSuitability": "Cross-region mix; PlantDoc/CCMT/MAK/NMAIST/PSFD-Musa provide non-PlantVillage domains, but source-level acquisition details vary.",
-      "currentDecision": "HIGH_PRIORITY_EVALUATION_REFERENCE_SOURCE_MAPPING_CONFLICTS_BLOCK_IMPORT",
+      "currentDecision": "HIGH_PRIORITY_EVALUATION_REFERENCE_SOURCE_MAPPING_RECONCILED_VERSION_COUNTS_PENDING",
       "blockers": [
-        "Confirm merged dataset availability and official artifact URL",
-        "Resolve MAK/NMAIST crop mapping conflicts against original source metadata",
-        "Reconcile PlantDoc 2,569 vs 2,598 and PSFD-Musa 5,170 vs 8,000+",
+        "Confirm whether the merged MLD image archive is separately downloadable or must be reconstructed from source datasets",
+        "Map exact version, image count and crop label for each Makerere and NMAIST subdataset",
+        "Verify Mendeley image-package license for NMAIST maize; article CC BY 4.0 alone is not a dataset license",
+        "Reconcile PlantDoc 2,569 versus 2,598 and PSFD-Musa 5,170 versus 8,000+ augmented",
         "Preserve component-specific license and attribution obligations",
         "Do not reimport PlantVillage or PlantDoc source images before SHA-256/pHash comparison",
         "Keep regional test sets separate"
       ],
       "taxonomyAudit": {
         "paperReportedCrops": 18,
-        "conflicts": [
-          "MLD Table I reports MAK as 3 crops, but the official Harvard Dataverse title/description identify a maize dataset with three maize disease/health classes.",
-          "MLD Table II maps MAK to maize, cassava, and beans; the official MAK metadata only names maize.",
-          "MLD Table I reports NMAIST as 2 crops, but the official Harvard Dataverse title/description identify a banana dataset.",
-          "MLD Table II maps NMAIST to maize and bananas; the official NMAIST metadata only names bananas.",
-          "MLD uses 2,569 PlantDoc images, while the official PlantDoc repository README says 2,598 data points.",
-          "MLD uses 5,170 PSFD-Musa images, while the Mendeley page describes about 8,000+ images after augmentation."
+        "sourceGroupMappings": {
+          "MAK": [
+            "Maize",
+            "Beans",
+            "Cassava"
+          ],
+          "NMAIST": [
+            "Banana",
+            "Maize"
+          ]
+        },
+        "status": "institution_level_crop_mapping_supported_by_multiple_original_records; exact_mld_source_versions_and_image_counts_pending",
+        "notes": [
+          "The initial apparent MAK/NMAIST mapping conflict resulted from inspecting only one original dataset per institution. Additional Makerere records document beans and cassava; NMAIST has a separate maize dataset as well as its banana dataset.",
+          "No confirmed crop mapping error remains from the available source records.",
+          "MLD's exact per-image source-to-crop mapping and the precise versions/counts used still need verification."
         ],
-        "decision": "Do not treat the paper-reported 18-crop mapping as independently validated until the authors provide the per-image source-to-crop mapping and counts are reconciled."
+        "countDiscrepancies": [
+          "MLD uses 2,569 PlantDoc images while the PlantDoc repository README says 2,598; this may be a filtered subset, but the exclusion rule is not yet verified.",
+          "MLD uses 5,170 PSFD-Musa images while the source page describes about 8,000+ after augmentation; MLD may use raw images only, but the exact selection needs confirmation."
+        ]
       }
     },
     {
