@@ -213,11 +213,43 @@
       "datasetImages": 127,
       "classes": 14,
       "split": "vine-group disjoint 3-fold pilot",
-      "artifacts": "research pilot documented in training coverage; not an app disease model",
+      "artifacts": "V1 pilot: historical Drive artifact (current Drive copy not reverified); V2: results/vitis-morphology-v2-2026-11-27/ (metrics, predictions, shape candidates, embeddings, contact sheet; no model weights).",
       "limitations": [
         "controlled backlit/light-box images",
-        "cultivar recognition only"
-      ]
+        "cultivar recognition only",
+        "V2 uses only 100 controlled images from 59 vine groups across 14 cultivars; no disease labels.",
+        "Leaf-crop CNN improves macro-F1 by 5.55 points over full-image CNN; adding geometric shape features adds only 0.12 points.",
+        "Masks are automatic pseudo-labels; zero human-reviewed gold masks. No Syrian field validation."
+      ],
+      "morphologyV2Experiment": {
+        "status": "research_only_no_disease_labels_no_gold_masks",
+        "sourceImages": 504,
+        "pairedSampleImages": 100,
+        "vineGroups": 59,
+        "cultivars": 14,
+        "folds": 3,
+        "metrics": {
+          "fullImageCNN": {
+            "accuracy": 0.6402,
+            "macroF1": 0.5943
+          },
+          "leafCropCNN": {
+            "accuracy": 0.6705,
+            "macroF1": 0.6498
+          },
+          "leafCropPlusShape": {
+            "accuracy": 0.6702,
+            "macroF1": 0.651
+          },
+          "shapeOnly": {
+            "accuracy": 0.2296,
+            "macroF1": 0.2058
+          }
+        },
+        "interpretation": "Leaf cropping improved Macro-F1 by 5.55 points over full-image CNN; adding 38 geometric features improved only 0.12 points. Controlled cultivar recognition, not disease detection.",
+        "goldMasksReviewed": 0,
+        "artifacts": "results/vitis-morphology-v2-2026-11-27/"
+      }
     },
     {
       "id": "citrus-leaf-disease-zenodo-v1-image-split-2026-11-22",
