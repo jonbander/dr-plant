@@ -1,6 +1,6 @@
 # حزمة مراجعة أقنعة أوراق العنب الفرنسية — Gold Masks
 
-<badge>الحالة: REVIEW REQUIRED — ليست Gold Masks معتمدة بعد</badge>
+**الحالة: REVIEW REQUIRED — ليست Gold Masks معتمدة بعد.**
 
 ## العينة ومصدرها
 
