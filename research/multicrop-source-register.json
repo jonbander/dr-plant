@@ -1044,9 +1044,10 @@
         "crops": 7,
         "classes": "class count not reliably established",
         "archiveBytes": {
-          "original": 9919529,
-          "augmented": 0
-        }
+          "original": 9919529
+        },
+        "archiveSizeOriginal": "9.46 MB",
+        "archiveSizeAugmented": "74.1 MB"
       },
       "cropNames": [
         "Bitter gourd",
