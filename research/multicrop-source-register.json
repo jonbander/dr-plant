@@ -309,7 +309,7 @@
         "classes": 8,
         "originalImages": 8531,
         "finalImages": 16000,
-        "augmentedTrainingImages": 8269,
+        "augmentedTrainingImages": 7469,
         "archiveSize": "not captured in page metadata"
       },
       "cropNames": [
