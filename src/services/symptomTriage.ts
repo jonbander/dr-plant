@@ -9,6 +9,7 @@ export const SYMPTOM_PATTERN_OPTIONS = [
   { id: 'fruit_punctures', title: 'ثقوب أو وخزات في الثمار', desc: 'أسبابها تختلف حسب المحصول ويجب فحص الثمرة' },
   { id: 'iron_yellowing', title: 'اصفرار بين العروق مع بقاء العروق خضراء', desc: 'عرض غير نوعي؛ لا يثبت نقص الحديد وحده' },
   { id: 'blister_swell', title: 'بثور وانتفاخات على ورق العنب', desc: 'قد تتوافق مع حلم تبثر أوراق العنب' },
+  { id: 'erineum_pair', title: 'بثور أعلى الورقة يقابلها زغب لبادي أبيض أو وردي أسفلها', desc: 'نمط مزدوج أكثر تمييزاً لحلم إيرينيوم العنب؛ يحتاج فحص الوجهين ولا يؤكد النوع وحده' },
   { id: 'target_rings', title: 'بقع دائرية بحلقات متداخلة', desc: 'نمط غير نوعي وقد يظهر في أكثر من مرض' },
   { id: 'rust_stripes', title: 'خطوط أو بثرات صدئية متوازية على الورقة', desc: 'نمط قد يتوافق مع أصداء الحبوب' },
 
@@ -54,6 +55,7 @@ export function getSymptomCandidateId(
     if (patternId === 'white_powder') return 'grape_powdery_mildew';
     if (patternId === 'downy_oil') return 'grape_downy_mildew';
     if (patternId === 'blister_swell') return 'grape_leaf_blister_mite';
+    if (patternId === 'erineum_pair') return 'grape_leaf_blister_mite';
   }
 
   if (cropId === 'citrus_syrian') {

@@ -62,3 +62,11 @@ test('generic leaf deformation never becomes an automatic disease diagnosis', ()
     assert.equal(getSymptomCandidateId('olive', 'leaves', id), null);
   }
 });
+
+
+test('paired upper blisters and lower erineum map to the grape erineum mite reference only', () => {
+  assert.equal(getSymptomCandidateId('french_grape_leaf', 'leaves', 'erineum_pair'), 'grape_leaf_blister_mite');
+  assert.equal(getSymptomCandidateId('french_grape_leaf', 'fruit', 'erineum_pair'), null);
+  assert.equal(getSymptomCandidateId('citrus_syrian', 'leaves', 'erineum_pair'), null);
+  assert.equal(getSymptomCandidateId('olive', 'leaves', 'erineum_pair'), null);
+});

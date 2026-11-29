@@ -43,6 +43,7 @@
 - [بروتوكول جمع البيانات الحقلية للمحاصيل الثلاثة](./THREE_CROP_V1_FIELD_PROTOCOL_AR-2026-11-29.md)
 - [سجل النماذج والأدلة البحثية](./RESEARCH_MODEL_REGISTRY_AR.md)
 - [دليل الأدلة وحدود التشخيص](./DIAGNOSTIC_EVIDENCE.md)
+- [تحديث أدلة حلم إيرينيوم العنب — 29-11-2026](./GRAPE_ERINEUM_EVIDENCE_UPDATE-2026-11-29.md)
 
 ### التدريب والأصول
 - [خط التدريب وتقسيم البيانات](./TRAINING_PIPELINE.md)
