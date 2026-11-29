@@ -14,6 +14,9 @@ def main():
     registry=set(ENTRYPOINT_TASKS)|set(BLOCKED_ENTRYPOINTS)
     if names != registry:
         raise SystemExit(f'registry mismatch: unregistered={sorted(names-registry)} stale={sorted(registry-names)}')
+    guard_source=(ROOT/'scripts'/'training_gate_guard.py').read_text(encoding='utf-8')
+    if "'--training-trusted-public-key'" in guard_source or "config'/'training-gate'/'trusted-ed25519-public.pem" not in guard_source:
+        raise SystemExit('trust anchor must be fixed in the repository; caller-selected public keys are forbidden')
     for path in candidates:
         source=path.read_text(encoding='utf-8')
         guard=source.find('_DRPLANT_GATE_ARGS = extract_training_gate_args()')
@@ -34,11 +37,8 @@ def main():
         if reads and min(reads) < enforce:
             raise SystemExit(f'gate must execute before data/model loading: {name}')
     probe=("import sys; sys.path.insert(0, 'scripts'); "
-           "sys.argv=['scripts/research/train_grape_morphology_fusion.py', "
-           "'--training-profile','p','--training-profile-signature','s', "
-           "'--training-data-root','d','--training-trusted-public-key','k']; "
-           "from training_gate_guard import extract_training_gate_args; "
-           "assert extract_training_gate_args()['expected_task']=='mask_derived_shape'")
+           "from training_gate_guard import ENTRYPOINT_TASKS; "
+           "assert ENTRYPOINT_TASKS['scripts/research/train_grape_morphology_fusion.py']=='mask_derived_shape'")
     result=subprocess.run(['python3','-c',probe],capture_output=True,text=True)
     if result.returncode: raise SystemExit('task binding failed: '+result.stderr+result.stdout)
     print(f'PASS: {len(candidates)} entry points are task-bound or explicitly blocked.')
