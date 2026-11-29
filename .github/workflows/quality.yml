@@ -41,7 +41,7 @@ jobs:
       - name: Exploratory split regression tests
         run: bun run test:exploratory-splits
       - name: Python training script syntax checks
-        run: python -m py_compile scripts/audit_image_classification_dataset.py scripts/prepare_classification_splits.py scripts/prepare_exploratory_splits.py scripts/train_image_classifier.py scripts/research/audit-phash.py scripts/research/test_audit_phash.py
+        run: python -m py_compile scripts/audit_image_classification_dataset.py scripts/prepare_classification_splits.py scripts/prepare_exploratory_splits.py scripts/train_image_classifier.py scripts/research/audit-phash.py scripts/research/test_audit_phash.py scripts/research/evaluate_vitis_shape_fusion.py scripts/research/extract_vitis_leaf_crop_embeddings.py scripts/research/extract_vitis_leaf_shape.py scripts/test_extract_vitis_leaf_shape.py
       - name: pHash duplicate-audit unit tests
         run: python scripts/research/test_audit_phash.py
       - name: Production build
