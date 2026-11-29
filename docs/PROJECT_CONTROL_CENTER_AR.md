@@ -73,7 +73,8 @@
 - [ ] تجهيز قوالب تسجيل فارغة وجمع بيانات ميدانية للمحاصيل الثلاثة.
 - [ ] إنشاء مجموعة بيانات مستقلة للجوز.
 - [ ] اختبار النماذج على بيانات حقليّة خارجية مستقلة قبل أي تفعيل.
-- [ ] مراجعة ودمج PR المصالحة بعد نجاح CI؛ لا دمج PR #48 بصورته الحالية؛ PR #50 مغلق، PR #53 وPR #54 مدمجان.
+- [x] دمج PR #53 وPR #54 بعد نجاح CI.
+- [ ] إبقاء PR #48 مفتوحاً للمراجعة؛ لا دمج بصورته الحالية حتى إصلاح evidence-status وpHash/order tests.
 - [ ] حذف الفروع المرشحة فقط بعد توفر عملية حذف فعلية ومراجعة الأصول الفريدة.
 - [ ] حسم تعارض النشر: gh-pages يحتوي pilot مفعّلاً بينما main يحتوي placeholder معطلاً؛ يلزم قرار بشأن إبقاء pilot أو تعطيله.
 
@@ -94,7 +95,7 @@
 
 ## حالة الفروع الحالية
 
-61 فرعاً حالياً بعد دمج PR #53 وPR #54. المرشحون الأقوى للتنظيف بعد الدمج: `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, ومرجعا `research/source-of-truth` و`research/three-crop-v1-scope`. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
+61 فرعاً حالياً بعد دمج PR #53 وPR #54. مرشحو التنظيف الأقوى: `research/morphology-evidence-2026-11-29` (شجرة مطابقة لـmain)، `integration/reconciled-evidence-2026-11-29`، `integration/reference-refresh-2026-11-27`, `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, `research/three-crop-v1-scope-2026-11-29`, وفرع PR #50 المغلق. لا حذف منفذ لأن عملية حذف ref غير متاحة في اتصال GitHub الحالي.
 
 
 ## Morphology V2 evidence
