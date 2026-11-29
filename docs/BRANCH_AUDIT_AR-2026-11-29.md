@@ -77,3 +77,14 @@
 - `research/three-crop-v1-scope-2026-11-29`: صفر مسارات فريدة وثلاثة ملفات مختلفة؛ البروتوكول موجود في main بعد PR #51.
 
 هذه قائمة مرشحين وليست حذفاً منفذاً. لم تتوفر عملية delete branch/ref؛ لا نغيّر SHA أو نحرك ref للتحايل. تبقى فروع archive/* محفوظة، كما تبقى الفروع التي تحتوي ملفات فريدة (خصوصاً morphology وpilot وNGLD وPlasmopara وthree-crop scout) حتى مراجعتها أو دمجها.
+
+
+## Current status after PR #53 merge and PR #50 closure
+
+- Main commit: `e7a4adf9fe8906196da4206b1c0a63856c0f7fcb`.
+- PR #53 merged; PR #50 closed as superseded; PR #48 remains open for unique morphology/gate work. New PR #54 branch `research/morphology-evidence-2026-11-29` is being prepared.
+- Current branch refs: 61 including main (the count includes PR #54 branch). The prior 60-branch snapshot had 56 diverged, 2 behind, and gh-pages unrelated; PR #54 adds one ahead-only branch before merge.
+- `integration/reconciled-evidence-2026-11-29` now has a tree identical to main (397 files; zero changed or unique paths) and is a strong deletion candidate after PR #53 merge.
+- `integration/reference-refresh-2026-11-27` has zero unique paths after PR #53 and PR #50 closure; its safe updates are in main. It has 15 older/different files and is a deletion candidate after final diff review.
+- `docs/master-inventory-2026-11-29`, `integration/phase1-close-2026-11-27`, `training/multisymptom-multidisease-v1`, `research/source-of-truth-2026-11-29`, and `research/three-crop-v1-scope-2026-11-29` have zero unique file paths relative to main; their tree content is older. They remain deletion candidates only.
+- No branch deletion was performed because no delete-ref action is exposed.
