@@ -6,7 +6,6 @@ REQUIRED = {
     '--training-profile': 'profile',
     '--training-profile-signature': 'profile_signature',
     '--training-data-root': 'data_root',
-    '--training-trusted-public-key': 'trusted_public_key',
 }
 
 # Task requirements are tied to the checked-in entry point, not supplied by the caller.
@@ -32,6 +31,9 @@ def extract_training_gate_args():
     args=list(sys.argv[1:])
     if '-h' in args or '--help' in args: return None
     repo_root=Path(__file__).resolve().parents[1]
+    trusted_public_key=repo_root/'config'/'training-gate'/'trusted-ed25519-public.pem'
+    if not trusted_public_key.is_file():
+        raise SystemExit('NO-GO: maintainer trust anchor is not provisioned; expected config/training-gate/trusted-ed25519-public.pem. Do not supply a caller-selected key.')
     try:
         entrypoint=Path(sys.argv[0]).resolve().relative_to(repo_root).as_posix()
     except ValueError:
@@ -54,9 +56,10 @@ def extract_training_gate_args():
             kept.append(token); i+=1
     missing=set(REQUIRED.values())-set(found)
     if missing:
-        raise SystemExit('NO-GO: every training command must supply --training-profile, --training-profile-signature, --training-data-root and --training-trusted-public-key; missing '+','.join(sorted(missing)))
+        raise SystemExit('NO-GO: every training command must supply --training-profile, --training-profile-signature and --training-data-root; missing '+','.join(sorted(missing)))
     sys.argv=[sys.argv[0],*kept]
     found['expected_task']=expected_task
+    found['trusted_public_key']=str(trusted_public_key.resolve())
     return found
 
 def enforce_training_gate(gate_args, *, data_root=None, split_manifest=None):

@@ -50,7 +50,6 @@ jobs:
           profile-signature: ${{ inputs.profile_signature }}
           data-root: ${{ inputs.data_root }}
           expected-task: ${{ inputs.expected_task }}
-          trusted-public-key: ${{ vars.DRPLANT_TRAINING_GATE_PUBLIC_KEY_PATH }}
           report: artifacts/training-gate-report.json
       - name: Upload gate report
         if: always()

@@ -11,7 +11,7 @@
 ## الملفات التي يحددها profile
 
 1. `delivery_manifest`: JSON يحوي `dataset_id`, `dataset_version`, `delivery_id`, `hash_scope=extracted_file_bytes` و`files[]`. لكل ملف `path`, `bytes`, `sha256`, و`record_count`، ويعيد الفاحص عدّ سجلات CSV/JSON حيث يمكن تحديدها آلياً (عدد سجلات الملف؛ للصور المفردة = 1). بصمة الأرشيف المضغوط، إن وجدت، تسجل منفصلة في `archive` ولا تحل محل بصمات الملفات المفكوكة.
-2. `delivery_signature`: توقيع Ed25519 منفصل على البايتات الأصلية للـmanifest. يحتفظ المفتاح الخاص خارج المستودع؛ المفتاح العام الموثوق يمرره إعداد CI محمي بشكل مستقل، ولا يؤخذ من profile أو حزمة البيانات. لا نعتبر commit Git توقيع تسليم بيانات.
+2. `delivery_signature`: توقيع Ed25519 منفصل على البايتات الأصلية للـmanifest. يحتفظ المفتاح الخاص خارج المستودع؛ المفتاح العام الموثوق ثابت في المسار config/training-gate/trusted-ed25519-public.pem داخل المستودع؛ لا يقبله الحارس من سطر الأوامر ولا من profile أو حزمة البيانات. لا نعتبر commit Git توقيع تسليم بيانات.
 3. `dataset_profile`: ملف JSON بملف تعريف بيانات مستند إلى SPDX Dataset Profile-aligned record، يتضمن المصدر والإصدار والرخصة والاستخدام البحثي والتجاري وتوزيع الأوزان وإعادة التوزيع والإسناد وطريقة الجمع/المعالجة ومراجعة بشرية. يجب أن تكون `license_status=verified` و`research_training_use=allowed` مع تسجيل `commercial_use` و`redistribution` و`model_weight_distribution` صراحةً وأن يوقّع المراجع ملف التعريف بتوقيع منفصل. هذا سجل Dr.Plant متوافق حقلياً مع مبادئ SPDX Dataset Profile، وليس ادعاءً بأن الملف اجتاز مدقق المطابقة الرسمي لـSPDX.
 4. `split_manifest`: CSV يحتوي `image_path, group_id, split, sha256, phash, near_duplicate_group_id`. يجب أن تمثل `group_id` أقوى حد استقلال بيولوجي مناسب: vineyard/block للعنب، tree للحمضيات، source/site/acquisition للبندورة. لا تقبل pHash cluster بديلاً عن هوية المجموعة البيولوجية.
 5. `taxonomy_map`: JSON يربط كل فئة مستخدمة في التدريب إما بكود EPPO صالح ومراجع، أو يصرّح باستبعادها مع سبب. لا نفرض EPPO على الأعراض العامة أو الحالة السليمة أو الصنف أو الفينولوجيا أو نقص العناصر؛ يجب تصنيف هذه الفئات صراحةً كغير مرضية وعدم خلطها بمعرفات الأمراض.
@@ -32,7 +32,7 @@ python scripts/research/validate-training-gate.py \
   --profile research/training-gates/profiles/<dataset>.json \
   --profile-signature research/training-gates/profiles/<dataset>.json.sig \
   --data-root /path/to/dataset \
-  --trusted-public-key /path/to/protected/maintainer-ed25519.pem \
+  --trusted-public-key config/training-gate/trusted-ed25519-public.pem \
   --expected-task classification \
   --report artifacts/training-gate-report.json
 ```
@@ -52,20 +52,19 @@ python scripts/research/validate-training-gate.py \
 
 ## تمرير البوابة إلى سكربت تدريب
 
-أضف الوسائط الأربعة التالية إلى أي أمر تدريب محمي:
+أضف الوسائط الثلاث التالية إلى أي أمر تدريب محمي:
 
 ```bash
 --training-profile path/to/profile.json \
 --training-profile-signature path/to/profile.json.sig \
---training-data-root /path/to/extracted/dataset \
---training-trusted-public-key /path/to/protected/maintainer-ed25519.pem
+--training-data-root /path/to/extracted/dataset
 ```
 
-في GitHub Actions يجب أن يأتي مسار المفتاح العام من متغير محمي `DRPLANT_TRAINING_GATE_PUBLIC_KEY_PATH`، لا من ملف بيانات أو إدخال workflow يختاره مشغّل التشغيل. عدم ضبط المتغير يجعل الفحص يفشل مغلقاً.
+المفتاح العام الموثوق له مسار ثابت داخل المستودع: config/training-gate/trusted-ed25519-public.pem. لا يستطيع مشغّل التدريب اختيار مفتاح بديل. المفتاح الخاص يبقى خارج المستودع ولا يُرفع إلى GitHub. إذا غاب الملف العام الثابت، يفشل الحارس NO-GO.
 
 ## Google Colab notebooks
 
-دفاتر التدريب الستة الحالية تقرأ القيم الثلاث من Colab Secrets قبل أي تنزيل/تدريب: `DRPLANT_TRAINING_PROFILE`, `DRPLANT_TRAINING_PROFILE_SIGNATURE`, `DRPLANT_TRAINING_TRUSTED_PUBLIC_KEY`. تمرر الدفاتر هذه القيم مع جذر البيانات إلى سكربت التدريب المحمي. لا يبدأ التدريب إذا كانت الأسرار ناقصة أو إذا لم يجتز التحقق.
+دفاتر Colab الستة القديمة محجوبة مؤقتاً fail-closed. لا تستخدمها حتى إنشاء تدفق جديد يقرأ profile والتوقيع من إعداد موثوق، ويستخدم المفتاح العام الثابت في المستودع، ويفحص حقوق الأرشيف قبل التنزيل ثم يعيد فحص الملفات بعد الاستخراج وقبل التدريب.
 
 
 ## تقوية إثبات هوية المجموعة البيولوجية
@@ -99,3 +98,8 @@ python scripts/research/validate-training-gate.py \
 كل صف split يجب أن يتضمن label_evidence_status وlabel_evidence_ref وlabel_evidence_sha256 وlabel_reviewer_id وlabel_review_date. ملف JSON المشار إليه يثبت الفئة وحالة الدليل والمراجع وطريقة المراجعة ومصدر الدليل وبصمته. مهام التشخيص الخاضعة للإشراف لا تقبل إلا expert_confirmed؛ self_supervised يسمح بالحالات الأربع لأن الوسوم لا تدخل هدف التعلم ولا يجيز استعمالها كحقيقة تشخيصية.
 
 يعيد المدقق حساب SHA-256 وpHash من bytes الصورة نفسها، ولا يثق بقيمة pHash الموجودة في CSV حتى لو كان CSV موقعاً. أي اختلاف يوقف البوابة. دفاتر Colab القديمة محجوبة مؤقتاً fail-closed حتى تحويلها إلى تشغيل البوابة قبل التنزيل/الاستخراج والتدريب؛ لا تستخدم الخلايا القديمة لتجاوز الحظر.
+
+
+## جذر الثقة الثابت (29-11-2026)
+
+لا يقبل training guard مفتاحاً عاماً يختاره مشغّل الأمر. يقرأ المفتاح حصراً من config/training-gate/trusted-ed25519-public.pem. يبقى هذا الملف غير موجود حالياً عمداً، ولذلك كل تشغيل تدريب سيبقى NO-GO حتى يعتمد مالك المشروع مفتاحاً عاماً مناسباً ويضيفه عبر تغيير مراجَع. لا تضع المفتاح الخاص في المستودع أو في Colab.

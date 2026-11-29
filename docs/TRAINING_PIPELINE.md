@@ -195,8 +195,8 @@ python scripts/train_image_classifier.py /path/to/images /path/to/split-manifest
   --out /path/to/output \
   --training-profile /path/to/profile.json \
   --training-profile-signature /path/to/profile.json.sig \
-  --training-data-root /path/to/images \
-  --training-trusted-public-key /path/to/maintainer-public.pem
+  --training-data-root /path/to/images
+
 ```
 
 يجب أن يكون مسار split الذي يمرره المدرّب هو نفسه الموجود داخل profile الموقّع. لا تُنشئ split جديداً بعد توقيع profile. المهام التشخيصية الخاضعة للإشراف تحتاج حالة دليل expert_confirmed لكل صورة؛ أما self_supervised فيسمح بحالات الدليل الأربع مع منع استخدام الوسوم كحقيقة تشخيصية. يعاد حساب SHA-256 وpHash من الصورة نفسها أثناء الفحص.
@@ -204,3 +204,8 @@ python scripts/train_image_classifier.py /path/to/images /path/to/split-manifest
 مداخل التدريب المحجوبة حتى إعادة تصميمها: `train_citrus_field_v3.py`, `train_lemon_v3_exploratory.py`, `train_vitis_morphology.py`. لا تشغّلها عبر دفاتر قديمة أو نسخ محلية.
 
 دفاتر Colab الستة القديمة موقوفة مؤقتاً. يجب إنشاء مسار جديد يقرأ الأسرار الموثوقة، ويفحص التوقيع والحقوق قبل الحصول على البيانات، ثم يعيد فحص التسليم بعد الاستخراج وقبل أي تحميل نموذج أو تدريب. لا ترفع الحظر عن الدفاتر بمجرد وجود متغيرات أسرار؛ يجب اختبار ترتيب التنفيذ أولاً.
+
+
+## المفتاح العام الموثوق
+
+لا تمرر مفتاحاً عاماً عبر سطر الأوامر. الحارس يستخدم حصراً config/training-gate/trusted-ed25519-public.pem. هذا الملف غير موجود حالياً، لذا ستظل كل مداخل التدريب NO-GO حتى يضيف مالك المشروع المفتاح العام المعتمد عبر PR. احتفظ بالمفتاح الخاص خارج GitHub ولا تضعه في Notebook أو ملف البيانات.

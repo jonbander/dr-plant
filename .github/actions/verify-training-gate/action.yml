@@ -10,9 +10,6 @@ inputs:
   profile-signature:
     description: Detached Ed25519 signature for the profile itself.
     required: true
-  trusted-public-key:
-    description: Trusted Ed25519 public key path supplied by protected CI configuration.
-    required: true
   expected-task:
     description: Task required by the selected training entry point.
     required: true
@@ -29,7 +26,6 @@ runs:
         PROFILE: ${{ inputs.profile }}
         PROFILE_SIGNATURE: ${{ inputs.profile-signature }}
         DATA_ROOT: ${{ inputs.data-root }}
-        TRUSTED_PUBLIC_KEY: ${{ inputs.trusted-public-key }}
         EXPECTED_TASK: ${{ inputs.expected-task }}
         REPORT: ${{ inputs.report }}
       run: >-
@@ -37,6 +33,6 @@ runs:
         --profile "$PROFILE"
         --profile-signature "$PROFILE_SIGNATURE"
         --data-root "$DATA_ROOT"
-        --trusted-public-key "$TRUSTED_PUBLIC_KEY"
+        --trusted-public-key "config/training-gate/trusted-ed25519-public.pem"
         --expected-task "$EXPECTED_TASK"
         --report "$REPORT"
