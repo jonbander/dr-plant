@@ -150,7 +150,7 @@
 
 **PlantCity — توسعة محاصيل واسعة:** الإصدار الحالي V4 في Mendeley يعلن 10,667 صورة أصلية من 12 محصولاً: التفاح، المشمش، الفاصولياء، الكرز، الذرة، التين، العنب، الأسكدنيا، الكمثرى، الطماطم، الجوز، والكاكي. جُمعت الصور في بيئات حقلية في Charsadda وChitral في باكستان، باستخدام تصوير بالهواتف خلال 2023–2024. صفحة Mendeley تعلن 52 فئة و52,219 صورة بعد augmentation، بينما المقالة تعلن 52,273؛ يجب حسم فرق 54 صورة. الأهم أن بطاقة Mendeley تعلن CC BY 4.0، لكن المقالة المرتبطة منشورة تحت CC BY-NC 4.0؛ هذا تعارض لا نتجاوزه في تطبيق قد يكون تجارياً قبل الحصول على توضيح مكتوب من المؤلفين.
 
-**الجوز — مجموعة Hawraman-Halabja:** سجل NLM يعلن 3,771 صورة أصلية للجوز من بساتين طبيعية في منطقة Hawraman–Halabja بالعراق، التقطت صيف 2025، بأربع فئات: حلم البثور `Eriophyes tristriatus`، سليم، `Macrophomina phaseolina`، وبق الجناح الدانتيل `Stephanitis pyri`. يذكر الوصف مراجعة بصرية بالتعاون مع مختصين معتمدين في الإرشاد الزراعي، وترخيص CC BY 4.0. هذا مرشح عالي القيمة للجوز والآفات في منطقة مجاورة، لكن نحتاج فحص معرفات الشجرة/البستان قبل التقسيم.
+**الجوز — مجموعة Hawraman-Halabja:** سجل NLM يعلن 3,771 صورة أصلية للجوز من بساتين طبيعية في منطقة Hawraman–Halabja بالعراق، التقطت صيف 2025، بأربع فئات: حلم البثور `Eriophyes tristriatus`، سليم، `Macrophomina phaseolina`، وبق الجناح الدانتيل `Stephanitis pyri`. يذكر الوصف مراجعة بصرية بالتعاون مع مختصين معتمدين في الإرشاد الزراعي، وترخيص CC BY 4.0. هذا مرشح عالي القيمة للجوز والآفات في منطقة مجاورة، لكن نحتاج فحص معرفات الشجرة/البستان قبل التقسيم. كما ظهر سجل NLM أقدم لنفس معرف Mendeley (يناير 2026) يصف خمس فئات بينها نقص الحديد وصوراً مولدة بـDCGAN بدقة 128×128، بينما السجل الأحدث (سبتمبر 2026) يصف أربع فئات و3,771 صورة أصلية بدقة 512×512. لذلك لا نخلط إصدارات المجموعة ولا نعتمد تسميات النسخة القديمة قبل فحص النسخة الحالية V3.
 
 **التين — صور عراقية:** مجموعة Mendeley V2 تضم 2,321 صورة من مناطق مختلفة في العراق: 1,350 صورة متأثرة بدودة ورق التين و971 سليمة، بترخيص CC BY 4.0. بيانات الشجرة والموقع الدقيق وجلسة التصوير غير مفصلة؛ يجب فحص الأرشيف قبل التدريب.
 
@@ -200,6 +200,7 @@
 - Existing Dr.Plant Lemon V3 source (17,586 images): https://data.mendeley.com/datasets/8d9fv6kpt3/3
 - PlantCity 12-crop Pakistan dataset: https://data.mendeley.com/datasets/w8kh2xkspx
 - Walnut orchard dataset, Hawraman-Halabja: https://datasetcatalog.nlm.nih.gov/dataset?q=0003330512
+- Walnut dataset earlier version metadata: https://datasetcatalog.nlm.nih.gov/dataset?q=0002939794
 - Fig leafworm dataset, Iraq: https://data.mendeley.com/datasets/f7dk2yknff/2
 - Halabja pomegranate fruit dataset: https://zenodo.org/records/15856012
 - Pomegranate fruit disease dataset, India: https://data.mendeley.com/datasets/b6s2rkpmvh/1
