@@ -21,19 +21,24 @@
         "crops": 335,
         "diseaseClasses": 1251,
         "projectReportedImages": 838936,
-        "huggingFaceRows": 820502
+        "huggingFaceRows": 820502,
+        "projectReportedImagesApprox": 839000,
+        "otherIndexedCardCount": 801807,
+        "sourceDatasets": 32,
+        "visualSymptomAndOrganFieldCoverage": "about 55%"
       },
       "size": "20.5 GB",
       "license": {
         "datasetCard": "CC-BY-4.0",
-        "status": "candidate_only_component_audit_required"
+        "status": "dataset_card_claimed_component_source_rights_audit_required",
+        "websiteLicense": "CC-BY-SA-4.0 applies to project website repository; do not conflate with dataset card"
       },
       "sources": [
         "https://sage-dataset.github.io/",
         "https://huggingface.co/datasets/tirtho149/SAGE",
         "https://arxiv.org/abs/2605.09768"
       ],
-      "provenance": "Aggregated from 32 constituent datasets; per-source licensing and redistribution conditions must be checked before any local copy or training use.",
+      "provenance": "Hugging Face dataset card lists 820,502 images, 335 crops, 1,251 crop×disease classes, 32 constituent source datasets and ~55% rows with symptom/organ fields. Project page reports ~839K and another indexed card text reports ~801,807; reconcile snapshot/count before bulk use.",
       "modality": [
         "image",
         "crop",
@@ -46,13 +51,13 @@
         "raw_label"
       ],
       "fieldSuitability": "Mixed-source; do not assume field-origin or Syrian relevance for each row.",
-      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "currentDecision": "RESEARCH_REFERENCE_ONLY_NO_BULK_DOWNLOAD",
       "blockers": [
-        "Reconcile project and Hub image/row counts",
-        "Audit all 32 constituent dataset licenses and source provenance",
-        "Inspect duplicate/near-duplicate and split leakage",
-        "Determine which crops and organs have reliable annotations",
-        "Separate field images from controlled/background images"
+        "Reconcile image/row counts across project page, paper, and current Hugging Face snapshot",
+        "Audit 32 constituent source datasets and image-level rights/provenance",
+        "Review per-source duplicates and split leakage",
+        "Only ~55% of rows have visual symptom and organ fields per dataset card",
+        "No claim of Syrian field representativeness"
       ]
     },
     {
@@ -62,24 +67,63 @@
         "images": 167427,
         "crops": 18,
         "cropDiseaseClasses": 56,
-        "sourceDatasets": 6
+        "sourceDatasets": 6,
+        "constituents": [
+          {
+            "name": "PlantVillage",
+            "region": "USA",
+            "images": 54306,
+            "crops": 14
+          },
+          {
+            "name": "CCMT",
+            "region": "Ghana",
+            "images": 24881,
+            "crops": 4
+          },
+          {
+            "name": "MAK",
+            "region": "Uganda",
+            "images": 46156,
+            "crops": 3
+          },
+          {
+            "name": "NMAIST",
+            "region": "Tanzania",
+            "images": 34345,
+            "crops": 2
+          },
+          {
+            "name": "PSFD-Musa",
+            "region": "India",
+            "images": 5170,
+            "crops": 1
+          },
+          {
+            "name": "PlantDoc",
+            "region": "India",
+            "images": 2569,
+            "crops": 13
+          }
+        ]
       },
       "license": {
-        "status": "not_yet_verified"
+        "paper": "arXiv paper CC-BY-4.0",
+        "datasetImages": "component-level licenses not established by paper license",
+        "status": "no_official_aggregate_dataset_release_or_image_license_map_located"
       },
       "sources": [
         "https://arxiv.org/abs/2610.04456",
         "https://arxiv.org/html/2610.04456v1"
       ],
-      "provenance": "Six public datasets from USA, Asia and Africa; the benchmark paper is a research source, not itself a blanket license grant for every source image.",
+      "provenance": "The paper lists six source datasets and their regional counts. The paper's CC BY 4.0 license applies to the paper, not automatically to constituent images. PlantVillage paper count 54,306 differs from DrPlant's current manifest snapshot 54,304.",
       "fieldSuitability": "Multi-region domain-shift benchmark; source-specific acquisition conditions need audit.",
-      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "currentDecision": "RESEARCH_BENCHMARK_REFERENCE_ONLY_NO_DATA_IMPORT",
       "blockers": [
-        "Resolve official dataset/package location",
-        "Verify source-level licenses",
-        "Inspect crop taxonomy and canonical labels",
-        "Reconstruct group-aware split and duplicate audit",
-        "Confirm which regions and acquisition domains are represented"
+        "No separate official downloadable MLD aggregate package located in the audit",
+        "Obtain/verify rights for each of the six source datasets",
+        "Reconcile PlantVillage 54,306 vs DrPlant 54,304 source version",
+        "Audit source overlap and duplicate image IDs across all constituents"
       ]
     },
     {
@@ -88,7 +132,8 @@
       "scope": {
         "crops": 15,
         "classes": 45,
-        "archiveSize": "4.15 GB"
+        "archiveSize": "4.15 GB",
+        "images": "not stated on landing page"
       },
       "cropNames": [
         "Cashew",
@@ -109,19 +154,20 @@
       ],
       "license": {
         "landingPage": "CC-BY-4.0",
-        "status": "landing_page_license_seen_package_and_component_audit_required"
+        "status": "landing_page_CC_BY_4.0_component_source_lineage_unverified"
       },
       "sources": [
-        "https://data.mendeley.com/datasets/8fr7grr73p/1"
+        "https://data.mendeley.com/datasets/8fr7grr73p/1",
+        "https://data.mendeley.com/datasets/ph9g2cfxwm/1"
       ],
-      "provenance": "Description says it combines several public datasets with field image collection. Do not infer field provenance for every image.",
+      "provenance": "Mendeley page lists component sources including CCMT, PSMCMD, S2R, Multi Crop Plant Disease, PlantVillage, SAR-CLD-2024, Bangladeshi and soybean datasets, plus field capture. A second record ph9g2cfxwm/1 has the same title, contributor, crop list and 4.15 GB archive size; probable duplicate record, not counted separately.",
       "fieldSuitability": "Potential mixed field and public-source data.",
-      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "currentDecision": "BLOCKED_COMPONENT_LINEAGE_AND_DUPLICATE_AUDIT",
       "blockers": [
-        "Inspect archive structure and per-image source attribution",
-        "Identify original source datasets and licenses",
-        "Find plant/farm/session identifiers",
-        "Check duplicate and label consistency"
+        "Resolve whether DOI 8fr7grr73p.1 and ph9g2cfxwm.1 are byte-identical publication duplicates",
+        "Obtain per-image source IDs and attribution",
+        "Deduplicate against PlantVillage, CCMT, PSMCMD, S2R and other constituent sets",
+        "Verify field-origin subset and acquisition groups"
       ]
     },
     {
@@ -130,7 +176,8 @@
       "scope": {
         "crops": 17,
         "classes": 67,
-        "archiveSize": "4.12 GB"
+        "archiveSize": "4.12 GB",
+        "images": "not stated on landing page"
       },
       "cropNames": [
         "Cashew",
@@ -153,20 +200,19 @@
       ],
       "license": {
         "landingPage": "CC-BY-4.0",
-        "status": "landing_page_license_seen_package_and_component_audit_required"
+        "status": "landing_page_CC_BY_4.0_component_source_lineage_unverified"
       },
       "sources": [
         "https://data.mendeley.com/datasets/jsxkymctg8/1"
       ],
-      "provenance": "Description says it combines multiple existing datasets. Component-level provenance must be checked.",
+      "provenance": "Mendeley page describes 17 crops, 50 disease plus 17 healthy classes and 4.12 GB. It cites CCMT, S2R, PSMCMD and PlantVillage among constituent sources.",
       "fieldSuitability": "Unknown until source-level acquisition and provenance audit.",
-      "currentDecision": "RESEARCH_CANDIDATE_NO_DOWNLOAD",
+      "currentDecision": "BLOCKED_COMPONENT_LINEAGE_AND_DUPLICATE_AUDIT",
       "blockers": [
-        "Inspect archive and source composition",
-        "Verify image-level reuse rights",
-        "Find group identifiers",
-        "Check overlap with PlantVillage, PlantDoc and 15-crop dataset",
-        "Audit class definitions"
+        "Obtain per-image source IDs and attribution",
+        "Deduplicate against existing DrPlant PlantVillage and other sources",
+        "Check overlap with the 15-crop composite and other source sets",
+        "Verify biological grouping and field acquisition metadata"
       ]
     },
     {
@@ -176,7 +222,8 @@
         "images": 21875,
         "crops": 5,
         "classes": 30,
-        "archiveSize": "1.71 GB"
+        "archiveSize": "1.71 GB",
+        "resolution": "640x640"
       },
       "cropNames": [
         "Banana",
@@ -187,20 +234,22 @@
       ],
       "license": {
         "landingPage": "CC-BY-4.0",
-        "status": "landing_page_CC_BY_4.0_confirmed_parent_provenance_and_source_linkage_required"
+        "status": "CC_BY_4.0_confirmed_for_derivative_and_parent_landing_page"
       },
       "sources": [
         "https://doi.org/10.1038/s41597-026-08834-4",
-        "https://data.mendeley.com/datasets/s2sxywhtx5/1"
+        "https://data.mendeley.com/datasets/s2sxywhtx5/1",
+        "https://data.mendeley.com/datasets/6243z8r6t6/1"
       ],
-      "provenance": "Mendeley landing page states CC BY 4.0 and describes 21,875 enhanced images. The paper identifies the parent Multi-Crop Disease Dataset; derivative images are not new biological observations.",
+      "provenance": "Nature Scientific Data paper states all 21,875 images are enhanced derivatives of the parent Multi-Crop Disease Dataset (DOI 10.17632/6243z8r6t6.1), with no additional biological samples or field observations. Parent is five crops from Tamil Nadu and provides YOLO boxes; ARTEN has 30 categories.",
       "fieldSuitability": "Inherited from original images; enhancement does not convert controlled images into field images.",
-      "currentDecision": "REFERENCE_ONLY_DERIVATIVE_NO_TRAINING_UNTIL_PARENT_LINKAGE_AUDIT",
+      "currentDecision": "BLOCKED_DERIVATIVE_NOT_INDEPENDENT_FIELD_DATA",
       "blockers": [
-        "Link each derivative to its original image and parent record",
-        "Avoid counting derivatives as independent samples",
-        "Audit enhancement artifacts that may alter symptom texture or lesion boundaries",
-        "Verify parent dataset image rights"
+        "Link every enhanced image to its original parent image",
+        "Do not count as independent new observations or independent train/test samples",
+        "Test whether texture enhancement changes lesion morphology and diagnostic cues",
+        "Parent YOLO boxes are not lesion masks or pathologist-confirmed labels",
+        "Verify original and derivative package checksum/version"
       ]
     },
     {
@@ -233,5 +282,10 @@
     "Use group-aware splits by plant/vine, farm/site, season, and capture session where metadata permits.",
     "Do not treat dataset folder labels as expert-confirmed evidence.",
     "No new source image is redistributed until reuse terms are verified."
+  ],
+  "auditUpdated": "2026-11-29",
+  "notes": [
+    "Live Google Drive access was unavailable during this audit; docs/DRIVE_BACKUP_REGISTER.md is a historical record only, last updated 2026-11-24 with later 2026-11-25 entries.",
+    "Candidate dataset counts and licenses are landing-page or paper claims; no bulk archive was downloaded or trained in this audit."
   ]
 }
