@@ -5,7 +5,9 @@
 - Lemon V3: 17,586 images; exploratory image-level split.
 - Citrus Field V3: 610 images after one metadata/path conflict was quarantined; tree-held-out exploratory benchmark.
 - Plasmopara Zenodo V2: 280 original images; exploratory image-level baseline.
-- Grape Leaf Health Mendeley V1: 2,574 unique originals; grouped pHash split; weak 5-class exploratory baseline.
+- Grape Leaf Health Mendeley V1: 2,574 unique originals; grouped pHash split; five-class exploratory baseline (test accuracy 61.17%, macro-F1 55.08%).
+- Grape continual fine-tuning candidate: validation-only improvement (validation accuracy 70.63%, macro-F1 65.32%); ONNX opset 17 parity passed on 412 validation images, but the historical test set was not reloaded for this candidate, and no Android/Syrian field validation exists.
+- Vitis Morphology V2: paired leaf-crop/shape experiment on 100 images from 59 vine groups; leaf-crop CNN macro-F1 64.98%, adding geometric features 65.10% (+0.12 points only). Controlled cultivar-recognition task, not disease diagnosis.
 - Multi-Fruit V1: 2,308 images; new 18-class exploratory baseline completed 2026-11-25 (see `../results/multi-fruit-v1/`).
 - Vitis morphology cultivar pilot: 127 of 504 French cultivar images used in a 14-class morphology pilot; not disease diagnosis.
 
