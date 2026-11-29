@@ -91,8 +91,8 @@ export const DISEASES_DATABASE: DiseasePest[] = [
       'الحلم صغير جداً؛ اطلب فحصاً مكبراً أو مراجعة مختص لتأكيد العامل وتمييزه عن أنواع الأكاروس الأخرى.'
     ],
     visionSignatures: {
-      dominantHues: ['pale_green', 'white', 'pink', 'rust'],
-      spotTexture: 'raised_blisters_with_erineum',
+      dominantHues: ['pale_green', 'white', 'rust'],
+      spotTexture: 'corky_warts',
       targetPart: 'leaf'
     }
   },
