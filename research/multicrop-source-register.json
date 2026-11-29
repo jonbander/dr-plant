@@ -96,43 +96,60 @@
           "region": "USA",
           "images": 54306,
           "crops": 14,
-          "overlapWithDrPlant": "PlantVillage Full V2 exists in Dr.Plant; do not reimport"
+          "license": "CC-BY-SA-3.0 (Hugging Face dataset card)",
+          "sourceUrl": "https://huggingface.co/datasets/mohanty/PlantVillage",
+          "overlapWithDrPlant": "Dr.Plant has a 54,304-image PlantVillage-derived asset; likely source-level overlap, exact SHA/pHash match not yet established."
         },
         {
           "name": "CCMT",
           "region": "Ghana",
           "images": 24881,
-          "crops": 4
+          "crops": 4,
+          "license": "CC-BY-4.0 (Mendeley landing page)",
+          "sourceUrl": "https://data.mendeley.com/datasets/bwh3zbpkpv/1",
+          "notes": "24,881 raw originals plus 102,976 augmented derivatives; MLD uses 24,881 raw images."
         },
         {
-          "name": "Makerere AI Lab (MAK)",
+          "name": "Makerere University Maize Image Dataset (MAK)",
           "region": "Uganda",
           "images": 46156,
-          "crops": 3
+          "crops": 3,
+          "license": "CC0-1.0 (Harvard Dataverse)",
+          "sourceUrl": "https://doi.org/10.7910/DVN/LPGHKK",
+          "notes": "Official title and description identify maize only and three maize classes; MLD table counts 3 crops and maps MAK to maize, cassava, and beans. Crop mapping conflict unresolved."
         },
         {
-          "name": "NMAIST",
+          "name": "The Nelson Mandela African Institution of Science and Technology Bananas dataset (NMAIST)",
           "region": "Tanzania",
           "images": 34345,
-          "crops": 2
+          "crops": 2,
+          "license": "CC0-1.0 (Harvard Dataverse)",
+          "sourceUrl": "https://doi.org/10.7910/DVN/LQUWXW",
+          "notes": "Official title and description identify banana imagery for Black Sigatoka and Fusarium Wilt Race 1; MLD table counts 2 crops and maps NMAIST to maize and banana. Crop mapping conflict unresolved."
         },
         {
           "name": "PSFD-Musa",
           "region": "India",
           "images": 5170,
-          "crops": 1
+          "crops": 1,
+          "license": "CC-BY-4.0 (Mendeley landing page)",
+          "sourceUrl": "https://data.mendeley.com/datasets/4wyymrcpyz/1",
+          "notes": "Mendeley page describes banana variety, disease, and deficiency folders and about 8,000+ augmented images; MLD uses 5,170 images."
         },
         {
           "name": "PlantDoc",
           "region": "India",
           "images": 2569,
-          "crops": 13
+          "crops": 13,
+          "license": "CC-BY-4.0 (repository LICENSE.txt)",
+          "sourceUrl": "https://github.com/pratikkayal/PlantDoc-Dataset",
+          "notes": "Repository README says 2,598 data points, while MLD uses 2,569; 29-image discrepancy must be reconciled."
         }
       ],
       "license": {
         "paper": "arXiv CC-BY-4.0",
-        "imageRights": "underlying source licenses not established by paper license",
-        "status": "paper_license_only_source_image_rights_pending"
+        "imageRights": "Component licenses individually checked: PlantVillage CC-BY-SA-3.0; CCMT CC-BY-4.0; MAK CC0-1.0; NMAIST CC0-1.0; PSFD-Musa CC-BY-4.0; PlantDoc repository CC-BY-4.0. These do not create one uniform license for the combined benchmark.",
+        "status": "component_licenses_partially_verified_but_taxonomy_and_count_conflicts_block_import"
       },
       "sources": [
         "https://arxiv.org/abs/2610.04456",
@@ -140,14 +157,27 @@
       ],
       "provenance": "Six source datasets explicitly listed in the paper. The merged benchmark is not confirmed as a separate downloadable image archive in the reviewed paper.",
       "fieldSuitability": "Cross-region mix; PlantDoc/CCMT/MAK/NMAIST/PSFD-Musa provide non-PlantVillage domains, but source-level acquisition details vary.",
-      "currentDecision": "HIGH_PRIORITY_EVALUATION_REFERENCE_NO_IMPORT",
+      "currentDecision": "HIGH_PRIORITY_EVALUATION_REFERENCE_SOURCE_MAPPING_CONFLICTS_BLOCK_IMPORT",
       "blockers": [
         "Confirm merged dataset availability and official artifact URL",
-        "Audit rights for each of six source datasets",
-        "Do not duplicate PlantVillage or PlantDoc source images",
-        "Reconstruct source-aware splits and deduplicate",
+        "Resolve MAK/NMAIST crop mapping conflicts against original source metadata",
+        "Reconcile PlantDoc 2,569 vs 2,598 and PSFD-Musa 5,170 vs 8,000+",
+        "Preserve component-specific license and attribution obligations",
+        "Do not reimport PlantVillage or PlantDoc source images before SHA-256/pHash comparison",
         "Keep regional test sets separate"
-      ]
+      ],
+      "taxonomyAudit": {
+        "paperReportedCrops": 18,
+        "conflicts": [
+          "MLD Table I reports MAK as 3 crops, but the official Harvard Dataverse title/description identify a maize dataset with three maize disease/health classes.",
+          "MLD Table II maps MAK to maize, cassava, and beans; the official MAK metadata only names maize.",
+          "MLD Table I reports NMAIST as 2 crops, but the official Harvard Dataverse title/description identify a banana dataset.",
+          "MLD Table II maps NMAIST to maize and bananas; the official NMAIST metadata only names bananas.",
+          "MLD uses 2,569 PlantDoc images, while the official PlantDoc repository README says 2,598 data points.",
+          "MLD uses 5,170 PSFD-Musa images, while the Mendeley page describes about 8,000+ images after augmentation."
+        ],
+        "decision": "Do not treat the paper-reported 18-crop mapping as independently validated until the authors provide the per-image source-to-crop mapping and counts are reconciled."
+      }
     },
     {
       "id": "morocco-159k-field-2026",
@@ -472,8 +502,8 @@
         "MLD",
         "PlantVillage"
       ],
-      "status": "confirmed_source_overlap",
-      "action": "Do not reimport PlantVillage rows from MLD."
+      "status": "confirmed_source_identity_overlap_exact_image_overlap_not_sha_verified",
+      "action": "MLD includes PlantVillage by name; Dr.Plant has 54,304 PlantVillage-derived images versus 54,306 in the source card. Verify SHA/pHash before reimport."
     },
     {
       "sources": [
@@ -505,8 +535,8 @@
         "PlantVillage",
         "Dr.Plant PlantVillage Full V2"
       ],
-      "status": "confirmed_existing_asset_overlap",
-      "action": "Do not redownload or retrain unchanged images blindly."
+      "status": "likely_source_overlap_not_hash_verified",
+      "action": "Do not redownload until the source manifest and image hashes are reconciled."
     }
   ],
   "implementationRules": [
