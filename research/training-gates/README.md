@@ -52,13 +52,12 @@ python scripts/research/validate-training-gate.py \
 
 ## تمرير البوابة إلى سكربت تدريب
 
-أضف الوسائط الأربعة التالية إلى أي أمر تدريب محمي:
+أضف الوسائط الثلاث التالية إلى أي أمر تدريب محمي:
 
 ```bash
 --training-profile path/to/profile.json \
 --training-profile-signature path/to/profile.json.sig \
---training-data-root /path/to/extracted/dataset \
---training-trusted-public-key /path/to/protected/maintainer-ed25519.pem
+--training-data-root /path/to/extracted/dataset
 ```
 
 المفتاح العام الموثوق له مسار ثابت داخل المستودع: config/training-gate/trusted-ed25519-public.pem. لا يستطيع مشغّل التدريب اختيار مفتاح بديل. المفتاح الخاص يبقى خارج المستودع ولا يُرفع إلى GitHub. إذا غاب الملف العام الثابت، يفشل الحارس NO-GO.
