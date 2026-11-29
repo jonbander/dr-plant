@@ -70,3 +70,11 @@ test('paired upper blisters and lower erineum map to the grape erineum mite refe
   assert.equal(getSymptomCandidateId('citrus_syrian', 'leaves', 'erineum_pair'), null);
   assert.equal(getSymptomCandidateId('olive', 'leaves', 'erineum_pair'), null);
 });
+
+
+test('seasonal walnut leaf senescence is a normal-state differential, never a disease candidate', () => {
+  assert.equal(getSymptomCandidateId('walnut', 'leaves', 'seasonal_leaf_senescence'), null);
+  assert.equal(getSymptomCandidateId('french_grape_leaf', 'leaves', 'seasonal_leaf_senescence'), null);
+  assert.equal(getSymptomCandidateId('citrus_syrian', 'leaves', 'seasonal_leaf_senescence'), null);
+  assert.equal(getSymptomPatternLabel('seasonal_leaf_senescence'), 'اصفرار وتساقط أوراق الجوز في الخريف بعد اكتمال الموسم');
+});

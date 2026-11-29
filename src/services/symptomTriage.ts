@@ -29,6 +29,7 @@ export const SYMPTOM_PATTERN_OPTIONS = [
   { id: 'surface_roughness', title: 'خشونة أو سماكة غير معتادة في سطح الورقة', desc: 'صفة ملمسية وليست تشخيصاً سببياً' },
   { id: 'leaf_brittleness', title: 'هشاشة أو تيبس غير معتاد في الورقة', desc: 'قد يرتبط بالجفاف أو الملوحة أو المرض أو ضرر كيميائي' },
   { id: 'mixed_morphology', title: 'عدة تشوهات شكلية معاً', desc: 'سجّل الأعراض منفصلة ولا تفترض مرضاً واحداً' },
+  { id: 'seasonal_leaf_senescence', title: 'اصفرار وتساقط أوراق الجوز في الخريف بعد اكتمال الموسم', desc: 'الجوز شجرة متساقطة الأوراق؛ قد يكون هذا تغيراً موسمياً طبيعياً، ويختلف التوقيت حسب المنطقة والصنف والطقس ولا يثبت مرضاً' },
   { id: 'unknown', title: 'شكل آخر / لست متأكداً', desc: 'لا نفرض مرضاً عند عدم وضوح الأعراض' },
 ] as const;
 
@@ -49,7 +50,7 @@ export function getSymptomCandidateId(
   affectedPart: SymptomPlantPart,
   patternId: string,
 ): string | null {
-  if (patternId === 'unknown') return null;
+  if (patternId === 'unknown' || patternId === 'seasonal_leaf_senescence') return null;
 
   if (cropId === 'french_grape_leaf' && affectedPart === 'leaves') {
     if (patternId === 'white_powder') return 'grape_powdery_mildew';
