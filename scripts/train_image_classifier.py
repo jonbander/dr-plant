@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 """Train/evaluate MobileNetV3-Small from an audited manifest, with visible progress and resumable checkpoints."""
+import sys as _drplant_sys
+from pathlib import Path as _drplant_Path
+_drplant_file = _drplant_Path(__file__).resolve()
+_drplant_root = next((p for p in _drplant_file.parents if (p / 'AGENTS.md').is_file()), None)
+if _drplant_root is None:
+    raise SystemExit('NO-GO: cannot locate Dr.Plant repository root')
+_drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
+from training_gate_guard import extract_training_gate_args, enforce_training_gate
+_DRPLANT_GATE_ARGS = extract_training_gate_args()
+
 import argparse, csv, json, random, os, hashlib
 from collections import Counter
 from pathlib import Path
@@ -91,6 +101,7 @@ def main():
     p.add_argument("--init-from",type=Path,default=None,help="Initialize weights from an existing best-model.pt")
     p.add_argument("--unfreeze-last-blocks",type=int,default=0,help="Unfreeze the final N MobileNet feature blocks for fine-tuning")
     a=p.parse_args()
+    enforce_training_gate(_DRPLANT_GATE_ARGS, data_root=a.image_root, split_manifest=a.split_manifest)
     if a.epochs<1 or a.batch_size<1: p.error("epochs and batch size must be positive")
     if a.image_size<16 or a.workers<0 or a.unfreeze_last_blocks<0: p.error("image size must be >=16; workers and unfreeze count must be non-negative")
     if a.resume and a.init_from: p.error("--resume cannot be combined with --init-from; the checkpoint already contains initialized weights")

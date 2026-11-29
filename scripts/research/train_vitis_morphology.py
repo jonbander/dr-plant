@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 """Group-aware linear-probe pilot for French Vitis vinifera leaf morphology."""
+import sys as _drplant_sys
+from pathlib import Path as _drplant_Path
+_drplant_file = _drplant_Path(__file__).resolve()
+_drplant_root = next((p for p in _drplant_file.parents if (p / 'AGENTS.md').is_file()), None)
+if _drplant_root is None:
+    raise SystemExit('NO-GO: cannot locate Dr.Plant repository root')
+_drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
+from training_gate_guard import extract_training_gate_args, enforce_training_gate
+_DRPLANT_GATE_ARGS = extract_training_gate_args()
+
 import argparse,csv,json,random
 from pathlib import Path
 import numpy as np,pandas as pd,torch,joblib

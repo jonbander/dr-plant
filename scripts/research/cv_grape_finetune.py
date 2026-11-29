@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
 """3-fold group CV for one-epoch conservative fine-tuning; historical test is excluded."""
+import sys as _drplant_sys
+from pathlib import Path as _drplant_Path
+_drplant_file = _drplant_Path(__file__).resolve()
+_drplant_root = next((p for p in _drplant_file.parents if (p / 'AGENTS.md').is_file()), None)
+if _drplant_root is None:
+    raise SystemExit('NO-GO: cannot locate Dr.Plant repository root')
+_drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
+from training_gate_guard import extract_training_gate_args, enforce_training_gate
+_DRPLANT_GATE_ARGS = extract_training_gate_args()
+
 import argparse,csv,json,random,hashlib
 from pathlib import Path
 from collections import Counter
@@ -29,6 +39,7 @@ def ev(m,dl,dev,classes):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--dataset-root',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--teacher',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--threads',type=int,default=4);a=p.parse_args()
+    enforce_training_gate(_DRPLANT_GATE_ARGS, data_root=a.dataset_root, split_manifest=a.manifest)
  torch.set_num_threads(a.threads);dev=torch.device('cpu');ck=torch.load(a.teacher,map_location='cpu',weights_only=True);classes=ck['classes'];idx={c:i for i,c in enumerate(classes)}
  with a.manifest.open(newline='',encoding='utf-8-sig') as f:allrows=list(csv.DictReader(f))
  rows=[r for r in allrows if r['split'] in ('train','val','validation')]

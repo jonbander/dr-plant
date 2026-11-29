@@ -83,3 +83,8 @@ bun run build
 
 - [تدقيق FieldVitis v2](./data/fieldvitis-v2-audit/README-AR.md): 555 صورة عنب ميدانية؛ الترخيص CC BY 4.0 والبصمة الرسمية متحققة، لكن التدريب موقوف بسبب غياب ربط كل صورة بمصدرها ومجموعات الكرمة ووجود انحياز قوي بين الفئة وبيانات EXIF.
 - [تدقيق Citrus disease Zenodo v1](./data/citrus-disease-zenodo-v1/README-AR.md): 1,944 صورة؛ التدريب موقوف حتى توضيح الترخيص ومصدر/مجموعة كل صورة ومراجعة التسميات.
+
+
+## Training safety gate
+
+All maintained Python training entry points now require a signed Phase 0 dataset profile, trusted public key, exact data root, and exact signed split manifest. Legacy Colab notebooks are temporarily blocked until their signed-gate flow is implemented. No new training is authorized until a trusted key and complete licensed, image-level evidence package are approved.
