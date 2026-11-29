@@ -25,6 +25,13 @@ bun run test
 bun run build
 ```
 
+## مصدر الحقيقة وإدارة الملفات
+
+- **GitHub هو مصدر الحقيقة الوحيد** للكود والوثائق والقرارات وسجلات النماذج والأصول. Google Drive للنسخ الاحتياطية والأرشيفات الكبيرة فقط، وليس نسخة تطوير موازية.
+- ابدأ من [مركز حوكمة الملفات ومصدر الحقيقة](./docs/PROJECT_SOURCE_OF_TRUTH_AR.md) و[فهرس مواقع الأصول ومطابقة Drive/GitHub](./docs/ASSET_LOCATION_REGISTER_AR-2026-11-29.md).
+- أي ملف كبير على Drive يجب أن يقابله سجل على GitHub يتضمن المصدر والترخيص والحجم وبصمة SHA-256 وحالة التحقق. لا حذف قبل إثبات النسخة النهائية.
+- سجل Drive القديم [DRIVE_BACKUP_REGISTER.md](./docs/DRIVE_BACKUP_REGISTER.md) تاريخي، ولا يعني أن جميع الملفات ما زالت موجودة أو أن بصماتها البعيدة تحققت.
+
 ## التعاون مع وكلاء الذكاء الاصطناعي
 
 المستودع عام ويمكن للوكلاء الذين يستطيعون الوصول إلى GitHub قراءة المشروع ومراجعته. تعليمات العمل المشتركة موجودة في [AGENTS.md](./AGENTS.md)، مع ملفات توجيه لـ [Gemini](./GEMINI.md)، و[Claude](./CLAUDE.md)، و[GitHub Copilot](./.github/copilot-instructions.md).
@@ -65,7 +72,7 @@ bun run build
 
 ## التدريب والتكامل المستمر
 
-- إجراءات ما بعد كل تدريب: [docs/TRAINING_PIPELINE.md](./docs/TRAINING_PIPELINE.md) — رفع فوري إلى Drive والتحقق قبل حذف الملفات الثقيلة، مع دمج المعلومات المؤكدة وسجل النموذج في المشروع.
+- إجراءات التدريب والتخزين: [docs/TRAINING_PIPELINE.md](./docs/TRAINING_PIPELINE.md) — سجّل كل تشغيل وأصوله ونتائجه على GitHub؛ استخدم Drive للأرشيفات الكبيرة فقط وفق سجل الأصول، ولا تحذف أي نسخة قبل التحقق.
 - خطة تطوير طريقة تعلم النموذج دون البدء من الصفر: [docs/CONTINUAL_LEARNING_PLAN_AR.md](./docs/CONTINUAL_LEARNING_PLAN_AR.md). التجربة الأولى تحفظ المعلم وتختبر التعلم التبايني الذاتي مع تقطير المعرفة في مرشح منفصل: `scripts/research/train_ngld_self_supervised_distillation.py`.
 - سجل مرجع شكل أوراق العنب الفرنسي التجريبي: [data/vitis-morphology/README-AR.md](./data/vitis-morphology/README-AR.md).
 - نتائج النموذج التجريبي وقيوده محفوظة ضمن `data/vitis-morphology/`؛ وهو نموذج تشابه مورفولوجي لا نموذج تشخيص أمراض، وغير مفعّل في التطبيق.
