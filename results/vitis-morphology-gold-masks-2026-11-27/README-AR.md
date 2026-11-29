@@ -16,6 +16,7 @@
 - `gold-mask-review-template.csv`: قالب CSV تاريخي؛ التصدير المعتمد من الأداة هو JSON.
 - `../../scripts/research/compare_gold_mask_reviews.py`: حساب اتفاق مراجعين مستقلين.
 - `../../scripts/research/test_compare_gold_mask_reviews.py`: اختبارات حساب الاتفاق والتحقق.
+- `../../scripts/research/test_gold_mask_review_ui.py`: يطابق manifest المضمّن مع الملف المرجعي ويفحص JavaScript وتعمية بيانات الصنف.
 
 ## طريقة التنفيذ
 

@@ -57,5 +57,7 @@ jobs:
         run: python scripts/research/test_notebook_training_gates.py
       - name: Gold Mask reviewer agreement tests
         run: python scripts/research/test_compare_gold_mask_reviews.py
+      - name: Gold Mask review UI integrity tests
+        run: python scripts/research/test_gold_mask_review_ui.py
       - name: Production build
         run: bun run build
