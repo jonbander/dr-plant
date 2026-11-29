@@ -1121,6 +1121,96 @@
         "Check overlap with PlantVillage, PlantDoc, CCMT and existing Dr.Plant archives",
         "Inspect archive file list and image hashes before considering import"
       ]
+    },
+    {
+      "id": "gvlid-grapevine-3477-2026",
+      "name": "GVLiD: GrapeVine Leaf identification of the Diseases",
+      "scope": {
+        "images": 3477,
+        "crops": 1,
+        "classes": 4,
+        "classCounts": {
+          "BlackRot": 809,
+          "Esca": 888,
+          "LeafBlight": 672,
+          "Healthy": 1109
+        },
+        "imageResolution": "1080x1080",
+        "archiveSize": "860 MB",
+        "inSituAndExSitu": "both; exact counts not reported in retrieved record"
+      },
+      "cropNames": [
+        "Grapevine"
+      ],
+      "organ": "Leaf (both adaxial and abaxial surfaces)",
+      "region": "34 vineyards in Tasgaon, Sangli district, Maharashtra, India",
+      "license": {
+        "mendeleyVersion5": "CC-BY-4.0",
+        "status": "landing_page_license_verified"
+      },
+      "sources": [
+        "https://www.nature.com/articles/s41597-026-07431-9",
+        "https://data.mendeley.com/datasets/wkymf8bhcg/5",
+        "https://doi.org/10.17632/wkymf8bhcg.5"
+      ],
+      "provenance": "3,477 curated images from 3,792 raw captures after integrity, blur/overexposure and near-duplicate filtering. Collected July-November 2023 in 34 vineyards; dual in-situ vineyard and ex-situ neutral-grey acquisition; Samsung Galaxy S21 Ultra and Redmi Note 10 5G. Metadata includes vineyard ID, GPS, capture time, lighting, weather and device. The paper reports expert-prepared labels and inter/intra-rater agreement κ=0.86–0.92.",
+      "fieldSuitability": "High-value field and metadata-rich grape reference; exact in-situ/ex-situ counts need extraction from archive metadata. India is not Syrian field validation.",
+      "currentDecision": "HIGH_PRIORITY_GRAPEVINE_FIELD_AND_METADATA_CANDIDATE_OVERLAP_AUDIT_REQUIRED",
+      "evidenceNote": "The 2026 paper reports expert annotation and reliability statistics; keep source label provenance as reported until the image-level metadata and reviewer protocol are audited. The dataset contains Black rot, Esca, Leaf blight and healthy only; it does not add mite or nutrient-deficiency classes.",
+      "blockers": [
+        "Check overlap with the existing 1,483-image expertized grapevine source, FieldVitis and Dr.Plant grape manifests",
+        "Audit archive metadata and exact in-situ/ex-situ split",
+        "Preserve vineyard and leaf-surface grouping in train/validation/test",
+        "Confirm per-image source and reviewer evidence before expert_confirmed labeling"
+      ]
+    },
+    {
+      "id": "portugal-grapevine-five-class-5267-2026",
+      "name": "Dataset of RGB images of healthy grapevine leaves and with downy mildew, powdery mildew, Esca complex, and erineum mite symptoms",
+      "scope": {
+        "originalImages": 5267,
+        "crops": 1,
+        "classes": 5,
+        "classCounts": {
+          "Healthy": 1122,
+          "DownyMildew": 1006,
+          "PowderyMildew": 1126,
+          "EscaComplex": 1000,
+          "ErineumMite": 1013
+        },
+        "cultivarCountsForHealthy": {
+          "Loureiro": 494,
+          "Viosinho": 223,
+          "MalvasiaFina": 405
+        },
+        "augmentation": "none in stored original dataset"
+      },
+      "cropNames": [
+        "Grapevine"
+      ],
+      "organ": "Leaf",
+      "region": "Vila Real and Ponte de Lima, Vinho Verde and Douro regions, northern Portugal",
+      "license": {
+        "article": "CC-BY-4.0",
+        "status": "article_and_dataset_license_reported; Zenodo_record_resolution_pending"
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/",
+        "https://www.sciencedirect.com/science/article/pii/S2352340926002969",
+        "https://doi.org/10.5281/zenodo.17343473",
+        "https://doi.org/10.5281/zenodo.17343474"
+      ],
+      "provenance": "5,267 original RGB smartphone images acquired in situ in experimental and commercial vineyards during 2024-2025 under natural daylight and environmental conditions, at approximately 20-40 cm. Five classes include healthy, downy mildew, powdery mildew, Esca complex and erineum mite. One operator performed acquisition and initial classification; an independent second reviewer performed final quality control. Disease labels are based on visible symptoms without laboratory confirmation. Augmentation was applied dynamically during training, not added to the stored original count.",
+      "fieldSuitability": "Very high for field-domain grape leaf symptoms and especially erineum mite coverage; Portugal is a Mediterranean reference, not proof of occurrence or validation in Syria.",
+      "currentDecision": "TOP_PRIORITY_GRAPEVINE_ERINEUM_MITE_AND_MULTIDISEASE_FIELD_CANDIDATE_ACCESS_VERIFY",
+      "evidenceNote": "Do not mark disease labels expert_confirmed: the paper reports symptom-based visual classification and independent QC, without laboratory confirmation. Treat as reported visual labels pending independent plant-pathologist review.",
+      "blockers": [
+        "The linked Zenodo DOI returned Page not found during this audit; verify repository access and archive checksum before download",
+        "Audit per-vine, vineyard, date and cultivar identifiers to prevent split leakage",
+        "Review symptom-only labels and distinguish confirmed pathogen from lookalike symptoms",
+        "Compare SHA-256/pHash with existing grapevine sources and FieldVitis",
+        "Retain natural field photos separately from any training-time augmented views"
+      ]
     }
   ],
   "overlapRisks": [
