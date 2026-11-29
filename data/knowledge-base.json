@@ -431,7 +431,30 @@
       "region": "34 vineyards in Tasgaon, Sangli district, Maharashtra, India",
       "collectionPeriod": "July–November 2023",
       "imageTask": "Grapevine leaf classification; both adaxial and abaxial sides were photographed. The paper describes both in-situ vineyard and ex-situ neutral-grey-board acquisition; separate these acquisition domains and keep paired sides of the same leaf in one split.",
-      "sourceAudit": "The 2026 Scientific Data descriptor reports 3,792 raw images and 3,477 final images after removal of 15 corrupt files, 200 blurred/overexposed images and 100 near-duplicates detected by perceptual hashing. It describes 34 vineyards, field collection in July–November 2023, smartphone capture and expert labeling with inter-/intra-rater agreement on a subset (κ=0.86–0.92). The article says healthy images are overrepresented by about 1.65×. A third-party Hugging Face reformat preview lists 28 vineyard IDs and shows capture_time examples dated 2023-06-15, which does not match the paper's 34 vineyards and July–November period; treat mirror metadata as unresolved and audit the original Mendeley V5 package before relying on GPS/date/site fields. This is Indian data, not Mediterranean or Syrian coastal evidence."
+      "sourceAudit": "The 2026 Scientific Data descriptor reports 3,792 raw images and 3,477 final images after removal of 15 corrupt files, 200 blurred/overexposed images and 100 near-duplicates detected by perceptual hashing. It describes 34 vineyards, field collection in July–November 2023, smartphone capture and expert labeling with inter-/intra-rater agreement on a subset (κ=0.86–0.92). The article says healthy images are overrepresented by about 1.65×. A third-party Hugging Face reformat preview lists 28 vineyard IDs and shows capture_time examples dated 2023-06-15, which does not match the paper's 34 vineyards and July–November period; treat mirror metadata as unresolved and audit the original Mendeley V5 package before relying on GPS/date/site fields. This is Indian data, not Mediterranean or Syrian coastal evidence. Dr Plant's archive audit (2026-11-23) found 1,344 folder-versus-metadata label conflicts across 3,477 rows, 446 exact-SHA duplicate groups containing 1,514 file rows (including three cross-label groups), and only 1,323 retained Esca/Healthy images (885 Esca, 438 Healthy) in the previous model subset; 2,154 source rows were excluded or quarantined. The retained subset covers 28 vineyard IDs although the paper describes 34. Its per-image split was reconstructed from the prior training summary, not recovered as the original split. All rows in the source quality table had the same blurry flag, so it was non-discriminating. No additional GVLiD image bytes were available for visual review or retraining in the 2026-11-29 cycle.",
+      "drPlantAudit": {
+        "auditDate": "2026-11-23",
+        "sourceRows": 3477,
+        "folderMetadataLabelConflicts": 1344,
+        "exactDuplicateGroups": 446,
+        "filesInExactDuplicateGroups": 1514,
+        "crossLabelDuplicateGroups": 3,
+        "previouslyUsedCuratedImages": 1323,
+        "previouslyUsedClassCounts": {
+          "Esca": 885,
+          "Healthy": 438
+        },
+        "excludedOrQuarantinedRows": 2154,
+        "retainedVineyardGroups": 28,
+        "paperReportedVineyards": 34,
+        "splitStatus": "reconstructed_from_training_summary_not_original_per_image_split",
+        "newImagesAcceptedThisCycle": 0,
+        "limitations": [
+          "The 2,154 non-retained image files are not present in the active workspace; metadata rows alone do not permit visual re-review.",
+          "Source image quality metadata marks all rows blurry, so the flag cannot discriminate quality.",
+          "No new training or model promotion was performed."
+        ]
+      }
     },
     {
       "id": "hermos-grape",
@@ -486,19 +509,20 @@
         "leaf blight",
         "healthy"
       ],
-      "license": "CC BY 4.0 for the cited upstream sources; verify attribution and terms for each included image/source before redistribution.",
+      "license": "CC BY 4.0 (verified in Zenodo V2 API metadata; preserve attribution to FieldVitis authors and all three cited upstream datasets).",
       "status": "blocked_pending_upstream_mapping_group_metadata_and_source_confounding_review",
       "source": "https://zenodo.org/records/17307846",
       "intendedUse": "Candidate field-image collection; audit upstream provenance and duplicate overlap before use.",
       "doi": "10.5281/zenodo.17307846",
-      "notes": "Zenodo API confirms CC BY 4.0; archive 201,804,611 bytes verified against official MD5 3bf223ea8d83ce8ca73ef59585d61b12. Inventory: 555 readable images, 555 unique SHA-256, no internal exact duplicates, no exact SHA overlap with local PlantVillage full v2, Lemon V3, Citrus Field V3, Multi-Fruit original, Plasmopara original, or Citrus Zenodo v1. DCT pHash at Hamming <=8 found no pairs. However the archive does not map each image to its upstream source (ESCA-dataset, PlantDoc-Dataset, Grape Disease) and has no plant/vine/site/session IDs. EXIF shows strong class/source confounding: Healthy EXIF records are all dated 2025-07-04 (86); Leaf_blight 148/151 EXIF records are dated 2024-10-27; Esca 0/200 images retain EXIF; Black_rot records have mixed dates/devices. Therefore no diagnostic training until per-image source mapping, independent group metadata, and expert label review are resolved.",
+      "notes": "Zenodo API confirms CC BY 4.0; archive 201,804,611 bytes verified against official MD5 3bf223ea8d83ce8ca73ef59585d61b12. Inventory: 555 readable images, 555 unique SHA-256, no internal exact duplicates, no exact SHA overlap with local PlantVillage full v2, Lemon V3, Citrus Field V3, Multi-Fruit original, Plasmopara original, or Citrus Zenodo v1. DCT pHash at Hamming <=8 found no pairs. However the archive does not map each image to its upstream source (ESCA-dataset, PlantDoc-Dataset, Grape Disease) and has no plant/vine/site/session IDs. EXIF shows strong class/source confounding: Healthy EXIF records are all dated 2025-07-04 (86); Leaf_blight 148/151 EXIF records are dated 2024-10-27; Esca 0/200 images retain EXIF; Black_rot records have mixed dates/devices. Therefore no diagnostic training until per-image source mapping, independent group metadata, and expert label review are resolved. The Zenodo V2 API license field is explicitly cc-by-4.0. The 555-image archive was previously audited for file integrity; however, per-image mapping to ESCA-dataset, PlantDoc and Grape Disease is absent, plant/vine/site/session identifiers are absent, and EXIF capture date/camera availability is strongly associated with class. It remains blocked for diagnostic training despite the verified record-level license.",
       "imageCount": 555,
       "classCounts": {
         "black rot": 39,
         "Esca": 200,
         "leaf blight": 158,
         "healthy": 158
-      }
+      },
+      "licenseEvidence": "The archived Zenodo V2 API response records metadata.license.id=cc-by-4.0 for DOI 10.5281/zenodo.17307846; fieldvitis.zip is 201,804,611 bytes with official MD5 3bf223ea8d83ce8ca73ef59585d61b12. This clears the record-level license question, not per-image upstream identity."
     },
     {
       "id": "grape-bunch-powdery-mildew-morocco-2026",
@@ -537,7 +561,7 @@
       "collectionPeriod": "2024-06 to 2025-10",
       "intendedUse": "High-priority candidate for a separate field grape-leaf classification baseline after downloading the archive, verifying the Zenodo record's own license and file integrity, auditing labels and near-duplicates, and building location/date-aware train/validation/test splits.",
       "license": "The Data in Brief article is CC BY 4.0; the Zenodo dataset record's own license and file-level terms have not yet been independently verified.",
-      "notes": "The Data in Brief article (DOI 10.1016/j.dib.2026.112743) describes 5,267 in-situ RGB grape-leaf images from four northern-Portugal vineyard sites across 2024–2025: Healthy 1,122 (Loureiro 494, Viosinho 223, Malvasia Fina 405), Downy Mildew 1,006, Powdery Mildew 1,126, Esca Complex 1,000, Erineum Mite 1,013. Captured with Redmi Note 12 Pro under natural light; filenames encode timestamps and, for healthy images, cultivar names; EXIF retains timestamp/exposure and GPS when available. Authors report manual initial labeling and independent second-review QC, but labels are visual and not laboratory-confirmed; disease/site/date distributions are uneven. The cited Zenodo record 17343473 currently returns HTTP 410 from the Zenodo API, so the archive cannot be retrieved and its dataset-level license/file terms cannot be verified. The article is CC BY 4.0, but that does not establish the dataset archive's license. Keep as a high-value research lead, not a usable training source until authors/record restore access and dataset rights are clarified.",
+      "notes": "High-value northern-Portugal field-leaf candidate for cross-source evaluation after access and rights are restored. Do not infer lab-confirmed disease from the folder labels. No site/time-disjoint evaluation can be assumed from the paper's supplied split because disease/site/date distributions are uneven. No lesion masks, severity labels, fruit or bunch task. Keep outside training until the Zenodo archive's own license, per-file rights, archive integrity and source metadata are independently verified.",
       "classCounts": {
         "healthy": 1122,
         "downy mildew": 1006,
@@ -580,7 +604,8 @@
       "imageCapture": "Redmi Note 12 Pro smartphone; natural vineyard light; JPEG originals 3000x3000 and reduced 1024x1024; EXIF timestamp/exposure and GPS when available.",
       "annotationProcess": "Initial image collection and class assignment by one operator; independent second reviewer performed final quality-control/annotation verification. Labels are field visual symptom categories, not stated laboratory confirmation.",
       "paperLicense": "CC BY 4.0 (article)",
-      "datasetRecordLicenseStatus": "Not independently verified from Zenodo Rights metadata; no archive downloaded and no images redistributed."
+      "datasetRecordLicenseStatus": "Not independently verified from Zenodo Rights metadata; no archive downloaded and no images redistributed.",
+      "sourceAudit": "The associated Data in Brief paper (DOI 10.1016/j.dib.2026.112743; published 2026-04) describes 5,267 RGB grape-leaf images collected in situ at four northern-Portugal vineyard sites during 2024-2025: Healthy 1,122 (Loureiro 494, Viosinho 223, Malvasia Fina 405), Downy Mildew 1,006, Powdery Mildew 1,126, Esca Complex 1,000, and Erineum Mite 1,013. The paper states that disease labels are based on visible symptoms without laboratory confirmation; some leaves show mixed symptoms; cultivar identity is not reliable for every symptomatic leaf; disease/site/date distribution is uneven; and the dataset has no lesion masks or severity annotations. The Zenodo record/archive is currently not retrievable through the checked record endpoint (previous project audit recorded HTTP 410); the article's CC BY 4.0 license does not automatically license the separate image archive. Metadata only; no images downloaded."
     },
     {
       "id": "lemonlens-bangladesh-2025",
@@ -877,8 +902,11 @@
       "collectionPeriod": "Not stated on the landing page",
       "license": "Mendeley Data Version 1 landing page lists CC BY 4.0; individual file/image rights, embedded third-party content and attribution details have not been independently checked.",
       "intendedUse": "Metadata-only candidate until package and per-file rights are verified. If rights are confirmed, separate leaf photographs from fruit photographs before any model task; do not mix organs or assume class counts from the four class names. Audit the labels, annotation evidence, exact/near duplicates and class balance before creating group-aware splits.",
-      "notes": "The contributor reports 611 manually annotated images from Fes-Meknes, Morocco, covering healthy, greasy spot, greening and California red scale. The description explicitly says the collection contains both citrus fruits and leaves, despite the dataset title; no per-organ or per-class counts are provided on the landing page. Annotation is attributed to a named domain expert by the contributor, but the reviewer's credentials, method and laboratory confirmation are not independently documented here. Greening and scale labels should not be treated as confirmed causal diagnoses without checking the original annotation protocol. No images were downloaded or copied.",
-      "licenseEvidence": "Mendeley Data landing page lists CC BY 4.0; file-level review remains pending."
+      "notes": "The contributor reports 611 manually annotated images from Fes-Meknes, Morocco, covering healthy, greasy spot, greening and California red scale. The description explicitly says the collection contains both citrus fruits and leaves, despite the dataset title; no per-organ or per-class counts are provided on the landing page. Annotation is attributed to a named domain expert by the contributor, but the reviewer's credentials, method and laboratory confirmation are not independently documented here. Greening and scale labels should not be treated as confirmed causal diagnoses without checking the original annotation protocol. No images were downloaded or copied. A separate Mendeley record by the same contributor, from the same Fès-Meknès region, was published 2026-11-23 with 610 leaf-only images and the same four visual categories. It may be a leaf-only repackage or overlapping subset of this 611-image mixed leaf/fruit release; do not count the two records as independent or combine them until image-level SHA-256/pHash overlap is checked.",
+      "licenseEvidence": "Mendeley Data landing page lists CC BY 4.0; file-level review remains pending.",
+      "relatedDatasetIds": [
+        "morocco-citrus-leaves-fez-2026-11-23"
+      ]
     },
     {
       "id": "plantvillage-original-2016",
@@ -1036,6 +1064,34 @@
       "region": "22 crop species; 7 countries reported in dataset metadata; source-level geography must be inspected.",
       "imageTask": "Multimodal image-text classification and visual question answering; LeafBench QA labels are not simple classifier labels.",
       "sourceAudit": "The arXiv paper reports 186,000 leaf images, 97 disease classes and 13,950 QA pairs. Hugging Face dataset access is gated and requires accepting conditions/contact sharing. Public metadata reports roughly 70% public content; some images originate from other public datasets and retain upstream terms. LeafBench's own card describes 2,910 images and six hierarchical VQA tasks. Do not treat the dataset-card license tag or code license as automatically licensing every embedded image."
+    },
+    {
+      "id": "morocco-citrus-leaves-fez-2026-11-23",
+      "name": "A Field-Based Image Dataset of Healthy and Damaged Citrus Leaves",
+      "crop": "citrus",
+      "imageCount": 610,
+      "classes": [
+        "apparently healthy",
+        "greasy spot-like symptoms",
+        "California red scale-like signs",
+        "greening-like symptoms"
+      ],
+      "license": "CC BY 4.0 is listed on the Mendeley Data V1 landing page; package-level and per-image upstream rights/attribution have not been independently inspected, so no image reuse or training is approved yet.",
+      "status": "candidate_metadata_only_possible_overlap_with_morocco-field-citrus-2026",
+      "source": "https://data.mendeley.com/datasets/kzt9ksmtn2/1",
+      "doi": "10.17632/kzt9ksmtn2.1",
+      "region": "Citrus orchard in Fès-Meknès, Morocco",
+      "collectionPeriod": "Not stated on the landing page",
+      "intendedUse": "Potential leaf-only citrus image-classification dataset and external evaluation candidate after package/per-image rights, source overlap, class balance, labels and tree/site grouping are audited. Do not merge with the 611-image mixed leaf/fruit record before cross-dataset deduplication.",
+      "licenseEvidence": "Mendeley Data V1 landing page, published 2026-11-23, explicitly lists CC BY 4.0. The landing-page license is not treated as proof that every embedded/third-party image is cleared; archive contents and attribution have not been inspected.",
+      "splitCounts": {
+        "train": 424,
+        "validation": 93,
+        "test": 93
+      },
+      "imageTask": "Citrus leaf-only image classification. The record describes visual categories, not fruit classification, lesion segmentation or severity grading.",
+      "annotationStatus": "The contributor reports manual annotations with assistance from domain expert Dr. Zakariae Baiz. The landing page does not describe reviewer credentials, review date, diagnostic method or laboratory confirmation; do not promote disease labels to expert_confirmed.",
+      "sourceAudit": "Published 2026-11-23, Mendeley Data V1. The contributor reports 610 images acquired in a citrus orchard in Fès-Meknès, Morocco, categorized as Apparently Healthy, Greasy spot-like symptoms, California red scale-like signs, and Greening-like symptoms. Supplied split counts are 424/93/93; the landing page does not document tree/site-disjoint grouping or per-class counts. The four categories are explicitly symptom-like visual labels and should not be treated as pathogen-confirmed diagnoses. This record has a very similar contributor, region and class set to the 611-image Field-Based Citrus Leaf Disease Image Dataset (Mendeley DOI 10.17632/szsms728jf.1); possible image overlap/repackaging is unresolved. No images were downloaded; SHA-256/pHash comparison is still required."
     }
   ],
   "contributions": [],
