@@ -1,0 +1,12 @@
+image_a,image_b,phash_hamming,class_a,class_b,file_bytes_identical,pixel_identical,mean_absolute_pixel_difference_256,decision
+resized/Downy Mildew/IMG_20240628_171003_cropped.jpg,resized/Downy Mildew/IMG_20240628_173003_cropped.jpg,0,Downy Mildew,Downy Mildew,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Downy Mildew/IMG_20240628_171350_cropped.jpg,resized/Downy Mildew/IMG_20240628_173350_cropped.jpg,0,Downy Mildew,Downy Mildew,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Downy Mildew/IMG_20240628_171909_cropped.jpg,resized/Downy Mildew/IMG_20240628_172830_cropped.jpg,0,Downy Mildew,Downy Mildew,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Downy Mildew/IMG_20240628_172435_cropped.jpg,resized/Downy Mildew/IMG_20240628_172935_cropped.jpg,0,Downy Mildew,Downy Mildew,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Downy Mildew/IMG_20250603_102112.jpg,resized/Downy Mildew/IMG_20250603_102112_1.jpg,4,Downy Mildew,Downy Mildew,false,false,13.1578,visual_review_candidate_not_automatically_removed
+resized/Erineum Mite/IMG_20250827_151023.jpg,resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg,0,Erineum Mite,Healthy,true,true,0.0,quarantine_both_copies_label_conflict
+resized/Healthy/IMG_20240628_163956_cropped_Loureiro.jpg,resized/Healthy/IMG_20240628_173956_cropped_Loureiro.jpg,0,Healthy,Healthy,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Healthy/IMG_20240628_164056_cropped_Loureiro.jpg,resized/Healthy/IMG_20240628_174056_cropped_Loureiro.jpg,0,Healthy,Healthy,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Healthy/IMG_20240628_164418_cropped_Loureiro.jpg,resized/Healthy/IMG_20240628_174418_cropped_Loureiro.jpg,0,Healthy,Healthy,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Healthy/IMG_20240628_165826_cropped_Loureiro.jpg,resized/Healthy/IMG_20240628_165832_cropped_Loureiro.jpg,0,Healthy,Healthy,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
+resized/Healthy/IMG_20240712_180132_Loureiro.jpg,resized/Healthy/IMG_20240823_180132_Loureiro.jpg,0,Healthy,Healthy,true,true,0.0,exact_duplicate_same_class_keep_one_provenance
