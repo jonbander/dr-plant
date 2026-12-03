@@ -76,7 +76,7 @@ bun run build
 - إجراءات التدريب والتخزين: [docs/TRAINING_PIPELINE.md](./docs/TRAINING_PIPELINE.md) — سجّل كل تشغيل وأصوله ونتائجه على GitHub؛ استخدم Drive للأرشيفات الكبيرة فقط وفق سجل الأصول، ولا تحذف أي نسخة قبل التحقق.
 - خطة تطوير طريقة تعلم النموذج دون البدء من الصفر: [docs/CONTINUAL_LEARNING_PLAN_AR.md](./docs/CONTINUAL_LEARNING_PLAN_AR.md). التجربة الأولى تحفظ المعلم وتختبر التعلم التبايني الذاتي مع تقطير المعرفة في مرشح منفصل: `scripts/research/train_ngld_self_supervised_distillation.py`.
 - سجل مرجع شكل أوراق العنب الفرنسي التجريبي: [data/vitis-morphology/README-AR.md](./data/vitis-morphology/README-AR.md).
-- نتائج النموذج التجريبي وقيوده محفوظة ضمن `data/vitis-morphology/`؛ وهو نموذج تشابه مورفولوجي لا نموذج تشخيص أمراض، وغير مفعّل في التطبيق.
+- نتائج النموذج التجريبي وقيوده محفوظة ضمن `data/vitis-morphology/`; وهو نموذج تشابه مورفولوجي لا نموذج تشخيص أمراض، وغير مفعّل في التطبيق.
 
 
 ## تدقيق مجموعات بيانات إضافية — نوفمبر 2026
@@ -96,3 +96,7 @@ All maintained Python training entry points now require a signed Phase 0 dataset
 - [ملحق التدقيق: مجموعة سبعة محاصيل ومصدر Figshare وتحديث تدقيق الزيتون](./docs/MULTICROP_SOURCE_AUDIT_ADDENDUM_AR-2026-11-29.md).
 
 يشمل السجل SAGE وMLD ومجموعات Mendeley متعددة المحاصيل، وبيانات ميدانية مغربية غير متاحة حالياً، مع تمييز الصور الأصلية عن الصور المحسّنة والمولّدة اصطناعياً. لا يعني إدراج مصدر أن تنزيله أو تدريبه أو تفعيله مسموح.
+
+## تدقيق Phase 0 لمجموعات العنب — 3 ديسمبر 2026
+
+- [تقرير تدقيق GVLiD وExpertized](./docs/PHASE0_GRAPE_DATASET_METADATA_AUDIT_AR-2026-12-03.md): فحص metadata لجميع 3,477 صفاً من GVLiD عبر HF viewer، ومراجعة وثائق Expertized المنشورة. الأرشيفات الأصلية لم تُستخرج بسبب HTTP 403؛ لذلك Phase 0 ما زالت NO-GO للتدريب.
