@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "modelPath": "/models/research-experts/citrus-field-v3/model.onnx",
+  "labelsPath": "/models/research-experts/citrus-field-v3/labels.json",
+  "inputSize": 160,
+  "inputLayout": "NCHW",
+  "channelOrder": "RGB",
+  "normalization": "image_net",
+  "resizeMode": "stretch",
+  "outputKind": "logits",
+  "reviewStatus": "candidate",
+  "source": "Citrus Field V3 Moroccan orchard/campaign; dataset labels are source-reported",
+  "license": "See dataset source and repository evidence registry; research bundle only",
+  "notes": "Research runtime package enabled only for explicit research opt-in. It is not production enabled; labels are source-derived, not expert-confirmed, thresholds are unreviewed, and Syrian field validation is absent."
+}
