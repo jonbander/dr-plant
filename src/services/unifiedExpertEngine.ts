@@ -18,9 +18,10 @@ export interface UnifiedExpertRun {
 export type ExpertExecutor = (route: ModelRoute) => Promise<OnnxClassificationResult>;
 
 /**
- * Runs the selected crop-specialist and its registered alternatives independently.
- * It intentionally preserves each expert's label space and result; no score/weight
- * averaging or cross-model voting is performed. Production must keep research opt-in off.
+ * Runs the selected crop-specialist and its registered alternatives sequentially
+ * to limit peak memory on mobile. It preserves each expert's label space and result;
+ * no score/weight averaging or cross-model voting is performed. Production must keep
+ * research opt-in off.
  */
 export async function runUnifiedExperts(
   decision: RouteDecision,
@@ -33,7 +34,8 @@ export async function runUnifiedExperts(
   }
 
   const routes = [decision.primary, ...decision.alternatives];
-  const experts = await Promise.all(routes.map(async route => {
+  const experts: UnifiedExpertResult[] = [];
+  for (const route of routes) {
     let result: OnnxClassificationResult;
     try {
       result = await execute(route);
@@ -43,14 +45,14 @@ export async function runUnifiedExperts(
         message: error instanceof Error ? error.message : 'تعذر تشغيل الخبير.'
       };
     }
-    return {
+    experts.push({
       modelId: route.id,
       modelName: route.displayName,
       lifecycle: route.lifecycle,
       evidenceStatus: route.evidenceStatus,
       result
-    };
-  }));
+    });
+  }
 
   return { status: decision.status, reason: decision.reason, experts };
 }
