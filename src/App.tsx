@@ -22,6 +22,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('scanner');
   const [selectedCropId, setSelectedCropId] = useState<string>('auto');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [researchExpertsEnabled, setResearchExpertsEnabled] = useState(false);
   const [currentDiagnosis, setCurrentDiagnosis] = useState<ScanResult | null>(null);
   const [scansHistory, setScansHistory] = useState<ScanResult[]>([]);
 
@@ -44,12 +45,13 @@ export default function App() {
   }, []);
 
   // Handle image capture from camera or gallery
-  const handleImageCaptured = async (imageSrc: string) => {
+  const handleImageCaptured = async (imageSrc: string, cropIdOverride?: string) => {
     setIsAnalyzing(true);
     try {
       const result = await analyzePlantOffline({
         imageSource: imageSrc,
-        suggestedCropId: selectedCropId
+        suggestedCropId: cropIdOverride ?? selectedCropId,
+        allowResearchModels: researchExpertsEnabled
       });
 
       // Save to offline storage
@@ -160,6 +162,22 @@ export default function App() {
               <p className="text-xs text-stone-400">
                 يفحص ألوان الصورة ومساحة اللون الأخضر محلياً. هذه أداة فرز بصري أولي وليست نموذجاً لتشخيص الأمراض أو وصف العلاج.
               </p>
+            </div>
+
+            {/* Explicit opt-in to local research-only ONNX experts */}
+            <div className="max-w-xl mx-auto rounded-2xl border border-amber-700/50 bg-amber-950/30 p-3 sm:p-4">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={researchExpertsEnabled}
+                  onChange={(event) => setResearchExpertsEnabled(event.target.checked)}
+                  className="mt-1 h-4 w-4 accent-amber-500"
+                />
+                <span className="space-y-1">
+                  <span className="block text-sm font-bold text-amber-200">تشغيل خبراء ONNX البحثيين على الجهاز</span>
+                  <span className="block text-xs leading-relaxed text-amber-100/80">اختياري للاختبار فقط: يشغّل نماذج العنب والحمضيات وPlantVillage ويعرض فئات مرشحة منفصلة. أول فحص يحتاج اتصالاً لتنزيل الحزم (نحو 40 MB) ثم تُحفظ محلياً للاستخدام دون إنترنت. التسميات بحثية غير مؤكدة؛ ليست تشخيصاً أو توصية علاجية. لا يفعّل نموذج الإنتاج.</span>
+                </span>
+              </label>
             </div>
 
             {/* Camera Viewfinder Component */}
