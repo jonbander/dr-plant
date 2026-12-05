@@ -1,0 +1,34 @@
+[
+  {
+    "id": "California red scale-like (Aonidiella aurantii)",
+    "labelAr": "أعراض شبيهة بالحشرة القشرية الحمراء (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "California red scale-like (Aonidiella aurantii)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Greasy spot-like - Zasmidium citri-griseum (anciennement Mycosphaerella citri)",
+    "labelAr": "أعراض شبيهة بالتبقع الزيتي (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Greasy spot-like - Zasmidium citri-griseum (anciennement Mycosphaerella citri)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "apparently healthy",
+    "labelAr": "يبدو سليماً حسب تسمية المصدر",
+    "cropId": "citrus_syrian",
+    "healthy": true,
+    "sourceLabel": "apparently healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "greening-like",
+    "labelAr": "أعراض شبيهة بالاخضرار (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "greening-like",
+    "evidenceStatus": "reference_only"
+  }
+]
