@@ -46,3 +46,19 @@ test('executor failure is isolated to the affected specialist', async () => {
   assert.equal(run.experts[1].result.status, 'candidate_only');
   assert.equal(run.experts[2].result.status, 'candidate_only');
 });
+
+
+test('mobile runner executes model sessions sequentially to cap peak inference concurrency', async () => {
+  const decision = selectModelRoute({ crop: citrus, context: 'citrus', allowResearchModels: true });
+  let active = 0;
+  let maximumActive = 0;
+  const run = await runUnifiedExperts(decision, image, citrus.id, async () => {
+    active += 1;
+    maximumActive = Math.max(maximumActive, active);
+    await new Promise(resolve => setTimeout(resolve, 8));
+    active -= 1;
+    return { status: 'candidate_only', message: 'done' };
+  });
+  assert.equal(run.experts.length, 3);
+  assert.equal(maximumActive, 1);
+});
