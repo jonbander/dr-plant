@@ -1,5 +1,9 @@
 # Offline ONNX Runtime Web bundle
 
-This directory contains the locally served browser loader and WASM binary used by the optional ONNX adapter. The application never fetches the runtime from a CDN. The files are copied from the `onnxruntime-web` distribution and must be replaced as a matched pair when upgrading the runtime.
+Locally served ONNX Runtime Web v1.31.1 WASM-only build, copied from the matching npm distribution. These three assets must be kept as a matched set:
 
-The production model manifest remains disabled until model promotion gates pass.
+- `ort.min.js` (the `ort.wasm.min.js` distribution build)
+- `ort-wasm-simd-threaded.mjs`
+- `ort-wasm-simd-threaded.wasm`
+
+The research experts use the WASM execution provider only; the app does not fetch ONNX Runtime from a CDN. Production model manifest remains disabled.

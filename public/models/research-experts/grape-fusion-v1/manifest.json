@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "modelPath": "/models/research-experts/grape-fusion-v1/model.onnx",
+  "labelsPath": "/models/research-experts/grape-fusion-v1/labels.json",
+  "inputSize": 160,
+  "inputLayout": "NCHW",
+  "channelOrder": "RGB",
+  "normalization": "image_net",
+  "resizeMode": "stretch",
+  "outputKind": "logits",
+  "reviewStatus": "candidate",
+  "source": "Mendeley dataset 10.17632/378c69nwk5.1; source folders are not expert confirmed",
+  "license": "See dataset source and repository evidence registry; research bundle only",
+  "notes": "Research runtime package enabled only for explicit research opt-in. It is not production enabled; labels are source-derived, not expert-confirmed, thresholds are unreviewed, and Syrian field validation is absent."
+}

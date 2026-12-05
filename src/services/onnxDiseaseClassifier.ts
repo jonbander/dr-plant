@@ -10,6 +10,8 @@ export interface OnnxClassLabel {
   cropId: string;
   diseaseId?: string;
   healthy?: boolean;
+  sourceLabel?: string;
+  evidenceStatus?: 'reference_only' | 'suspected' | 'reported' | 'expert_confirmed';
 }
 
 export interface OnnxModelManifest {
@@ -114,6 +116,27 @@ export function chooseCropScopedClass(
   const crop = CROPS_DATABASE.find(item => item.id === cropId);
   if (!crop) return { status: 'unsupported_crop', message: 'المحصول المحدد غير موجود في قاعدة بيانات التطبيق.' };
 
+  // Research bundles may have source-derived classes that are not mapped to app disease IDs.
+  // Surface the crop-scoped top class as a candidate label only; never imply a diagnosis.
+  if (manifest.reviewStatus !== 'validated' || manifest.thresholdsReviewed !== true ||
+      typeof manifest.minimumProbability !== 'number' || typeof manifest.minimumMargin !== 'number' ||
+      !manifest.validationReportPath) {
+    const researchClasses = classes
+      .map((item, index) => ({ item, score: scores[index] }))
+      .filter(({ item }) => item.cropId === cropId)
+      .sort((a, b) => b.score - a.score);
+    if (researchClasses.length === 0) {
+      return { status: 'unsupported_crop', message: 'لا توجد فئات مصدرية لهذا المحصول ضمن الخبير البحثي.' };
+    }
+    const top = researchClasses[0];
+    return {
+      status: 'candidate_only',
+      label: top.item.labelAr,
+      cropId,
+      message: `الفئة المرشحة وفق تسمية المصدر: ${top.item.labelAr}. هذه نتيجة بحثية غير مؤكدة؛ لا تمثل تشخيصاً ولا توصية علاجية.`
+    };
+  }
+
   const eligible = classes
     .map((item, index) => ({ item, score: scores[index] }))
     .filter(({ item }) => item.cropId === cropId)
@@ -124,15 +147,6 @@ export function chooseCropScopedClass(
 
   if (eligible.length === 0) {
     return { status: 'unsupported_crop', message: 'لا توجد فئات مرضية مراجعة لهذا المحصول في النموذج الحالي.' };
-  }
-
-  if (manifest.reviewStatus !== 'validated' || manifest.thresholdsReviewed !== true ||
-      typeof manifest.minimumProbability !== 'number' || typeof manifest.minimumMargin !== 'number' ||
-      !manifest.validationReportPath) {
-    return {
-      status: 'candidate_only',
-      message: 'النموذج متاح للاختبار البحثي فقط؛ لم تُعتمد معايرته واختباره المستقل على صور الحقول الساحلية.'
-    };
   }
 
   const first = eligible[0];
@@ -284,10 +298,10 @@ export async function classifyPlantDiseaseWithOnnx(
 ): Promise<OnnxClassificationResult> {
   try {
     const modelId = route?.id ?? 'production';
-    if (route && (!route.runtimeManifestPath || !route.runtimeModelPath || !route.runtimeLabelsPath || route.labelMappingStatus !== 'verified')) {
+    if (route && (!route.runtimeManifestPath || !route.runtimeModelPath || !route.runtimeLabelsPath)) {
       return {
         status: 'model_unavailable',
-        message: `النموذج ${route.displayName} محجوب: لا توجد حزمة متصفح منشورة مع ربط تسميات متحقق إلى معرّفات التطبيق. الأصل البحثي محفوظ في ${route.artifactPath}.`
+        message: `النموذج ${route.displayName} محجوب: حزمة المتصفح البحثية غير مكتملة. الأصل البحثي محفوظ في ${route.artifactPath}.`
       };
     }
     const manifest = await loadManifest(modelId, route?.runtimeManifestPath ?? '/models/plant-disease/manifest.json');

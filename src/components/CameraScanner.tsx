@@ -6,7 +6,7 @@ import { CROPS_DATABASE, SAMPLE_TEST_LEAVES } from '../data/cropsAndDiseases';
 interface CameraScannerProps {
   selectedCropId: string;
   onSelectCropId: (cropId: string) => void;
-  onImageCaptured: (imageSrc: string) => void;
+  onImageCaptured: (imageSrc: string, cropIdOverride?: string) => void;
   isAnalyzing: boolean;
 }
 
@@ -298,7 +298,7 @@ export const CameraScanner: React.FC<CameraScannerProps> = ({
                   key={idx}
                   onClick={() => {
                     onSelectCropId(sample.cropId);
-                    onImageCaptured(sample.svgData);
+                    onImageCaptured(sample.svgData, sample.cropId);
                     setShowSamplesModal(false);
                   }}
                   className="group cursor-pointer rounded-xl bg-stone-800/80 hover:bg-stone-800 border border-stone-700 hover:border-emerald-500/60 p-3 transition flex flex-col items-center text-center space-y-2"
