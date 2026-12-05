@@ -1,0 +1,306 @@
+[
+  {
+    "id": "Apple___Apple_scab",
+    "labelAr": "Apple — Apple scab",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Apple___Apple_scab",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Apple___Black_rot",
+    "labelAr": "Apple — Black rot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Apple___Black_rot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Apple___Cedar_apple_rust",
+    "labelAr": "Apple — Cedar apple rust",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Apple___Cedar_apple_rust",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Apple___healthy",
+    "labelAr": "Apple — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Apple___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Blueberry___healthy",
+    "labelAr": "Blueberry — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Blueberry___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Cherry_(including_sour)___Powdery_mildew",
+    "labelAr": "Cherry (including sour) — Powdery mildew",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Cherry_(including_sour)___Powdery_mildew",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Cherry_(including_sour)___healthy",
+    "labelAr": "Cherry (including sour) — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Cherry_(including_sour)___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "labelAr": "Corn (maize) — Cercospora leaf spot Gray leaf spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Corn_(maize)___Common_rust_",
+    "labelAr": "Corn (maize) — Common rust ",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Corn_(maize)___Common_rust_",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Corn_(maize)___Northern_Leaf_Blight",
+    "labelAr": "Corn (maize) — Northern Leaf Blight",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Corn_(maize)___Northern_Leaf_Blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Corn_(maize)___healthy",
+    "labelAr": "Corn (maize) — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Corn_(maize)___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Grape___Black_rot",
+    "labelAr": "Grape — Black rot",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Grape___Black_rot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Grape___Esca_(Black_Measles)",
+    "labelAr": "Grape — Esca (Black Measles)",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Grape___Esca_(Black_Measles)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "labelAr": "Grape — Leaf blight (Isariopsis Leaf Spot)",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Grape___healthy",
+    "labelAr": "Grape — healthy",
+    "cropId": "french_grape_leaf",
+    "healthy": true,
+    "sourceLabel": "Grape___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Orange___Haunglongbing_(Citrus_greening)",
+    "labelAr": "Orange — Haunglongbing (Citrus greening)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Orange___Haunglongbing_(Citrus_greening)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Peach___Bacterial_spot",
+    "labelAr": "Peach — Bacterial spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Peach___Bacterial_spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Peach___healthy",
+    "labelAr": "Peach — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Peach___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Pepper,_bell___Bacterial_spot",
+    "labelAr": "Pepper, bell — Bacterial spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Pepper,_bell___Bacterial_spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Pepper,_bell___healthy",
+    "labelAr": "Pepper, bell — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Pepper,_bell___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Potato___Early_blight",
+    "labelAr": "Potato — Early blight",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Potato___Early_blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Potato___Late_blight",
+    "labelAr": "Potato — Late blight",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Potato___Late_blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Potato___healthy",
+    "labelAr": "Potato — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Potato___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Raspberry___healthy",
+    "labelAr": "Raspberry — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Raspberry___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Soybean___healthy",
+    "labelAr": "Soybean — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Soybean___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Squash___Powdery_mildew",
+    "labelAr": "Squash — Powdery mildew",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Squash___Powdery_mildew",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Strawberry___Leaf_scorch",
+    "labelAr": "Strawberry — Leaf scorch",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Strawberry___Leaf_scorch",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Strawberry___healthy",
+    "labelAr": "Strawberry — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Strawberry___healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Bacterial_spot",
+    "labelAr": "Tomato — Bacterial spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Bacterial_spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Early_blight",
+    "labelAr": "Tomato — Early blight",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Early_blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Late_blight",
+    "labelAr": "Tomato — Late blight",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Late_blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Leaf_Mold",
+    "labelAr": "Tomato — Leaf Mold",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Leaf_Mold",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Septoria_leaf_spot",
+    "labelAr": "Tomato — Septoria leaf spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Septoria_leaf_spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "labelAr": "Tomato — Spider mites Two-spotted spider mite",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Spider_mites Two-spotted_spider_mite",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Target_Spot",
+    "labelAr": "Tomato — Target Spot",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Target_Spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "labelAr": "Tomato — Tomato Yellow Leaf Curl Virus",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___Tomato_mosaic_virus",
+    "labelAr": "Tomato — Tomato mosaic virus",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": false,
+    "sourceLabel": "Tomato___Tomato_mosaic_virus",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Tomato___healthy",
+    "labelAr": "Tomato — healthy",
+    "cropId": "source_other_crop_not_app_target",
+    "healthy": true,
+    "sourceLabel": "Tomato___healthy",
+    "evidenceStatus": "reference_only"
+  }
+]
