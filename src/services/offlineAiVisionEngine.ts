@@ -1,7 +1,7 @@
 import { Crop, DiseasePest, ScanResult } from '../types/crop';
 import { CROPS_DATABASE } from '../data/cropsAndDiseases';
 import { analyzeLeafPixels, evaluateImageQuality } from './leafScreening';
-import { classifyPlantDiseaseWithOnnx } from './onnxDiseaseClassifier';
+import { runUnifiedExperts } from './unifiedExpertEngine';
 import { selectModelRoute, type CropContext } from './modelRouter';
 
 export interface AnalysisInput {
@@ -69,10 +69,14 @@ export async function analyzePlantOffline(input: AnalysisInput): Promise<ScanRes
     notes.push(routeDecision.reason);
   }
   if (quality.isUsable && routeDecision.status === 'selected' && input.allowResearchModels === true) {
-    const modelResult = await classifyPlantDiseaseWithOnnx(img, selectedCrop?.id, routeDecision.primary);
-    notes.push(`مسار النموذج: ${routeDecision.primary?.id || 'غير محدد'}. ${modelResult.message}`);
-    if (modelResult.status === 'possible_match' || modelResult.status === 'unsure' || modelResult.status === 'candidate_only') {
-      notes.push('هذه نتيجة بحثية/احتمالية ضمن فئات النموذج فقط، وليست تشخيصاً مؤكداً ولا توصية علاجية.');
+    const unifiedRun = await runUnifiedExperts(routeDecision, img, selectedCrop?.id);
+    notes.push(`محرك الخبراء الموحد: تم فصل نتائج ${unifiedRun.experts.length} خبراء دون تصويت أو دمج احتمالات بين فئات مختلفة.`);
+    for (const expert of unifiedRun.experts) {
+      const label = 'label' in expert.result ? expert.result.label : undefined;
+      notes.push(`الخبير ${expert.modelName} [${expert.modelId}] — ${expert.result.status}${label ? `؛ الفئة: ${label}` : ''}. ${expert.result.message}`);
+    }
+    if (unifiedRun.experts.some(expert => expert.result.status === 'possible_match' || expert.result.status === 'unsure' || expert.result.status === 'candidate_only')) {
+      notes.push('كل المخرجات أعلاه بحثية/احتمالية داخل نطاق الخبير نفسه، وليست تشخيصاً مؤكداً ولا توصية علاجية.');
     }
   }
   notes.push('هذا تحليل ألوان ومساحة خضراء تقريبي، وليس نموذجاً مدرّباً لتحديد الأمراض أو الآفات.');
@@ -165,3 +169,4 @@ function loadImageElement(source: HTMLImageElement | HTMLCanvasElement | string)
     }
   });
 }
+[exit status 0]
