@@ -72,6 +72,25 @@ export const MODEL_ROUTES: readonly ModelRoute[] = [
     limitations: ['Controlled-source PlantVillage data; no Syrian coastal field validation.']
   },
   {
+    id: 'grape-fusion-v1',
+    displayName: 'Grape Fusion V1 five-class specialist',
+    cropIds: ['french_grape_leaf'],
+    context: 'grape',
+    classCount: 5,
+    inputSize: 160,
+    resizeMode: 'stretch',
+    artifactPath: 'results/grape-morphology-fusion-2026-11-26/grape-leaf-continual-finetune-candidate-160.onnx',
+    labelsPath: 'results/grape-morphology-fusion-2026-11-26/labels.json',
+    labelMappingStatus: 'missing',
+    lifecycle: 'research_only',
+    evidenceStatus: 'reference_only',
+    supportsBrowserOnnx: true,
+    limitations: [
+      'Mendeley source-only labels; not independently expert-reviewed or Syrian-field validated.',
+      'No verified application disease-ID mapping or browser-served runtime bundle.'
+    ]
+  },
+  {
     id: 'lemon-v3',
     displayName: 'Lemon V3 specialist',
     cropIds: ['citrus_syrian'],
@@ -151,6 +170,9 @@ export function selectModelRoute(request: RouteRequest): RouteDecision {
   // With no sub-crop context, general citrus should use the field specialist;
   // an explicit lemon context selects the lemon specialist.
   const priority = (route: ModelRoute): number => {
+    if (request.crop!.id === 'french_grape_leaf' && (context === 'grape' || context === 'unknown')) {
+      return route.context === 'grape' ? 0 : route.context === 'unknown' ? 1 : 2;
+    }
     if (context === 'lemon') {
       return route.context === 'lemon' ? 0 : route.context === 'citrus' ? 1 : 2;
     }
@@ -175,3 +197,4 @@ export function selectModelRoute(request: RouteRequest): RouteDecision {
     reason: `تم اختيار ${primary.displayName} دون دمج مخرجات نماذج ذات تصنيفات مختلفة.`
   };
 }
+[exit status 0]
