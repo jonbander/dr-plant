@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Algal_Leaf_Spot",
+    "labelAr": "تبقع طحلبي (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Algal_Leaf_Spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Anthracnose",
+    "labelAr": "أنثراكنوز (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Anthracnose",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Bacterial Blight",
+    "labelAr": "لفحة بكتيرية (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Bacterial Blight",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Black Spot",
+    "labelAr": "بقعة سوداء (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Black Spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Citrus Canker",
+    "labelAr": "تقرح الحمضيات (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Citrus Canker",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Citrus Hindu Mite",
+    "labelAr": "حلم الحمضيات (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Citrus Hindu Mite",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Citrus Leafminer",
+    "labelAr": "صانعة أنفاق أوراق الحمضيات (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Citrus Leafminer",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Citrus_Pest",
+    "labelAr": "آفة حمضيات غير محددة (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Citrus_Pest",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Citrus_Scab",
+    "labelAr": "جرب الحمضيات (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Citrus_Scab",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Curl Leaf",
+    "labelAr": "التفاف الأوراق (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Curl Leaf",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Dry Leaf",
+    "labelAr": "جفاف الأوراق (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Dry Leaf",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Greening",
+    "labelAr": "اخضرار الحمضيات (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Greening",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Healthy",
+    "labelAr": "سليم حسب تسمية المصدر",
+    "cropId": "citrus_syrian",
+    "healthy": true,
+    "sourceLabel": "Healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Lemon_Sooty_Mold",
+    "labelAr": "عفن هبابي الليمون (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Lemon_Sooty_Mold",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Melanose",
+    "labelAr": "ميلانوز (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Melanose",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Spider Mites",
+    "labelAr": "أكاروسات العنكبوت (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Spider Mites",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Swallowtail Larval Herbivory (Deficiency)",
+    "labelAr": "ضرر يرقات فراشة/نقص منسوب بالمصدر (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Swallowtail Larval Herbivory (Deficiency)",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Yellow_Spot",
+    "labelAr": "بقعة صفراء (تسمية المصدر)",
+    "cropId": "citrus_syrian",
+    "healthy": false,
+    "sourceLabel": "Yellow_Spot",
+    "evidenceStatus": "reference_only"
+  }
+]
