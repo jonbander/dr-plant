@@ -77,4 +77,3 @@ python3 scripts/validate_model_artifacts.py
 - تحديث توافق البناء: Vite 8 يتطلب esbuild ضمن `^0.27.0 || ^0.28.0`؛ تم رفع اعتماد esbuild المباشر إلى `^0.27.7` لتجنب تعارض تثبيت الاعتماديات.
 
 التحقق المحلي بعد التصحيح: `validate:knowledge` ناجح (12 مرضاً، 14 مجموعة بيانات)، TypeScript ناجح، 48 اختباراً ناجحاً، وبناء Vite/PWA ناجح. بقي تحذير Vite غير مانع متعلق باستخدام `__dirname` في `vite.config.ts`.
-[exit status 0]
