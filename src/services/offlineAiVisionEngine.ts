@@ -169,4 +169,3 @@ function loadImageElement(source: HTMLImageElement | HTMLCanvasElement | string)
     }
   });
 }
-[exit status 0]
