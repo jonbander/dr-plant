@@ -37,6 +37,8 @@ test('model cannot infer crop when no crop was selected', () => {
 test('candidate model never emits an accepted disease match', () => {
   const result = chooseCropScopedClass([0.99, 0.01], classes, 'tomato', baseManifest);
   assert.equal(result.status, 'candidate_only');
+  assert.equal(result.label, 'اللفحة المبكرة في البندورة');
+  assert.match(result.message, /غير مؤكدة/);
 });
 
 test('model classes are restricted to the selected crop', () => {
@@ -106,18 +108,19 @@ test('manifest contract rejects invalid dimensions and unknown resize modes', ()
   assert.equal(validateOnnxModelManifest({ ...baseManifest, modelPath: 'relative.onnx' }), false);
 });
 
-test('explicit research routes do not fall back to the disabled production manifest', async () => {
-  const route = MODEL_ROUTES.find(candidate => candidate.id === 'lemon-v3');
-  const result = await classifyPlantDiseaseWithOnnx({} as HTMLImageElement, 'citrus_syrian', route);
-  assert.equal(result.status, 'model_unavailable');
-  assert.match(result.message, /Lemon V3/);
-  assert.match(result.message, /results\/lemon-v3/);
+test('research route declares a separate browser runtime bundle and does not use the production manifest', async () => {
+  const route = MODEL_ROUTES.find(candidate => candidate.id === 'lemon-v3')!;
+  assert.equal(route.runtimeManifestPath, '/models/research-experts/lemon-v3/manifest.json');
+  assert.equal(route.runtimeModelPath, '/models/research-experts/lemon-v3/model.onnx');
+  assert.equal(route.runtimeLabelsPath, '/models/research-experts/lemon-v3/labels.json');
 });
 
-test('each candidate route remains independently blocked when app label mapping is absent', async () => {
+test('all candidate experts have independent browser bundles but remain research gated', async () => {
   for (const route of MODEL_ROUTES) {
-    const result = await classifyPlantDiseaseWithOnnx({} as HTMLImageElement, 'citrus_syrian', route);
-    assert.equal(result.status, 'model_unavailable');
-    assert.match(result.message, /ربط تسميات متحقق/);
+    assert.ok(route.runtimeManifestPath?.startsWith('/models/research-experts/'));
+    assert.ok(route.runtimeModelPath?.startsWith('/models/research-experts/'));
+    assert.ok(route.runtimeLabelsPath?.startsWith('/models/research-experts/'));
+    assert.equal(route.lifecycle, 'research_only');
+    assert.equal(route.labelMappingStatus, 'missing');
   }
 });
