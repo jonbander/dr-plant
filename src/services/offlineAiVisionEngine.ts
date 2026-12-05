@@ -161,7 +161,10 @@ function loadImageElement(source: HTMLImageElement | HTMLCanvasElement | string)
     image.onload = () => resolve(image);
     image.onerror = () => reject(new Error('تعذر قراءة الصورة.'));
     if (typeof source === 'string') {
-      image.src = source;
+      const svgDataPrefix = 'data:image/svg+xml;utf8,';
+      image.src = source.startsWith(svgDataPrefix)
+        ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source.slice(svgDataPrefix.length))}`
+        : source;
     } else if (typeof HTMLCanvasElement !== 'undefined' && source instanceof HTMLCanvasElement) {
       image.src = source.toDataURL('image/jpeg', 0.88);
     } else {
