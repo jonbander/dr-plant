@@ -46,4 +46,3 @@ test('executor failure is isolated to the affected specialist', async () => {
   assert.equal(run.experts[1].result.status, 'candidate_only');
   assert.equal(run.experts[2].result.status, 'candidate_only');
 });
-[exit status 0]
