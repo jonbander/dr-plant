@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Black_Rot",
+    "labelAr": "العفن الأسود (تسمية مصدر بحثي)",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Black Rot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Brown_Spot",
+    "labelAr": "التبقع البني (تسمية مصدر بحثي)",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Brown Spot",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Downy_Mildew",
+    "labelAr": "البياض الزغبي (تسمية مصدر بحثي)",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Downy Mildew",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Healthy",
+    "labelAr": "سليم حسب تسمية المصدر",
+    "cropId": "french_grape_leaf",
+    "healthy": true,
+    "sourceLabel": "Healthy",
+    "evidenceStatus": "reference_only"
+  },
+  {
+    "id": "Mites",
+    "labelAr": "أضرار منسوبة للأكاروسات حسب تسمية المصدر",
+    "cropId": "french_grape_leaf",
+    "healthy": false,
+    "sourceLabel": "Mites",
+    "evidenceStatus": "reference_only"
+  }
+]
