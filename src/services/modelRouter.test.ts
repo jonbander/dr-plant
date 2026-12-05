@@ -76,4 +76,3 @@ test('each specialist resolves its own audited artifact, labels, and preprocessi
   assert.equal(getModelAssetContract(MODEL_ROUTES.find(route => route.id === 'lemon-v3')!).externalDataPath, 'results/lemon-v3/lemon-v3-mobilenetv3-small.onnx.data');
   assert.equal(getModelAssetContract(MODEL_ROUTES.find(route => route.id === 'citrus-field-v3')!).externalDataPath, 'results/citrus-field-v3/citrus-field-v3-mobilenetv3-small.onnx.data');
 });
-[exit status 0]
