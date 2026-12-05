@@ -32,11 +32,12 @@ test('general citrus defaults to the field specialist, not the broad PlantVillag
   assert.deepEqual(result.alternatives.map(route => route.id), ['lemon-v3', 'plantvillage-full-v2']);
 });
 
-test('grape remains on its only registered broad research route until a field ONNX specialist exists', () => {
+test('grape selects the five-class specialist while retaining the broad model as a separate alternative', () => {
   const crop = CROPS_DATABASE.find(item => item.id === 'french_grape_leaf');
   const result = selectModelRoute({ crop, allowResearchModels: true });
   assert.equal(result.status, 'selected');
-  assert.equal(result.primary?.id, 'plantvillage-full-v2');
+  assert.equal(result.primary?.id, 'grape-fusion-v1');
+  assert.deepEqual(result.alternatives.map(route => route.id), ['plantvillage-full-v2']);
 });
 
 test('research specialists are blocked by default', () => {
@@ -59,6 +60,7 @@ test('the registry keeps specialists separate and records real class counts', ()
 test('each specialist resolves its own audited artifact, labels, and preprocessing contract', () => {
   const expected: Record<string, readonly [string, string, number, 'stretch']> = {
     'plantvillage-full-v2': ['results/multicrop-plantvillage-v2/model-output-refined/plantvillage-full-multicrop-mobilenetv3-small.onnx', 'results/multicrop-plantvillage-v2/model-output-refined/labels.json', 38, 'stretch'],
+    'grape-fusion-v1': ['results/grape-morphology-fusion-2026-11-26/grape-leaf-continual-finetune-candidate-160.onnx', 'results/grape-morphology-fusion-2026-11-26/labels.json', 5, 'stretch'],
     'lemon-v3': ['results/lemon-v3/lemon-v3-mobilenetv3-small-embedded.onnx', 'results/lemon-v3/labels.json', 18, 'stretch'],
     'citrus-field-v3': ['results/citrus-field-v3/citrus-field-v3-mobilenetv3-small-embedded.onnx', 'results/citrus-field-v3/labels.json', 4, 'stretch']
   } as const;
@@ -66,11 +68,11 @@ test('each specialist resolves its own audited artifact, labels, and preprocessi
     const contract = getModelAssetContract(route);
     assert.equal(contract.artifactPath, expected[route.id][0]);
     assert.equal(contract.labelsPath, expected[route.id][1]);
-    assert.equal(contract.inputSize, expected[route.id][2] === 18 ? 128 : expected[route.id][2] === 4 ? 160 : 128);
+    assert.equal(contract.inputSize, expected[route.id][2] === 18 ? 128 : expected[route.id][2] === 4 ? 160 : expected[route.id][2] === 5 ? 160 : expected[route.id][2] === 38 ? 128 : 128);
     assert.equal(contract.resizeMode, expected[route.id][3]);
     assert.equal(contract.runtimeRunnable, false);
     assert.ok(contract.blockers.some(blocker => blocker.includes('labels')));
   }
-  assert.equal(getModelAssetContract(MODEL_ROUTES[1]).externalDataPath, 'results/lemon-v3/lemon-v3-mobilenetv3-small.onnx.data');
-  assert.equal(getModelAssetContract(MODEL_ROUTES[2]).externalDataPath, 'results/citrus-field-v3/citrus-field-v3-mobilenetv3-small.onnx.data');
+  assert.equal(getModelAssetContract(MODEL_ROUTES.find(route => route.id === 'lemon-v3')!).externalDataPath, 'results/lemon-v3/lemon-v3-mobilenetv3-small.onnx.data');
+  assert.equal(getModelAssetContract(MODEL_ROUTES.find(route => route.id === 'citrus-field-v3')!).externalDataPath, 'results/citrus-field-v3/citrus-field-v3-mobilenetv3-small.onnx.data');
 });
