@@ -75,7 +75,7 @@
         "phashNonExactShaCandidatesHamming6": 67,
         "crossSourcePHashMatches": 0,
         "crossSourceExactShaMatches": 0,
-        "crossSourceScope": "Available repository manifests only; unindexed Drive/Box assets not checked"
+        "crossSourceScope": "Box checkout task/runtime-packaging-2026-12-05 at b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338 only; unindexed Drive/Box archives not checked"
       },
       "auditOutputs": [
         "research/audits/tardif-esca-v2-phase0-audit-2026-12-06.json",
