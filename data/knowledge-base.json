@@ -1395,7 +1395,7 @@
         "phashNonExactShaCandidatesHamming6": 67,
         "crossSourcePHashMatches": 0,
         "crossSourceExactShaMatches": 0,
-        "crossSourceScope": "Available repository manifests only; unindexed Drive/Box archives not checked"
+        "crossSourceScope": "Box checkout task/runtime-packaging-2026-12-05 at b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338 only; unindexed Drive/Box archives not checked"
       },
       "datasetDoi": "10.17632/3dr9r3w3jn.2",
       "archiveSizeBytes": 2973234764,
