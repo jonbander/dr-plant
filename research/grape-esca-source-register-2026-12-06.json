@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "project": "jonbander/dr-plant",
+  "status": "research_only_no_training_authorized",
+  "sources": [
+    {
+      "id": "french-esca-493-vineyards-2026",
+      "type": "epidemiology",
+      "doi": "10.1094/PDIS-01-25-0228-RE",
+      "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-25-0228-RE",
+      "priority": "high_reference_only",
+      "data": "493 vineyards; 10 cultivars; 2003-2022; no image dataset identified",
+      "rights": "All rights reserved including AI training; no model training on text/supplement without permission",
+      "recommendedUse": "epidemiological context layer design only"
+    },
+    {
+      "id": "french-esca-regional-survey-2082-plots-2024",
+      "type": "epidemiology",
+      "doi": "10.1111/ppa.13975",
+      "url": "https://doi.org/10.1111/ppa.13975",
+      "priority": "high_reference_only",
+      "data": "2082 plots; 36 cultivars; 13 French wine regions; 20 years",
+      "rights": "No image rights involved; source data reuse not established here",
+      "recommendedUse": "vine age and regional prevalence context only; possible overlap with 493-vineyard surveillance source"
+    },
+    {
+      "id": "vitadapt-46-cultivars-2024",
+      "type": "cultivar_epidemiology",
+      "doi": "10.20870/oeno-one.2024.58.2.8043",
+      "url": "https://oeno-one.eu/article/view/8043",
+      "priority": "high_reference_only",
+      "data": "1840 vines; 46 cultivars; 184 subplots; seven years",
+      "rights": "CC BY 4.0 article",
+      "recommendedUse": "weak cultivar prior and temporal symptom fluctuation; not immunity labels"
+    },
+    {
+      "id": "tardif-french-grapevine-expertized-2023",
+      "type": "rgb_field_image_dataset",
+      "doi": "10.1016/j.dib.2023.109230",
+      "url": "https://data.mendeley.com/datasets/3dr9r3w3jn/2",
+      "priority": "highest_phase0_dataset_candidate",
+      "data": "1483 RGB vine images; 5 cultivars; 14 blocks; 2 years; 744 images with leaf boxes; 110 shoot/bunch annotated; 128 shoot/bunch masks",
+      "rights": "CC BY 4.0 reported by article and Mendeley record",
+      "recommendedUse": "Esca/FD/confounder symptom detection after full Phase 0 audit",
+      "status": "not_downloaded_not_audited"
+    },
+    {
+      "id": "saccuti-italian-multispectral-2025",
+      "type": "multispectral_field_image_dataset",
+      "doi": "10.5281/zenodo.14936376",
+      "url": "https://zenodo.org/records/14936376",
+      "priority": "secondary_modality_candidate",
+      "data": "172 six-band captures; 3 cultivars; 2 vineyards; 4.8 GB archive",
+      "rights": "CC BY 4.0 Zenodo record",
+      "recommendedUse": "separate multispectral research branch only",
+      "status": "not_downloaded_not_audited"
+    },
+    {
+      "id": "ouadi-sap-flow-esca-2021",
+      "type": "physiology",
+      "doi": "10.3389/fpls.2021.695846",
+      "url": "https://doi.org/10.3389/fpls.2021.695846",
+      "priority": "supporting_mechanism",
+      "data": "Two seasons; sap flow 40-50% lower around two weeks before foliar symptoms in studied Bordeaux vines",
+      "rights": "Article-level reuse not audited for model training",
+      "recommendedUse": "explain temporal lag; no image label or phone-image feature"
+    },
+    {
+      "id": "alessandrini-esca-leaf-dataset-2021",
+      "type": "rgb_image_dataset",
+      "doi": "10.1016/j.dib.2021.106809",
+      "url": "https://data.mendeley.com/datasets/89cnxc58kj/1",
+      "priority": "blocked_existing_source",
+      "data": "1770 images in Dr.Plant historical audit",
+      "rights": "CC BY 4.0 previously recorded",
+      "recommendedUse": "none until camera/class confounding resolved",
+      "status": "blocked_camera_label_confounding"
+    }
+  ],
+  "decisions": [
+    "Do not train on the 2026 Plant Disease article text or supplementary data without permission.",
+    "Prioritize Phase 0 audit of Tardif et al. 2023 French RGB field dataset.",
+    "Keep Saccuti et al. 2025 six-band dataset as a separate modality.",
+    "Keep Alessandrini et al. 2021 1770-image dataset blocked due to camera/class confounding.",
+    "No model weights, training metrics, app labels, or production enablement changed."
+  ]
+}
