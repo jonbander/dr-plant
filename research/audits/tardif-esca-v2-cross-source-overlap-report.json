@@ -275,6 +275,10 @@
   "cross_source_exact_sha_pairs": 0,
   "cross_source_exact_sha_pair_counts": {},
   "cross_source_exact_sha_pairs_file": "tardif-esca-v2-cross-source-exact-sha256.csv",
-  "scope_note": "Compares only the available image manifests in the current Dr.Plant repository checkout. Does not cover unindexed Drive/Box archives or source images absent from manifests. pHash results are candidate pairs requiring review, not proof of same biological plant.",
-  "training_authorized": false
+  "scope_note": "Compares only the available image manifests in the Box checkout task/runtime-packaging-2026-12-05 at commit b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338. Does not cover unindexed Drive/Box archives or source images absent from manifests. pHash results are candidate pairs requiring review, not proof of the same biological plant.",
+  "training_authorized": false,
+  "repository_checkout": {
+    "branch": "task/runtime-packaging-2026-12-05",
+    "commit": "b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338"
+  }
 }
