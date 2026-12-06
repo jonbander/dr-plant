@@ -259,9 +259,9 @@
       ]
     }
   ],
-  "phash_algorithm": "64-bit DCT pHash, grayscale 32x32, 8x8 low-frequency block excluding DC, median threshold",
+  "phash_algorithm": "drplant-dct-phash-v1 (matches scripts/research/audit-phash.py; ImageMagick 32x32 grayscale Lanczos, unnormalised DCT-II, 64 coefficients, row-major MSB-first)",
   "phash_near_duplicate_threshold": 6,
-  "phash_near_duplicate_pairs_excluding_exact": 7,
+  "phash_near_duplicate_pairs_excluding_exact": 67,
   "phash_near_duplicate_examples": [
     [
       "image_scale/UB20/FD/im_00019 (2).jpg",
@@ -314,13 +314,14 @@
     "file_inventory_complete": true,
     "per_file_sha256_complete": true,
     "annotation_parse_complete": true,
-    "duplicate_review": "REQUIRED",
+    "duplicate_review": "REQUIRED: 36 exact groups and 67 non-exact SHA pHash candidates",
     "per_image_provenance": "INCOMPLETE",
     "biological_group_ids": "MISSING",
     "label_map": "REVIEW_REQUIRED",
     "expert_sample_review": "NOT_DONE",
     "group_split": "NOT_READY",
-    "training": "BLOCKED"
+    "training": "BLOCKED",
+    "crossDatasetOverlapAudit": "repository_manifests_only_no_matches; external Drive/Box sources not audited"
   },
   "outputs": [
     "tardif-esca-v2-all-files-sha256.csv",
@@ -329,5 +330,35 @@
     "tardif-esca-v2-exact-duplicate-groups.csv",
     "tardif-esca-v2-phash-near-duplicates-h6.csv"
   ],
-  "phash_elapsed_seconds": 198.85
+  "phash_elapsed_seconds": 198.85,
+  "phash_hamming_le_6_candidate_pairs_including_exact_sha": 103,
+  "phash_distance_counts": {
+    "0": 100,
+    "2": 2,
+    "4": 1
+  },
+  "phash_zero_distance_pairs": 100,
+  "phash_nonzero_distance_pairs_le_6": 3,
+  "phash_nonexact_sha_candidate_pairs_le_6": 67,
+  "cross_source_phash_threshold_hamming": 6,
+  "cross_source_phash_manifest_rows": {
+    "GVLiD_V5": 1323,
+    "ESCA_Mendeley_V1": 1768,
+    "NGLD_Mendeley_V5": 2393,
+    "MultiFruit_Original_V1": 2308
+  },
+  "cross_source_phash_pairs": 0,
+  "cross_source_exact_sha_manifest_rows": {
+    "ESCA_Mendeley_V1": 1768,
+    "GVLiD_V5": 1323,
+    "NGLD_Mendeley_V5": 2726,
+    "MultiFruit_Original_V1": 2308,
+    "FieldVitis_V2": 555,
+    "Vitis_Morphology": 504,
+    "GVLiD_Recovery": 1323
+  },
+  "cross_source_exact_sha_pairs": 0,
+  "cross_source_audit_scope": "Available manifests in the current Dr.Plant repository checkout only; unindexed Drive/Box archives and source images absent from manifests were not checked.",
+  "phash_elapsed_seconds_project_algorithm": "completed; exact project algorithm",
+  "phash_near_duplicate_pairs_hamming_le_6_including_exact_sha": 103
 }
