@@ -1456,9 +1456,9 @@
         "Erineum mite": 1013
       },
       "license": "CC BY 4.0 (Zenodo DataCite record; concept DOI 10.5281/zenodo.17343473 and version DOI 10.5281/zenodo.17343474)",
-      "status": "high_priority_phase0_candidate_not_downloaded_zenodo_access_blocked",
-      "source": "https://zenodo.org/records/17343473",
-      "datasetDoi": "10.5281/zenodo.17343473",
+      "status": "resized_archive_downloaded_integrity_verified_partial_audit_training_blocked_by_label_conflict_and_duplicates",
+      "source": "https://zenodo.org/records/17343474",
+      "datasetDoi": "10.5281/zenodo.17343474",
       "versionDoi": "10.5281/zenodo.17343474",
       "articleDoi": "10.1016/j.dib.2026.112743",
       "region": "North Portugal: Vinho Verde and Douro regions; four vineyard sites",
@@ -1511,21 +1511,51 @@
         "note": "Not accepted as independent field generalization evidence because the article reports uneven site/date distribution and explicitly says this prevents temporal/spatial evaluation."
       },
       "intendedUse": "Leaf-level RGB differential classification and healthy baseline after Phase 0 audit. Complementary to the French Tardif vine-level/multi-organ dataset; not a substitute for it.",
-      "notes": "5,267 field leaf captures from four vineyard sites in northern Portugal and two wine regions. Class counts are near-balanced. Photos are taken at 20–40 cm, usually with the leaf lamina fully visible; natural lighting and field backgrounds. EXIF timestamp, exposure and GPS when available are retained. Healthy filenames encode cultivar; symptomatic filenames encode timestamps only because mixed-variety plots prevented reliable per-leaf cultivar identification. The 2024 capture dates contain only Healthy and Downy Mildew; Esca, Powdery Mildew and Erineum Mite are captured in 2025. Disease class is therefore strongly confounded with acquisition year/date and site. All images use one smartphone model. Some leaves can show more than one symptom. The study labels are visual and not lab-confirmed. The paper reports ConvNeXtV2 accuracy/macro-F1 0.9709 and Esca F1 0.9933, but its random image-level split is not site/time independent; do not copy these metrics as expected Dr.Plant performance. Two resolutions may represent duplicate captures; group them before split. No black rot, Botrytis, leafroll or Flavescence dorée.",
+      "notes": "5,267 field leaf captures from four vineyard sites in northern Portugal and two wine regions. Class counts are near-balanced. Photos are taken at 20–40 cm, usually with the leaf lamina fully visible; natural lighting and field backgrounds. EXIF timestamp, exposure and GPS when available are retained. Healthy filenames encode cultivar; symptomatic filenames encode timestamps only because mixed-variety plots prevented reliable per-leaf cultivar identification. The 2024 capture dates contain only Healthy and Downy Mildew; Esca, Powdery Mildew and Erineum Mite are captured in 2025. Disease class is therefore strongly confounded with acquisition year/date and site. All images use one smartphone model. Some leaves can show more than one symptom. The study labels are visual and not lab-confirmed. The paper reports ConvNeXtV2 accuracy/macro-F1 0.9709 and Esca F1 0.9933, but its random image-level split is not site/time independent; do not copy these metrics as expected Dr.Plant performance. Two resolutions may represent duplicate captures; group them before split. No black rot, Botrytis, leafroll or Flavescence dorée. Exact conflict pair SHA-256 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2 must be quarantined in both classes until source/expert resolution. Do not call the 5,267 files 5,267 independent samples; 5,257 unique contents remain after exact dedup.",
       "audit": {
-        "downloaded": false,
-        "articleAndDataCurationReviewed": true,
-        "dataCiteLicenseVerified": true,
-        "archiveSizeVerified": false,
-        "fileInventory": false,
-        "archiveSha256": false,
-        "duplicateAudit": false,
-        "perImageExifGpsAudit": false,
+        "downloaded": true,
+        "downloadedVia": "GitHub Actions archive audit, 2026-11-30",
+        "archiveStoredInBox": false,
+        "archiveFile": "Resized 1024 × 1024.zip",
+        "archiveSizeBytes": 770067930,
+        "publisherMd5": "5bbf77c467d471480c36c79f8b8cdf9d",
+        "archiveSha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+        "publisherMd5Verified": true,
+        "archiveIntegrityPassed": true,
+        "imageCountVerified": 5267,
+        "imageFormat": "JPEG",
+        "imageDimensions": "1024x1024",
+        "unreadableImages": 0,
+        "nonImageMembers": 0,
+        "symlinks": 0,
+        "phashCandidatePairsHamming4": 11,
+        "pixelIdenticalPairs": 10,
+        "withinClassExactDuplicatePairs": 9,
+        "crossClassExactDuplicateConflicts": 1,
+        "nonidenticalNearDuplicatePairs": 1,
+        "uniqueImageCountAfterExactDedup": 5257,
+        "conflict": {
+          "classA": "Erineum Mite",
+          "pathA": "resized/Erineum Mite/IMG_20250827_151023.jpg",
+          "classB": "Healthy",
+          "pathB": "resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg",
+          "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2",
+          "decision": "quarantine both until independent expert/source resolution"
+        },
+        "nonidenticalNearPair": {
+          "class": "Downy Mildew",
+          "hammingDistance": 4,
+          "meanAbsolutePixelDifference256": 13.1578,
+          "decision": "manual review; do not auto-delete"
+        },
+        "crossSourceAudit": false,
         "siteDateGroupSplit": false,
         "independentExpertSampleReview": false,
         "trainingAuthorized": false,
-        "downloadBlocker": "Zenodo API and record page returned HTTP 403 due unusual traffic from the connected Box network on 2026-12-06; DataCite metadata and article are accessible."
-      }
+        "currentReauditWorkflowRunId": 47627212553,
+        "downloadNote": "Direct Box/Zenodo attempts can return 403/504; current GitHub Actions workflow uses HTTP Range chunks to regenerate artifact."
+      },
+      "conceptDoi": "10.5281/zenodo.17343473 (deleted; HTTP 410)"
     }
   ],
   "contributions": [],
@@ -1644,6 +1674,11 @@
       "date": "2026-12-06",
       "change": "Identified and registered the 2026 Portuguese 5,267-image field RGB grapevine dataset (five balanced classes including healthy, Esca, downy mildew, powdery mildew and erineum mite) as the highest-priority leaf-level Phase 0 candidate. Verified CC BY 4.0 via Zenodo DataCite metadata. The dataset archive could not be retrieved because Zenodo returned 403 unusual-traffic blocks from the Box network.",
       "limitation": "Not downloaded or image-audited. Paper reports strong site/date/class confounding, random image-level split, visual labels without laboratory confirmation, one smartphone model and two resolutions; group split and EXIF audit are mandatory before training."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Integrated the earlier 2026-11-30 GitHub Actions audit of the Portuguese 1024×1024 grapevine archive: 770,067,930 bytes, publisher MD5 verified, local SHA-256 recorded, 5,267 readable JPEGs. Found 10 exact pixel-identical pairs (9 within-class and one Erineum Mite vs Healthy conflict) plus one non-identical pHash candidate. Added chunked HTTP Range retries to the audit downloader after a later 504 gateway timeout.",
+      "limitation": "Archive is not persisted in Box; the full 3000×3000 archive (16.7 GB) has not been downloaded. Cross-source deduplication and site/date group splits remain incomplete; training blocked until the Erineum Mite/Healthy conflict and duplicates are resolved."
     }
   ]
 }
