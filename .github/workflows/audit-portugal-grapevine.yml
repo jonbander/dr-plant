@@ -27,10 +27,32 @@ jobs:
         run: python -m pip install --disable-pip-version-check pillow numpy
       - name: Test archive audit logic
         run: python -m unittest scripts/test_audit_zenodo_image_zip.py -v
+      - name: Probe direct Zenodo file endpoint with a 1 MiB HTTP Range request
+        run: |
+          python - <<'PY'
+          import urllib.request
+          url = "https://zenodo.org/records/17343474/files/Resized%201024%20%C3%97%201024.zip?download=1"
+          request = urllib.request.Request(url, headers={
+              "User-Agent": "DrPlant-Research-Audit/1.0",
+              "Range": "bytes=0-1048575",
+              "Accept-Encoding": "identity",
+          })
+          with urllib.request.urlopen(request, timeout=90) as response:
+              if response.status != 206:
+                  raise SystemExit(f"Expected HTTP 206 for Range probe, got {response.status}")
+              expected = "bytes 0-1048575/770067930"
+              actual = response.headers.get("Content-Range", "")
+              if actual.strip() != expected:
+                  raise SystemExit(f"Unexpected Content-Range: {actual!r}")
+              payload = response.read()
+              if len(payload) != 1048576:
+                  raise SystemExit(f"Expected 1 MiB probe, received {len(payload)} bytes")
+              print("Zenodo direct file endpoint supports byte ranges:", actual)
+          PY
       - name: Download, verify and inventory the licensed resized archive
         run: |
           python scripts/audit_zenodo_image_zip.py \
-            --url "https://zenodo.org/api/records/17343474/files/Resized%201024%20%C3%97%201024.zip/content" \
+            --url "https://zenodo.org/records/17343474/files/Resized%201024%20%C3%97%201024.zip?download=1" \
             --expected-bytes 770067930 \
             --expected-md5 5bbf77c467d471480c36c79f8b8cdf9d \
             --expected-images 5267 \
