@@ -1339,24 +1339,44 @@
         "leaf-level boxes: confounding leaf"
       ],
       "license": "CC BY 4.0 (article and Mendeley dataset record); preserve attribution and re-check current dataset-version terms before redistribution.",
-      "status": "high_priority_phase0_candidate_not_yet_downloaded_or_audited",
+      "status": "phase0_partial_audit_blocked_by_label_conflict_and_missing_group_provenance",
       "source": "https://data.mendeley.com/datasets/3dr9r3w3jn/2",
       "articleDoi": "10.1016/j.dib.2023.109230",
       "region": "Nouvelle-Aquitaine, France",
       "collectionPeriod": "2020–2021",
       "intendedUse": "Candidate for expert-field-labeled grapevine differential symptom detection and Esca-vs-confounder research. Not yet approved for training.",
-      "notes": "1483 RGB vine images from five cultivars and 14 vineyard blocks. 744 images have leaf bounding boxes in three classes (FD symptomatic, Esca symptomatic, confounding leaves); 110 images have shoot/bunch annotations; 128 masks cover shoot/bunch segmentation. Plants were selected because they showed FD, Esca, or similar confounding stresses; this is not a healthy-vs-disease dataset and does not provide a broad healthy class. Vine-level field diagnoses were assigned by experts; symptom annotations were drawn on images. Preserve plant/block/year/variety grouping, audit files and labels, check camera/source confounding and duplicates, and split by vineyard block/site before any training.",
+      "notes": "1483 RGB vine images from five cultivars and 14 vineyard blocks. 744 images have leaf bounding boxes in three classes (FD symptomatic, Esca symptomatic, confounding leaves); 110 images have shoot/bunch annotations; 128 masks cover shoot/bunch segmentation. Plants were selected because they showed FD, Esca, or similar confounding stresses; this is not a healthy-vs-disease dataset and does not provide a broad healthy class. Vine-level field diagnoses were assigned by experts; symptom annotations were drawn on images. Preserve plant/block/year/variety grouping, audit files and labels, check camera/source confounding and duplicates, and split by vineyard block/site before any training. Actual Phase 0 archive audit (2026-12-06): downloaded 2,973,234,764-byte archive; SHA-256 e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37; ZIP integrity passed. Inventory verified 1,483 RGB JPG (all 2448x2048), 744 valid JSON annotations, 128 PNG masks. SHA audit found 36 exact duplicate groups (18 mask/box reuse, 15 vine-class/box reuse, 2 within annotation folders, 1 within vine-class folders); one identical image is assigned both M21/CONF+ and M21/FD. DCT pHash Hamming<=6 found 7 additional candidate pairs. Annotation labels include 1,115 'facteur confondant +', 36 'autre', 3 '*'; meanings require expert/source clarification. 226 JSON imagePath fields differ from sibling JPG names, although all 744 sibling image files are present. Archive paths and JSON do not expose reliable per-image site/block/vine/session IDs, so independent group split is not currently possible. Mask PNGs have four dominant RGB colors but 367 unique colors total (12,622 noncanonical pixels), requiring color-map verification. No broad healthy-vine baseline. Training remains blocked.",
       "annotationStatus": "expert field diagnosis at vine level plus manually annotated symptom boxes/lines/masks; not equivalent to laboratory pathogen confirmation",
       "audit": {
-        "downloaded": false,
-        "archiveHashVerified": false,
-        "fileInventory": false,
-        "perImageProvenance": false,
-        "duplicateAudit": false,
+        "downloaded": true,
+        "archiveHashVerified": true,
+        "archiveIntegrityPassed": true,
+        "fileInventoryComplete": true,
+        "sha256ManifestComplete": true,
+        "imageCountVerified": 1483,
+        "annotationJsonCountVerified": 744,
+        "maskPngCountVerified": 128,
+        "annotationParseComplete": true,
+        "annotationImagePairing": "744/744 paired by sibling filename; 226 JSON imagePath fields are stale/mismatched",
+        "exactDuplicateGroups": 36,
+        "exactDuplicateExtraCopies": 36,
+        "phashNearDuplicatePairsHamming6": 7,
+        "crossClassExactDuplicateConflicts": 1,
+        "unmappedAnnotationLabels": {
+          "facteur confondant +": 1115,
+          "autre": 36,
+          "*": 3
+        },
+        "perImageSiteBlockVineSessionIds": false,
+        "expertSampleReview": false,
         "groupSplitAudit": false,
-        "expertSampleReview": false
+        "crossDatasetOverlapAudit": false,
+        "trainingAuthorized": false
       },
-      "datasetDoi": "10.17632/3dr9r3w3jn.2"
+      "datasetDoi": "10.17632/3dr9r3w3jn.2",
+      "archiveSizeBytes": 2973234764,
+      "archiveSha256": "e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37",
+      "archiveIntegrity": "zip_test_passed"
     },
     {
       "id": "italian-vineyard-multispectral-esca-fd-2025",
@@ -1509,6 +1529,11 @@
       "date": "2026-12-06",
       "change": "Added a high-priority French expert-annotated grapevine Esca/confounder dataset candidate (1,483 RGB vine images; 744 leaf-box images; five cultivars; 14 blocks), an Italian six-band multispectral dataset candidate (172 captures), and the 493-vineyard French ecoclimatic study as a reference-only risk-context source. Expanded Esca evidence notes with cultivar, year, age, climate and symptom-fluctuation cautions.",
       "limitation": "No new archive has been downloaded, hashed or image-audited; no new training or model-weight changes were performed. The 2026 Plant Disease article reserves AI-training rights; its text/supplementary data are not to be used for model training without permission. The French RGB dataset is a Phase 0 candidate only; it contains confounders and no broad healthy class. The multispectral dataset is a separate modality."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Downloaded and completed a technical Phase 0 inventory of Tardif et al. French Esca/FD/confounder archive: ZIP integrity passed; 1,483 RGB JPG, 744 valid JSON, 128 PNG; SHA-256 and DCT pHash manifests generated. Found 36 exact duplicate groups, 7 pHash-near pairs, one exact cross-class conflict (M21/CONF+ vs FD), 1,154 nonstandard/unmapped labels, 226 stale imagePath fields, no per-image site/block/vine/session IDs, and no healthy baseline.",
+      "limitation": "Dataset remains blocked for training. Need resolve class conflict and nonstandard labels, obtain per-image group provenance, review near/exact duplicates, validate mask color map, cross-dataset overlap and expert sample review."
     }
   ]
 }
