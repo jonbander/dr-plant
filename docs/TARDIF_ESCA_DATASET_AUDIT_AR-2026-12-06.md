@@ -84,4 +84,6 @@
 - `tardif-esca-v2-image-manifest.csv`: بيانات الصور وpHash.
 - `tardif-esca-v2-annotation-manifest.csv`: ربط ملفات JSON بالصور وتعداد الوسوم.
 - `tardif-esca-v2-exact-duplicate-groups.csv`: مجموعات التكرار المطابق.
-- `tardif-esca-v2-phash-near-duplicates-h6.csv`: أزواج pHash القريبة.
+- `tardif-esca-v2-phash-near-duplicates-h6.csv`: أزواج pHash المرشحة.
+- `tardif-esca-v2-cross-source-overlap-report.json`: نتيجة فحص التداخل مع manifests الموجودة.
+- `tardif-esca-v2-cross-source-phash-h6.csv` و`tardif-esca-v2-cross-source-exact-sha256.csv`: ملفات المقارنة بين المصادر.
