@@ -206,8 +206,23 @@
         "uniqueImagesAfterExactDedup": 5257,
         "archiveStoredInBox": false,
         "trainingAuthorized": false,
-        "currentReauditWorkflowRunId": 47627212553
-      }
+        "currentReauditWorkflowRunId": 47627212553,
+        "exactDuplicatePairsByClass": {
+          "Downy mildew": 4,
+          "Healthy": 5
+        },
+        "provisionalClassCountsAfterExactDedupAndConflictQuarantine": {
+          "Healthy": 1116,
+          "Downy mildew": 1002,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1012
+        },
+        "provisionalUniqueContentsAfterQuarantine": 5256
+      },
+      "auditOutputs": [
+        "research/portugal-grapevine-near-duplicate-review-2026-11-30.csv"
+      ]
     }
   ],
   "decisions": [
