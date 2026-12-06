@@ -6,7 +6,7 @@
 
 ## Executive decision
 
-The strongest leaf-level RGB candidate found is the 2026 Portuguese field dataset by Portela et al.: 5,267 captures across five near-balanced classes (healthy, Esca, downy mildew, powdery mildew, erineum mite). It is a **high-priority Phase 0 candidate**, but the archive could not be downloaded because Zenodo returned HTTP 403 to the connected Box network, and the paper documents serious site/date/class confounding. The strongest expertized multi-organ/vine-level candidate remains Tardif et al. (2023): 1,483 RGB vine images from five cultivars and 14 vineyard blocks, with expert field diagnosis and leaf/shoot/bunch annotations. These datasets are complementary, not interchangeable.
+The strongest leaf-level RGB candidate found is the 2026 Portuguese field dataset by Portela et al.: 5,267 captures across five near-balanced classes (healthy, Esca, downy mildew, powdery mildew, erineum mite). It is a **high-priority Phase 0 candidate**, but the 1024×1024 archive was downloaded and integrity-verified in GitHub Actions on 2026-11-30 (770,067,930 bytes; publisher MD5 and local SHA-256 recorded). Its audit found 10 exact pixel-identical pairs, including one Erineum Mite/Healthy label conflict, plus one non-identical near-duplicate. The archive is not persisted in Box; a fresh Range-chunked rerun is underway after a later 504 gateway timeout. The paper also documents serious site/date/class confounding. The strongest expertized multi-organ/vine-level candidate remains Tardif et al. (2023): 1,483 RGB vine images from five cultivars and 14 vineyard blocks, with expert field diagnosis and leaf/shoot/bunch annotations. These datasets are complementary, not interchangeable.
 
 The 2026 Plant Disease paper with 493 vineyards is epidemiological evidence, not an image collection. The publisher explicitly reserves AI-training rights. Its findings may guide a human-readable, separately calibrated epidemiological context layer, but neither its text nor supplementary data may be used for model training without permission.
 
@@ -20,12 +20,20 @@ The Italian multispectral dataset (172 captures, six bands) is useful as a separ
 - Zenodo concept DOI: https://doi.org/10.5281/zenodo.17343473
 - Version DOI: https://doi.org/10.5281/zenodo.17343474
 - License: CC BY 4.0 confirmed in Zenodo DataCite metadata.
-- Dataset: 5,267 unique leaf captures; each is supplied at 3000×3000 and reduced 1024×1024 resolution. Total archive file count and size remain unverified because the Zenodo API/record returned HTTP 403 from the connected Box network.
+- Dataset: 5,267 unique leaf captures; each is supplied at 3000×3000 and reduced 1024×1024 resolution. The resized archive size is verified at 770,067,930 bytes; the 16.7 GB original-resolution archive has not been downloaded.
 - Classes: Healthy 1,122; Downy mildew 1,006; Esca complex 1,000; Powdery mildew 1,126; Erineum mite 1,013.
 - Collection: four sites in northern Portugal, in Vinho Verde and Douro regions, during 2024–2025.
 - Camera: Redmi Note 12 Pro, 108 MP main camera; automatic camera mode, AI scene optimization and beauty features disabled; natural daylight; leaves photographed at approximately 20–40 cm.
 - Metadata: EXIF timestamps, exposure and GPS when available. Healthy filenames include cultivar; symptomatic filenames only timestamps because mixed-variety plots prevented reliable per-leaf cultivar assignment.
 - Annotation: initial visual class assignment by one operator, final independent QC by a second reviewer. No laboratory confirmation. No segmentation masks. Some leaves may show multiple symptoms.
+
+### Actual archive audit and label conflict (2026-11-30)
+
+- 5,267/5,267 JPEG files decoded successfully at 1024×1024; no non-image members or symlinks.
+- Archive MD5: 5bbf77c467d471480c36c79f8b8cdf9d; local SHA-256: 8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d.
+- 11 pHash candidate pairs at Hamming ≤4: 10 pixel-identical pairs (9 within-class exact duplicates and one cross-class conflict) plus one non-identical Downy Mildew pair requiring visual review.
+- Critical conflict: the exact same bytes are labeled both Erineum Mite and Healthy. Both copies are quarantined from supervised training until source/plant-pathologist resolution. SHA-256: 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2.
+- The 5,267 files therefore represent at most 5,257 unique contents after exact deduplication. The previous audit summary is in [portugal-grapevine-archive-audit-2026-11-30.md](../research/portugal-grapevine-archive-audit-2026-11-30.md).
 
 ### Critical site/time leakage risk
 
@@ -176,7 +184,7 @@ The class counts are close to balanced, but the collection is not balanced acros
 ## 8. Explicit status after this review
 
 - Literature search and synthesis: completed for the sources listed here; this is a targeted review, not a claim that all Esca literature has been exhausted.
-- Portuguese 5,267-image dataset: CC BY 4.0 verified from Zenodo DataCite; **not downloaded or audited because Zenodo returned 403 from Box network**. French Tardif 1,483-image dataset: downloaded, hashed and partially audited; **not approved for training**.
+- Portuguese 5,267-image dataset: resized 1024 archive downloaded and integrity-verified in GitHub Actions; 10 exact duplicate pairs and one cross-class label conflict found; archive not persisted in Box; full-resolution archive not downloaded. French Tardif 1,483-image dataset: downloaded, hashed and partially audited; **not approved for training**.
 - Italian 172-capture multispectral dataset: identified and Zenodo CC BY 4.0; **not downloaded or band-audited**.
 - 493-vineyard Plant Disease study: reference-only; no image dataset identified; publisher AI-training restriction recorded.
 - Existing 1,770-image Alessandrini Esca dataset: remains blocked by camera/class confounding.
@@ -191,7 +199,7 @@ Full report and machine-readable manifests: [Tardif Phase 0 audit](./TARDIF_ESCA
 
 ## 10. Dataset priority decision
 
-1. **Portuguese Portela et al. (2026):** highest priority for leaf-level RGB classification because it has 5,267 field captures, a healthy class and four differential conditions. Not downloaded yet; class/date/site confounding is a mandatory audit target.
+1. **Portuguese Portela et al. (2026):** highest priority for leaf-level RGB classification because it has 5,267 field captures, a healthy class and four differential conditions. The 1024 archive is downloaded and audited; one Erineum Mite/Healthy exact conflict and 9 within-class duplicate pairs must be quarantined/deduplicated, and the non-identical near pair reviewed. Class/date/site confounding remains a mandatory group-split gate.
 2. **French Tardif et al. (2023):** highest priority for expertized vine-level/multi-organ differential detection (Esca, FD and confounders), with masks and boxes. Downloaded and partially audited; training blocked until the recorded Phase 0 blockers are resolved.
 3. **Italian Saccuti et al. (2025):** secondary six-band multispectral research branch only.
 4. **French 493-vineyard, Spanish 47-cultivar, Swiss 19-plot and other epidemiology papers:** context and weak priors only, not image labels.
