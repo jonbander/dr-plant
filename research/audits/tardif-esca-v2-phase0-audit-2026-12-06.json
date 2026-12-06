@@ -1,0 +1,333 @@
+{
+  "dataset": "Tardif et al. 2023 French expertized grapevine disease image database",
+  "dataset_doi": "10.17632/3dr9r3w3jn.2",
+  "article_doi": "10.1016/j.dib.2023.109230",
+  "archive_path": "/workspace/research-data/tardif-esca-v2.zip",
+  "archive_bytes": 2973234764,
+  "archive_sha256": "e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37",
+  "zip_test": "passed (unzip -t reported no errors)",
+  "file_count": 2355,
+  "extension_counts": {
+    ".jpg": 1483,
+    ".png": 128,
+    ".json": 744
+  },
+  "image_jpeg_count": 1483,
+  "annotation_json_count": 744,
+  "mask_png_count": 128,
+  "image_dimensions": {
+    "2448x2048": 1483
+  },
+  "image_modes": {
+    "RGB": 1483
+  },
+  "mask_dimensions": {
+    "2448x2048": 128
+  },
+  "mask_palette_unique_rgb_colors": 367,
+  "mask_noncanonical_pixel_count": 12622,
+  "mask_main_class_colors_pixel_counts": {
+    "(0, 0, 0)": 630956535,
+    "(0, 0, 255)": 5973408,
+    "(0, 255, 0)": 2619030,
+    "(255, 0, 0)": 2166917
+  },
+  "mask_noncanonical_color_examples": {
+    "(0, 0, 156)": 690,
+    "(0, 0, 213)": 682,
+    "(0, 0, 188)": 396,
+    "(0, 0, 249)": 273,
+    "(0, 0, 66)": 261,
+    "(0, 0, 242)": 204,
+    "(0, 0, 93)": 182,
+    "(0, 0, 252)": 173,
+    "(0, 0, 113)": 167,
+    "(0, 0, 236)": 152,
+    "(0, 0, 99)": 139,
+    "(0, 0, 167)": 135,
+    "(0, 0, 193)": 133,
+    "(0, 0, 228)": 131,
+    "(0, 0, 240)": 130,
+    "(0, 0, 46)": 126,
+    "(0, 0, 205)": 120,
+    "(0, 0, 178)": 119,
+    "(0, 0, 197)": 113,
+    "(0, 0, 182)": 113
+  },
+  "annotation_label_counts": {
+    "confounding leaf": 20065,
+    "symptomatic shoot": 920,
+    "symptomatic bunch": 201,
+    "ESCA leaf": 2445,
+    "FD leaf": 9022,
+    "*": 3,
+    "facteur confondant +": 1115,
+    "autre": 36
+  },
+  "annotation_shape_type_counts": {
+    "rectangle": 32890,
+    "linestrip": 887,
+    "line": 30
+  },
+  "annotation_label_shape_counts": {
+    "confounding leaf::rectangle": 20065,
+    "symptomatic shoot::linestrip": 887,
+    "symptomatic bunch::rectangle": 201,
+    "ESCA leaf::rectangle": 2445,
+    "FD leaf::rectangle": 9022,
+    "*::rectangle": 3,
+    "symptomatic shoot::line": 30,
+    "symptomatic shoot::rectangle": 3,
+    "facteur confondant +::rectangle": 1115,
+    "autre::rectangle": 36
+  },
+  "annotation_errors": [],
+  "annotation_images_missing": [],
+  "annotations_with_embedded_image_data": 744,
+  "embedded_image_dimensions_mismatch_with_json": 0,
+  "embedded_image_exact_matches_to_original_jpeg": 0,
+  "embedded_image_phash_distance_distribution": {
+    "0": 699,
+    "2": 45
+  },
+  "annotation_imagePath_field_mismatch_count": 226,
+  "annotation_imagePath_field_mismatch_examples": [
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00009 (2).json",
+      "imagePath_field": "im_00009.jpg",
+      "sibling_jpeg": "im_00009 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00013 (2).json",
+      "imagePath_field": "im_00013.jpg",
+      "sibling_jpeg": "im_00013 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00021 (2).json",
+      "imagePath_field": "im_00021.jpg",
+      "sibling_jpeg": "im_00021 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00026 (2).json",
+      "imagePath_field": "im_00026.jpg",
+      "sibling_jpeg": "im_00026 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00031 (2).json",
+      "imagePath_field": "im_00031.jpg",
+      "sibling_jpeg": "im_00031 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/CS20/im_00057 (2).json",
+      "imagePath_field": "im_00057.jpg",
+      "sibling_jpeg": "im_00057 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/UB20/im_00030 (2).json",
+      "imagePath_field": "im_00030.jpg",
+      "sibling_jpeg": "im_00030 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/UB20/im_00046 (2).json",
+      "imagePath_field": "im_00046.jpg",
+      "sibling_jpeg": "im_00046 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/complete_annotation/UB20/im_00065 (2).json",
+      "imagePath_field": "im_00065.jpg",
+      "sibling_jpeg": "im_00065 (2).jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00001.json",
+      "imagePath_field": "im_00001.jpg",
+      "sibling_jpeg": "im_SB21_00001.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00003.json",
+      "imagePath_field": "im_00003.jpg",
+      "sibling_jpeg": "im_SB21_00003.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00004.json",
+      "imagePath_field": "im_00004.jpg",
+      "sibling_jpeg": "im_SB21_00004.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00005.json",
+      "imagePath_field": "im_00005.jpg",
+      "sibling_jpeg": "im_SB21_00005.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00006.json",
+      "imagePath_field": "im_00006.jpg",
+      "sibling_jpeg": "im_SB21_00006.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00008.json",
+      "imagePath_field": "im_00008.jpg",
+      "sibling_jpeg": "im_SB21_00008.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00011.json",
+      "imagePath_field": "im_00011.jpg",
+      "sibling_jpeg": "im_SB21_00011.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00012.json",
+      "imagePath_field": "im_00012.jpg",
+      "sibling_jpeg": "im_SB21_00012.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00013.json",
+      "imagePath_field": "im_00013.jpg",
+      "sibling_jpeg": "im_SB21_00013.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00015.json",
+      "imagePath_field": "im_00015.jpg",
+      "sibling_jpeg": "im_SB21_00015.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00016.json",
+      "imagePath_field": "im_00016.jpg",
+      "sibling_jpeg": "im_SB21_00016.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00017.json",
+      "imagePath_field": "im_00017.jpg",
+      "sibling_jpeg": "im_SB21_00017.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00018.json",
+      "imagePath_field": "im_00018.jpg",
+      "sibling_jpeg": "im_SB21_00018.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00019.json",
+      "imagePath_field": "im_00019.jpg",
+      "sibling_jpeg": "im_SB21_00019.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00021.json",
+      "imagePath_field": "im_00021.jpg",
+      "sibling_jpeg": "im_SB21_00021.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00022.json",
+      "imagePath_field": "im_00022.jpg",
+      "sibling_jpeg": "im_SB21_00022.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00024.json",
+      "imagePath_field": "im_00024.jpg",
+      "sibling_jpeg": "im_SB21_00024.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00025.json",
+      "imagePath_field": "im_00025.jpg",
+      "sibling_jpeg": "im_SB21_00025.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00026.json",
+      "imagePath_field": "im_00026.jpg",
+      "sibling_jpeg": "im_SB21_00026.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00028.json",
+      "imagePath_field": "im_00028.jpg",
+      "sibling_jpeg": "im_SB21_00028.jpg"
+    },
+    {
+      "annotation": "symptom_scale_box/soft_annotation/SB21/im_SB21_00029.json",
+      "imagePath_field": "im_00029.jpg",
+      "sibling_jpeg": "im_SB21_00029.jpg"
+    }
+  ],
+  "sha256_unique_files": 2319,
+  "sha256_duplicate_groups": 36,
+  "sha256_duplicate_extra_rows": 36,
+  "duplicate_groups_with_multiple_vine_folder_labels": [
+    {
+      "sha256": "70e040be67676a25450ada0ac617932bfe03aae9a9c4b9a98d461bed309b7084",
+      "paths": [
+        "image_scale/M21/CONF+/im_00115.jpg",
+        "image_scale/M21/FD/im_00115.jpg"
+      ],
+      "vine_folder_labels": [
+        "CONF+",
+        "FD"
+      ]
+    }
+  ],
+  "phash_algorithm": "64-bit DCT pHash, grayscale 32x32, 8x8 low-frequency block excluding DC, median threshold",
+  "phash_near_duplicate_threshold": 6,
+  "phash_near_duplicate_pairs_excluding_exact": 7,
+  "phash_near_duplicate_examples": [
+    [
+      "image_scale/UB20/FD/im_00019 (2).jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00018.jpg",
+      2
+    ],
+    [
+      "symptom_scale_box/soft_annotation/UB20/im_00016.jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00017.jpg",
+      2
+    ],
+    [
+      "symptom_scale_box/soft_annotation/UB20/im_00043 (2).jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00046.jpg",
+      2
+    ],
+    [
+      "symptom_scale_box/soft_annotation/UB20/im_00044.jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00046.jpg",
+      2
+    ],
+    [
+      "symptom_scale_box/soft_annotation/UB20/im_00045.jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00046.jpg",
+      2
+    ],
+    [
+      "symptom_scale_box/soft_annotation/UB20/im_00047 (2).jpg",
+      "symptom_scale_box/soft_annotation/UB20/im_00048 (3).jpg",
+      2
+    ],
+    [
+      "image_scale/M21/FD/im_00140.jpg",
+      "image_scale/M21/FD/im_00144.jpg",
+      6
+    ]
+  ],
+  "per_image_biological_site_vine_session_ids": "not found in archive folder names or annotation JSON fields during this inventory",
+  "healthy_vine_baseline": "not present in published dataset design; image-scale folders are FD, ESCA, CONF and CONF+",
+  "label_mapping_issues": [
+    "facteur confondant +",
+    "autre",
+    "*"
+  ],
+  "training_status": "NOT AUTHORIZED; Phase 0 remains open",
+  "review_flags": {
+    "license_recorded": true,
+    "archive_sha256_verified": true,
+    "zip_integrity_verified": true,
+    "file_inventory_complete": true,
+    "per_file_sha256_complete": true,
+    "annotation_parse_complete": true,
+    "duplicate_review": "REQUIRED",
+    "per_image_provenance": "INCOMPLETE",
+    "biological_group_ids": "MISSING",
+    "label_map": "REVIEW_REQUIRED",
+    "expert_sample_review": "NOT_DONE",
+    "group_split": "NOT_READY",
+    "training": "BLOCKED"
+  },
+  "outputs": [
+    "tardif-esca-v2-all-files-sha256.csv",
+    "tardif-esca-v2-image-manifest.csv",
+    "tardif-esca-v2-annotation-manifest.csv",
+    "tardif-esca-v2-exact-duplicate-groups.csv",
+    "tardif-esca-v2-phash-near-duplicates-h6.csv"
+  ],
+  "phash_elapsed_seconds": 198.85
+}
