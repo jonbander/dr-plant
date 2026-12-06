@@ -31,7 +31,8 @@ The Italian multispectral dataset (172 captures, six bands) is useful as a separ
 
 - 5,267/5,267 JPEG files decoded successfully at 1024×1024; no non-image members or symlinks.
 - Archive MD5: 5bbf77c467d471480c36c79f8b8cdf9d; local SHA-256: 8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d.
-- 11 pHash candidate pairs at Hamming ≤4: 10 pixel-identical pairs (9 within-class exact duplicates and one cross-class conflict) plus one non-identical Downy Mildew pair requiring visual review.
+- 11 pHash candidate pairs at Hamming ≤4: 10 pixel-identical pairs (4 duplicate pairs in Downy Mildew, 5 in Healthy, and one cross-class conflict) plus one non-identical Downy Mildew pair requiring visual review.
+- After retaining one copy per same-class pair and quarantining both copies of the cross-class pair, provisional counts are Healthy 1,116; Downy Mildew 1,002; Esca 1,000; Powdery Mildew 1,126; Erineum Mite 1,012 (5,256 unique contents).
 - Critical conflict: the exact same bytes are labeled both Erineum Mite and Healthy. Both copies are quarantined from supervised training until source/plant-pathologist resolution. SHA-256: 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2.
 - The 5,267 files therefore represent at most 5,257 unique contents after exact deduplication. The previous audit summary is in [portugal-grapevine-archive-audit-2026-11-30.md](../research/portugal-grapevine-archive-audit-2026-11-30.md).
 
