@@ -72,9 +72,9 @@
     "Two resolutions may be resized copies; must link/group before split.",
     "Symptomatic images lack per-leaf cultivar labels."
   ],
-  "downloadStatus": "not_downloaded",
-  "downloadBlocker": "Zenodo record/API returned HTTP 403 due unusual traffic from connected Box network on 2026-12-06; DataCite metadata and article accessible.",
-  "auditStatus": "metadata_and_method_review_only",
+  "downloadStatus": "resized_1024_archive_downloaded_and_integrity_verified_via_github_actions_2026-11-30",
+  "downloadBlocker": "Box direct download returned 403 and a later GitHub Actions full-stream attempt returned 504; HTTP Range chunk downloader added and current rerun is in progress.",
+  "auditStatus": "resized_archive_inventory_and_duplicate_audit_passed",
   "trainingAuthorized": false,
   "nextSteps": [
     "Retrieve archive from Zenodo when network access is restored.",
@@ -82,6 +82,41 @@
     "Pair 3000 and 1024 resolution versions by hash/pHash/EXIF.",
     "Extract EXIF GPS and timestamps; map site/date groups.",
     "Audit class × site × date distribution and create site/date-disjoint evaluation.",
-    "Expert-review ambiguous or mixed-symptom samples."
-  ]
+    "Expert-review ambiguous or mixed-symptom samples.",
+    "Compare the Portuguese image manifest against Tardif and existing Dr.Plant grape manifests once the current artifact is available."
+  ],
+  "archive": {
+    "name": "Resized 1024 × 1024.zip",
+    "bytes": 770067930,
+    "md5": "5bbf77c467d471480c36c79f8b8cdf9d",
+    "sha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+    "storedInBox": false,
+    "originalResolutionArchiveBytes": 16686536332,
+    "originalResolutionArchiveMd5": "62d8ba271bc7955710e971ed98f55882",
+    "originalResolutionDownloaded": false
+  },
+  "archiveAudit": {
+    "imageCount": 5267,
+    "allReadableJpeg1024": true,
+    "nonImageMembers": 0,
+    "symlinks": 0,
+    "pHashCandidatePairsHamming4": 11,
+    "pixelIdenticalPairs": 10,
+    "withinClassExactDuplicatePairs": 9,
+    "crossClassConflict": {
+      "classA": "Erineum Mite",
+      "pathA": "resized/Erineum Mite/IMG_20250827_151023.jpg",
+      "classB": "Healthy",
+      "pathB": "resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg",
+      "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2",
+      "status": "quarantine both"
+    },
+    "nonidenticalNearPair": {
+      "class": "Downy Mildew",
+      "hammingDistance": 4,
+      "meanAbsolutePixelDifference256": 13.1578,
+      "status": "manual review"
+    },
+    "uniqueContentsAfterExactDedup": 5257
+  }
 }
