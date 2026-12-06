@@ -56,7 +56,7 @@
 
 - لا توجد مطابقات pHash حتى Hamming 6 عند المقارنة مع manifests المتاحة لـ GVLiD V5 (1,323)، وESCA Mendeley V1 (1,768)، وNGLD V5 (2,393)، وMultiFruit V1 (2,308).
 - لا توجد مطابقات SHA-256 مطابقة عند المقارنة مع سبعة manifests متاحة (ESCA Mendeley V1، GVLiD V5، NGLD V5، MultiFruit V1، FieldVitis V2، Vitis Morphology، GVLiD Recovery).
-- هذا الفحص محدود بالـmanifests الموجودة في نسخة مستودع Dr.Plant الحالية؛ لم يشمل ملفات Drive/Box غير المفهرسة أو صوراً غير ممثلة في manifests.
+- هذا الفحص محدود بالـmanifests الموجودة في نسخة Box من المستودع، الفرع task/runtime-packaging-2026-12-05 والالتزام b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338؛ لم يشمل ملفات Drive/Box غير المفهرسة أو صوراً غير ممثلة في manifests.
 
 ## 5. أقنعة التقسيم
 
