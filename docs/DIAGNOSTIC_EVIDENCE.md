@@ -259,3 +259,27 @@ Existing FieldVitis and northern-Portugal records retain the more recent main-br
 - Dryad Vitis morphology V2 (CC0-1.0): 100 paired images from 59 vine groups and 14 cultivars. Leaf-crop CNN Macro-F1 64.98% versus 59.43% full-image CNN; adding 38 geometric features gives 65.10% (+0.12). Shape-only 20.58%. The measurable gain came from isolating the leaf crop, not from the handcrafted shape fusion. This is controlled cultivar recognition, not disease detection.
 - No human-reviewed gold masks were available (zero). Automatic masks remain pseudo-labels. No V2 disease model weights were produced.
 - Algeria grape morphology archive (Zenodo DOI 10.5281/zenodo.16883367, CC BY 4.0 declared): 477 images/eight varieties, but the audited sample uses graph-paper backgrounds and has no disease labels. It is not a field dataset. The companion mask resources include predicted pseudo-masks and unresolved missing/duplicate crops; not gold labels.
+
+
+## Weekly research update — 6 December 2026
+
+### MIRA grapevine phytosanitary monitoring network (Italy; metadata-only)
+
+Zenodo record https://zenodo.org/records/21534581 describes the CREA/MISFITS MIRA dataset: approximately 40,000 structured records collected 2020–2025 across 77 monitoring vineyards in nine Italian regions. Six relational tables cover stations/site coordinates and varieties, BBCH phenology, disease onset and incidence/severity for *Plasmopara viticola*, *Erysiphe necator* and *Botrytis cinerea*, insect trap counts, and plant-protection treatments. The records were collected by trained technicians under standardized monitoring protocols. This could support phenology/epidemiology and severity modelling, but it is not an image dataset and must not be converted into image-level diagnosis labels without a valid matching observation protocol.
+
+**License gate:** the Zenodo Rights/License field displayed a heading but no license value during review on 2026-12-06. Keep the URL and metadata only; do not download, redistribute, or train on the files until dataset-level and file-specific terms are verified. The regional network is Italian evidence, not coastal-Syria confirmation. Source: https://doi.org/10.5281/zenodo.21534581.
+
+### Esca climate/phenology reference (France)
+
+Etienne et al., *Plant Disease* (31 March 2026), analyzed Esca leaf-symptom incidence across 493 French vineyards and 10 cultivars over 2003–2022. The study reports associations with ecoclimatic indicators calculated over phenological phases, including soil wetness index and evapotranspiration during active growth; current-year climate effects depended on wet/dry-year sequences. This is epidemiological and symptom-context evidence only, not an image dataset, per-image label source, or proof of local prevalence on the Syrian coast. Keep the disease record at `reference_only`. Source: https://doi.org/10.1094/PDIS-01-25-0228-RE ; PubMed: https://pubmed.ncbi.nlm.nih.gov/40663433/.
+
+### Dataset and training audit for this cycle
+
+- New image files accepted for training: **0**.
+- New image files downloaded or redistributed: **0**.
+- MIRA data archive downloaded: **0** (license unresolved).
+- New model training, cross-dataset evaluation, open-set/calibration run, or foundation-encoder experiment: **not performed in this cycle**; no claim of model update or improvement.
+- Previously recorded GVLiD/Citrus unused-image inventories remain constrained by missing image bytes and/or unresolved provenance; no metadata-only row was treated as an image that had been visually reviewed.
+- Portuguese field grape dataset archive audit is tracked separately in PR #69; avoid duplicate ingestion or training until its audit report is reviewed.
+
+No private farmer groups were accessed. Public social posts were not used as diagnostic labels.
