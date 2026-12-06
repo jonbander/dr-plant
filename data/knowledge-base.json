@@ -383,7 +383,7 @@
       ],
       "scientificName": "Multiple fungi (Phaeomoniella chlamydospora, Phaeoacremonium aleophilum, Fomitiporia mediterranea)",
       "evidenceStatus": "reference_only",
-      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence.",
+      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence. A French 20-year monitoring analysis across 493 vineyards and 10 cultivars (2003–2022) found Esca symptom incidence associated with ecoclimatic indicators during phenological phases; soil wetness index and evapotranspiration during active growth were significant in the reported model. Current-year climate effects depended on sequences of wet/dry years. This is epidemiological context, not an image-label source or coastal-Syria confirmation.",
       "sources": [
         {
           "title": "INRAE ePhytia – Grapevine Esca: main symptoms and wood signs",
@@ -392,6 +392,10 @@
         {
           "title": "SCRI Trunk Disease Project – Esca (Grape Measles)",
           "url": "https://treeandvinetrunkdiseases.org/trunk-disease-pamplet/esca-grape-measles"
+        },
+        {
+          "title": "Etienne et al. (2026) — Identification of Ecoclimatic Indicators of Esca Disease Through 20 Years of Large-Scale Vineyard Monitoring in France",
+          "url": "https://doi.org/10.1094/PDIS-01-25-0228-RE"
         }
       ]
     },
@@ -1300,6 +1304,30 @@
         "predicted leaf crop",
         "NONE_DETECTED"
       ]
+    },
+    {
+      "id": "mira-grapevine-italy-monitoring-2020-2025",
+      "name": "MIRA — Italian georeferenced grapevine phytosanitary monitoring",
+      "crop": "grape",
+      "imageCount": 0,
+      "classes": [
+        "phenology BBCH",
+        "downy mildew incidence/severity",
+        "powdery mildew incidence/severity",
+        "Botrytis incidence/severity",
+        "pest trap counts",
+        "symptom onset",
+        "treatment records"
+      ],
+      "license": "Unspecified in the Zenodo record's Rights/License field as reviewed 2026-12-06. Metadata-only; do not download, redistribute, or reuse underlying tables until the dataset-level license and any file-specific terms are confirmed.",
+      "status": "candidate_dataset_license_unverified_metadata_only",
+      "source": "https://zenodo.org/records/21534581",
+      "doi": "10.5281/zenodo.21534581",
+      "intendedUse": "Potential epidemiology/phenology and monitoring analytics, covariate context, and task-specific severity modelling after license audit. Not an image classification dataset and not a source of leaf-image training labels.",
+      "region": "Italy; 77 monitoring vineyards across 9 regions, CREA/MISFITS network",
+      "collectionPeriod": "2020–2025 (six growing seasons)",
+      "imageTask": "No image dataset described. Relational monitoring tables; keep incidence/severity/phenology/pest-trap tasks separate from image classification.",
+      "sourceAudit": "Zenodo description reports about 40,000 records in six relational tables (stations, phenology, disease, insect traps, onset, treatments), collected by trained technicians with standardized protocols through a CREA and regional collaboration. Diseases listed include Plasmopara viticola, Erysiphe necator and Botrytis cinerea. Record-level Rights field displays a License heading but no value in the reviewed page. The data include treatment records; do not infer causal effects or diagnostic labels from them. Metadata only; no archive downloaded."
     }
   ],
   "contributions": [],
@@ -1403,6 +1431,11 @@
       "date": "2026-11-27",
       "change": "Integrated reviewed Mediterranean grape differential references and additional dataset/resource metadata for future audits.",
       "limitation": "New disease entries remain reference_only. New dataset records are metadata-only candidates with explicit rights/provenance gates; no new images were downloaded or used for training. Existing FieldVitis and northern-Portugal records retain the newer main-branch archive/license audit status."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Added metadata-only MIRA Italian grapevine monitoring dataset lead (CREA/MISFITS, 2020–2025; about 40,000 records across 77 vineyards/9 regions) after reviewing Zenodo record; license field is blank, so no files downloaded. Added French 493-vineyard/10-cultivar Esca ecoclimatic monitoring paper as reference context.",
+      "limitation": "MIRA is structured monitoring data, not image data; license not verified. France Esca paper provides epidemiology/climate context only, not image labels and not Syrian coastal confirmation."
     }
   ]
 }
