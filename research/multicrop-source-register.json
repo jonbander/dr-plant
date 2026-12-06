@@ -1271,8 +1271,21 @@
         "uniqueContentsAfterExactDedup": 5257,
         "archivePersistedInBox": false,
         "originalResolutionArchiveDownloaded": false,
-        "trainingAuthorized": false
-      }
+        "trainingAuthorized": false,
+        "exactDuplicatePairsByClass": {
+          "Downy mildew": 4,
+          "Healthy": 5
+        },
+        "provisionalClassCountsAfterExactDedupAndConflictQuarantine": {
+          "Healthy": 1116,
+          "Downy mildew": 1002,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1012
+        },
+        "provisionalUniqueContentsAfterQuarantine": 5256
+      },
+      "updated": "2026-12-06"
     },
     {
       "id": "peru-lemon-leafminer-1134-2026",
