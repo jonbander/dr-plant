@@ -383,7 +383,7 @@
       ],
       "scientificName": "Multiple fungi (Phaeomoniella chlamydospora, Phaeoacremonium aleophilum, Fomitiporia mediterranea)",
       "evidenceStatus": "reference_only",
-      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence.",
+      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence. New evidence synthesis (2026-12-06): Esca foliar expression fluctuates between years and depends on cultivar, vine age, block, phenology and pedoclimatic context; a single leaf image cannot establish trunk infection. The 2026 France 493-vineyard study supports epidemiological context only; the publisher explicitly reserves AI-training rights, so do not train on its article text or unlicensed supplementary data without permission. The 2024 46-cultivar common-garden study shows strong cultivar differences in symptom incidence but does not establish immunity. Use cultivar, season, vine age and climate only as optional context features with missing/unknown states; never turn them into hard disease labels.",
       "sources": [
         {
           "title": "INRAE ePhytia – Grapevine Esca: main symptoms and wood signs",
@@ -392,6 +392,30 @@
         {
           "title": "SCRI Trunk Disease Project – Esca (Grape Measles)",
           "url": "https://treeandvinetrunkdiseases.org/trunk-disease-pamplet/esca-grape-measles"
+        },
+        {
+          "title": "Etienne et al. (2026) – Identification of Ecoclimatic Indicators of Esca Disease Through 20 Years of Large-Scale Vineyard Monitoring in France",
+          "url": "https://doi.org/10.1094/PDIS-01-25-0228-RE"
+        },
+        {
+          "title": "Gastou et al. (2024) – Large gradient of susceptibility to esca disease revealed by long-term monitoring of 46 grapevine cultivars",
+          "url": "https://doi.org/10.20870/oeno-one.2024.58.2.8043"
+        },
+        {
+          "title": "Etienne et al. (2024) – Exploring the role of cultivar, year and plot age in the incidence of esca and Eutypa dieback",
+          "url": "https://doi.org/10.1111/ppa.13975"
+        },
+        {
+          "title": "Tardif et al. (2023) – Expertized grapevine disease image database including five grape varieties and Esca/confounding symptoms",
+          "url": "https://doi.org/10.1016/j.dib.2023.109230"
+        },
+        {
+          "title": "Saccuti et al. (2025) – A dataset for vineyard disease detection via multispectral imaging",
+          "url": "https://doi.org/10.1016/j.dib.2025.111712"
+        },
+        {
+          "title": "Ouadi et al. (2021) – Sap Flow Disruption in Grapevine Is the Early Signal Predicting the Structural, Functional, and Genetic Responses to Esca Disease",
+          "url": "https://doi.org/10.3389/fpls.2021.695846"
         }
       ]
     },
@@ -1300,6 +1324,83 @@
         "predicted leaf crop",
         "NONE_DETECTED"
       ]
+    },
+    {
+      "id": "french-expert-grapevine-esca-confounders-2023",
+      "name": "French expertized grapevine disease image database (Esca / Flavescence dorée / confounders)",
+      "crop": "grape",
+      "imageCount": 1483,
+      "classes": [
+        "vine-level expert field diagnosis: Flavescence dorée",
+        "vine-level expert field diagnosis: Esca",
+        "confounding disease/stress",
+        "leaf-level boxes: FD symptomatic leaf",
+        "leaf-level boxes: Esca symptomatic leaf",
+        "leaf-level boxes: confounding leaf"
+      ],
+      "license": "CC BY 4.0 (article and Mendeley dataset record); preserve attribution and re-check current dataset-version terms before redistribution.",
+      "status": "high_priority_phase0_candidate_not_yet_downloaded_or_audited",
+      "source": "https://data.mendeley.com/datasets/3dr9r3w3jn/2",
+      "articleDoi": "10.1016/j.dib.2023.109230",
+      "region": "Nouvelle-Aquitaine, France",
+      "collectionPeriod": "2020–2021",
+      "intendedUse": "Candidate for expert-field-labeled grapevine differential symptom detection and Esca-vs-confounder research. Not yet approved for training.",
+      "notes": "1483 RGB vine images from five cultivars and 14 vineyard blocks. 744 images have leaf bounding boxes in three classes (FD symptomatic, Esca symptomatic, confounding leaves); 110 images have shoot/bunch annotations; 128 masks cover shoot/bunch segmentation. Plants were selected because they showed FD, Esca, or similar confounding stresses; this is not a healthy-vs-disease dataset and does not provide a broad healthy class. Vine-level field diagnoses were assigned by experts; symptom annotations were drawn on images. Preserve plant/block/year/variety grouping, audit files and labels, check camera/source confounding and duplicates, and split by vineyard block/site before any training.",
+      "annotationStatus": "expert field diagnosis at vine level plus manually annotated symptom boxes/lines/masks; not equivalent to laboratory pathogen confirmation",
+      "audit": {
+        "downloaded": false,
+        "archiveHashVerified": false,
+        "fileInventory": false,
+        "perImageProvenance": false,
+        "duplicateAudit": false,
+        "groupSplitAudit": false,
+        "expertSampleReview": false
+      },
+      "datasetDoi": "10.17632/3dr9r3w3jn.2"
+    },
+    {
+      "id": "italian-vineyard-multispectral-esca-fd-2025",
+      "name": "A Dataset for Vineyard Disease Detection via Multispectral Imaging",
+      "crop": "grape",
+      "imageCount": 172,
+      "imageCountMeaning": "172 multispectral image captures; each includes six spectral bands and associated raw/processed/calibration files",
+      "classes": [
+        "Esca",
+        "Flavescence dorée",
+        "neither/healthy plant condition"
+      ],
+      "license": "CC BY 4.0 (Zenodo record 10.5281/zenodo.14936376)",
+      "status": "secondary_modality_candidate_not_rgb_mobile_training",
+      "source": "https://zenodo.org/records/14936376",
+      "doi": "10.5281/zenodo.14936376",
+      "articleDoi": "10.1016/j.dib.2025.111712",
+      "region": "Two vineyards in Correggio, Emilia-Romagna, Italy",
+      "collectionPeriod": "Published 2025; collection timing requires archive-level verification",
+      "intendedUse": "Secondary research for multispectral disease signals, band alignment and cross-modal comparison only; do not merge six-band data into the RGB mobile model without separately validated preprocessing and a modality-specific branch.",
+      "notes": "Three Lambrusco cultivars (Ancellotta, Marani, Salamino); MicaSense RedEdge-P with six spectral bands; raw/processed images, calibration images, annotations and Python examples. Zenodo archive is about 4.8 GB. Small capture count and different sensor modality mean it is not a replacement for field RGB data.",
+      "audit": {
+        "downloaded": false,
+        "archiveHashVerified": false,
+        "fileInventory": false,
+        "bandAlignmentVerified": false,
+        "annotationAudit": false,
+        "groupSplitAudit": false
+      }
+    },
+    {
+      "id": "france-esca-ecoclimatic-493-vineyards-2003-2022",
+      "name": "20-year French Esca ecoclimatic monitoring study (493 vineyards, 10 cultivars)",
+      "crop": "grape",
+      "imageCount": null,
+      "dataType": "epidemiological study; not an image dataset",
+      "license": "Plant Disease publisher states all rights reserved, including text/data mining and AI training. Do not use article text or supplementary data for model training without permission.",
+      "status": "reference_only_epidemiological_context_not_image_training",
+      "source": "https://doi.org/10.1094/PDIS-01-25-0228-RE",
+      "articleDoi": "10.1094/PDIS-01-25-0228-RE",
+      "region": "France",
+      "collectionPeriod": "2003–2022",
+      "intendedUse": "Human-readable scientific context for an optional epidemiological risk layer only; not leaf-image training labels and not proof of disease in an individual vine.",
+      "notes": "Across 493 vineyards and 10 cultivars, the study models annual Esca leaf-symptom incidence using ecoclimatic indicators calculated over phenological phases. Active-growth soil wetness index and evapotranspiration were positively associated with annual incidence; temperature effects differed between dormancy and active growth, and current-year climate generally mattered more than preceding-year climate. No image archive was identified in the source reviewed. Do not encode climate associations as causal rules or apply them to Syria without local calibration."
     }
   ],
   "contributions": [],
@@ -1403,6 +1504,11 @@
       "date": "2026-11-27",
       "change": "Integrated reviewed Mediterranean grape differential references and additional dataset/resource metadata for future audits.",
       "limitation": "New disease entries remain reference_only. New dataset records are metadata-only candidates with explicit rights/provenance gates; no new images were downloaded or used for training. Existing FieldVitis and northern-Portugal records retain the newer main-branch archive/license audit status."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Added a high-priority French expert-annotated grapevine Esca/confounder dataset candidate (1,483 RGB vine images; 744 leaf-box images; five cultivars; 14 blocks), an Italian six-band multispectral dataset candidate (172 captures), and the 493-vineyard French ecoclimatic study as a reference-only risk-context source. Expanded Esca evidence notes with cultivar, year, age, climate and symptom-fluctuation cautions.",
+      "limitation": "No new archive has been downloaded, hashed or image-audited; no new training or model-weight changes were performed. The 2026 Plant Disease article reserves AI-training rights; its text/supplementary data are not to be used for model training without permission. The French RGB dataset is a Phase 0 candidate only; it contains confounders and no broad healthy class. The multispectral dataset is a separate modality."
     }
   ]
 }
