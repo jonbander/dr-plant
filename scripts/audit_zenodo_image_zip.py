@@ -13,7 +13,7 @@ MAX_UNCOMPRESSED_BYTES=12_000_000_000
 MAX_MEMBERS=100_000
 MAX_MEMBER_BYTES=50_000_000
 
-def download(url: str, target: Path, expected_bytes: int, expected_md5: str, chunk_size: int = 16 * 1024 * 1024, max_retries: int = 5) -> dict:
+def download(url: str, target: Path, expected_bytes: int, expected_md5: str, chunk_size: int = 8 * 1024 * 1024, max_retries: int = 5) -> dict:
     """Download with HTTP Range chunks to avoid Zenodo/API gateway timeouts on large files."""
     if expected_bytes <= 0 or expected_bytes > MAX_ARCHIVE_BYTES:
         raise ValueError(f"Archive size outside configured safety limit: {expected_bytes}")
