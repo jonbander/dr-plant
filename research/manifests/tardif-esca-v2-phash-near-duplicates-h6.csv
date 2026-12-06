@@ -1,0 +1,8 @@
+image_a,image_b,hamming_distance
+image_scale/UB20/FD/im_00019 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00018.jpg,2
+symptom_scale_box/soft_annotation/UB20/im_00016.jpg,symptom_scale_box/soft_annotation/UB20/im_00017.jpg,2
+symptom_scale_box/soft_annotation/UB20/im_00043 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,2
+symptom_scale_box/soft_annotation/UB20/im_00044.jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,2
+symptom_scale_box/soft_annotation/UB20/im_00045.jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,2
+symptom_scale_box/soft_annotation/UB20/im_00047 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00048 (3).jpg,2
+image_scale/M21/FD/im_00140.jpg,image_scale/M21/FD/im_00144.jpg,6
