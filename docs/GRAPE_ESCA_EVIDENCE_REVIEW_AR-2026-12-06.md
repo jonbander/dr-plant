@@ -117,6 +117,14 @@ The class counts are close to balanced, but the collection is not balanced acros
 - Small, controlled Bordeaux study (eight selected vines) found lower sap-flow density in Esca-affected vines and documented changing foliar expression across years.
 - Use as mechanistic context only; the small sample is not a basis for a general diagnostic threshold.
 
+### Existing Dr.Plant leaf baseline — GVLiD V5 (2026)
+
+- Source: Mendeley V5, DOI https://doi.org/10.17632/wkymf8bhcg.5; CC BY 4.0.
+- The paper reports 3,477 curated leaf images from 34 vineyards in Maharashtra, with healthy, Esca, Black Rot and Leaf Blight; both leaf surfaces and in-situ/ex-situ captures are present.
+- Dr.Plant already has a 1,323-image Esca/Healthy subset and a vineyard-disjoint research baseline (953/195/175 across 28 retained vineyard groups); reported source-specific accuracy is 99.43% and macro-F1 99.29%. The split was reconstructed from the prior training summary, not recovered as the original per-image split, and is not Syrian validation.
+- The raw-source audit found 1,344 folder-vs-metadata label conflicts, 446 exact-SHA duplicate groups involving 1,514 file rows (including three cross-label groups), and 2,154 rows excluded or quarantined. The retained subset is only 1,323 images from 28 vineyards, not all 3,477 images.
+- **Decision:** preserve the existing GVLiD V5 weights and curated 1,323-image baseline as a research starting point. Do not reimport the remaining raw rows until label conflicts, duplicates, vineyard/leaf-surface grouping and metadata are resolved. Do not advertise 99.43% as general field accuracy.
+
 ### دراسات متوسطية إضافية (إسبانيا، سويسرا، البرتغال)
 
 #### إسبانيا — 47 صنفاً و6,533 كرمة على ثلاثة مواسم (2021)
