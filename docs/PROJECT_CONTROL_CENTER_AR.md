@@ -45,6 +45,7 @@
 - [سجل النماذج والأدلة البحثية](./RESEARCH_MODEL_REGISTRY_AR.md)
 - [دليل الأدلة وحدود التشخيص](./DIAGNOSTIC_EVIDENCE.md)
 - [تحديث أدلة حلم إيرينيوم العنب — 29-11-2026](./GRAPE_ERINEUM_EVIDENCE_UPDATE-2026-11-29.md)
+- [مراجعة أدلة Esca الفرنسية والمتوسطية — 06-12-2026](./GRAPE_ESCA_EVIDENCE_REVIEW_AR-2026-12-06.md)
 - [حزمة مراجعة Gold Masks لعينة العنب الفرنسية](../results/vitis-morphology-gold-masks-2026-11-27/README-AR.md)
 - [دفترية Colab لاستخراج صور Gold Masks من Dryad](https://colab.research.google.com/github/jonbander/dr-plant/blob/main/notebooks/DrPlant_GoldMask_24_Images_Colab.ipynb)
 
