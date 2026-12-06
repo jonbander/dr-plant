@@ -43,8 +43,44 @@
       "data": "1483 RGB vine images; 5 cultivars; 14 blocks; 2 years; 744 images with leaf boxes; 110 shoot/bunch annotated; 128 shoot/bunch masks",
       "rights": "CC BY 4.0 reported by article and Mendeley record",
       "recommendedUse": "Esca/FD/confounder symptom detection after full Phase 0 audit",
-      "status": "not_downloaded_not_audited",
-      "datasetDoi": "10.17632/3dr9r3w3jn.2"
+      "status": "downloaded_archive_integrity_passed_partial_phase0_audit_training_blocked",
+      "datasetDoi": "10.17632/3dr9r3w3jn.2",
+      "archive": {
+        "bytes": 2973234764,
+        "sha256": "e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37",
+        "zipIntegrity": "passed",
+        "storage": "Box:/workspace/research-data/tardif-esca-v2.zip"
+      },
+      "auditFindings": {
+        "files": 2355,
+        "jpg": 1483,
+        "json": 744,
+        "png": 128,
+        "imageDimensions": "2448x2048 RGB",
+        "annotationJsonParsed": 744,
+        "annotationImagesPaired": 744,
+        "staleImagePathFields": 226,
+        "exactDuplicateGroups": 36,
+        "phashNearDuplicatePairsHamming6": 7,
+        "exactCrossClassConflicts": 1,
+        "unmappedLabels": {
+          "facteur confondant +": 1115,
+          "autre": 36,
+          "*": 3
+        },
+        "perImageSiteBlockVineSessionIds": false,
+        "healthyBaseline": false,
+        "maskUniqueColors": 367,
+        "maskNoncanonicalPixels": 12622
+      },
+      "auditOutputs": [
+        "research/audits/tardif-esca-v2-phase0-audit-2026-12-06.json",
+        "research/manifests/tardif-esca-v2-all-files-sha256.csv",
+        "research/manifests/tardif-esca-v2-image-manifest.csv",
+        "research/manifests/tardif-esca-v2-annotation-manifest.csv",
+        "research/manifests/tardif-esca-v2-exact-duplicate-groups.csv",
+        "research/manifests/tardif-esca-v2-phash-near-duplicates-h6.csv"
+      ]
     },
     {
       "id": "saccuti-italian-multispectral-2025",
