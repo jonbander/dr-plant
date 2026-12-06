@@ -1410,21 +1410,6 @@
         "annotationAudit": false,
         "groupSplitAudit": false
       }
-    },
-    {
-      "id": "france-esca-ecoclimatic-493-vineyards-2003-2022",
-      "name": "20-year French Esca ecoclimatic monitoring study (493 vineyards, 10 cultivars)",
-      "crop": "grape",
-      "imageCount": null,
-      "dataType": "epidemiological study; not an image dataset",
-      "license": "Plant Disease publisher states all rights reserved, including text/data mining and AI training. Do not use article text or supplementary data for model training without permission.",
-      "status": "reference_only_epidemiological_context_not_image_training",
-      "source": "https://doi.org/10.1094/PDIS-01-25-0228-RE",
-      "articleDoi": "10.1094/PDIS-01-25-0228-RE",
-      "region": "France",
-      "collectionPeriod": "2003–2022",
-      "intendedUse": "Human-readable scientific context for an optional epidemiological risk layer only; not leaf-image training labels and not proof of disease in an individual vine.",
-      "notes": "Across 493 vineyards and 10 cultivars, the study models annual Esca leaf-symptom incidence using ecoclimatic indicators calculated over phenological phases. Active-growth soil wetness index and evapotranspiration were positively associated with annual incidence; temperature effects differed between dormancy and active growth, and current-year climate generally mattered more than preceding-year climate. No image archive was identified in the source reviewed. Do not encode climate associations as causal rules or apply them to Syria without local calibration."
     }
   ],
   "contributions": [],
