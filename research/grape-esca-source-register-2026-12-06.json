@@ -61,7 +61,7 @@
         "annotationImagesPaired": 744,
         "staleImagePathFields": 226,
         "exactDuplicateGroups": 36,
-        "phashNearDuplicatePairsHamming6": 7,
+        "phashNearDuplicatePairsHamming6": 103,
         "exactCrossClassConflicts": 1,
         "unmappedLabels": {
           "facteur confondant +": 1115,
@@ -71,7 +71,11 @@
         "perImageSiteBlockVineSessionIds": false,
         "healthyBaseline": false,
         "maskUniqueColors": 367,
-        "maskNoncanonicalPixels": 12622
+        "maskNoncanonicalPixels": 12622,
+        "phashNonExactShaCandidatesHamming6": 67,
+        "crossSourcePHashMatches": 0,
+        "crossSourceExactShaMatches": 0,
+        "crossSourceScope": "Available repository manifests only; unindexed Drive/Box assets not checked"
       },
       "auditOutputs": [
         "research/audits/tardif-esca-v2-phase0-audit-2026-12-06.json",
@@ -79,7 +83,10 @@
         "research/manifests/tardif-esca-v2-image-manifest.csv",
         "research/manifests/tardif-esca-v2-annotation-manifest.csv",
         "research/manifests/tardif-esca-v2-exact-duplicate-groups.csv",
-        "research/manifests/tardif-esca-v2-phash-near-duplicates-h6.csv"
+        "research/manifests/tardif-esca-v2-phash-near-duplicates-h6.csv",
+        "research/manifests/tardif-esca-v2-cross-source-phash-h6.csv",
+        "research/manifests/tardif-esca-v2-cross-source-exact-sha256.csv",
+        "research/audits/tardif-esca-v2-cross-source-overlap-report.json"
       ]
     },
     {
