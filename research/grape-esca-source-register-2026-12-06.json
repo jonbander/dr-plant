@@ -165,6 +165,20 @@
       "priority": "supporting_mechanism",
       "data": "Tempranillo field physiology and molecular responses",
       "recommendedUse": "future sensor/lab context only; not RGB image labels"
+    },
+    {
+      "id": "portuguese-field-grapevine-five-class-2026",
+      "type": "rgb_field_image_dataset",
+      "doi": "10.5281/zenodo.17343473",
+      "versionDoi": "10.5281/zenodo.17343474",
+      "articleDoi": "10.1016/j.dib.2026.112743",
+      "url": "https://zenodo.org/records/17343473",
+      "priority": "highest_leaf_level_phase0_candidate",
+      "data": "5,267 leaf captures; Healthy 1,122; Downy mildew 1,006; Esca 1,000; Powdery mildew 1,126; Erineum mite 1,013; 3000x3000 and 1024x1024 versions; four sites in North Portugal; 2024-2025",
+      "rights": "CC BY 4.0 verified from Zenodo DataCite metadata (concept and version DOIs)",
+      "status": "not_downloaded_zenodo_403_from_box_network",
+      "recommendedUse": "leaf-level RGB differential classification with healthy baseline after archive, EXIF, duplicate and site/time group audit",
+      "limitations": "single smartphone model; visual labels not laboratory-confirmed; 2024 contains only healthy/downy mildew while Esca/powdery/erineum are 2025; uneven site/date/class distribution; random image-level 70/15/15 split not independent spatial/temporal evaluation; no segmentation masks; symptomatic leaves lack per-leaf cultivar labels."
     }
   ],
   "decisions": [
