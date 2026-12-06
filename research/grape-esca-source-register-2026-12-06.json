@@ -120,6 +120,51 @@
       "rights": "CC BY 4.0 previously recorded",
       "recommendedUse": "none until camera/class confounding resolved",
       "status": "blocked_camera_label_confounding"
+    },
+    {
+      "id": "spain-47-cultivar-natural-gtd-survey-2021",
+      "type": "cultivar_epidemiology",
+      "doi": "10.3390/plants10061171",
+      "url": "https://doi.org/10.3390/plants10061171",
+      "priority": "high_reference_only",
+      "data": "47 cultivars; 6533 vines; 3 growing seasons; natural GTD infections",
+      "recommendedUse": "weak cultivar/season context; do not treat symptom-free cultivars as immune"
+    },
+    {
+      "id": "swiss-gamaret-19-plots-pedoclimate-2025",
+      "type": "pedoclimatic_epidemiology",
+      "doi": "10.20870/oeno-one.2025.59.1.7659",
+      "url": "https://doi.org/10.20870/oeno-one.2025.59.1.7659",
+      "priority": "high_reference_only",
+      "data": "19 Gamaret plots; about 5700 vines; four years",
+      "recommendedUse": "optional local-context feature design; no universal weather thresholds"
+    },
+    {
+      "id": "landscape-mycobiome-496-vines-21-vineyards-2025",
+      "type": "fungal_community_epidemiology",
+      "doi": "10.1128/aem.00782-25",
+      "url": "https://doi.org/10.1128/aem.00782-25",
+      "priority": "high_reference_only",
+      "data": "496 vines across 21 vineyards, two years",
+      "recommendedUse": "avoid single-fungus causal labels; retain differential symptom classes"
+    },
+    {
+      "id": "portugal-esca-wood-mycobiome-2019",
+      "type": "wood_mycobiome",
+      "doi": "10.3389/fpls.2019.00910",
+      "url": "https://doi.org/10.3389/fpls.2019.00910",
+      "priority": "supporting_mechanism",
+      "data": "10 Cabernet Sauvignon vines; five symptomatic and five asymptomatic; 289 fungal taxa",
+      "recommendedUse": "mechanistic caution: wood fungal community is not a direct proxy for visible leaf symptoms"
+    },
+    {
+      "id": "tempranillo-esca-physiology-2022",
+      "type": "physiology",
+      "doi": "10.3390/antiox11091720",
+      "url": "https://doi.org/10.3390/antiox11091720",
+      "priority": "supporting_mechanism",
+      "data": "Tempranillo field physiology and molecular responses",
+      "recommendedUse": "future sensor/lab context only; not RGB image labels"
     }
   ],
   "decisions": [
