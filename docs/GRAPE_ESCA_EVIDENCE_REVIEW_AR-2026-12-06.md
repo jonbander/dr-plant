@@ -207,9 +207,10 @@ Full report and machine-readable manifests: [Tardif Phase 0 audit](./TARDIF_ESCA
 
 ## 10. Dataset priority decision
 
-1. **Portuguese Portela et al. (2026):** highest priority for leaf-level RGB classification because it has 5,267 field captures, a healthy class and four differential conditions. The 1024 archive is downloaded and audited; one Erineum Mite/Healthy exact conflict and 9 within-class duplicate pairs must be quarantined/deduplicated, and the non-identical near pair reviewed. Class/date/site confounding remains a mandatory group-split gate.
-2. **French Tardif et al. (2023):** highest priority for expertized vine-level/multi-organ differential detection (Esca, FD and confounders), with masks and boxes. Downloaded and partially audited; training blocked until the recorded Phase 0 blockers are resolved.
-3. **Italian Saccuti et al. (2025):** secondary six-band multispectral research branch only.
-4. **French 493-vineyard, Spanish 47-cultivar, Swiss 19-plot and other epidemiology papers:** context and weak priors only, not image labels.
+0. **GVLiD V5 existing baseline:** preserve the current 1,323-image Esca/Healthy research subset and weights as the starting point. Do not reimport the 2,154 raw rows excluded/quarantined by the earlier audit until the 1,344 metadata conflicts and 446 exact-duplicate groups are resolved. The 99.43% result is source-specific, not Syrian validation.
+1. **Portuguese Portela et al. (2026):** highest priority for *new leaf-level RGB expansion* because it has 5,267 field captures, a healthy class and four differential conditions. The 1024 archive is downloaded and audited; one Erineum Mite/Healthy exact conflict and nine within-class duplicate pairs must be quarantined/deduplicated, and the non-identical near pair reviewed. Class/date/site confounding remains a mandatory group-split gate.
+2. **French Tardif et al. (2023):** highest priority for *expertized vine-level/multi-organ differential detection* (Esca, FD and confounders), with masks and boxes. Downloaded and partially audited; training blocked until its Phase 0 blockers are resolved.
+3. **Italian Saccuti et al. (2025):** separate six-band multispectral research branch only.
+4. **French 493-vineyard, Spanish 47-cultivar, Swiss 19-plot and Portuguese mycobiome studies:** context and weak priors only, not image labels.
 
 No model weights were changed in this review. The knowledge base and research evidence were updated; all model training remains gated.
