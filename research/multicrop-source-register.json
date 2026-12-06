@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "purpose": "Evidence-audited candidate inventory for expanding Dr.Plant to many plant species. Not a training manifest; does not authorize downloading, redistribution, training, or production activation.",
   "policy": {
     "noDownloadUntil": "Verify package-level terms, each component-source license, attribution, provenance, and exact permitted reuse.",
@@ -1216,11 +1216,11 @@
         "https://zenodo.org/records/17343474",
         "https://zenodo.org/api/records/17343474",
         "https://doi.org/10.5281/zenodo.17343474",
-        "https://doi.org/10.5281/zenodo.17343473"
+        "https://doi.org/10.5281/zenodo.17343474"
       ],
       "provenance": "5,267 original RGB smartphone images acquired in situ in experimental and commercial vineyards during 2024-2025 under natural daylight and environmental conditions, at approximately 20-40 cm. Five classes include healthy, downy mildew, powdery mildew, Esca complex and erineum mite. One operator performed acquisition and initial classification; an independent second reviewer performed final quality control. Disease labels are based on visible symptoms without laboratory confirmation. Augmentation was applied dynamically during training, not added to the stored original count. Zenodo v1 record 17343474 confirms open access and CC BY 4.0; it provides 1024×1024 resized archive (770,067,930 bytes; MD5 5bbf77c467d471480c36c79f8b8cdf9d) and original-resolution archive (16,686,536,332 bytes; MD5 62d8ba271bc7955710e971ed98f55882). The parent concept record 17343473 is deleted (HTTP 410); version 17343474 is the active record.",
       "fieldSuitability": "Very high for field-domain grape leaf symptoms and especially erineum mite coverage; Portugal is a Mediterranean reference, not proof of occurrence or validation in Syria.",
-      "currentDecision": "TOP_PRIORITY_GRAPEVINE_ERINEUM_MITE_AND_MULTIDISEASE_FIELD_DATASET_OPEN_LICENSE_AND_PUBLISHER_CHECKSUMS_RECORDED",
+      "currentDecision": "TOP_PRIORITY_LEAF_LEVEL_RESIZED_ARCHIVE_VERIFIED_PHASE0_DUPLICATE_CONFLICT_AND_GROUP_SPLIT_BLOCKED",
       "evidenceNote": "Do not mark disease labels expert_confirmed: the paper reports symptom-based visual classification and independent QC, without laboratory confirmation. Treat as reported visual labels pending independent plant-pathologist review.",
       "blockers": [
         "Audit per-vine, vineyard, date and cultivar identifiers to prevent split leakage",
@@ -1228,9 +1228,51 @@
         "Compare SHA-256/pHash with existing grapevine sources and FieldVitis",
         "Retain natural field photos separately from any training-time augmented views",
         "Download only the 770 MB resized archive first for controlled audit; preserve the 16.7 GB original archive unless higher resolution is specifically needed",
-        "After downloading, verify the publisher-provided MD5 checksums and compute local SHA-256 before ingest"
+        "After downloading, verify the publisher-provided MD5 checksums and compute local SHA-256 before ingest",
+        "10 exact pixel-identical pairs found; deduplicate the nine same-class pairs and quarantine the Erineum Mite/Healthy cross-class conflict.",
+        "One additional non-identical Downy Mildew pHash-near pair requires visual review.",
+        "The 2024/2025 collection dates are class-confounded; create a site/date-disjoint evaluation rather than random image-level split."
       ],
-      "availability": "Open access; active published version 17343474. Parent concept DOI 17343473 currently returns 410/deleted; use version DOI 17343474."
+      "availability": "Open access; active published version 17343474. Parent concept DOI 17343473 currently returns 410/deleted; use version DOI 17343474.",
+      "archiveAudit": {
+        "auditDate": "2026-11-30",
+        "archiveName": "Resized 1024 × 1024.zip",
+        "archiveBytes": 770067930,
+        "publisherMd5": "5bbf77c467d471480c36c79f8b8cdf9d",
+        "localSha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+        "publisherMd5Verified": true,
+        "archiveIntegrityPassed": true,
+        "imageFiles": 5267,
+        "allImagesReadable": true,
+        "dimensions": "1024x1024 JPEG",
+        "nonImageMembers": 0,
+        "symlinks": 0,
+        "pHashCandidatePairsHamming4": 11,
+        "pixelIdenticalPairs": 10,
+        "withinClassExactDuplicatePairs": 9,
+        "crossClassExactConflict": {
+          "classes": [
+            "Erineum Mite",
+            "Healthy"
+          ],
+          "paths": [
+            "resized/Erineum Mite/IMG_20250827_151023.jpg",
+            "resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg"
+          ],
+          "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2",
+          "action": "quarantine both"
+        },
+        "nonidenticalNearPair": {
+          "class": "Downy Mildew",
+          "hammingDistance": 4,
+          "meanAbsolutePixelDifference256": 13.1578,
+          "action": "manual review"
+        },
+        "uniqueContentsAfterExactDedup": 5257,
+        "archivePersistedInBox": false,
+        "originalResolutionArchiveDownloaded": false,
+        "trainingAuthorized": false
+      }
     },
     {
       "id": "peru-lemon-leafminer-1134-2026",
