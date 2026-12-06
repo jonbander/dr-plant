@@ -1511,7 +1511,7 @@
         "note": "Not accepted as independent field generalization evidence because the article reports uneven site/date distribution and explicitly says this prevents temporal/spatial evaluation."
       },
       "intendedUse": "Leaf-level RGB differential classification and healthy baseline after Phase 0 audit. Complementary to the French Tardif vine-level/multi-organ dataset; not a substitute for it.",
-      "notes": "5,267 field leaf captures from four vineyard sites in northern Portugal and two wine regions. Class counts are near-balanced. Photos are taken at 20–40 cm, usually with the leaf lamina fully visible; natural lighting and field backgrounds. EXIF timestamp, exposure and GPS when available are retained. Healthy filenames encode cultivar; symptomatic filenames encode timestamps only because mixed-variety plots prevented reliable per-leaf cultivar identification. The 2024 capture dates contain only Healthy and Downy Mildew; Esca, Powdery Mildew and Erineum Mite are captured in 2025. Disease class is therefore strongly confounded with acquisition year/date and site. All images use one smartphone model. Some leaves can show more than one symptom. The study labels are visual and not lab-confirmed. The paper reports ConvNeXtV2 accuracy/macro-F1 0.9709 and Esca F1 0.9933, but its random image-level split is not site/time independent; do not copy these metrics as expected Dr.Plant performance. Two resolutions may represent duplicate captures; group them before split. No black rot, Botrytis, leafroll or Flavescence dorée. Exact conflict pair SHA-256 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2 must be quarantined in both classes until source/expert resolution. Do not call the 5,267 files 5,267 independent samples; 5,257 unique contents remain after exact dedup.",
+      "notes": "5,267 field leaf captures from four vineyard sites in northern Portugal and two wine regions. Class counts are near-balanced. Photos are taken at 20–40 cm, usually with the leaf lamina fully visible; natural lighting and field backgrounds. EXIF timestamp, exposure and GPS when available are retained. Healthy filenames encode cultivar; symptomatic filenames encode timestamps only because mixed-variety plots prevented reliable per-leaf cultivar identification. The 2024 capture dates contain only Healthy and Downy Mildew; Esca, Powdery Mildew and Erineum Mite are captured in 2025. Disease class is therefore strongly confounded with acquisition year/date and site. All images use one smartphone model. Some leaves can show more than one symptom. The study labels are visual and not lab-confirmed. The paper reports ConvNeXtV2 accuracy/macro-F1 0.9709 and Esca F1 0.9933, but its random image-level split is not site/time independent; do not copy these metrics as expected Dr.Plant performance. Two resolutions may represent duplicate captures; group them before split. No black rot, Botrytis, leafroll or Flavescence dorée. Exact conflict pair SHA-256 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2 must be quarantined in both classes until source/expert resolution. Do not call the 5,267 files 5,267 independent samples; 5,257 unique contents remain after exact dedup. The committed near-duplicate review CSV identifies the nine same-class pairs as four Downy Mildew and five Healthy duplicates. After retaining one copy per same-class pair and quarantining both copies of the cross-class conflict, provisional counts are Healthy 1,116; Downy Mildew 1,002; Esca 1,000; Powdery Mildew 1,126; Erineum Mite 1,012 (5,256 unique contents). The non-identical Downy Mildew near-pair remains for visual review.",
       "audit": {
         "downloaded": true,
         "downloadedVia": "GitHub Actions archive audit, 2026-11-30",
@@ -1553,7 +1553,21 @@
         "independentExpertSampleReview": false,
         "trainingAuthorized": false,
         "currentReauditWorkflowRunId": 47627212553,
-        "downloadNote": "Direct Box/Zenodo attempts can return 403/504; current GitHub Actions workflow uses HTTP Range chunks to regenerate artifact."
+        "downloadNote": "Direct Box/Zenodo attempts can return 403/504; current GitHub Actions workflow uses HTTP Range chunks to regenerate artifact.",
+        "exactDuplicatePairsByClass": {
+          "Downy mildew": 4,
+          "Healthy": 5
+        },
+        "classCountsAfterExactDedupAndConflictQuarantine": {
+          "Healthy": 1116,
+          "Downy mildew": 1002,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1012
+        },
+        "eligibleUniqueContentsAfterQuarantine": 5256,
+        "nearDuplicateReviewCsv": "research/portugal-grapevine-near-duplicate-review-2026-11-30.csv",
+        "nearDuplicateReview": "Four exact same-class pairs in Downy Mildew; five exact same-class pairs in Healthy; one exact cross-class Erineum Mite/Healthy conflict; one non-identical Downy Mildew pair at pHash distance 4 and MAE 13.1578."
       },
       "conceptDoi": "10.5281/zenodo.17343473 (deleted; HTTP 410)"
     }
