@@ -7,6 +7,8 @@ contrastive invariance while distilling the teacher's class outputs. The held-ou
 test split is evaluated once after training to measure retention, not to claim
 field generalization. This script never modifies the teacher checkpoint.
 """
+from __future__ import annotations
+
 import sys as _drplant_sys
 from pathlib import Path as _drplant_Path
 _drplant_file = _drplant_Path(__file__).resolve()
@@ -17,7 +19,6 @@ _drplant_sys.path.insert(0, str(_drplant_root / 'scripts'))
 from training_gate_guard import extract_training_gate_args, enforce_training_gate
 _DRPLANT_GATE_ARGS = extract_training_gate_args()
 
-from __future__ import annotations
 
 import argparse
 import csv
