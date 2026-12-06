@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "project": "jonbander/dr-plant",
+  "status": "research_only_no_training_authorized",
+  "sources": [
+    {
+      "id": "french-esca-493-vineyards-2026",
+      "type": "epidemiology",
+      "doi": "10.1094/PDIS-01-25-0228-RE",
+      "url": "https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-25-0228-RE",
+      "priority": "high_reference_only",
+      "data": "493 vineyards; 10 cultivars; 2003-2022; no image dataset identified",
+      "rights": "All rights reserved including AI training; no model training on text/supplement without permission",
+      "recommendedUse": "epidemiological context layer design only"
+    },
+    {
+      "id": "french-esca-regional-survey-2082-plots-2024",
+      "type": "epidemiology",
+      "doi": "10.1111/ppa.13975",
+      "url": "https://doi.org/10.1111/ppa.13975",
+      "priority": "high_reference_only",
+      "data": "2082 plots; 36 cultivars; 13 French wine regions; 20 years",
+      "rights": "No image rights involved; source data reuse not established here",
+      "recommendedUse": "vine age and regional prevalence context only; possible overlap with 493-vineyard surveillance source"
+    },
+    {
+      "id": "vitadapt-46-cultivars-2024",
+      "type": "cultivar_epidemiology",
+      "doi": "10.20870/oeno-one.2024.58.2.8043",
+      "url": "https://oeno-one.eu/article/view/8043",
+      "priority": "high_reference_only",
+      "data": "1840 vines; 46 cultivars; 184 subplots; seven years",
+      "rights": "CC BY 4.0 article",
+      "recommendedUse": "weak cultivar prior and temporal symptom fluctuation; not immunity labels"
+    },
+    {
+      "id": "tardif-french-grapevine-expertized-2023",
+      "type": "rgb_field_image_dataset",
+      "doi": "10.1016/j.dib.2023.109230",
+      "url": "https://data.mendeley.com/datasets/3dr9r3w3jn/2",
+      "priority": "highest_phase0_dataset_candidate",
+      "data": "1483 RGB vine images; 5 cultivars; 14 blocks; 2 years; 744 images with leaf boxes; 110 shoot/bunch annotated; 128 shoot/bunch masks",
+      "rights": "CC BY 4.0 reported by article and Mendeley record",
+      "recommendedUse": "Esca/FD/confounder symptom detection after full Phase 0 audit",
+      "status": "downloaded_archive_integrity_passed_partial_phase0_audit_training_blocked",
+      "datasetDoi": "10.17632/3dr9r3w3jn.2",
+      "archive": {
+        "bytes": 2973234764,
+        "sha256": "e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37",
+        "zipIntegrity": "passed",
+        "storage": "Box:/workspace/research-data/tardif-esca-v2.zip"
+      },
+      "auditFindings": {
+        "files": 2355,
+        "jpg": 1483,
+        "json": 744,
+        "png": 128,
+        "imageDimensions": "2448x2048 RGB",
+        "annotationJsonParsed": 744,
+        "annotationImagesPaired": 744,
+        "staleImagePathFields": 226,
+        "exactDuplicateGroups": 36,
+        "phashNearDuplicatePairsHamming6": 103,
+        "exactCrossClassConflicts": 1,
+        "unmappedLabels": {
+          "facteur confondant +": 1115,
+          "autre": 36,
+          "*": 3
+        },
+        "perImageSiteBlockVineSessionIds": false,
+        "healthyBaseline": false,
+        "maskUniqueColors": 367,
+        "maskNoncanonicalPixels": 12622,
+        "phashNonExactShaCandidatesHamming6": 67,
+        "crossSourcePHashMatches": 0,
+        "crossSourceExactShaMatches": 0,
+        "crossSourceScope": "Box checkout task/runtime-packaging-2026-12-05 at b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338 only; unindexed Drive/Box archives not checked"
+      },
+      "auditOutputs": [
+        "research/audits/tardif-esca-v2-phase0-audit-2026-12-06.json",
+        "research/manifests/tardif-esca-v2-all-files-sha256.csv",
+        "research/manifests/tardif-esca-v2-image-manifest.csv",
+        "research/manifests/tardif-esca-v2-annotation-manifest.csv",
+        "research/manifests/tardif-esca-v2-exact-duplicate-groups.csv",
+        "research/manifests/tardif-esca-v2-phash-near-duplicates-h6.csv",
+        "research/manifests/tardif-esca-v2-cross-source-phash-h6.csv",
+        "research/manifests/tardif-esca-v2-cross-source-exact-sha256.csv",
+        "research/audits/tardif-esca-v2-cross-source-overlap-report.json"
+      ]
+    },
+    {
+      "id": "saccuti-italian-multispectral-2025",
+      "type": "multispectral_field_image_dataset",
+      "doi": "10.5281/zenodo.14936376",
+      "url": "https://zenodo.org/records/14936376",
+      "priority": "secondary_modality_candidate",
+      "data": "172 six-band captures; 3 cultivars; 2 vineyards; 4.8 GB archive",
+      "rights": "CC BY 4.0 Zenodo record",
+      "recommendedUse": "separate multispectral research branch only",
+      "status": "not_downloaded_not_audited"
+    },
+    {
+      "id": "ouadi-sap-flow-esca-2021",
+      "type": "physiology",
+      "doi": "10.3389/fpls.2021.695846",
+      "url": "https://doi.org/10.3389/fpls.2021.695846",
+      "priority": "supporting_mechanism",
+      "data": "Two seasons; sap flow 40-50% lower around two weeks before foliar symptoms in studied Bordeaux vines",
+      "rights": "Article-level reuse not audited for model training",
+      "recommendedUse": "explain temporal lag; no image label or phone-image feature"
+    },
+    {
+      "id": "alessandrini-esca-leaf-dataset-2021",
+      "type": "rgb_image_dataset",
+      "doi": "10.1016/j.dib.2021.106809",
+      "url": "https://data.mendeley.com/datasets/89cnxc58kj/1",
+      "priority": "blocked_existing_source",
+      "data": "1770 images in Dr.Plant historical audit",
+      "rights": "CC BY 4.0 previously recorded",
+      "recommendedUse": "none until camera/class confounding resolved",
+      "status": "blocked_camera_label_confounding"
+    },
+    {
+      "id": "spain-47-cultivar-natural-gtd-survey-2021",
+      "type": "cultivar_epidemiology",
+      "doi": "10.3390/plants10061171",
+      "url": "https://doi.org/10.3390/plants10061171",
+      "priority": "high_reference_only",
+      "data": "47 cultivars; 6533 vines; 3 growing seasons; natural GTD infections",
+      "recommendedUse": "weak cultivar/season context; do not treat symptom-free cultivars as immune"
+    },
+    {
+      "id": "swiss-gamaret-19-plots-pedoclimate-2025",
+      "type": "pedoclimatic_epidemiology",
+      "doi": "10.20870/oeno-one.2025.59.1.7659",
+      "url": "https://doi.org/10.20870/oeno-one.2025.59.1.7659",
+      "priority": "high_reference_only",
+      "data": "19 Gamaret plots; about 5700 vines; four years",
+      "recommendedUse": "optional local-context feature design; no universal weather thresholds"
+    },
+    {
+      "id": "landscape-mycobiome-496-vines-21-vineyards-2025",
+      "type": "fungal_community_epidemiology",
+      "doi": "10.1128/aem.00782-25",
+      "url": "https://doi.org/10.1128/aem.00782-25",
+      "priority": "high_reference_only",
+      "data": "496 vines across 21 vineyards, two years",
+      "recommendedUse": "avoid single-fungus causal labels; retain differential symptom classes"
+    },
+    {
+      "id": "portugal-esca-wood-mycobiome-2019",
+      "type": "wood_mycobiome",
+      "doi": "10.3389/fpls.2019.00910",
+      "url": "https://doi.org/10.3389/fpls.2019.00910",
+      "priority": "supporting_mechanism",
+      "data": "10 Cabernet Sauvignon vines; five symptomatic and five asymptomatic; 289 fungal taxa",
+      "recommendedUse": "mechanistic caution: wood fungal community is not a direct proxy for visible leaf symptoms"
+    },
+    {
+      "id": "tempranillo-esca-physiology-2022",
+      "type": "physiology",
+      "doi": "10.3390/antiox11091720",
+      "url": "https://doi.org/10.3390/antiox11091720",
+      "priority": "supporting_mechanism",
+      "data": "Tempranillo field physiology and molecular responses",
+      "recommendedUse": "future sensor/lab context only; not RGB image labels"
+    },
+    {
+      "id": "portuguese-field-grapevine-five-class-2026",
+      "type": "rgb_field_image_dataset",
+      "doi": "10.5281/zenodo.17343474",
+      "versionDoi": "10.5281/zenodo.17343474",
+      "articleDoi": "10.1016/j.dib.2026.112743",
+      "url": "https://zenodo.org/records/17343474",
+      "priority": "highest_leaf_level_phase0_candidate",
+      "data": "5,267 leaf captures; Healthy 1,122; Downy mildew 1,006; Esca 1,000; Powdery mildew 1,126; Erineum mite 1,013; 3000x3000 and 1024x1024 versions; four sites in North Portugal; 2024-2025",
+      "rights": "CC BY 4.0 verified from Zenodo DataCite metadata (concept and version DOIs)",
+      "status": "resized_archive_downloaded_and_audited_training_blocked",
+      "recommendedUse": "Leaf-level RGB five-class task after duplicate/conflict resolution and site/date group split; use 1024 archive first. Preserve original-resolution archive for later only.",
+      "limitations": "Visual labels without lab confirmation; severe date/site/class confounding; random 70/15/15 split not independent; one exact Erineum Mite/Healthy label conflict; 9 within-class exact duplicates; one non-identical near pair; no per-leaf cultivar labels for symptomatic photos; cross-source overlap not yet audited.",
+      "conceptDoi": "10.5281/zenodo.17343473 (deleted; HTTP 410)",
+      "auditFindings": {
+        "archive": "Resized 1024 × 1024.zip",
+        "bytes": 770067930,
+        "md5": "5bbf77c467d471480c36c79f8b8cdf9d",
+        "sha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+        "images": 5267,
+        "allReadableJpeg1024": true,
+        "nonImageMembers": 0,
+        "exactPixelIdenticalPairs": 10,
+        "withinClassExactDuplicates": 9,
+        "crossClassConflict": {
+          "classes": [
+            "Erineum Mite",
+            "Healthy"
+          ],
+          "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2"
+        },
+        "nonidenticalNearPair": {
+          "class": "Downy Mildew",
+          "phashHamming": 4,
+          "mae256": 13.1578
+        },
+        "pHashCandidatePairsHamming4": 11,
+        "uniqueImagesAfterExactDedup": 5257,
+        "archiveStoredInBox": false,
+        "trainingAuthorized": false,
+        "currentReauditWorkflowRunId": 47627212553,
+        "exactDuplicatePairsByClass": {
+          "Downy mildew": 4,
+          "Healthy": 5
+        },
+        "provisionalClassCountsAfterExactDedupAndConflictQuarantine": {
+          "Healthy": 1116,
+          "Downy mildew": 1002,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1012
+        },
+        "provisionalUniqueContentsAfterQuarantine": 5256
+      },
+      "auditOutputs": [
+        "research/portugal-grapevine-near-duplicate-review-2026-11-30.csv"
+      ]
+    }
+  ],
+  "decisions": [
+    "Do not train on the 2026 Plant Disease article text or supplementary data without permission.",
+    "Prioritize Phase 0 audit of Tardif et al. 2023 French RGB field dataset.",
+    "Keep Saccuti et al. 2025 six-band dataset as a separate modality.",
+    "Keep Alessandrini et al. 2021 1770-image dataset blocked due to camera/class confounding.",
+    "No model weights, training metrics, app labels, or production enablement changed."
+  ]
+}

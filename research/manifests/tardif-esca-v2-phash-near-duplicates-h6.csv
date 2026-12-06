@@ -1,0 +1,104 @@
+image_a,image_b,hamming_distance,algorithm
+image_scale/CS20/CONF/im_00034 (2).jpg,symptom_scale_masks/images/im_00034 (3).jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00018.jpg,symptom_scale_masks/images/im_00018.jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00019.jpg,symptom_scale_masks/images/im_00019.jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00038.jpg,symptom_scale_masks/images/im_00038 (2).jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00044.jpg,symptom_scale_masks/images/im_00044 (2).jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00088.jpg,symptom_scale_masks/images/im_00088.jpg,0,drplant-dct-phash-v1
+image_scale/CS20/ESCA/im_00089.jpg,symptom_scale_masks/images/im_00089.jpg,0,drplant-dct-phash-v1
+image_scale/M21/CONF+/im_00007.jpg,symptom_scale_box/soft_annotation/M21/im_00007.jpg,0,drplant-dct-phash-v1
+image_scale/M21/CONF+/im_00019.jpg,symptom_scale_box/soft_annotation/M21/im_00019.jpg,0,drplant-dct-phash-v1
+image_scale/M21/CONF+/im_00051.jpg,symptom_scale_box/soft_annotation/M21/im_00051.jpg,0,drplant-dct-phash-v1
+image_scale/M21/CONF+/im_00115.jpg,image_scale/M21/FD/im_00115.jpg,0,drplant-dct-phash-v1
+image_scale/M21/FD/im_00016.jpg,symptom_scale_box/soft_annotation/M21/im_00016.jpg,0,drplant-dct-phash-v1
+image_scale/M21/FD/im_00025.jpg,symptom_scale_box/soft_annotation/M21/im_00025.jpg,0,drplant-dct-phash-v1
+image_scale/M21/FD/im_00031.jpg,symptom_scale_box/soft_annotation/M21/im_00031.jpg,0,drplant-dct-phash-v1
+image_scale/M21/FD/im_00038.jpg,symptom_scale_box/soft_annotation/M21/im_00038.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/ESCA/im_00001.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00001.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/ESCA/im_00026.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00026.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/ESCA/im_00035.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00035.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/ESCA/im_00037.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00037.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/FD/im_00153.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00153.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/FD/im_00154.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00154.jpg,0,drplant-dct-phash-v1
+image_scale/SB21/FD/im_00156.jpg,symptom_scale_box/soft_annotation/SB21/im_SB21_00156.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00014 (2).jpg,symptom_scale_masks/images/im_00014 (3).jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00019 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00018.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00023 (2).jpg,symptom_scale_masks/images/im_00023.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00028 (2).jpg,symptom_scale_masks/images/im_00028 (2).jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00031 (2).jpg,symptom_scale_masks/images/im_00031.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00032 (2).jpg,symptom_scale_masks/images/im_00032.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00036.jpg,symptom_scale_box/soft_annotation/UB20/im_00036 (2).jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00044.jpg,symptom_scale_masks/images/im_00044.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00049.jpg,symptom_scale_masks/images/im_00049.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00055.jpg,symptom_scale_masks/images/im_00055.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00070 (2).jpg,symptom_scale_masks/images/im_00070.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00072 (2).jpg,symptom_scale_masks/images/im_00072.jpg,0,drplant-dct-phash-v1
+image_scale/UB20/FD/im_00080 (2).jpg,symptom_scale_masks/images/im_00080.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00002.jpg,symptom_scale_masks/images/im_00002.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00003.jpg,symptom_scale_masks/images/im_00003.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00004.jpg,symptom_scale_masks/images/im_00004.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00006.jpg,symptom_scale_masks/images/im_00006 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00007.jpg,symptom_scale_masks/images/im_00007 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00008.jpg,symptom_scale_masks/images/im_00008 (3).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00009.jpg,symptom_scale_masks/images/im_00009 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00010.jpg,symptom_scale_masks/images/im_00010 (5).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00011.jpg,symptom_scale_masks/images/im_00011 (4).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00013.jpg,symptom_scale_masks/images/im_00013.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00015.jpg,symptom_scale_masks/images/im_00015.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00016.jpg,symptom_scale_masks/images/im_00016.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00018.jpg,symptom_scale_masks/images/im_00018 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00020.jpg,symptom_scale_masks/images/im_00020 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00021.jpg,symptom_scale_masks/images/im_00021.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00022.jpg,symptom_scale_masks/images/im_00022.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00023.jpg,symptom_scale_masks/images/im_00023 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00024.jpg,symptom_scale_masks/images/im_00024 (3).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00025.jpg,symptom_scale_masks/images/im_00025 (3).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/CS20/im_00047.jpg,symptom_scale_masks/images/im_00047.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00012.jpg,symptom_scale_masks/images/im_00012.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00019.jpg,symptom_scale_masks/images/im_00019 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00027.jpg,symptom_scale_masks/images/im_00027.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00034.jpg,symptom_scale_masks/images/im_00034.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00036.jpg,symptom_scale_masks/images/im_00036.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00037.jpg,symptom_scale_masks/images/im_00037.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00040.jpg,symptom_scale_masks/images/im_00040.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/complete_annotation/UB20/im_00082.jpg,symptom_scale_masks/images/im_00082.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00000 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00001 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00001.jpg,symptom_scale_masks/images/im_00001 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00008.jpg,symptom_scale_masks/images/im_00008 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00010.jpg,symptom_scale_masks/images/im_00010 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00011 (2).jpg,symptom_scale_masks/images/im_00011.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00013 (2).jpg,symptom_scale_masks/images/im_00013 (3).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00024 (2).jpg,symptom_scale_masks/images/im_00024.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00025 (3).jpg,symptom_scale_masks/images/im_00025.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00028 (2).jpg,symptom_scale_masks/images/im_00028.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00030 (2).jpg,symptom_scale_masks/images/im_00030.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00031.jpg,symptom_scale_masks/images/im_00031 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00035 (3).jpg,symptom_scale_masks/images/im_00035.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00037.jpg,symptom_scale_masks/images/im_00037 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00038 (2).jpg,symptom_scale_masks/images/im_00038.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00038.jpg,symptom_scale_masks/images/im_00038 (3).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00041 (3).jpg,symptom_scale_box/soft_annotation/UB20/im_00042 (2).jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00041 (3).jpg,symptom_scale_masks/images/im_00041.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00042 (2).jpg,symptom_scale_masks/images/im_00041.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00043 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00044.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00043 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00045.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00043 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00044.jpg,symptom_scale_box/soft_annotation/UB20/im_00045.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00044.jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00045.jpg,symptom_scale_box/soft_annotation/UB20/im_00046.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00050 (2).jpg,symptom_scale_masks/images/im_00050.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00052 (2).jpg,symptom_scale_masks/images/im_00052.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00053 (2).jpg,symptom_scale_masks/images/im_00053.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00064.jpg,symptom_scale_masks/images/im_00064.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00067.jpg,symptom_scale_masks/images/im_00067.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00069.jpg,symptom_scale_masks/images/im_00069.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00086.jpg,symptom_scale_masks/images/im_00086.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00092 (2).jpg,symptom_scale_masks/images/im_00092.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00093.jpg,symptom_scale_masks/images/im_00093.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00094.jpg,symptom_scale_masks/images/im_00094.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00095 (2).jpg,symptom_scale_masks/images/im_00095.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00098.jpg,symptom_scale_masks/images/im_00098.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB21/im_00032 (2).jpg,symptom_scale_box/soft_annotation/UB21/im_00032.jpg,0,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00020.jpg,symptom_scale_masks/images/im_00020.jpg,2,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00047 (2).jpg,symptom_scale_box/soft_annotation/UB20/im_00048 (3).jpg,2,drplant-dct-phash-v1
+symptom_scale_box/soft_annotation/UB20/im_00016.jpg,symptom_scale_box/soft_annotation/UB20/im_00017.jpg,4,drplant-dct-phash-v1

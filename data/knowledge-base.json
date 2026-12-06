@@ -383,7 +383,7 @@
       ],
       "scientificName": "Multiple fungi (Phaeomoniella chlamydospora, Phaeoacremonium aleophilum, Fomitiporia mediterranea)",
       "evidenceStatus": "reference_only",
-      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence.",
+      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence. New evidence synthesis (2026-12-06): Esca foliar expression fluctuates between years and depends on cultivar, vine age, block, phenology and pedoclimatic context; a single leaf image cannot establish trunk infection. The 2026 France 493-vineyard study supports epidemiological context only; the publisher explicitly reserves AI-training rights, so do not train on its article text or unlicensed supplementary data without permission. The 2024 46-cultivar common-garden study shows strong cultivar differences in symptom incidence but does not establish immunity. Use cultivar, season, vine age and climate only as optional context features with missing/unknown states; never turn them into hard disease labels. Additional Mediterranean evidence (2021–2025): a Spanish natural-infection survey across 47 cultivars and 6,533 vines found cultivar- and season-dependent GTD symptom expression, but no cultivar should be called immune from a short symptom-free window. A Swiss four-year study of 19 Gamaret plots found site-specific pedoclimatic associations, with soil water-holding capacity explaining outcomes in only part of plots; climate sequences do not yield a universal threshold. A landscape-scale study of 496 vines across 21 vineyards found no single fungal community consistently explained dieback symptoms. A Portuguese wood-mycobiome study also found no simple one-to-one relationship between wood fungal community and visible leaf symptoms. Therefore Esca-like leaf symptoms must remain a visual syndrome class, not proof of a particular pathogen; climate, cultivar and fungal evidence are contextual and non-deterministic. A 2026 Portuguese field RGB dataset contains 5,267 leaf captures across Healthy, Downy Mildew, Esca complex, Powdery Mildew and Erineum Mite. It is a high-priority leaf-level candidate, complementary to the French expertized vine-level dataset. However, the paper's random image-level split and strong site/date/class confounding prevent accepting its reported ~0.97 accuracy as independent field generalization; disease labels are visual, not laboratory-confirmed. Do not train until EXIF GPS/time, duplicate resolutions, site/date grouping and class overlap are audited.",
       "sources": [
         {
           "title": "INRAE ePhytia – Grapevine Esca: main symptoms and wood signs",
@@ -392,6 +392,54 @@
         {
           "title": "SCRI Trunk Disease Project – Esca (Grape Measles)",
           "url": "https://treeandvinetrunkdiseases.org/trunk-disease-pamplet/esca-grape-measles"
+        },
+        {
+          "title": "Etienne et al. (2026) – Identification of Ecoclimatic Indicators of Esca Disease Through 20 Years of Large-Scale Vineyard Monitoring in France",
+          "url": "https://doi.org/10.1094/PDIS-01-25-0228-RE"
+        },
+        {
+          "title": "Gastou et al. (2024) – Large gradient of susceptibility to esca disease revealed by long-term monitoring of 46 grapevine cultivars",
+          "url": "https://doi.org/10.20870/oeno-one.2024.58.2.8043"
+        },
+        {
+          "title": "Etienne et al. (2024) – Exploring the role of cultivar, year and plot age in the incidence of esca and Eutypa dieback",
+          "url": "https://doi.org/10.1111/ppa.13975"
+        },
+        {
+          "title": "Tardif et al. (2023) – Expertized grapevine disease image database including five grape varieties and Esca/confounding symptoms",
+          "url": "https://doi.org/10.1016/j.dib.2023.109230"
+        },
+        {
+          "title": "Saccuti et al. (2025) – A dataset for vineyard disease detection via multispectral imaging",
+          "url": "https://doi.org/10.1016/j.dib.2025.111712"
+        },
+        {
+          "title": "Ouadi et al. (2021) – Sap Flow Disruption in Grapevine Is the Early Signal Predicting the Structural, Functional, and Genetic Responses to Esca Disease",
+          "url": "https://doi.org/10.3389/fpls.2021.695846"
+        },
+        {
+          "title": "Chacón-Vozmediano et al. (2021) – Cultivar Susceptibility to Natural Infections Caused by Fungal Grapevine Trunk Pathogens in La Mancha, Spain",
+          "url": "https://doi.org/10.3390/plants10061171"
+        },
+        {
+          "title": "Monod et al. (2025) – A systemic approach to identify pedoclimatic conditions critical in susceptibility of Gamaret to Esca and Botryosphaeria dieback",
+          "url": "https://doi.org/10.20870/oeno-one.2025.59.1.7659"
+        },
+        {
+          "title": "Monod et al. (2025) – Landscape-scale endophytic community analyses reveal dieback is unlikely to be caused by specific fungal communities",
+          "url": "https://doi.org/10.1128/aem.00782-25"
+        },
+        {
+          "title": "Del Frari et al. (2019) – Characterization of the Wood Mycobiome of Vitis vinifera in a Vineyard Affected by Esca",
+          "url": "https://doi.org/10.3389/fpls.2019.00910"
+        },
+        {
+          "title": "García et al. (2022) – Physiological and Molecular Responses of Vitis vinifera cv. Tempranillo Affected by Esca Disease",
+          "url": "https://doi.org/10.3390/antiox11091720"
+        },
+        {
+          "title": "Portela et al. (2026) – Dataset of RGB images of healthy grapevine leaves and with downy mildew, powdery mildew, Esca complex, and erineum mite symptoms",
+          "url": "https://doi.org/10.1016/j.dib.2026.112743"
         }
       ]
     },
@@ -1300,6 +1348,228 @@
         "predicted leaf crop",
         "NONE_DETECTED"
       ]
+    },
+    {
+      "id": "french-expert-grapevine-esca-confounders-2023",
+      "name": "French expertized grapevine disease image database (Esca / Flavescence dorée / confounders)",
+      "crop": "grape",
+      "imageCount": 1483,
+      "classes": [
+        "vine-level expert field diagnosis: Flavescence dorée",
+        "vine-level expert field diagnosis: Esca",
+        "confounding disease/stress",
+        "leaf-level boxes: FD symptomatic leaf",
+        "leaf-level boxes: Esca symptomatic leaf",
+        "leaf-level boxes: confounding leaf"
+      ],
+      "license": "CC BY 4.0 (article and Mendeley dataset record); preserve attribution and re-check current dataset-version terms before redistribution.",
+      "status": "phase0_partial_audit_blocked_by_label_conflict_and_missing_group_provenance",
+      "source": "https://data.mendeley.com/datasets/3dr9r3w3jn/2",
+      "articleDoi": "10.1016/j.dib.2023.109230",
+      "region": "Nouvelle-Aquitaine, France",
+      "collectionPeriod": "2020–2021",
+      "intendedUse": "Candidate for expert-field-labeled grapevine differential symptom detection and Esca-vs-confounder research. Not yet approved for training.",
+      "notes": "1483 RGB vine images from five cultivars and 14 vineyard blocks. 744 images have leaf bounding boxes in three classes (FD symptomatic, Esca symptomatic, confounding leaves); 110 images have shoot/bunch annotations; 128 masks cover shoot/bunch segmentation. Plants were selected because they showed FD, Esca, or similar confounding stresses; this is not a healthy-vs-disease dataset and does not provide a broad healthy class. Vine-level field diagnoses were assigned by experts; symptom annotations were drawn on images. Preserve plant/block/year/variety grouping, audit files and labels, check camera/source confounding and duplicates, and split by vineyard block/site before any training. Actual Phase 0 archive audit (2026-12-06): downloaded 2,973,234,764-byte archive; SHA-256 e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37; ZIP integrity passed. Inventory verified 1,483 RGB JPG (all 2448x2048), 744 valid JSON annotations, 128 PNG masks. SHA audit found 36 exact duplicate groups (18 mask/box reuse, 15 vine-class/box reuse, 2 within annotation folders, 1 within vine-class folders); one identical image is assigned both M21/CONF+ and M21/FD. The exact project DCT pHash algorithm drplant-dct-phash-v1 found 103 candidate pairs at Hamming<=6 (100 distance-zero, 3 nonzero); 36 are exact-SHA duplicate pairs and 67 remain non-exact-SHA review candidates. Cross-source comparison found no pHash matches against the available GVLiD V5, ESCA Mendeley V1, NGLD V5 and MultiFruit V1 manifests, and no exact SHA matches against seven available grape/plant manifests in the repository. This does not cover unindexed Drive/Box assets. Annotation labels include 1,115 'facteur confondant +', 36 'autre', 3 '*'; meanings require expert/source clarification. 226 JSON imagePath fields differ from sibling JPG names, although all 744 sibling image files are present. Archive paths and JSON do not expose reliable per-image site/block/vine/session IDs, so independent group split is not currently possible. Mask PNGs have four dominant RGB colors but 367 unique colors total (12,622 noncanonical pixels), requiring color-map verification. No broad healthy-vine baseline. Training remains blocked.",
+      "annotationStatus": "expert field diagnosis at vine level plus manually annotated symptom boxes/lines/masks; not equivalent to laboratory pathogen confirmation",
+      "audit": {
+        "downloaded": true,
+        "archiveHashVerified": true,
+        "archiveIntegrityPassed": true,
+        "fileInventoryComplete": true,
+        "sha256ManifestComplete": true,
+        "imageCountVerified": 1483,
+        "annotationJsonCountVerified": 744,
+        "maskPngCountVerified": 128,
+        "annotationParseComplete": true,
+        "annotationImagePairing": "744/744 paired by sibling filename; 226 JSON imagePath fields are stale/mismatched",
+        "exactDuplicateGroups": 36,
+        "exactDuplicateExtraCopies": 36,
+        "phashNearDuplicatePairsHamming6": 103,
+        "crossClassExactDuplicateConflicts": 1,
+        "unmappedAnnotationLabels": {
+          "facteur confondant +": 1115,
+          "autre": 36,
+          "*": 3
+        },
+        "perImageSiteBlockVineSessionIds": false,
+        "expertSampleReview": false,
+        "groupSplitAudit": false,
+        "crossDatasetOverlapAudit": false,
+        "trainingAuthorized": false,
+        "phashNonExactShaCandidatesHamming6": 67,
+        "crossSourcePHashMatches": 0,
+        "crossSourceExactShaMatches": 0,
+        "crossSourceScope": "Box checkout task/runtime-packaging-2026-12-05 at b2cdc6a1a5571f5c9304a8d7c9d7f66bba81a338 only; unindexed Drive/Box archives not checked"
+      },
+      "datasetDoi": "10.17632/3dr9r3w3jn.2",
+      "archiveSizeBytes": 2973234764,
+      "archiveSha256": "e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37",
+      "archiveIntegrity": "zip_test_passed"
+    },
+    {
+      "id": "italian-vineyard-multispectral-esca-fd-2025",
+      "name": "A Dataset for Vineyard Disease Detection via Multispectral Imaging",
+      "crop": "grape",
+      "imageCount": 172,
+      "imageCountMeaning": "172 multispectral image captures; each includes six spectral bands and associated raw/processed/calibration files",
+      "classes": [
+        "Esca",
+        "Flavescence dorée",
+        "neither/healthy plant condition"
+      ],
+      "license": "CC BY 4.0 (Zenodo record 10.5281/zenodo.14936376)",
+      "status": "secondary_modality_candidate_not_rgb_mobile_training",
+      "source": "https://zenodo.org/records/14936376",
+      "doi": "10.5281/zenodo.14936376",
+      "articleDoi": "10.1016/j.dib.2025.111712",
+      "region": "Two vineyards in Correggio, Emilia-Romagna, Italy",
+      "collectionPeriod": "Published 2025; collection timing requires archive-level verification",
+      "intendedUse": "Secondary research for multispectral disease signals, band alignment and cross-modal comparison only; do not merge six-band data into the RGB mobile model without separately validated preprocessing and a modality-specific branch.",
+      "notes": "Three Lambrusco cultivars (Ancellotta, Marani, Salamino); MicaSense RedEdge-P with six spectral bands; raw/processed images, calibration images, annotations and Python examples. Zenodo archive is about 4.8 GB. Small capture count and different sensor modality mean it is not a replacement for field RGB data.",
+      "audit": {
+        "downloaded": false,
+        "archiveHashVerified": false,
+        "fileInventory": false,
+        "bandAlignmentVerified": false,
+        "annotationAudit": false,
+        "groupSplitAudit": false
+      }
+    },
+    {
+      "id": "portuguese-field-grapevine-esca-five-class-2026",
+      "name": "Portuguese field RGB grapevine leaf dataset (healthy, Esca, downy mildew, powdery mildew, erineum mite)",
+      "crop": "grape",
+      "imageCount": 5267,
+      "imageCountMeaning": "5,267 unique leaf captures; each is provided at 3000x3000 and reduced 1024x1024 resolutions, so total file count is expected to be higher and must be verified from the archive.",
+      "classes": [
+        "Healthy",
+        "Downy mildew (Plasmopara viticola)",
+        "Esca complex",
+        "Powdery mildew (Erysiphe necator)",
+        "Erineum mite (Colomerus vitis)"
+      ],
+      "classCounts": {
+        "Healthy": 1122,
+        "Downy mildew": 1006,
+        "Esca complex": 1000,
+        "Powdery mildew": 1126,
+        "Erineum mite": 1013
+      },
+      "license": "CC BY 4.0 (Zenodo DataCite record; concept DOI 10.5281/zenodo.17343473 and version DOI 10.5281/zenodo.17343474)",
+      "status": "resized_archive_downloaded_integrity_verified_partial_audit_training_blocked_by_label_conflict_and_duplicates",
+      "source": "https://zenodo.org/records/17343474",
+      "datasetDoi": "10.5281/zenodo.17343474",
+      "versionDoi": "10.5281/zenodo.17343474",
+      "articleDoi": "10.1016/j.dib.2026.112743",
+      "region": "North Portugal: Vinho Verde and Douro regions; four vineyard sites",
+      "collectionPeriod": "2024–2025 growing seasons",
+      "camera": "Redmi Note 12 Pro, 108MP main camera; automatic mode, AI scene optimization and beauty enhancement disabled; natural daylight.",
+      "resolution": [
+        "3000x3000",
+        "1024x1024"
+      ],
+      "annotationStatus": "Folder-level visual class labels; initial collection/classification by one operator and final independent quality-control review by a second reviewer. No laboratory confirmation of pathogens. No segmentation masks.",
+      "siteClassTemporalDistribution": {
+        "2024": {
+          "Healthy": 494,
+          "Downy mildew": 499,
+          "Esca complex": 0,
+          "Powdery mildew": 0,
+          "Erineum mite": 0
+        },
+        "2025": {
+          "Healthy": 628,
+          "Downy mildew": 507,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1013
+        }
+      },
+      "siteNotes": [
+        "ESA-IPVC: Loureiro; healthy and downy mildew.",
+        "UTAD: Malvasia Fina and mixed white varieties; all five classes occur across the UTAD plots.",
+        "Casa de Mateus Foundation: Viosinho and Sauvignon Blanc; healthy, downy mildew, powdery mildew and erineum mite; no Esca listed for this site.",
+        "Abaças: mixed white varieties; powdery mildew only."
+      ],
+      "reportedModelMetrics": {
+        "split": "random image-level 70/15/15",
+        "ConvNeXtV2": {
+          "accuracy": 0.9709,
+          "macroF1": 0.9709,
+          "EscaF1": 0.9933
+        },
+        "SwinT": {
+          "accuracy": 0.9671,
+          "macroF1": 0.9671,
+          "EscaF1": 0.9933
+        },
+        "ViTS": {
+          "accuracy": 0.9633,
+          "macroF1": 0.9633,
+          "EscaF1": 0.9933
+        },
+        "note": "Not accepted as independent field generalization evidence because the article reports uneven site/date distribution and explicitly says this prevents temporal/spatial evaluation."
+      },
+      "intendedUse": "Leaf-level RGB differential classification and healthy baseline after Phase 0 audit. Complementary to the French Tardif vine-level/multi-organ dataset; not a substitute for it.",
+      "notes": "5,267 field leaf captures from four vineyard sites in northern Portugal and two wine regions. Class counts are near-balanced. Photos are taken at 20–40 cm, usually with the leaf lamina fully visible; natural lighting and field backgrounds. EXIF timestamp, exposure and GPS when available are retained. Healthy filenames encode cultivar; symptomatic filenames encode timestamps only because mixed-variety plots prevented reliable per-leaf cultivar identification. The 2024 capture dates contain only Healthy and Downy Mildew; Esca, Powdery Mildew and Erineum Mite are captured in 2025. Disease class is therefore strongly confounded with acquisition year/date and site. All images use one smartphone model. Some leaves can show more than one symptom. The study labels are visual and not lab-confirmed. The paper reports ConvNeXtV2 accuracy/macro-F1 0.9709 and Esca F1 0.9933, but its random image-level split is not site/time independent; do not copy these metrics as expected Dr.Plant performance. Two resolutions may represent duplicate captures; group them before split. No black rot, Botrytis, leafroll or Flavescence dorée. Exact conflict pair SHA-256 1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2 must be quarantined in both classes until source/expert resolution. Do not call the 5,267 files 5,267 independent samples; 5,257 unique contents remain after exact dedup. The committed near-duplicate review CSV identifies the nine same-class pairs as four Downy Mildew and five Healthy duplicates. After retaining one copy per same-class pair and quarantining both copies of the cross-class conflict, provisional counts are Healthy 1,116; Downy Mildew 1,002; Esca 1,000; Powdery Mildew 1,126; Erineum Mite 1,012 (5,256 unique contents). The non-identical Downy Mildew near-pair remains for visual review.",
+      "audit": {
+        "downloaded": true,
+        "downloadedVia": "GitHub Actions archive audit, 2026-11-30",
+        "archiveStoredInBox": false,
+        "archiveFile": "Resized 1024 × 1024.zip",
+        "archiveSizeBytes": 770067930,
+        "publisherMd5": "5bbf77c467d471480c36c79f8b8cdf9d",
+        "archiveSha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+        "publisherMd5Verified": true,
+        "archiveIntegrityPassed": true,
+        "imageCountVerified": 5267,
+        "imageFormat": "JPEG",
+        "imageDimensions": "1024x1024",
+        "unreadableImages": 0,
+        "nonImageMembers": 0,
+        "symlinks": 0,
+        "phashCandidatePairsHamming4": 11,
+        "pixelIdenticalPairs": 10,
+        "withinClassExactDuplicatePairs": 9,
+        "crossClassExactDuplicateConflicts": 1,
+        "nonidenticalNearDuplicatePairs": 1,
+        "uniqueImageCountAfterExactDedup": 5257,
+        "conflict": {
+          "classA": "Erineum Mite",
+          "pathA": "resized/Erineum Mite/IMG_20250827_151023.jpg",
+          "classB": "Healthy",
+          "pathB": "resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg",
+          "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2",
+          "decision": "quarantine both until independent expert/source resolution"
+        },
+        "nonidenticalNearPair": {
+          "class": "Downy Mildew",
+          "hammingDistance": 4,
+          "meanAbsolutePixelDifference256": 13.1578,
+          "decision": "manual review; do not auto-delete"
+        },
+        "crossSourceAudit": false,
+        "siteDateGroupSplit": false,
+        "independentExpertSampleReview": false,
+        "trainingAuthorized": false,
+        "currentReauditWorkflowRunId": 47627212553,
+        "downloadNote": "Direct Box/Zenodo attempts can return 403/504; current GitHub Actions workflow uses HTTP Range chunks to regenerate artifact.",
+        "exactDuplicatePairsByClass": {
+          "Downy mildew": 4,
+          "Healthy": 5
+        },
+        "classCountsAfterExactDedupAndConflictQuarantine": {
+          "Healthy": 1116,
+          "Downy mildew": 1002,
+          "Esca complex": 1000,
+          "Powdery mildew": 1126,
+          "Erineum mite": 1012
+        },
+        "eligibleUniqueContentsAfterQuarantine": 5256,
+        "nearDuplicateReviewCsv": "research/portugal-grapevine-near-duplicate-review-2026-11-30.csv",
+        "nearDuplicateReview": "Four exact same-class pairs in Downy Mildew; five exact same-class pairs in Healthy; one exact cross-class Erineum Mite/Healthy conflict; one non-identical Downy Mildew pair at pHash distance 4 and MAE 13.1578."
+      },
+      "conceptDoi": "10.5281/zenodo.17343473 (deleted; HTTP 410)"
     }
   ],
   "contributions": [],
@@ -1403,6 +1673,26 @@
       "date": "2026-11-27",
       "change": "Integrated reviewed Mediterranean grape differential references and additional dataset/resource metadata for future audits.",
       "limitation": "New disease entries remain reference_only. New dataset records are metadata-only candidates with explicit rights/provenance gates; no new images were downloaded or used for training. Existing FieldVitis and northern-Portugal records retain the newer main-branch archive/license audit status."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Added a high-priority French expert-annotated grapevine Esca/confounder dataset candidate (1,483 RGB vine images; 744 leaf-box images; five cultivars; 14 blocks), an Italian six-band multispectral dataset candidate (172 captures), and the 493-vineyard French ecoclimatic study as a reference-only risk-context source. Expanded Esca evidence notes with cultivar, year, age, climate and symptom-fluctuation cautions.",
+      "limitation": "No new archive has been downloaded, hashed or image-audited; no new training or model-weight changes were performed. The 2026 Plant Disease article reserves AI-training rights; its text/supplementary data are not to be used for model training without permission. The French RGB dataset is a Phase 0 candidate only; it contains confounders and no broad healthy class. The multispectral dataset is a separate modality."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Downloaded and completed a technical Phase 0 inventory of Tardif et al. French Esca/FD/confounder archive: ZIP integrity passed; 1,483 RGB JPG, 744 valid JSON, 128 PNG; SHA-256 and DCT pHash manifests generated. Found 36 exact duplicate groups, 103 project-pHash candidate pairs (67 non-exact-SHA candidates), one exact cross-class conflict (M21/CONF+ vs FD), 1,154 nonstandard/unmapped labels, 226 stale imagePath fields, no per-image site/block/vine/session IDs, and no healthy baseline. Added Spanish (47 cultivars), Swiss (19 plots), Portuguese wood-mycobiome and 496-vine/21-vineyard fungal-community evidence to refine non-deterministic context and differential diagnosis rules.",
+      "limitation": "Dataset remains blocked for training. Need resolve class conflict and nonstandard labels, obtain per-image group provenance, review near/exact duplicates, validate mask color map, cross-dataset overlap and expert sample review. Cross-source checks found no matches in available repository manifests only; external Drive/Box assets remain outside this audit."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Identified and registered the 2026 Portuguese 5,267-image field RGB grapevine dataset (five balanced classes including healthy, Esca, downy mildew, powdery mildew and erineum mite) as the highest-priority leaf-level Phase 0 candidate. Verified CC BY 4.0 via Zenodo DataCite metadata. The dataset archive could not be retrieved because Zenodo returned 403 unusual-traffic blocks from the Box network.",
+      "limitation": "Not downloaded or image-audited. Paper reports strong site/date/class confounding, random image-level split, visual labels without laboratory confirmation, one smartphone model and two resolutions; group split and EXIF audit are mandatory before training."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Integrated the earlier 2026-11-30 GitHub Actions audit of the Portuguese 1024×1024 grapevine archive: 770,067,930 bytes, publisher MD5 verified, local SHA-256 recorded, 5,267 readable JPEGs. Found 10 exact pixel-identical pairs (9 within-class and one Erineum Mite vs Healthy conflict) plus one non-identical pHash candidate. Added chunked HTTP Range retries to the audit downloader after a later 504 gateway timeout.",
+      "limitation": "Archive is not persisted in Box; the full 3000×3000 archive (16.7 GB) has not been downloaded. Cross-source deduplication and site/date group splits remain incomplete; training blocked until the Erineum Mite/Healthy conflict and duplicates are resolved."
     }
   ]
 }

@@ -1,0 +1,122 @@
+{
+  "dataset": "Portela et al. 2026 Portuguese field RGB grapevine leaf dataset",
+  "articleDoi": "10.1016/j.dib.2026.112743",
+  "conceptDoi": "10.5281/zenodo.17343473",
+  "versionDoi": "10.5281/zenodo.17343474",
+  "sourceUrl": "https://zenodo.org/records/17343473",
+  "license": "CC BY 4.0 verified from DataCite record metadata",
+  "uniqueLeafCaptures": 5267,
+  "classCounts": {
+    "Healthy": 1122,
+    "Downy mildew": 1006,
+    "Esca complex": 1000,
+    "Powdery mildew": 1126,
+    "Erineum mite": 1013
+  },
+  "resolutions": [
+    "3000x3000",
+    "1024x1024"
+  ],
+  "captureDates": "2024-2025",
+  "sites": [
+    "ESA-IPVC",
+    "UTAD",
+    "Casa de Mateus Foundation",
+    "Abaças"
+  ],
+  "regions": [
+    "Vinho Verde",
+    "Douro"
+  ],
+  "camera": "Redmi Note 12 Pro 108MP",
+  "annotation": "Visual folder-level labels; same operator initial label; independent second reviewer final QC; no lab confirmation; no segmentation masks.",
+  "temporalDistribution": {
+    "2024": {
+      "Healthy": 494,
+      "Downy mildew": 499,
+      "Esca complex": 0,
+      "Powdery mildew": 0,
+      "Erineum mite": 0
+    },
+    "2025": {
+      "Healthy": 628,
+      "Downy mildew": 507,
+      "Esca complex": 1000,
+      "Powdery mildew": 1126,
+      "Erineum mite": 1013
+    }
+  },
+  "reportedMetrics": {
+    "split": "random image-level 70/15/15",
+    "ConvNeXtV2": {
+      "accuracy": 0.9709,
+      "macroF1": 0.9709,
+      "EscaF1": 0.9933
+    },
+    "SwinT": {
+      "accuracy": 0.9671,
+      "macroF1": 0.9671,
+      "EscaF1": 0.9933
+    },
+    "ViTS": {
+      "accuracy": 0.9633,
+      "macroF1": 0.9633,
+      "EscaF1": 0.9933
+    }
+  },
+  "criticalRisks": [
+    "Strong date/class confounding: 2024 has only healthy and downy mildew; Esca, powdery mildew and erineum mite are 2025.",
+    "Uneven site/class distribution; the paper explicitly states temporal/spatial evaluation is not possible with current distribution.",
+    "Single smartphone model; possible camera-domain shortcut.",
+    "Visual diagnosis without laboratory confirmation; some leaves may show multiple symptoms.",
+    "Two resolutions may be resized copies; must link/group before split.",
+    "Symptomatic images lack per-leaf cultivar labels."
+  ],
+  "downloadStatus": "resized_1024_archive_downloaded_and_integrity_verified_via_github_actions_2026-11-30",
+  "downloadBlocker": "Box direct download returned 403 and a later GitHub Actions full-stream attempt returned 504; HTTP Range chunk downloader added and current rerun is in progress.",
+  "auditStatus": "resized_archive_inventory_and_duplicate_audit_passed",
+  "trainingAuthorized": false,
+  "nextSteps": [
+    "Retrieve archive from Zenodo when network access is restored.",
+    "Verify file count and archive SHA-256.",
+    "Pair 3000 and 1024 resolution versions by hash/pHash/EXIF.",
+    "Extract EXIF GPS and timestamps; map site/date groups.",
+    "Audit class × site × date distribution and create site/date-disjoint evaluation.",
+    "Expert-review ambiguous or mixed-symptom samples.",
+    "Compare the Portuguese image manifest against Tardif and existing Dr.Plant grape manifests once the current artifact is available."
+  ],
+  "archive": {
+    "name": "Resized 1024 × 1024.zip",
+    "bytes": 770067930,
+    "md5": "5bbf77c467d471480c36c79f8b8cdf9d",
+    "sha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+    "storedInBox": false,
+    "originalResolutionArchiveBytes": 16686536332,
+    "originalResolutionArchiveMd5": "62d8ba271bc7955710e971ed98f55882",
+    "originalResolutionDownloaded": false
+  },
+  "archiveAudit": {
+    "imageCount": 5267,
+    "allReadableJpeg1024": true,
+    "nonImageMembers": 0,
+    "symlinks": 0,
+    "pHashCandidatePairsHamming4": 11,
+    "pixelIdenticalPairs": 10,
+    "withinClassExactDuplicatePairs": 9,
+    "crossClassConflict": {
+      "classA": "Erineum Mite",
+      "pathA": "resized/Erineum Mite/IMG_20250827_151023.jpg",
+      "classB": "Healthy",
+      "pathB": "resized/Healthy/IMG_20250827_151023_MalvasiaFina.jpg",
+      "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2",
+      "status": "quarantine both"
+    },
+    "nonidenticalNearPair": {
+      "class": "Downy Mildew",
+      "hammingDistance": 4,
+      "meanAbsolutePixelDifference256": 13.1578,
+      "status": "manual review"
+    },
+    "uniqueContentsAfterExactDedup": 5257
+  }
+}
