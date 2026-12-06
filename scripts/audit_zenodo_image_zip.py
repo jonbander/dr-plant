@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download and audit a licensed image ZIP without extracting or committing images."""
 from __future__ import annotations
-import argparse, csv, hashlib, json, math, urllib.request, zipfile
+import argparse, csv, hashlib, json, math, time, urllib.error, urllib.request, zipfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
 import numpy as np
@@ -13,23 +13,62 @@ MAX_UNCOMPRESSED_BYTES=12_000_000_000
 MAX_MEMBERS=100_000
 MAX_MEMBER_BYTES=50_000_000
 
-def download(url: str, target: Path, expected_bytes: int, expected_md5: str) -> dict:
+def download(url: str, target: Path, expected_bytes: int, expected_md5: str, chunk_size: int = 16 * 1024 * 1024, max_retries: int = 5) -> dict:
+    """Download with HTTP Range chunks to avoid Zenodo/API gateway timeouts on large files."""
+    if expected_bytes <= 0 or expected_bytes > MAX_ARCHIVE_BYTES:
+        raise ValueError(f"Archive size outside configured safety limit: {expected_bytes}")
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
     target.parent.mkdir(parents=True,exist_ok=True)
     md5=hashlib.md5(); sha=hashlib.sha256(); total=0
-    request=urllib.request.Request(url,headers={"User-Agent":"DrPlant-Research-Audit/1.0"})
-    with urllib.request.urlopen(request,timeout=90) as response, target.open("wb") as out:
-        declared=response.headers.get("Content-Length")
-        if declared and int(declared)!=expected_bytes:
-            raise ValueError(f"Content-Length mismatch: {declared} != {expected_bytes}")
-        while True:
-            chunk=response.read(1024*1024)
-            if not chunk: break
-            total+=len(chunk)
-            if total>MAX_ARCHIVE_BYTES: raise ValueError("Archive exceeds configured safety limit")
-            md5.update(chunk); sha.update(chunk); out.write(chunk)
-    if total!=expected_bytes: raise ValueError(f"Downloaded byte count {total} != expected {expected_bytes}")
-    if md5.hexdigest().lower()!=expected_md5.lower(): raise ValueError(f"Publisher MD5 mismatch: {md5.hexdigest()}")
-    return {"bytes":total,"md5":md5.hexdigest(),"sha256":sha.hexdigest(),"publisher_md5_verified":True}
+    with target.open("wb") as out:
+        for start in range(0,expected_bytes,chunk_size):
+            end=min(start+chunk_size-1,expected_bytes-1)
+            expected_chunk=end-start+1
+            last_error=None
+            for attempt in range(max_retries):
+                request=urllib.request.Request(url,headers={
+                    "User-Agent":"DrPlant-Research-Audit/1.0",
+                    "Range":f"bytes={start}-{end}",
+                    "Accept-Encoding":"identity"
+                })
+                try:
+                    with urllib.request.urlopen(request,timeout=90) as response:
+                        status=getattr(response,"status",response.getcode())
+                        if status!=206:
+                            raise ValueError(f"Range request returned HTTP {status}, expected 206")
+                        content_range=response.headers.get("Content-Range","")
+                        expected_prefix=f"bytes {start}-{end}/{expected_bytes}"
+                        if content_range.strip()!=expected_prefix:
+                            raise ValueError(f"Content-Range mismatch: {content_range!r} != {expected_prefix!r}")
+                        declared=response.headers.get("Content-Length")
+                        if declared and int(declared)!=expected_chunk:
+                            raise ValueError(f"Chunk Content-Length mismatch: {declared} != {expected_chunk}")
+                        data=response.read()
+                        if len(data)!=expected_chunk:
+                            raise ValueError(f"Range body length {len(data)} != expected {expected_chunk}")
+                    md5.update(data); sha.update(data); out.write(data); total+=len(data)
+                    last_error=None
+                    break
+                except urllib.error.HTTPError as exc:
+                    last_error=exc
+                    if exc.code not in (408,429,500,502,503,504) or attempt==max_retries-1:
+                        raise
+                except (urllib.error.URLError,TimeoutError,ConnectionError) as exc:
+                    last_error=exc
+                    if attempt==max_retries-1:
+                        raise
+                time.sleep(min(2 ** attempt,20))
+            if last_error is not None:
+                raise last_error
+            if total>MAX_ARCHIVE_BYTES:
+                raise ValueError("Archive exceeds configured safety limit")
+    if total!=expected_bytes:
+        raise ValueError(f"Downloaded byte count {total} != expected {expected_bytes}")
+    if md5.hexdigest().lower()!=expected_md5.lower():
+        target.unlink(missing_ok=True)
+        raise ValueError(f"Publisher MD5 mismatch: {md5.hexdigest()}")
+    return {"bytes":total,"md5":md5.hexdigest(),"sha256":sha.hexdigest(),"publisher_md5_verified":True,"download_method":"http-range-chunks","chunk_size":chunk_size}
 
 def phash(image: Image.Image) -> str:
     image= image.convert("L").resize((32,32),Image.Resampling.LANCZOS)
