@@ -183,90 +183,13 @@ The class counts are close to balanced, but the collection is not balanced acros
 - Model weights/training: unchanged; no new training performed; production model remains disabled.
 
 
-# تدقيق المرحلة صفر — مجموعة Tardif الفرنسية للعنب ومرض Esca
+## 9. Tardif Phase 0 audit summary
 
-**التاريخ:** 6 ديسمبر 2026  
-**المصدر:** Mendeley Data v2 — DOI: 10.17632/3dr9r3w3jn.2  
-**الترخيص المعلن:** CC BY 4.0  
-**المكان المحفوظ:** Box، المسار /workspace/research-data/tardif-esca-v2.zip  
-**القرار:** اجتاز فحص الأرشيف والجرد التقني الأولي، لكنه **غير جاهز للتدريب**.
+The French archive is downloaded to the connected Box workspace and its ZIP integrity, SHA-256, complete file inventory and project-standard pHash have been checked. The audit found 36 exact-SHA duplicate groups, 103 pHash candidate pairs (67 non-exact-SHA candidates), one exact FD/CONF+ label conflict, unmapped annotation labels, stale JSON imagePath fields and missing per-image site/block/vine/session IDs. No training is authorized.
 
-## 1. سلامة الأرشيف والجرد
+Full report and machine-readable manifests: [Tardif Phase 0 audit](./TARDIF_ESCA_DATASET_AUDIT_AR-2026-12-06.md), [audit JSON](../research/audits/tardif-esca-v2-phase0-audit-2026-12-06.json), [source register](../research/grape-esca-source-register-2026-12-06.json).
 
-- حجم الأرشيف: 2,973,234,764 بايت (نحو 2.77 GiB).
-- SHA-256: `e0e7656e2eeaa8e6f9223aa7933ecd737b281a95c88ea8812c9bc378e0a96f37`
-- اختبار ZIP: ناجح، لا توجد أخطاء في الأرشيف.
-- الملفات: 2,355 ملفاً: 1,483 JPG + 744 JSON + 128 PNG.
-- كل صور JPG وعددها 1,483 بقياس 2448×2048 وبصيغة RGB.
-- كل أقنعة PNG وعددها 128 بقياس 2448×2048.
-- جميع ملفات JSON وعددها 744 قُرئت دون أخطاء، وكل ملف منها له صورة JPG شقيقة موجودة داخل مجلده.
-- 226 ملف JSON يحمل قيمة imagePath قديمة أو مختلفة عن اسم الصورة الشقيقة. أمكن ربط كل ملف بالصورة الشقيقة وفق بنية الأرشيف، لكن يجب الاحتفاظ بهذه الملاحظة وعدم تجاهلها.
-- جميع صور JSON المضمنة (744) لها الأبعاد المسجلة نفسها. بصمة pHash للصورة المضمنة تطابقت مع الصورة الأصلية في 699 حالة، وكانت المسافة 2 في 45 حالة؛ وهذا يتفق مع إعادة ترميز/ضغط الصورة، لا تطابق بايتات.
-
-## 2. توزيع الصور والوسوم
-
-يتوزع إجمالي 1,483 صورة إلى:
-- 611 صورة في مجلدات التصنيف على مستوى الكرمة: CONF=199، CONF+=77، ESCA=107، FD=228.
-- 744 صورة في مجلدات تحديد الأعراض مع ملفات JSON.
-- 128 صورة مرتبطة بأقنعة التقسيم.
-
-تعداد أشكال الوسوم داخل ملفات JSON:
-- confounding leaf: 20,065
-- FD leaf: 9,022
-- ESCA leaf: 2,445
-- facteur confondant +: 1,115
-- symptomatic shoot: 920
-- symptomatic bunch: 201
-- autre: 36
-- *: 3
-
-الوسوم الإضافية `facteur confondant +` و`autre` و`*` غير موضحة بما يكفي في وصف البيانات المنشور. لا يجوز دمجها تلقائياً مع confounding leaf أو تحويلها إلى healthy. يجب الحصول على تفسير موثق أو مراجعة اختصاصي.
-
-**لا توجد فئة سليمة واسعة (healthy vines) في تصميم هذه المجموعة.** الصور جُمعت من كروم ظهرت عليها Esca أو Flavescence dorée أو أعراض/إجهادات مربكة؛ لذلك لا يمكن استعمالها وحدها لبناء مصنف سليم مقابل مريض.
-
-## 3. التكرارات والتشابه
-
-فحص SHA-256 لجميع الصور:
-- 36 مجموعة تكرار مطابق تماماً، مع 36 نسخة إضافية.
-- 18 مجموعة هي إعادة استخدام مقصودة للصورة نفسها بين مجموعة أقنعة التقسيم ومجموعة تحديد الأعراض.
-- 15 مجموعة تعيد استخدام الصورة نفسها بين تصنيف الكرمة وتحديد الأعراض.
-- مجموعتان فيهما تكرار داخل مجلدات تحديد الأعراض.
-- مجموعة واحدة فيها تعارض خطير: الصورة نفسها موجودة تحت فئتي الكرمة M21/CONF+ وM21/FD.
-
-بفحص 64-bit DCT pHash (صور رمادية 32×32، عتبة Hamming ≤6)، ظهرت 7 أزواج إضافية قريبة بصرياً، وتحتاج مراجعة بشرية قبل تقسيم البيانات.
-
-**النتيجة:** لا يجوز اعتبار كل ملف JPG عينة مستقلة. يجب ربط النسخ المتطابقة والمتقاربة في مجموعة واحدة ومنع تسربها بين التدريب والتحقق والاختبار.
-
-## 4. أقنعة التقسيم
-
-الأقنعة الـ128 بقياس الصورة الأصلية. ظهرت أربعة ألوان RGB رئيسية (أسود/أزرق/أخضر/أحمر)، لكن الجرد وجد 367 لوناً فريداً و12,622 بكسلاً بلون غير مطابق للألوان الأربعة الرئيسية، معظمها درجات زرقاء وسيطة. قد تكون حوافاً مضادة للتعرج، لكن يلزم التحقق من خريطة الألوان قبل تحويلها إلى أقنعة فئوية. لا نفترض الآن أي لون يمثل أي فئة.
-
-## 5. نواقص تمنع التدريب
-
-1. لا يوجد في الأرشيف ربط موثوق لكل صورة برقم الكرمة أو الصف/القطعة/البلوك/المزرعة/جلسة التصوير. المقال يذكر 14 بلوكاً، لكن الأرشيف لا يربط الملفات بهذه البلوكات.
-2. لذلك لا يمكن حالياً إنشاء تقسيم مستقل حسب الموقع/البلوك، ولا يجوز تخمين المجموعات من تسلسل أسماء الملفات.
-3. يوجد تعارض واحد مؤكد في تصنيف الكرمة بين FD وCONF+، إضافة إلى تسميتين/ثلاث تسميات غير موثقة.
-4. سبعة أزواج pHash قريبة تحتاج مراجعة، و36 مجموعة SHA يجب ربطها كنسخ لنفس الأصل.
-5. لم تتم بعد مراجعة عينة طبقية بواسطة اختصاصي مستقل، ولم يتم فحص التداخل مع بقية مجموعات Dr.Plant.
-
-## 6. القرار التنفيذي
-
-- الأرشيف محفوظ على Box، وسلامته وجرده وبصماته SHA-256 موثقة.
-- المجموعة أصبحت **مرشحاً موثقاً لمرحلة Phase 0** وليست مجموعة تدريب معتمدة.
-- يمنع التدريب أو إدخال أوزان جديدة قبل حل تعارض FD/CONF+، وتفسير التسميات الإضافية، والحصول على بيانات site/block/vine/session أو اتفاق تقسيم بديل يراجعه خبير، وإكمال فحص التكرار والتداخل ومراجعة الخبراء.
-- لا تغيير على أوزان Dr.Plant أو manifests الإنتاج أو حالة تفعيل النموذج.
-
-## 7. ملفات التدقيق المرفقة
-
-- `tardif-esca-v2-audit-report.json`: ملخص نتائج التدقيق.
-- `tardif-esca-v2-all-files-sha256.csv`: بصمات SHA-256 لكل ملفات الأرشيف.
-- `tardif-esca-v2-image-manifest.csv`: بيانات الصور وpHash.
-- `tardif-esca-v2-annotation-manifest.csv`: ربط ملفات JSON بالصور وتعداد الوسوم.
-- `tardif-esca-v2-exact-duplicate-groups.csv`: مجموعات التكرار المطابق.
-- `tardif-esca-v2-phash-near-duplicates-h6.csv`: أزواج pHash القريبة.
-
-
-## 9. Dataset priority decision
+## 10. Dataset priority decision
 
 1. **Portuguese Portela et al. (2026):** highest priority for leaf-level RGB classification because it has 5,267 field captures, a healthy class and four differential conditions. Not downloaded yet; class/date/site confounding is a mandatory audit target.
 2. **French Tardif et al. (2023):** highest priority for expertized vine-level/multi-organ differential detection (Esca, FD and confounders), with masks and boxes. Downloaded and partially audited; training blocked until the recorded Phase 0 blockers are resolved.
