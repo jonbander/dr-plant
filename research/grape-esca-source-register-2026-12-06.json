@@ -169,16 +169,45 @@
     {
       "id": "portuguese-field-grapevine-five-class-2026",
       "type": "rgb_field_image_dataset",
-      "doi": "10.5281/zenodo.17343473",
+      "doi": "10.5281/zenodo.17343474",
       "versionDoi": "10.5281/zenodo.17343474",
       "articleDoi": "10.1016/j.dib.2026.112743",
-      "url": "https://zenodo.org/records/17343473",
+      "url": "https://zenodo.org/records/17343474",
       "priority": "highest_leaf_level_phase0_candidate",
       "data": "5,267 leaf captures; Healthy 1,122; Downy mildew 1,006; Esca 1,000; Powdery mildew 1,126; Erineum mite 1,013; 3000x3000 and 1024x1024 versions; four sites in North Portugal; 2024-2025",
       "rights": "CC BY 4.0 verified from Zenodo DataCite metadata (concept and version DOIs)",
-      "status": "not_downloaded_zenodo_403_from_box_network",
-      "recommendedUse": "leaf-level RGB differential classification with healthy baseline after archive, EXIF, duplicate and site/time group audit",
-      "limitations": "single smartphone model; visual labels not laboratory-confirmed; 2024 contains only healthy/downy mildew while Esca/powdery/erineum are 2025; uneven site/date/class distribution; random image-level 70/15/15 split not independent spatial/temporal evaluation; no segmentation masks; symptomatic leaves lack per-leaf cultivar labels."
+      "status": "resized_archive_downloaded_and_audited_training_blocked",
+      "recommendedUse": "Leaf-level RGB five-class task after duplicate/conflict resolution and site/date group split; use 1024 archive first. Preserve original-resolution archive for later only.",
+      "limitations": "Visual labels without lab confirmation; severe date/site/class confounding; random 70/15/15 split not independent; one exact Erineum Mite/Healthy label conflict; 9 within-class exact duplicates; one non-identical near pair; no per-leaf cultivar labels for symptomatic photos; cross-source overlap not yet audited.",
+      "conceptDoi": "10.5281/zenodo.17343473 (deleted; HTTP 410)",
+      "auditFindings": {
+        "archive": "Resized 1024 × 1024.zip",
+        "bytes": 770067930,
+        "md5": "5bbf77c467d471480c36c79f8b8cdf9d",
+        "sha256": "8f2c562399ccf7c4f7486a15acfca543c5475f2c14e3044767fea0992032a40d",
+        "images": 5267,
+        "allReadableJpeg1024": true,
+        "nonImageMembers": 0,
+        "exactPixelIdenticalPairs": 10,
+        "withinClassExactDuplicates": 9,
+        "crossClassConflict": {
+          "classes": [
+            "Erineum Mite",
+            "Healthy"
+          ],
+          "sha256": "1e7d1b95b0f3e1738f1ad834bfc8021a426c2fb7acf6072a7c9e17bca80bdc2"
+        },
+        "nonidenticalNearPair": {
+          "class": "Downy Mildew",
+          "phashHamming": 4,
+          "mae256": 13.1578
+        },
+        "pHashCandidatePairsHamming4": 11,
+        "uniqueImagesAfterExactDedup": 5257,
+        "archiveStoredInBox": false,
+        "trainingAuthorized": false,
+        "currentReauditWorkflowRunId": 47627212553
+      }
     }
   ],
   "decisions": [
