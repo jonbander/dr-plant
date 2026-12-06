@@ -4,7 +4,7 @@
 
 لا ندمج كل الصور في مصنف مسطح واحد. لدينا مجموعتان مختلفتان ومتكاملتان:
 
-1. **Portela et al. (2026), Portugal — 5,267 لقطة أوراق RGB:** أفضل مرشح لمهمة leaf-level classification بخمس فئات تشمل الورقة السليمة ظاهرياً وEsca والعفن الزغبي والبياض الدقيقي وحلم العنب. لم يُنزّل الأرشيف بعد بسبب HTTP 403 من Zenodo إلى شبكة Box؛ كما أن توزيع الموقع/التاريخ يسبب تسرباً محتملاً.
+1. **Portela et al. (2026), Portugal — 5,267 لقطة أوراق RGB:** أفضل مرشح لمهمة leaf-level classification بخمس فئات تشمل الورقة السليمة ظاهرياً وEsca والعفن الزغبي والبياض الدقيقي وحلم العنب. تم تنزيل النسخة 1024×1024 وتدقيقها سابقاً عبر GitHub Actions؛ MD5 وSHA-256 موثقان. كشف التدقيق 10 أزواج متطابقة بكسلياً (9 داخل الفئة وواحد متعارض بين Erineum Mite وHealthy) وزوجاً إضافياً قريباً غير متطابق. الأرشيف غير محفوظ حالياً في Box؛ إعادة التنزيل الحالية تستخدم HTTP Range بعد 504.
 2. **Tardif et al. (2023), France — 1,483 صورة كرمة RGB:** أفضل مرشح لمهمة vine-level/multi-organ differential detection؛ يحتوي تشخيصاً ميدانياً على مستوى الكرمة ووسوم أوراق/أفرع/عناقيد، مع فئات Esca وFlavescence dorée وأعراض مربكة. نُزّل ودُقّق جزئياً، لكنه محظور للتدريب حتى حل موانع Phase 0.
 
 المجموعة الإيطالية متعددة الأطياف تبقى مساراً منفصلاً. لا توجد أي موافقة على تدريب أو تغيير أوزان في هذه الخطة.
@@ -108,7 +108,7 @@
 
 ## 6. الحالة الحالية
 
-- Portuguese dataset: مرشح leaf-level عالي الأولوية، license CC BY 4.0 متحقق من DataCite؛ الأرشيف لم يُنزّل بسبب Zenodo HTTP 403 من شبكة Box.
+- Portuguese dataset: resized archive 1024×1024 downloaded and integrity-verified via GitHub Actions; 10 exact duplicate pairs, one Erineum Mite/Healthy label conflict and one non-identical near pair recorded; archive not persisted in Box; current Range-chunk rerun underway.
 - Tardif dataset: الأرشيف موجود في Box؛ ZIP وSHA وinventory وpHash/manifests موثقة؛ Phase 0 جزئية ومحظورة للتدريب.
 - الأوزان وproduction manifests: لم تتغير.
 - التدريب: لم يحدث.
