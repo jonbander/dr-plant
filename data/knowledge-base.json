@@ -383,7 +383,7 @@
       ],
       "scientificName": "Multiple fungi (Phaeomoniella chlamydospora, Phaeoacremonium aleophilum, Fomitiporia mediterranea)",
       "evidenceStatus": "reference_only",
-      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence. New evidence synthesis (2026-12-06): Esca foliar expression fluctuates between years and depends on cultivar, vine age, block, phenology and pedoclimatic context; a single leaf image cannot establish trunk infection. The 2026 France 493-vineyard study supports epidemiological context only; the publisher explicitly reserves AI-training rights, so do not train on its article text or unlicensed supplementary data without permission. The 2024 46-cultivar common-garden study shows strong cultivar differences in symptom incidence but does not establish immunity. Use cultivar, season, vine age and climate only as optional context features with missing/unknown states; never turn them into hard disease labels.",
+      "notes": "Esca is a multifactorial grapevine trunk-disease syndrome, not a single leaf pathogen. Foliar expression can include irregular interveinal discoloration and necrosis with a tiger-stripe appearance; an apoplectic form can cause sudden whole-vine wilting and leaf drying, often in summer after rain followed by heat. INRAE describes associated wood symptoms such as white soft rot and central or sectorial brown necrosis, and multiple associated fungi including Phaeomoniella chlamydospora, Phaeoacremonium spp. and Fomitiporia mediterranea. Do not infer Esca from a leaf photograph alone: inspect trunk/cordon context and seek expert or laboratory assessment. The linked French field reference is not evidence of local coastal-Syria prevalence. New evidence synthesis (2026-12-06): Esca foliar expression fluctuates between years and depends on cultivar, vine age, block, phenology and pedoclimatic context; a single leaf image cannot establish trunk infection. The 2026 France 493-vineyard study supports epidemiological context only; the publisher explicitly reserves AI-training rights, so do not train on its article text or unlicensed supplementary data without permission. The 2024 46-cultivar common-garden study shows strong cultivar differences in symptom incidence but does not establish immunity. Use cultivar, season, vine age and climate only as optional context features with missing/unknown states; never turn them into hard disease labels. Additional Mediterranean evidence (2021–2025): a Spanish natural-infection survey across 47 cultivars and 6,533 vines found cultivar- and season-dependent GTD symptom expression, but no cultivar should be called immune from a short symptom-free window. A Swiss four-year study of 19 Gamaret plots found site-specific pedoclimatic associations, with soil water-holding capacity explaining outcomes in only part of plots; climate sequences do not yield a universal threshold. A landscape-scale study of 496 vines across 21 vineyards found no single fungal community consistently explained dieback symptoms. A Portuguese wood-mycobiome study also found no simple one-to-one relationship between wood fungal community and visible leaf symptoms. Therefore Esca-like leaf symptoms must remain a visual syndrome class, not proof of a particular pathogen; climate, cultivar and fungal evidence are contextual and non-deterministic.",
       "sources": [
         {
           "title": "INRAE ePhytia – Grapevine Esca: main symptoms and wood signs",
@@ -416,6 +416,26 @@
         {
           "title": "Ouadi et al. (2021) – Sap Flow Disruption in Grapevine Is the Early Signal Predicting the Structural, Functional, and Genetic Responses to Esca Disease",
           "url": "https://doi.org/10.3389/fpls.2021.695846"
+        },
+        {
+          "title": "Chacón-Vozmediano et al. (2021) – Cultivar Susceptibility to Natural Infections Caused by Fungal Grapevine Trunk Pathogens in La Mancha, Spain",
+          "url": "https://doi.org/10.3390/plants10061171"
+        },
+        {
+          "title": "Monod et al. (2025) – A systemic approach to identify pedoclimatic conditions critical in susceptibility of Gamaret to Esca and Botryosphaeria dieback",
+          "url": "https://doi.org/10.20870/oeno-one.2025.59.1.7659"
+        },
+        {
+          "title": "Monod et al. (2025) – Landscape-scale endophytic community analyses reveal dieback is unlikely to be caused by specific fungal communities",
+          "url": "https://doi.org/10.1128/aem.00782-25"
+        },
+        {
+          "title": "Del Frari et al. (2019) – Characterization of the Wood Mycobiome of Vitis vinifera in a Vineyard Affected by Esca",
+          "url": "https://doi.org/10.3389/fpls.2019.00910"
+        },
+        {
+          "title": "García et al. (2022) – Physiological and Molecular Responses of Vitis vinifera cv. Tempranillo Affected by Esca Disease",
+          "url": "https://doi.org/10.3390/antiox11091720"
         }
       ]
     },
@@ -1521,7 +1541,7 @@
     },
     {
       "date": "2026-12-06",
-      "change": "Downloaded and completed a technical Phase 0 inventory of Tardif et al. French Esca/FD/confounder archive: ZIP integrity passed; 1,483 RGB JPG, 744 valid JSON, 128 PNG; SHA-256 and DCT pHash manifests generated. Found 36 exact duplicate groups, 103 project-pHash candidate pairs (67 non-exact-SHA candidates), one exact cross-class conflict (M21/CONF+ vs FD), 1,154 nonstandard/unmapped labels, 226 stale imagePath fields, no per-image site/block/vine/session IDs, and no healthy baseline.",
+      "change": "Downloaded and completed a technical Phase 0 inventory of Tardif et al. French Esca/FD/confounder archive: ZIP integrity passed; 1,483 RGB JPG, 744 valid JSON, 128 PNG; SHA-256 and DCT pHash manifests generated. Found 36 exact duplicate groups, 103 project-pHash candidate pairs (67 non-exact-SHA candidates), one exact cross-class conflict (M21/CONF+ vs FD), 1,154 nonstandard/unmapped labels, 226 stale imagePath fields, no per-image site/block/vine/session IDs, and no healthy baseline. Added Spanish (47 cultivars), Swiss (19 plots), Portuguese wood-mycobiome and 496-vine/21-vineyard fungal-community evidence to refine non-deterministic context and differential diagnosis rules.",
       "limitation": "Dataset remains blocked for training. Need resolve class conflict and nonstandard labels, obtain per-image group provenance, review near/exact duplicates, validate mask color map, cross-dataset overlap and expert sample review. Cross-source checks found no matches in available repository manifests only; external Drive/Box assets remain outside this audit."
     }
   ]
