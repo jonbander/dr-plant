@@ -16,7 +16,9 @@ Dr.Plant منصة متعددة المحاصيل، وليست نموذج عنب. 
 2. `src/services/unifiedExpertEngine.ts` يشغّل الخبير المختار والبدائل المسجلة كلّاً على حدة، ويحفظ هوية كل نتيجة ويعزل فشل الخبير. لا يجري تصويتاً أو متوسط logits.
 3. عقد ONNX الحالي يرفض التشغيل عندما تغيب ملفات runtime أو خريطة التسميات المعتمدة.
 4. `public/models/plant-disease/manifest.json` ما زال `enabled: false` و`reviewStatus: candidate`، و`labels.json` يساوي `[]`.
-5. سجل `research/gold-masks-review.md` يقرر أن أقنعة Gold المعتمدة = صفر، وأن عينات العنب الـ24 هي مرشحات leaf masks للمراجعة وليست أقنعة آفات ولا Gold معتمدة.
+5. ملف `research/label-map.json` موجود بالفعل لكنه `BLOCKED_NO_APP_DISEASE_IDS` لأن `public/models/plant-disease/labels.json` فارغ؛ وهو جرد لفئات المصادر وليس mapping إنتاجياً معتمداً.
+6. ملف `research/split-protocol.md` موجود بالفعل، لكنه يشير إلى مدقق `scripts/research/verify-splits.py` لم يكن موجوداً على main عند التدقيق؛ أضيف مدقق واختبارات في هذا الفرع.
+7. سجل `research/gold-masks-review.md` يقرر أن أقنعة Gold المعتمدة = صفر، وأن عينات العنب الـ24 هي مرشحات leaf masks للمراجعة وليست أقنعة آفات ولا Gold معتمدة.
 
 هذه المواصفة لا تدّعي أن خبراء العنب أو الحمضيات أو غيرهما يعملون فعلياً داخل التطبيق.
 
@@ -98,7 +100,7 @@ Dr.Plant منصة متعددة المحاصيل، وليست نموذج عنب. 
 
 ## ضوابط التنفيذ في هذه المرحلة
 
-- كل الملفات الجديدة في هذا الفرع تبقى تحت `research/multi-crop-architecture/`.
+- وثائق ومواصفات هذا المسار تبقى تحت `research/multi-crop-architecture/`، وأدوات التحقق المساعدة تبقى تحت `scripts/research/`.
 - لا تعديل على `src/` أو `public/models/` أو أوزان `results/` في هذه المرحلة.
 - لا تدريب هجين قبل اجتياز Phase 0 الخاصة بالبيانات والتسميات والتقسيم.
 - لا دمج إلى `main` ولا ترقية إنتاجية بموجب هذه المواصفة.
