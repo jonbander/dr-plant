@@ -1,0 +1,93 @@
+{
+  "schema_version": "drplant-source-label-map/1.0",
+  "status": "RESEARCH_CANDIDATE_ONLY_NO_APP_IDS",
+  "crop_id": "french_grape_leaf",
+  "generated": "2026-12-07",
+  "purpose": "Harmonization candidate for source classes only; this is not the production label map and does not authorize training or activation.",
+  "production_app_disease_ids": [],
+  "production_mapping_allowed": false,
+  "sources": [
+    {
+      "model_id": "gvlid_v5",
+      "doi": "10.17632/wkymf8bhcg.5",
+      "license": "CC-BY-4.0",
+      "evidence": "results/gvlid-v5-clean-2class/README.md",
+      "classes": [
+        {
+          "source_label": "Esca",
+          "task": "disease_image_classification",
+          "candidate_concept_id": "grape.disease.esca",
+          "candidate_display": "Esca",
+          "mapping_status": "candidate_needs_taxonomy_and_expert_signoff"
+        },
+        {
+          "source_label": "Healthy",
+          "task": "plant_health_state",
+          "candidate_concept_id": "grape.state.healthy",
+          "candidate_display": "Healthy leaf",
+          "mapping_status": "candidate_state_not_disease_id"
+        }
+      ],
+      "excluded_source_classes": [
+        {
+          "source_label": "Black rot",
+          "reason": "Not in curated 2-class subset; do not infer trained class."
+        },
+        {
+          "source_label": "Leaf blight",
+          "reason": "Not in curated 2-class subset; do not infer trained class."
+        }
+      ]
+    },
+    {
+      "model_id": "ngld_v5",
+      "doi": "10.17632/8nnd2ypcv3.5",
+      "license": "CC-BY-4.0",
+      "evidence": "results/ngld-v5/MODEL-CARD-AR.md",
+      "classes": [
+        {
+          "source_label": "Downy Mildew",
+          "task": "disease_image_classification",
+          "candidate_concept_id": "grape.disease.downy_mildew",
+          "mapping_status": "pending_expert_label_review"
+        },
+        {
+          "source_label": "Bacterial Leaf Spot",
+          "task": "disease_image_classification",
+          "candidate_concept_id": "grape.disease.bacterial_leaf_spot",
+          "mapping_status": "pending_expert_label_review"
+        },
+        {
+          "source_label": "Powdery Mildew",
+          "task": "disease_image_classification",
+          "candidate_concept_id": "grape.disease.powdery_mildew",
+          "mapping_status": "pending_expert_label_review"
+        },
+        {
+          "source_label": "Healthy Leaves",
+          "task": "plant_health_state",
+          "candidate_concept_id": "grape.state.healthy",
+          "mapping_status": "candidate_state_not_disease_id"
+        }
+      ],
+      "limitations": [
+        "NGLD source labels are inherited from dataset folders and are not independently expert-confirmed; pHash grouping is not biological independence."
+      ]
+    }
+  ],
+  "mapping_rules": {
+    "concept_ids_are_internal_candidates_not_app_ids": true,
+    "no_cross_crop_aliasing": true,
+    "healthy_is_state_not_disease": true,
+    "disease_mapping_requires_expert_review": true,
+    "production_requires_authoritative_public_models_labels_json_id": true,
+    "unmapped_classes_block_activation": true,
+    "do_not_edit_public_labels_or_manifest": true
+  },
+  "unresolved": [
+    "No approved application disease IDs exist while public/models/plant-disease/labels.json is [].",
+    "GVLiD V5 has a curated two-class subset only; historical source classes not present in trained weights must remain excluded.",
+    "NGLD V5 label semantics require independent plant-pathologist review.",
+    "GVLiD per-image split reconstruction and its source provenance caveat must be resolved before using its metrics as a new independent evaluation."
+  ]
+}
