@@ -13,9 +13,9 @@
 - **البندورة:** source-disjoint، مع فصل البيوت/المواقع عند توفرها.
 
 ## المدقق
-`python scripts/research/verify-splits.py MANIFEST.csv --group-col GROUP --split-col split`
+`python scripts/research/verify-splits.py MANIFEST.csv --group-col vine_id --split-col split --independent-cols vine_id,farm_id,site_id,session_id --hash-col sha256`
 
-اختياري: `--hash-col sha256` لفحص SHA-256، و`--source-col source_id` لفصل المصدر. لنتائج out-of-fold CV: `--cv-fold-col fold --allow-splits=1,2,3`.
+اختياري: `--source-col source_id` لفصل المصدر. المدقق يفشل مغلقاً إذا غابت معرفات الاستقلال البيولوجي؛ `--allow-missing-biological-ids` للتشخيص فقط ولا يؤهل التقسيم كاختبار حقلي مستقل. لنتائج out-of-fold CV: `--cv-fold-col fold --allow-splits=1,2,3`.
 
 ## نتائج فعلية محفوظة
 - `research/split-checks/citrus-field-v3-tree-disjoint.json`: PASS؛ 610 صفوف، 14 شجرة، train=332/val=144/test=134، لا تداخل شجرة.
