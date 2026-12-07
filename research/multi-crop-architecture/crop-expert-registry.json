@@ -32,7 +32,10 @@
       "gold_leaf_masks_accepted": 0,
       "gold_lesion_masks_accepted": 0,
       "label_mapping": "not_verified",
-      "field_independent_evaluation": "not_passed"
+      "field_independent_evaluation": "not_passed",
+      "candidate_leaf_mask_images_current": 24,
+      "next_candidate_leaf_mask_batch_target": 150,
+      "verified_french_vine_groups_in_dryad_key": 284
     },
     {
       "crop_id": "citrus_syrian",
