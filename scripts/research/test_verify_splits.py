@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-import csv, tempfile, unittest
+import csv, tempfile, unittest, importlib.util
 from pathlib import Path
-from verify_splits import verify
+SPEC=importlib.util.spec_from_file_location("verify_splits", Path(__file__).with_name("verify-splits.py"))
+MODULE=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(MODULE)
+verify=MODULE.verify
 
 class VerifySplitTests(unittest.TestCase):
     def manifest(self, rows):
@@ -15,7 +17,9 @@ class VerifySplitTests(unittest.TestCase):
         return {"split":split,"vine_id":vine,"farm_id":"F1","site_id":"SITE1","session_id":session,
                 "sha256":sha*64,"source_id":"SRC1"}
     def test_pass_group_disjoint(self):
-        p=self.manifest([self.row("train","V1","a"),self.row("test","V2","b")])
+        a=self.row("train","V1","a"); b=self.row("test","V2","b")
+        b.update({"farm_id":"F2","site_id":"SITE2","session_id":"S2"})
+        p=self.manifest([a,b])
         r=verify(p,"vine_id",source_col=None,independent_cols=("vine_id","farm_id","site_id","session_id"))
         self.assertEqual(r["status"],"PASS")
     def test_detects_vine_leak(self):
