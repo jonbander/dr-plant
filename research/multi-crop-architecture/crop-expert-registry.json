@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "registry_status": "research_design_only",
+  "updated_at": "2026-12-07",
+  "production_enabled": false,
+  "shared_core": {
+    "capabilities": [
+      "image_quality",
+      "color_evidence",
+      "leaf_shape",
+      "edge_and_margin",
+      "venation",
+      "texture",
+      "symptom_distribution",
+      "leaf_mask",
+      "lesion_mask",
+      "uncertainty_and_abstention"
+    ],
+    "shared_weights_enabled": false,
+    "shared_weights_policy": "No cross-crop weight sharing without multi-crop paired ablation and independent evaluation."
+  },
+  "crops": [
+    {
+      "crop_id": "french_grape_leaf",
+      "display_name": "Grape",
+      "priority": 1,
+      "status": "research_first_gate",
+      "registered_research_experts": [
+        "grape-fusion-v1",
+        "plantvillage-full-v2"
+      ],
+      "gold_leaf_masks_accepted": 0,
+      "gold_lesion_masks_accepted": 0,
+      "label_mapping": "not_verified",
+      "field_independent_evaluation": "not_passed"
+    },
+    {
+      "crop_id": "citrus_syrian",
+      "display_name": "Citrus",
+      "priority": 2,
+      "status": "research_data_audit_required",
+      "registered_research_experts": [
+        "lemon-v3",
+        "citrus-field-v3",
+        "plantvillage-full-v2"
+      ],
+      "gold_leaf_masks_accepted": 0,
+      "gold_lesion_masks_accepted": 0,
+      "label_mapping": "not_verified",
+      "field_independent_evaluation": "not_passed"
+    },
+    {
+      "crop_id": "olive",
+      "display_name": "Olive",
+      "priority": 3,
+      "status": "planned_no_approved_expert",
+      "registered_research_experts": [],
+      "gold_leaf_masks_accepted": 0,
+      "gold_lesion_masks_accepted": 0,
+      "label_mapping": "not_started",
+      "field_independent_evaluation": "not_started"
+    },
+    {
+      "crop_id": "walnut",
+      "display_name": "Walnut",
+      "priority": 4,
+      "status": "planned_no_approved_expert",
+      "registered_research_experts": [],
+      "gold_leaf_masks_accepted": 0,
+      "gold_lesion_masks_accepted": 0,
+      "label_mapping": "not_started",
+      "field_independent_evaluation": "not_started"
+    }
+  ],
+  "promotion_policy": {
+    "requires_crop_specific_label_mapping": true,
+    "requires_independent_plant_farm_session_split": true,
+    "requires_expert_review": true,
+    "requires_field_validation": true,
+    "requires_calibration_and_abstention": true,
+    "requires_android_runtime_validation": true,
+    "automatic_cross_crop_promotion": false
+  }
+}
