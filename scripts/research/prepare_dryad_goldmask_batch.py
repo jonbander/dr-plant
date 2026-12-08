@@ -9,9 +9,10 @@ import argparse, csv, hashlib, json, random, re, tarfile, tempfile, shutil
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 from urllib.request import Request, urlopen
+from dryad_auth import dryad_headers
 
-ARCHIVE_URL="https://datadryad.org/downloads/file_stream/314849"
-KEY_URL="https://datadryad.org/downloads/file_stream/314848"
+ARCHIVE_URL="https://datadryad.org/api/v2/files/314849/download"
+KEY_URL="https://datadryad.org/api/v2/files/314848/download"
 IMAGE_RE=re.compile(r"^([LK])(\d{2})(\d{2})[A-Z]?\.(?:jpg|jpeg)$",re.I)
 
 def load_key(stream):
@@ -140,10 +141,10 @@ def main():
     if a.key_file:
         with a.key_file.open("rb") as r:key=load_key(r)
     else:
-        with urlopen(Request(a.key_url,headers={"User-Agent":"DrPlant-GoldMask-Batch/1.0"}),timeout=90) as r:key=load_key(r)
+        with urlopen(Request(a.key_url,headers=dryad_headers()),timeout=90) as r:key=load_key(r)
     print("Verified Dryad French key groups:",len(key))
     print("Streaming original archive (~2.32 GB); compressed archive is not saved.")
-    with urlopen(Request(a.archive_url,headers={"User-Agent":"DrPlant-GoldMask-Batch/1.0"}),timeout=120) as r:
+    with urlopen(Request(a.archive_url,headers=dryad_headers()),timeout=120) as r:
         rows=prepare(r,key,a.out,a.target,a.seed)
     a.manifest_out.parent.mkdir(parents=True,exist_ok=True)
     a.manifest_out.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
