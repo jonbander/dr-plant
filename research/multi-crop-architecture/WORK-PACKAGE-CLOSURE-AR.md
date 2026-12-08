@@ -13,11 +13,11 @@
 - مفتاح Dryad الفرنسي (284 group entries وفق التدقيق السابق) مُودع في الفرع.
 - أدوات تحضير عينة 150، واجهة مراجعة الأقنعة، مدقق splits واختباراتهم موجودة.
 - تقرير حالة Phase 0 موحد في `PHASE0-STATUS-AR.md`.
-- اختبار Python في آخر فحص على Box: 25/25 passed.
+- اختبار Python في آخر فحص على Box: 28/28 passed (بعد إضافة اختبارات مصادقة Dryad).
 - GitHub branch مقارنة مع main: ahead 30 commits، behind 0 وقت آخر مقارنة؛ لا merge إلى main.
 
 ## ما لا يجوز تدوينه كمنجز
-- Dryad image archive لم يُنزّل: واجهة API metadata متاحة، لكن byte-download يتطلب bearer token؛ تنزيل archive وindividual file endpoints أعاد 401، stream endpoint أعاد 403. Dryad توضح أن anonymous API access لا يسمح بتنزيل file bytes.
+- Dryad image archive لم يُنزّل: واجهة API metadata وملفات dataset الوصفية متاحة علناً، لكن تنزيل file bytes يتطلب bearer token. endpoint الرسمي `/api/v2/files/{id}/download` أعاد 401 بلا token. endpoint القديم `/downloads/file_stream/314849` أعاد 403. توثيق Dryad الرسمي يحدد إنشاء Dryad account عبر ORCID ثم إنشاء API account من صفحة My account؛ صلاحية الرمز 10 ساعات.
 - لا manifest فعلي للدفعة المختارة 150 صورة ولا استخراج تحقق SHA في هذه الحزمة.
 - Gold masks المقبولة: 0.
 - مراجعتان بشريتان مستقلتان وخبير adjudication: لم تتم.
@@ -26,10 +26,10 @@
 - تدريب جديد أو تغيير weights أو تشغيل model production: لم يتم.
 
 ## لماذا الحالة BLOCKED
-تنزيل الأرشيف يحتاج Dryad bearer token لحساب Dryad/ORCID؛ لا توجد جلسة مصادقة صالحة في Box الحالي. وأعمال التحديد والرسم والمراجعة الخبيرة لا يمكن ادعاء إتمامها آلياً أو اختلاقها. كما أن Tardif Esca V2 الموجود في Box يخضع لتدقيق سابق يبين غياب site/vine/session provenance وتضارب labels وduplicate candidates؛ لذلك لا يصلح كبديل معتمد لتجاوز البوابة.
+تنزيل الأرشيف يحتاج Dryad API account مرتبطاً بحساب Dryad الذي يُنشأ/يُسجّل عبر ORCID؛ لا توجد جلسة مصادقة أو API credentials صالحة في Box الحالي. عالجنا جانب الكود: أضيف `scripts/research/dryad_auth.py` لدعم Bearer token أو OAuth client credentials، وحُدّثت سكربتات التنزيل إلى نقاط Dryad الرسمية، وأضيف إدخال مخفي للبيانات في Colab. اختبارات المصادقة الثلاثة نجحت ضمن 28 اختباراً. بقيت خطوة الحساب نفسها خارج صلاحياتنا الحالية، لذلك لم يبدأ نقل 2.32 GB ولم تُستخرج الصور. وأعمال التحديد والرسم والمراجعة الخبيرة لا يمكن ادعاء إتمامها آلياً أو اختلاقها. كما أن Tardif Esca V2 الموجود في Box يخضع لتدقيق سابق يبين غياب site/vine/session provenance وتضارب labels وduplicate candidates؛ لذلك لا يصلح كبديل معتمد لتجاوز البوابة.
 
 ## شرط إعادة فتح العمل
-أعد فتح هذا المسار عند توفر Dryad bearer token صالح أو archive bytes محلياً، أو عند توفير صور ومعلومات provenance/review من مصدر آخر مرخص. حينها استكمل extraction، independent annotation، expert review، leakage review وgroup split؛ ثم اسمح بالتجارب البحثية فقط بعد تحقق gate. الإنتاج يظل disabled إلى أن تمر gates الخاصة به منفصلة.
+الخطوة الوحيدة المطلوبة لفتح التنزيل: تسجيل الدخول إلى https://datadryad.org/account عبر ORCID، إنشاء API account من My account، ثم تزويد بيئة Box/Colab بـ `DRYAD_API_TOKEN` أو `DRYAD_CLIENT_ID` و`DRYAD_CLIENT_SECRET` (لا تُرفع إلى GitHub ولا تُرسل في المحادثة). بعد ذلك أصبحت سكربتات التنزيل جاهزة لاستخراج العينة والتحقق من SHA-256. أو يمكن توفير archive bytes محلياً من مصدر مرخص. حينها استكمل extraction، independent annotation، expert review، leakage review وgroup split؛ ثم اسمح بالتجارب البحثية فقط بعد تحقق gate. الإنتاج يظل disabled إلى أن تمر gates الخاصة به منفصلة.
 
 ## حماية الإنتاج
 `public/models/plant-disease/manifest.json`: `enabled:false`, `reviewStatus:candidate`; `labels.json` فارغ. هذا القرار لا يغيّر أي weights أو labels إنتاجية.
