@@ -7,8 +7,9 @@ and each image must match the SHA-256 recorded in sample-manifest.json.
 import argparse, hashlib, json, os, tarfile
 from pathlib import Path, PurePosixPath
 from urllib.request import Request, urlopen
+from dryad_auth import dryad_headers
 
-DEFAULT_ARCHIVE_URL="https://datadryad.org/downloads/file_stream/314849"
+DEFAULT_ARCHIVE_URL="https://datadryad.org/api/v2/files/314849/download"
 
 def _parts(value):
     return tuple(p for p in PurePosixPath(str(value).replace("\\","/")).parts if p not in (".",""))
@@ -81,7 +82,7 @@ def main():
     manifest=json.loads(args.manifest.read_text(encoding="utf-8"))
     if len(manifest)!=24:
         raise SystemExit(f"Expected the checked-in 24-image sample manifest, found {len(manifest)} records")
-    request=Request(args.archive_url,headers={"User-Agent":"DrPlant-GoldMask-Sample/1.0"})
+    request=Request(args.archive_url,headers=dryad_headers())
     print("Opening Dryad archive stream (about 2.32 GB); the archive will not be saved locally.")
     with urlopen(request,timeout=90) as response:
         total=response.headers.get("Content-Length")
