@@ -491,6 +491,44 @@
         "Multi-label sigmoid output; incompatible with current single-label softmax app classifier. Kept out of app router until multi-label runtime support and label review exist.",
         "Downy mildew test support is only 7 images."
       ]
+    },
+    {
+      "id": "portela-grape-v1-finetune-from-hermos-2026-12-09",
+      "task": "five-class grape field classification; fine-tuned from HERMOS multi-label specialist",
+      "status": "research_only_date_grouped_field_candidate",
+      "datasetImages": 5255,
+      "classes": [
+        "Downy Mildew",
+        "Esca Complex",
+        "Erineum Mite",
+        "Healthy",
+        "Powdery Mildew"
+      ],
+      "architecture": "MobileNetV3-Small fine-tuned from HERMOS V2 features; exact shared rows transferred only",
+      "bestValidationMacroF1": 0.4809286683323471,
+      "testAccuracy": 0.4801152737752161,
+      "testMacroF1": 0.5125455854691939,
+      "split": "2725/795/1735 train/validation/test; grouped by filename capture date plus pHash-linked dates (9/3/4 groups); no verified vineyard/plant/session IDs",
+      "onnxValidation": {
+        "status": "PASS",
+        "test_images_compared": 1735,
+        "max_absolute_logit_difference": 2.0384788513183594e-05,
+        "tolerance": 0.0001,
+        "providers": [
+          "CPUExecutionProvider"
+        ],
+        "dynamic_batch": true
+      },
+      "artifacts": "results/portela-grape-v1-finetune-from-hermos-2026-12-09/ (ONNX, PyTorch weights, checkpoint, manifest, labels, metrics, SHA256SUMS)",
+      "limitations": [
+        "Portela source labels are not independently expert-reviewed by Dr.Plant.",
+        "12 duplicate/conflict records were excluded; source still has unresolved acquisition/class confounding.",
+        "Test split was inspected once at epoch 8 before continuing training; final test is exploratory, not a pristine benchmark.",
+        "Per-class test F1: Downy 0.335, Esca 0.697 (precision 0.567), Erineum 0.547, Healthy 0.474, Powdery 0.509.",
+        "Date-group split is not vineyard/site/plant independent.",
+        "No Syrian coastal validation, calibration or open-set rejection.",
+        "Not placed in app runtime because source image/model redistribution rights are unverified."
+      ]
     }
   ],
   "blockedDatasets": [
