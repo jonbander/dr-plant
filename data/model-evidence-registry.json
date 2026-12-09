@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-09",
   "purpose": "Central index of audited Dr.Plant research models and evidence. This registry is not an ensemble and does not authorize clinical/agricultural diagnosis.",
   "productionModel": {
     "enabled": false,
@@ -409,13 +409,87 @@
         "opset": 17,
         "validationImages": 412,
         "pytorchOnnxPredictionAgreement": 1,
-        "maxAbsoluteLogitDifference": 0.00005233287811279297
+        "maxAbsoluteLogitDifference": 5.233287811279297e-05
       },
       "limitations": [
         "No independent test score for this fine-tuned candidate; do not reuse the teacher's test metrics.",
         "Validation domain is Bangladesh source data, not French grape leaves or Syrian coastal fields.",
         "Folder-derived labels have not been expert-reviewed.",
         "No Android runtime test, unknown-class rejection validation or production approval."
+      ]
+    },
+    {
+      "id": "gvlid-v5-esca-healthy-finetune-2026-12-09",
+      "task": "grape Esca vs Healthy research classification; fine-tuned from preserved GVLiD V5 teacher",
+      "status": "research_only_finetuned_no_promotion_external_failure",
+      "datasetImages": 1323,
+      "classes": [
+        "Esca",
+        "Healthy"
+      ],
+      "architecture": "MobileNetV3-Small",
+      "initializedFrom": "results/gvlid-v5-clean-2class/best-model.pt",
+      "epochs": 3,
+      "bestValidationAccuracy": 1.0,
+      "testAccuracy": 0.9942857142857143,
+      "testMacroF1": 0.9928690762397621,
+      "split": "vineyard-disjoint reconstructed split: train 20 vineyards/953 images, validation 4/195, test 4/175; reconstructed from documented vineyard IDs and reported counts, not the missing original per-image split",
+      "onnxValidation": {
+        "status": "PASS",
+        "samples": 175,
+        "accuracy": 0.9942857142857143,
+        "macroF1": 0.9928690762397621,
+        "maxAbsLogitDifference": 3.147125244140625e-05,
+        "runtime": "ONNX Runtime 1.32.0",
+        "sha256": "6c6bddbdf289d36f7901f8eef05641907b1a22a10b33ab9b474e85c4b1e03517"
+      },
+      "externalPortelaProbe": {
+        "status": "FAIL_OPEN_SET_GENERALIZATION",
+        "samples": 5267,
+        "baselineEscaRecallOnEscaComplex": 0.072,
+        "candidateEscaRecallOnEscaComplex": 0.068,
+        "baselineEscaFalsePositiveRateOnNonEsca": 0.427,
+        "candidateEscaFalsePositiveRateOnNonEsca": 0.428,
+        "details": "results/gvlid-v5-clean-2class-finetune-2026-12-09/portela-external-open-set-probe.json"
+      },
+      "artifacts": "results/gvlid-v5-clean-2class-finetune-2026-12-09/ (best-model.pt, training-checkpoint.pt, ONNX, metrics, ONNX validation, external probe, model card)",
+      "limitations": [
+        "No improvement over original teacher on the internal held-out split.",
+        "External Portela probe shows severe failure: only 6.8% of Esca Complex samples predicted Esca and many non-Esca classes falsely predicted Esca.",
+        "Portela probe is a binary open-set warning test, not a five-class accuracy benchmark.",
+        "No Syrian coastal field validation; not a production diagnostic model.",
+        "Do not replace the existing app expert or combine binary logits with other class taxonomies."
+      ],
+      "datasetId": "gvlid-2026"
+    },
+    {
+      "id": "hermos-v2-multilabel-exploratory-2026-12-09",
+      "task": "grape image-level multi-label presence classification (exploratory)",
+      "status": "research_only_non_independent_unreviewed_labels",
+      "datasetImages": 490,
+      "classes": [
+        "dead arm",
+        "downy mildew",
+        "healthy",
+        "powdery mildew"
+      ],
+      "architecture": "MobileNetV3-Small fine-tuned from existing grape morphology/health teacher",
+      "testMacroF1": 0.5299692622950819,
+      "testMicroF1": 0.586046511627907,
+      "split": "341 train / 75 validation / 74 test; pHash-group disjoint only, no biological plant/site/session identities",
+      "artifacts": "results/hermos-v2-multilabel-exploratory-2026-12-09/ (ONNX, PyTorch weights, checkpoint, labels, manifest, metrics, SHA256SUMS)",
+      "limitations": [
+        "HERMOS labels are dataset annotations and have not been independently expert-reviewed by Dr.Plant.",
+        "No biological vineyard/plant/session IDs; pHash-only group split is not an independent field split.",
+        "Image-level labels are derived from bounding-box labels; co-occurring healthy and disease objects are represented as multi-label.",
+        "Dog labels were quarantined; four remaining classes only.",
+        "The Mendeley landing page claims CC BY 4.0 but file-level rights and weight-distribution permission were not independently verified; keep artifacts local research-only.",
+        "This is not an object detector and does not localize lesions.",
+        "Not production validated and not integrated into the app classifier.",
+        "Validation macro-F1 0.6441; test macro-F1 0.5300; test exact match 0.2703.",
+        "ONNX matches PyTorch logits within 1.08e-5 on 74 test images; this is export parity, not diagnostic validity.",
+        "Multi-label sigmoid output; incompatible with current single-label softmax app classifier. Kept out of app router until multi-label runtime support and label review exist.",
+        "Downy mildew test support is only 7 images."
       ]
     }
   ],
