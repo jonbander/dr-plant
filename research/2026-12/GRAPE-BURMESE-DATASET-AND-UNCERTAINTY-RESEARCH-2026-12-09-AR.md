@@ -165,3 +165,15 @@ This is not a newly discovered archive: it is the existing Tardif Esca V2 source
 
 ### Decision
 **Very high scientific priority, but still blocked for new training.** Preserve the expert field diagnosis and symptom annotations as separate tasks; quarantine conflicting duplicate labels; inspect the 67 pHash candidates; reconstruct block/year grouping only if the original authors can provide a reliable image-to-block/vine mapping. Do not assume image-level random splits are independent. This source should anchor a future multi-organ FD/Esca/confounder specialist once provenance and split gates are satisfied.
+
+
+## 9. French 3D2cut Single Guyot vine-structure dataset
+
+**Source:** Zenodo DOI [10.34777/azf6-tm83](https://doi.org/10.34777/azf6-tm83), record https://zenodo.org/records/7679898.  
+**Package:** 4.4 GB, 1,511 grapevine images, JSON annotations.  
+**Coverage:** three vineyards in three French regions; a single centered vine is usually shown against a blue/white backdrop.  
+**Annotations:** branch structure, nodes, and terminations. The published split reports 1,254 training and 257 independent-test images.  
+**License:** CC BY-NC-SA 4.0 (non-commercial, share-alike).
+
+### Decision
+This is a **vine morphology / structure** source, not a disease dataset. It may support a future organ-structure model (trunk/canes/nodes) and help localize leaf/shoot/bunch context in whole-vine images, but its artificial backdrop limits direct field transfer. Because of CC BY-NC-SA 4.0, it is **research-only unless a compatible use case and obligations are explicitly reviewed**; do not include it in any commercial model/package or redistribute derivatives without resolving the share-alike terms. It is not required for the first grape-leaf disease model and should remain lower priority than the expertized Tardif source.
