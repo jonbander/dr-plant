@@ -2,7 +2,7 @@
 
 | Dataset | Current state | Decision |
 |---|---|---|
-| GVLiD V5 (Mendeley wkymf8bhcg/5) | 1,323 safe Esca/Healthy images trained; 2,154 excluded due to metadata conflicts/duplicate quarantine | Two-class exploratory baseline only; full four-class use remains blocked |
+| GVLiD V5 (Mendeley wkymf8bhcg/5) | Fresh audit: 3,477 rows, 2,409 unique SHA-256, 446 exact-duplicate groups (1,068 extra copies), 1,344 metadata-label mismatches; 437 duplicate groups cross vineyard IDs | Keep prior 1,323-image Esca/Healthy model as historical research baseline only; full four-class training and vineyard-disjoint evaluation NO-GO pending source reconciliation |
 | Citrus Leaf Disease (Zenodo 11148332 v1) | 1,863 unique images trained; 81 exact duplicate copies excluded; 16 perceptual pairs grouped | Three-class exploratory baseline; source labels unverified by Dr Plant |
 | Grape Leaf Health Classification (Mendeley 378c69nwk5/1) | 3,001 raw entries audited; 427 exact duplicate copies removed; 2,574 unique raw images trained; 34 pHash pairs grouped; augmented derivatives excluded | Five-class exploratory baseline; 61.17% test accuracy / 55.08% macro-F1; weak result, not deployable |
 | North Portugal 2026 (Zenodo 17343473) | Zenodo API returns 410; archive unavailable | Blocked until archive becomes retrievable |
