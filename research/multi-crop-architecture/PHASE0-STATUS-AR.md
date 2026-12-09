@@ -95,3 +95,10 @@
 research/2026-12/GRAPE-BURMESE-DATASET-AND-UNCERTAINTY-RESEARCH-2026-12-09-AR.md
 
 **هذه الاكتشافات توسّع خطة الأدلة فقط؛ لا تغيّر قرار NO-GO ولا تسمح بتدريب أو تفعيل.**
+
+
+## إعادة ترتيب أولوية خبراء العنب
+- **Tardif V2 الفرنسي** هو المصدر الأهم للـmulti-organ differential diagnosis: 1,483 صورة كرمة كاملة، خمس أصناف، موسمان، 14 vineyard blocks حسب الورقة، تشخيص كرمة بخبرة ميدانية وتعليقات أعراض على الأوراق/الأفرع/العناقيد. لكن نسخة الأرشيف المدققة لا توفر mapping موثوقاً لكل صورة إلى block/vine/session؛ 36 مجموعة exact duplicate، 67 زوج pHash، وتعارض تسمية لنفس SHA. لذلك يبقى عالي الأولوية ومحجوباً عن التدريب.
+- **Italian multispectral** يقدم plant SESSION واضحاً وستة أطياف، لكنه صغير (172 captures/كرمتان) ويتطلب معايرة طيفية؛ ليس امتداداً مباشراً لنموذج RGB.
+- **3D2cut** يقدم بنية الكرمة والعقد/الأفرع في 1,511 صورة فرنسية، لكنه بخلفية زرقاء/بيضاء وترخيص CC BY-NC-SA 4.0؛ يصلح كمرجع مورفولوجي بحثي غير تجاري فقط، وليس مرضياً.
+- المعمارية المقترحة أصبحت متعددة المراحل والأعضاء: scope gate → organ/context router → leaf/shoot/bunch specialists → symptom evidence → differential diagnosis → cross-organ reasoning → uncertainty/abstention. كل وحدة لها بوابة بيانات وتقييم مستقلة. التفاصيل في تقرير أبحاث العنب المشار إليه أعلاه.
