@@ -1,0 +1,16 @@
+{
+  "modelId": "hermos-v2-multilabel-exploratory-2026-12-09",
+  "task": "image-level multi-label presence classification",
+  "activation": "sigmoid",
+  "threshold": 0.5,
+  "classes": [
+    "dead arm",
+    "downy mildew",
+    "healthy",
+    "powdery mildew"
+  ],
+  "classSemantics": "Presence labels derived from Pascal VOC object boxes; may co-occur and are not mutually exclusive.",
+  "evidenceStatus": "reported_dataset_annotation_not_independently_reviewed",
+  "lifecycle": "research_only",
+  "notForProduction": true
+}
