@@ -127,3 +127,16 @@ The collection protocol says agronomists visually identified plants; plants show
 **Required split rule:** group all raw and processed outputs, all six bands, every capture angle, all file formats, and every derivative by the annotation's plant SESSION. The two mixed FD+Esca sessions must remain multi-label or be quarantined for expert adjudication. Calibration-panel sessions are excluded from disease training/evaluation. A split by individual capture or band would leak the same plant across folds.
 
 This structure materially improves the dataset's potential value, but it does not make the small two-vineyard sample sufficient for a stand-alone production expert.
+
+
+## 7. French hyperspectral grape-leaf reference dataset
+
+**Source:** INRAE data.gouv.fr, DOI [10.57745/WW7TY7](https://doi.org/10.57745/WW7TY7).  
+**Dataset:** 205 grape leaves, seven varieties, reflectance spectra in visible/near-infrared range, including healthy leaves and leaves with biotic and abiotic foliar symptoms.  
+**License shown by repository:** Etalab Open License 2.0 (compatible with CC BY 2.0).  
+**Acquisition:** controlled hyperspectral measurement, not field RGB photographs.
+
+### Decision
+This is a small but strategically useful **spectral physiology reference**, especially for investigating disease-vs-abiotic symptom separability and nutrient-stress confounders. It is not suitable as a substitute for natural field-image validation and must not be merged into RGB classifier training as ordinary images. Keep as a reference / future spectral branch. Audit class-level sample counts, disease identities, measurement protocol, and any shared leaves before use.
+
+Source page: https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi%3A10.57745%2FWW7TY7
