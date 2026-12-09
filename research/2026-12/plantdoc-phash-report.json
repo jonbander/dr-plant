@@ -1,0 +1,26 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "algorithm": "drplant-dct-phash-v1",
+  "implementation": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+  "image_size": 32,
+  "hash_size": 8,
+  "threshold_hamming": 6,
+  "rows": 2579,
+  "unique_phashes": 2522,
+  "source_manifest_sha256": "aa459b7c606fabfc6d7b6ec437661f9f36d1bcbea885923b13614fbbbb50f038",
+  "audited_manifest_sha256": "abc00df6fa534e0b02afa4fad4a214a32e4c48a462746a91d2b81798d0712942",
+  "near_duplicate_pairs": 73,
+  "reviewed_pairs": 0,
+  "unresolved_pairs": 73,
+  "cross_split_pairs": 0,
+  "cross_label_pairs": 35,
+  "distance_counts": {
+    "0": 59,
+    "2": 5,
+    "4": 4,
+    "6": 5
+  },
+  "output_manifest": "research/2026-12/plantdoc-phash-manifest.csv",
+  "pairs_report": "research/2026-12/plantdoc-phash-pairs.csv",
+  "scope_note": "Every near-duplicate pair requires review. Cross-split pairs fail split isolation; same-split pairs still require deduplication/review, and cross-label pairs require label review. This audit does not prove vineyard IDs are biologically correct."
+}
