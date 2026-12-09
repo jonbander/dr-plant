@@ -132,5 +132,55 @@
     "The Mendeley landing page claims CC BY 4.0 but file-level rights and weight-distribution permission were not independently verified; keep artifacts local research-only.",
     "This is not an object detector and does not localize lesions.",
     "Not production validated and not integrated into the app classifier."
-  ]
+  ],
+  "externalPortelaOpenSetProbe": {
+    "samples": 5267,
+    "directMappedClasses": {
+      "downy mildew": {
+        "precision": 0.2119815668202765,
+        "recall": 0.2286282306163022,
+        "f1": 0.21999043519846964,
+        "support": 1006,
+        "predicted_positive": 1085
+      },
+      "healthy": {
+        "precision": 0.23152149192631338,
+        "recall": 0.9073083778966132,
+        "f1": 0.36890741076281935,
+        "support": 1122,
+        "predicted_positive": 4397
+      },
+      "powdery mildew": {
+        "precision": 0.2556179775280899,
+        "recall": 0.32326820603907636,
+        "f1": 0.28549019607843135,
+        "support": 1126,
+        "predicted_positive": 1424
+      }
+    },
+    "unseenClassContamination": {
+      "Esca Complex": {
+        "samples": 1000,
+        "any_known_label_triggered_fraction": 0.894,
+        "per_output_trigger_fraction": {
+          "dead arm": 0.153,
+          "downy mildew": 0.311,
+          "healthy": 0.738,
+          "powdery mildew": 0.112
+        }
+      },
+      "Erineum Mite": {
+        "samples": 1013,
+        "any_known_label_triggered_fraction": 0.9545903257650543,
+        "per_output_trigger_fraction": {
+          "dead arm": 0.3060217176702863,
+          "downy mildew": 0.17472852912142153,
+          "healthy": 0.8677196446199408,
+          "powdery mildew": 0.2063178677196446
+        }
+      }
+    },
+    "overallAnyLabelFraction": 0.9483576988798177,
+    "interpretation": "Severe cross-domain failure; not a calibrated rejection test."
+  }
 }
