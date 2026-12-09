@@ -43,3 +43,13 @@ Registered as a separate research expert in the model evidence registry. It is n
 - Strong acquisition-date/class imbalance is present in the source and can still be learned.
 - This is a Portuguese source-domain model, not Syrian coastal field validation.
 - No calibrated confidence or open-set rejection.
+
+
+## Refinement ablation: full-network unfreezing
+
+جُرّب فتح الشبكة كاملة مع معدلات تعلم تفاضلية منخفضة (features 2e-6 وclassifier 1e-5) لمدة 6 عصور، بدءاً من أفضل أوزان النسخة السابقة. أفضل Validation Macro-F1 بلغ 0.4769، وهو أقل قليلاً من النسخة الأب 0.4809؛ لذلك لم نستبدل النسخة المختارة بناءً على الاختبار. سجل الاختبار الاستكشافي للنسخة الكاملة 0.5438 Macro-F1 و0.5078 accuracy، لكنه سبق الاطلاع على مجموعة الاختبار أثناء هذه الدورة، فلا يُستخدم لاختيار النموذج. ONNX parity نجح على 1,735 صورة (أقصى فرق 2.86e-5). المخرجات محفوظة في `results/portela-grape-v1-full-unfreeze-refinement-2026-12-09/` كاختبار بديل لا كنسخة معتمدة.
+
+
+## Refinement ablation: full-network unfreezing
+
+جُرّب فتح الشبكة كاملة مع معدلات تعلم تفاضلية منخفضة (features 2e-6 وclassifier 1e-5) لمدة 6 عصور، بدءاً من أفضل أوزان النسخة السابقة. أفضل Validation Macro-F1 بلغ 0.4769، وهو أقل قليلاً من النسخة الأب 0.4809؛ لذلك لم نستبدل النسخة المختارة بناءً على الاختبار. سجل الاختبار الاستكشافي للنسخة الكاملة 0.5438 Macro-F1 و0.5078 accuracy، لكنه سبق الاطلاع على مجموعة الاختبار أثناء هذه الدورة، فلا يُستخدم لاختيار النموذج. ONNX parity نجح على 1,735 صورة (أقصى فرق 2.86e-5). المخرجات محفوظة في `results/portela-grape-v1-full-unfreeze-refinement-2026-12-09/` كاختبار بديل لا كنسخة معتمدة.
