@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "updated": "2026-11-29",
+  "updated": "2026-12-09",
   "purpose": "Evidence-audited candidate inventory for expanding Dr.Plant to many plant species. Not a training manifest; does not authorize downloading, redistribution, training, or production activation.",
   "policy": {
     "noDownloadUntil": "Verify package-level terms, each component-source license, attribution, provenance, and exact permitted reuse.",
@@ -1137,7 +1137,18 @@
         },
         "imageResolution": "1080x1080",
         "archiveSize": "860 MB",
-        "inSituAndExSitu": "both; exact counts not reported in retrieved record"
+        "inSituAndExSitu": "both; exact counts not reported in retrieved record",
+        "mirrorAuditedImages": 3477,
+        "exactUniqueImages": 2409,
+        "exactDuplicateGroups": 446,
+        "exactDuplicateExtraCopies": 1068,
+        "metadataLabelMismatchRows": 1344,
+        "vineyardIdsInMirror": 28,
+        "crossVineyardDuplicateGroups": 437,
+        "crossLabelDuplicateGroups": 2,
+        "phashCandidatePairsAtDistanceLe6": 183,
+        "phashCrossLabelPairs": 180,
+        "phashDistanceZeroPairs": 174
       },
       "cropNames": [
         "Grapevine"
@@ -1153,15 +1164,21 @@
         "https://data.mendeley.com/datasets/wkymf8bhcg/5",
         "https://doi.org/10.17632/wkymf8bhcg.5"
       ],
-      "provenance": "3,477 curated images from 3,792 raw captures after integrity, blur/overexposure and near-duplicate filtering. Collected July-November 2023 in 34 vineyards; dual in-situ vineyard and ex-situ neutral-grey acquisition; Samsung Galaxy S21 Ultra and Redmi Note 10 5G. Metadata includes vineyard ID, GPS, capture time, lighting, weather and device. The paper reports expert-prepared labels and inter/intra-rater agreement κ=0.86–0.92.",
-      "fieldSuitability": "High-value field and metadata-rich grape reference; exact in-situ/ex-situ counts need extraction from archive metadata. India is not Syrian field validation.",
-      "currentDecision": "HIGH_PRIORITY_GRAPEVINE_FIELD_AND_METADATA_CANDIDATE_OVERLAP_AUDIT_REQUIRED",
-      "evidenceNote": "The 2026 paper reports expert annotation and reliability statistics; keep source label provenance as reported until the image-level metadata and reviewer protocol are audited. The dataset contains Black rot, Esca, Leaf blight and healthy only; it does not add mite or nutrient-deficiency classes.",
+      "provenance": "3,477 curated images from 3,792 raw captures after integrity, blur/overexposure and near-duplicate filtering. Collected July-November 2023 in 34 vineyards; dual in-situ vineyard and ex-situ neutral-grey acquisition; Samsung Galaxy S21 Ultra and Redmi Note 10 5G. Metadata includes vineyard ID, GPS, capture time, lighting, weather and device. The paper reports expert-prepared labels and inter/intra-rater agreement κ=0.86–0.92. Direct Parquet mirror audit (2026-12-09) found 3,477 decodable 1080x1080 images but only 2,409 unique SHA-256 images; 446 exact-duplicate groups (1,068 extra copies), 437 duplicate groups spanning different vineyard IDs, two duplicate groups spanning class labels, and 1,344 rows where disease_type_metadata disagrees with the class label. The mirror exposes 28 vineyard IDs and timestamps on 2023-06-15 only, conflicting with paper claims of 34 vineyards and July-November 2023 collection. The 2026 mirror README itself notes templated metadata and one label conflict; the full audit is in research/2026-12/gvlid-v5/. ",
+      "fieldSuitability": "Potential field reference, but current mirror metadata and exact duplicates are too inconsistent to support group-disjoint evaluation; India-only single-season domain is not Syrian field validation.",
+      "currentDecision": "NO_GO_NEW_TRAINING_OR_GROUP_SPLIT_PENDING_SOURCE_RECONCILIATION_EXACT_AND_PERCEPTUAL_DEDUPE",
+      "evidenceNote": "The 2026 paper reports expert annotation and reliability statistics; keep source label provenance as reported until the image-level metadata and reviewer protocol are audited. The dataset contains Black rot, Esca, Leaf blight and healthy only; it does not add mite or nutrient-deficiency classes. Folder labels were not silently replaced by disease_type_metadata; 1,344 mismatches are quarantined pending author/source reconciliation. Two exact-image cross-label groups require manual expert review. The pre-existing 1,323-image Esca/Healthy subset hashes all match unique images in this mirror and had no label disagreement in that subset; retain that model as a historical research baseline only, not proof of four-class quality. Project DCT pHash v1 on 2,409 exact-unique images found 183 near-duplicate candidates at Hamming distance <=6, including 180 cross-label pairs (178 Esca/Leaf-blight); 174 pairs have distance 0. None has been manually reviewed; all remain quarantined.",
       "blockers": [
         "Check overlap with the existing 1,483-image expertized grapevine source, FieldVitis and Dr.Plant grape manifests",
         "Audit archive metadata and exact in-situ/ex-situ split",
         "Preserve vineyard and leaf-surface grouping in train/validation/test",
-        "Confirm per-image source and reviewer evidence before expert_confirmed labeling"
+        "Confirm per-image source and reviewer evidence before expert_confirmed labeling",
+        "Reconcile 1,068 exact duplicate copies and 437 cross-vineyard duplicate groups against original Mendeley archive",
+        "Resolve 1,344 per-row disease_type_metadata/class-folder mismatches and two cross-label duplicate groups",
+        "Reconcile 28 vineyard IDs/one capture date in mirror against paper claims of 34 vineyards/July-November 2023",
+        "Run pHash/near-duplicate audit and cross-source SHA/pHash overlap before any split",
+        "Obtain independent expert image review and a trustworthy biological group key",
+        "Manually review all 183 pHash candidate pairs; do not auto-correct class labels"
       ]
     },
     {
@@ -1380,6 +1397,137 @@
         "Inspect effects of background removal on leaf edges, lesions and symptom morphology",
         "Obtain farm/tree/session metadata to prevent leakage across splits",
         "Review imbalance and visual label reliability"
+      ]
+    },
+    {
+      "id": "portela-north-portugal-grape-2026",
+      "name": "Dataset of RGB images of healthy grapevine leaves and with downy mildew, powdery mildew, Esca complex, and erineum mite symptoms",
+      "scope": {
+        "images_reported": 5267,
+        "classes": {
+          "Healthy": 1122,
+          "Downy_Mildew": 1006,
+          "Powdery_Mildew": 1126,
+          "Esca_Complex": 1000,
+          "Erineum_Mite": 1013
+        },
+        "cultivars": [
+          "Loureiro",
+          "Viosinho",
+          "Malvasia Fina"
+        ],
+        "vineyard_locations_reported": 4
+      },
+      "license": {
+        "article": "CC-BY-4.0",
+        "image_archive": "unknown_pending_replacement_Zenodo_record_or_author_confirmation",
+        "status": "not_verified_for_image_reuse"
+      },
+      "sources": [
+        "https://doi.org/10.1016/j.dib.2026.112743",
+        "https://doi.org/10.5281/zenodo.17343473",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/"
+      ],
+      "provenance": "In-situ natural-light images from experimental/commercial vineyards in North Portugal; paper identifies four locations and three cultivars. Per-image vineyard/site/session metadata still needs archive audit.",
+      "fieldSuitability": "High-priority field grape candidate for Esca, downy mildew, powdery mildew and erineum mite; Portuguese domain, not Syrian validation.",
+      "currentDecision": "HIGH_PRIORITY_BUT_ARCHIVE_RECORD_DELETED_HTTP_410_CONTACT_AUTHORS",
+      "blockers": [
+        "Cited Zenodo record 17343473 returns API HTTP 410 and public record HTTP 404 as of 2026-12-09",
+        "Find a replacement archive or obtain data directly from corresponding author",
+        "Verify exact image-archive license and attribution terms separately from article license",
+        "Inspect per-image site/vine/cultivar metadata, class-label provenance, duplicates and source overlap",
+        "Create vineyard/site/session-disjoint split and independent expert review"
+      ]
+    },
+    {
+      "id": "lld-lemon-leaf-2025",
+      "name": "LLD: Lemon Leaf Disease Image Dataset for AI-Based Plant Health Detection",
+      "scope": {
+        "images_reported": 4775,
+        "classes": [
+          "Algal Leaf Spot",
+          "Black Spot",
+          "Citrus Canker",
+          "Citrus Scab",
+          "Citrus Pest",
+          "Leaf Curl",
+          "Greening",
+          "Healthy Leaf",
+          "Yellow Spot"
+        ],
+        "collection_window": "2023-08-20 to 2023-08-28"
+      },
+      "license": {
+        "dataset_page": "CC-BY-4.0",
+        "status": "reported_by_Mendeley_record_pending_archive_level_audit"
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/9ywvpv3xtg/1",
+        "https://datasetcatalog.nlm.nih.gov/dataset?q=0002927228"
+      ],
+      "provenance": "Natural-light iPhone XS Max images collected in Kushtia and Khulna, Bangladesh; nine image classes. Citrus Pest is broad and must not be relabeled as leafminer without evidence.",
+      "fieldSuitability": "Useful as an additional lemon symptom-domain candidate; single short collection window and no verified tree/orchard identifiers in the public record reviewed.",
+      "currentDecision": "AUDIT_ONLY_PENDING_DOWNLOAD_DEDUPLICATION_AND_GROUP_METADATA",
+      "blockers": [
+        "Download and hash archive",
+        "Audit original versus derivative images and overlap with BDLemonLeaf/Lemon V3",
+        "Inspect annotation definitions and whether named disease labels are expert-confirmed",
+        "Recover tree/orchard/session identifiers or keep it out of independent test claims",
+        "Do not infer Citrus Leafminer from the generic Citrus Pest class"
+      ]
+    },
+    {
+      "id": "hermos-grape-v2",
+      "name": "HERMOS: An Annotated Image Dataset for Visual Detection of Grape Leaf Diseases (V2)",
+      "scope": {
+        "images": 492,
+        "xml_files": 492,
+        "bounding_boxes": 13904,
+        "class_object_counts": {
+          "dead arm": 1882,
+          "dog": 21,
+          "downy mildew": 1411,
+          "healthy": 5072,
+          "powdery mildew": 5518
+        },
+        "class_image_counts": {
+          "dead arm": 178,
+          "dog": 2,
+          "downy mildew": 57,
+          "healthy": 187,
+          "powdery mildew": 261
+        }
+      },
+      "license": {
+        "dataset_page": "CC-BY-4.0",
+        "status": "reported_by_Mendeley_landing_page",
+        "attribution_required": true
+      },
+      "sources": [
+        "https://data.mendeley.com/datasets/j4xs3kh3fd/2",
+        "https://doi.org/10.1177/01655515221091892"
+      ],
+      "provenance": "Field images described as from Manisa/Yunusemre/Horozköy, Turkey. Article reports capture with two devices and visual annotations by experienced agronomists. Archive has no per-image vineyard/vine/session identifiers.",
+      "fieldSuitability": "High-priority candidate for object localization of grape powdery mildew, downy mildew and dead arm; not a direct classification model and not Syrian validation.",
+      "currentDecision": "STRUCTURAL_AUDIT_COMPLETE_NO_GO_FOR_TRAINING_PENDING_GROUP_METADATA_AND_LABEL_REVIEW",
+      "audit": {
+        "archive_images": 492,
+        "xml_pairs_valid": 492,
+        "valid_boxes": 13904,
+        "invalid_boxes": 0,
+        "exact_duplicate_groups": 1,
+        "phash_distance_zero_pairs": 2,
+        "cross_source_exact_sha256_overlap": 0,
+        "dog_label_images": 2,
+        "dog_label_boxes": 21
+      },
+      "blockers": [
+        "Archive contains 492 images while landing page says 914; article says 13,913 labels while archive contains 13,904 boxes",
+        "Two pHash duplicate pairs require human review and quarantine",
+        "dog class is present on two grape images and is absent from the paper class list; quarantine and ask authors",
+        "No per-image vineyard/vine/session identifiers, so independent grouped split cannot be built",
+        "No human adjudication or per-image annotator record; expert annotation is reported by article only",
+        "Use as object-detection/localization source; do not mix bounding-box object labels directly with image-level disease labels"
       ]
     }
   ],
