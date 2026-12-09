@@ -52,3 +52,8 @@
 ## الملفات
 
 كل المخرجات في `results/hermos-v2-multilabel-exploratory-2026-12-09/`، وسكربت الاستكمال في `scripts/research/train_hermos_multilabel_exploratory.py`.
+
+
+## اختبار خارجي لاحق على Portela
+
+بعد التدريب، جرى فحص النموذج على 5,267 صورة ميدانية برتغالية. F1 للفئات المتطابقة اسمياً: Downy 0.220، Healthy 0.369، Powdery 0.285. كما أطلق النموذج فئة معروفة واحدة على الأقل في 89.4% من صور Esca Complex غير الممثلة في مخرجاته، و95.5% من صور Erineum Mite غير الممثلة. هذا فشل واضح في التعميم المفتوح؛ لذلك لا يُعرض هذا النموذج كخبير ولا يضاف إلى مسار التشخيص. التفاصيل في `results/hermos-v2-multilabel-exploratory-2026-12-09/portela-open-set-probe.json`.
