@@ -1,0 +1,81 @@
+{
+  "images": 5267,
+  "class_counts": {
+    "Downy Mildew": 1006,
+    "Erineum Mite": 1013,
+    "Esca Complex": 1000,
+    "Healthy": 1122,
+    "Powdery Mildew": 1126
+  },
+  "unique_sha256": 5257,
+  "exact_duplicate_groups": 10,
+  "exact_duplicate_extra_copies": 10,
+  "cross_label_exact_duplicate_groups": 1,
+  "dimensions": {
+    "(1024, 1024)": 5267
+  },
+  "bad_images": [],
+  "dates": {
+    "unique_dates": 17,
+    "first": "2024-06-28",
+    "last": "2025-10-23"
+  },
+  "cultivars_from_filenames": {
+    "unknown": 4145,
+    "Loureiro": 494,
+    "Viosinho": 223,
+    "Malvasia Fina": 405
+  },
+  "exif_tag_count_distribution": {
+    "0": 5267
+  },
+  "limitations": [
+    "Archive has only image files; no per-image vineyard ID, GPS, tree/leaf ID, expert adjudication record or annotation file found in ZIP.",
+    "Filename timestamps and healthy cultivar strings are parsed as hints only, not independently verified metadata.",
+    "Paper states four vineyards, but archive does not map images to vineyard IDs.",
+    "No EXIF in any image; no per-image vineyard/site ID, GPS, tree/leaf ID or reviewer adjudication file.",
+    "Paper reports four vineyards, but archive has no mapping from image filenames to vineyard.",
+    "Visible-symptom labels are not laboratory-confirmed.",
+    "Class/date confounding: 2024 dates contain only Downy Mildew and Healthy; most Esca/Powdery/Erineum images are from later 2025 dates."
+  ],
+  "archive": {
+    "zenodo_record": "17343474",
+    "version_doi": "10.5281/zenodo.17343474",
+    "paper_doi": "10.1016/j.dib.2026.112743",
+    "license": "CC BY 4.0",
+    "zip_bytes": 770067930,
+    "publisher_md5": "5bbf77c467d471480c36c79f8b8cdf9d",
+    "local_md5_verified": true,
+    "zip_integrity": "PASS"
+  },
+  "cross_source_exact_overlaps": {
+    "GVLiD_V5": 0,
+    "FieldVitis_V2": 0,
+    "ESCA_Mendeley_V1": 0,
+    "PlantDoc": 0
+  },
+  "cross_source_phash_pairs_hamming_le6": {
+    "GVLiD_V5": 0,
+    "FieldVitis_V2": 0,
+    "PlantDoc": 0
+  },
+  "phash_audit": {
+    "algorithm": "drplant-dct-phash-v1",
+    "threshold_hamming": 6,
+    "pairs": 11,
+    "distance_counts": {
+      "0": 10,
+      "4": 1
+    },
+    "cross_label_pairs": 1,
+    "cross_date_pairs": 1,
+    "reviewed_pairs": 0
+  },
+  "cultivar_filename_counts": {
+    "Loureiro": 494,
+    "Viosinho": 223,
+    "Malvasia Fina": 405,
+    "unknown_or_not_in_filename": 4145
+  },
+  "decision": "HIGH_PRIORITY_FIELD_CANDIDATE_NO_GO_TRAINING_AND_VINEYARD_DISJOINT_EVALUATION_PENDING_EXPERT_REVIEW_AND_SITE_IDS"
+}
