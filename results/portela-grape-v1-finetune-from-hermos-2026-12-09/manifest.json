@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "modelId": "portela-grape-v1-finetune-from-hermos-2026-12-09",
+  "architecture": "MobileNetV3-Small",
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      160,
+      160
+    ],
+    "channelOrder": "RGB",
+    "normalization": "image_net",
+    "resizeMode": "stretch"
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      5
+    ],
+    "kind": "single_label_logits",
+    "activation": "softmax at inference"
+  },
+  "classes": [
+    "Downy Mildew",
+    "Esca Complex",
+    "Erineum Mite",
+    "Healthy",
+    "Powdery Mildew"
+  ],
+  "weights": "portela-grape-five-class-mobilenetv3-small.onnx",
+  "labels": "labels.json",
+  "metrics": "metrics.json",
+  "onnxValidation": {
+    "status": "PASS",
+    "test_images_compared": 1735,
+    "max_absolute_logit_difference": 2.0384788513183594e-05,
+    "tolerance": 0.0001,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "dynamic_batch": true
+  },
+  "lifecycle": "research_only",
+  "appRuntime": "not enabled; source license and expert-label gates remain open",
+  "productionEnabled": false
+}
