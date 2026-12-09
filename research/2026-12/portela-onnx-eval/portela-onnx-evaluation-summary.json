@@ -1,0 +1,191 @@
+{
+  "dataset_images": 5267,
+  "models": {
+    "grape-fusion-v1": {
+      "labels": [
+        "Black_Rot",
+        "Brown_Spot",
+        "Downy_Mildew",
+        "Healthy",
+        "Mites"
+      ],
+      "input_size": 160,
+      "per_source_class": {
+        "Downy Mildew": {
+          "n": 1006,
+          "top1_distribution": {
+            "Brown_Spot": 668,
+            "Mites": 291,
+            "Black_Rot": 23,
+            "Healthy": 2,
+            "Downy_Mildew": 22
+          },
+          "mean_top1_probability": 0.7011805424396371,
+          "median_top1_probability": 0.7210014760494232,
+          "mean_margin": 0.5290549842143851,
+          "comparison_target": "Downy_Mildew",
+          "comparison_type": "direct",
+          "exploratory_top1_match_rate": 0.02186878727634195
+        },
+        "Erineum Mite": {
+          "n": 1013,
+          "top1_distribution": {
+            "Black_Rot": 68,
+            "Brown_Spot": 711,
+            "Mites": 198,
+            "Downy_Mildew": 34,
+            "Healthy": 2
+          },
+          "mean_top1_probability": 0.6551611848756568,
+          "median_top1_probability": 0.6440754532814026,
+          "mean_margin": 0.46866146411961873,
+          "comparison_target": "Mites",
+          "comparison_type": "related_generic",
+          "exploratory_top1_match_rate": 0.19545903257650543
+        },
+        "Esca Complex": {
+          "n": 1000,
+          "top1_distribution": {
+            "Brown_Spot": 953,
+            "Mites": 28,
+            "Downy_Mildew": 4,
+            "Healthy": 2,
+            "Black_Rot": 13
+          },
+          "mean_top1_probability": 0.8502825225293636,
+          "median_top1_probability": 0.9219760000705719,
+          "mean_margin": 0.7632796529458574,
+          "comparison_target": null,
+          "comparison_type": "out_of_scope",
+          "exploratory_top1_match_rate": null
+        },
+        "Healthy": {
+          "n": 1122,
+          "top1_distribution": {
+            "Mites": 452,
+            "Brown_Spot": 569,
+            "Healthy": 5,
+            "Black_Rot": 52,
+            "Downy_Mildew": 44
+          },
+          "mean_top1_probability": 0.6861241310038031,
+          "median_top1_probability": 0.7017307281494141,
+          "mean_margin": 0.5088972718931116,
+          "comparison_target": "Healthy",
+          "comparison_type": "direct",
+          "exploratory_top1_match_rate": 0.004456327985739751
+        },
+        "Powdery Mildew": {
+          "n": 1126,
+          "top1_distribution": {
+            "Brown_Spot": 978,
+            "Downy_Mildew": 24,
+            "Mites": 102,
+            "Black_Rot": 20,
+            "Healthy": 2
+          },
+          "mean_top1_probability": 0.7526886709709363,
+          "median_top1_probability": 0.8144309520721436,
+          "mean_margin": 0.617228102830481,
+          "comparison_target": null,
+          "comparison_type": "out_of_scope",
+          "exploratory_top1_match_rate": null
+        }
+      },
+      "overall_prediction_distribution": {
+        "Brown_Spot": 3879,
+        "Mites": 1071,
+        "Black_Rot": 176,
+        "Healthy": 13,
+        "Downy_Mildew": 128
+      },
+      "n_inferred": 5267
+    },
+    "gvlid-esca-v1": {
+      "labels": [
+        "Esca",
+        "Healthy"
+      ],
+      "input_size": 160,
+      "per_source_class": {
+        "Downy Mildew": {
+          "n": 1006,
+          "top1_distribution": {
+            "Esca": 612,
+            "Healthy": 394
+          },
+          "mean_top1_probability": 0.8814129552120716,
+          "median_top1_probability": 0.9530057609081268,
+          "mean_margin": 0.7628259105623839,
+          "comparison_target": null,
+          "comparison_type": "out_of_scope",
+          "exploratory_top1_match_rate": null
+        },
+        "Erineum Mite": {
+          "n": 1013,
+          "top1_distribution": {
+            "Esca": 577,
+            "Healthy": 436
+          },
+          "mean_top1_probability": 0.8798410302324098,
+          "median_top1_probability": 0.9561964273452759,
+          "mean_margin": 0.7596820605774436,
+          "comparison_target": null,
+          "comparison_type": "out_of_scope",
+          "exploratory_top1_match_rate": null
+        },
+        "Esca Complex": {
+          "n": 1000,
+          "top1_distribution": {
+            "Esca": 928,
+            "Healthy": 72
+          },
+          "mean_top1_probability": 0.957469135761261,
+          "median_top1_probability": 0.9994723200798035,
+          "mean_margin": 0.9149382722961655,
+          "comparison_target": "Esca",
+          "comparison_type": "related_disease_complex",
+          "exploratory_top1_match_rate": 0.928
+        },
+        "Healthy": {
+          "n": 1122,
+          "top1_distribution": {
+            "Healthy": 625,
+            "Esca": 497
+          },
+          "mean_top1_probability": 0.8590739027807844,
+          "median_top1_probability": 0.9150581061840057,
+          "mean_margin": 0.7181478047713876,
+          "comparison_target": "Healthy",
+          "comparison_type": "direct",
+          "exploratory_top1_match_rate": 0.5570409982174688
+        },
+        "Powdery Mildew": {
+          "n": 1126,
+          "top1_distribution": {
+            "Esca": 759,
+            "Healthy": 367
+          },
+          "mean_top1_probability": 0.8923516901305895,
+          "median_top1_probability": 0.9614157378673553,
+          "mean_margin": 0.7847033806540541,
+          "comparison_target": null,
+          "comparison_type": "out_of_scope",
+          "exploratory_top1_match_rate": null
+        }
+      },
+      "overall_prediction_distribution": {
+        "Esca": 3373,
+        "Healthy": 1894
+      },
+      "n_inferred": 5267
+    }
+  },
+  "limitations": [
+    "Exploratory inference only; no model weights were updated.",
+    "Portela labels are visible-symptom labels without laboratory confirmation, according to the dataset paper.",
+    "No per-image vineyard/site IDs are available; this is not a vineyard-disjoint test.",
+    "ImageNet normalization and 160x160 bilinear resize reproduce the model manifest contract approximately; browser canvas interpolation can differ slightly.",
+    "Class mappings marked related_generic or related_disease_complex are not exact label equivalence and must not be scored as exact accuracy."
+  ]
+}
