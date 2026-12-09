@@ -489,8 +489,18 @@
         "Validation macro-F1 0.6441; test macro-F1 0.5300; test exact match 0.2703.",
         "ONNX matches PyTorch logits within 1.08e-5 on 74 test images; this is export parity, not diagnostic validity.",
         "Multi-label sigmoid output; incompatible with current single-label softmax app classifier. Kept out of app router until multi-label runtime support and label review exist.",
-        "Downy mildew test support is only 7 images."
-      ]
+        "Downy mildew test support is only 7 images.",
+        "Portela external stress probe: mapped downy/healthy/powdery F1 0.220/0.369/0.285; 89.4% of unseen Esca and 95.5% of unseen Erineum images triggered at least one known label. Severe cross-domain/open-set failure."
+      ],
+      "externalPortelaProbe": {
+        "samples": 5267,
+        "downyF1": 0.22,
+        "healthyF1": 0.3689,
+        "powderyF1": 0.2855,
+        "escaAnyKnownLabelTriggeredFraction": 0.894,
+        "erineumAnyKnownLabelTriggeredFraction": 0.9546,
+        "decision": "FAIL_CROSS_DOMAIN_GENERALIZATION"
+      }
     },
     {
       "id": "portela-grape-v1-finetune-from-hermos-2026-12-09",
