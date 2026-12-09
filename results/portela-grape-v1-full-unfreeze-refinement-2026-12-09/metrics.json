@@ -1,0 +1,117 @@
+{
+  "status": "research_only_refinement_candidate",
+  "initialized_from": "/workspace/dr-plant/results/portela-grape-v1-finetune-from-hermos-2026-12-09/best-model.pt",
+  "train_images": 2725,
+  "validation_images": 795,
+  "test_images": 1735,
+  "train_groups": 9,
+  "validation_groups": 3,
+  "test_groups": 4,
+  "epochs": 6,
+  "optimizer": "AdamW; features lr=2e-6, classifier lr=1e-5",
+  "best_validation_macro_f1": 0.47688569648345347,
+  "test": {
+    "accuracy": 0.5077809798270894,
+    "macro_f1": 0.5437711802157725,
+    "report": {
+      "Downy Mildew": {
+        "precision": 0.36257309941520466,
+        "recall": 0.38390092879256965,
+        "f1-score": 0.37293233082706767,
+        "support": 323.0
+      },
+      "Esca Complex": {
+        "precision": 0.6330275229357798,
+        "recall": 0.92,
+        "f1-score": 0.75,
+        "support": 75.0
+      },
+      "Erineum Mite": {
+        "precision": 0.5654205607476636,
+        "recall": 0.555045871559633,
+        "f1-score": 0.5601851851851852,
+        "support": 218.0
+      },
+      "Healthy": {
+        "precision": 0.41702127659574467,
+        "recall": 0.7135922330097088,
+        "f1-score": 0.5264100268576545,
+        "support": 412.0
+      },
+      "Powdery Mildew": {
+        "precision": 0.7479452054794521,
+        "recall": 0.38613861386138615,
+        "f1-score": 0.5093283582089553,
+        "support": 707.0
+      },
+      "accuracy": 0.5077809798270894,
+      "macro avg": {
+        "precision": 0.5451975330347689,
+        "recall": 0.5917355294446595,
+        "f1-score": 0.5437711802157725,
+        "support": 1735.0
+      },
+      "weighted avg": {
+        "precision": 0.569717512279945,
+        "recall": 0.5077809798270894,
+        "f1-score": 0.5047859328798837,
+        "support": 1735.0
+      }
+    },
+    "samples": 1735
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7392543959398882,
+      "validation_accuracy": 0.4691823899371069,
+      "validation_macro_f1": 0.46711768748297755
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7418214371444982,
+      "validation_accuracy": 0.4691823899371069,
+      "validation_macro_f1": 0.47132574663001403
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7032636871687863,
+      "validation_accuracy": 0.4666666666666667,
+      "validation_macro_f1": 0.4708619146964117
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7133690042014516,
+      "validation_accuracy": 0.4679245283018868,
+      "validation_macro_f1": 0.47106311408026624
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6823936337724739,
+      "validation_accuracy": 0.4729559748427673,
+      "validation_macro_f1": 0.47650918678494686
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.666959245073686,
+      "validation_accuracy": 0.4729559748427673,
+      "validation_macro_f1": 0.47688569648345347
+    }
+  ],
+  "decision": "compare to prior Portela checkpoint on validation; test results are exploratory because the holdout was previously inspected during this iterative cycle.",
+  "limitations": [
+    "Same date-grouped Portela source; no verified vineyard/site/plant IDs.",
+    "Source labels remain unreviewed by independent plant pathologist.",
+    "No Syrian field validation or open-set rejection."
+  ],
+  "onnxValidation": {
+    "status": "PASS",
+    "test_images_compared": 1735,
+    "max_absolute_logit_difference": 2.86102294921875e-05,
+    "tolerance": 0.0001,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "dynamic_batch": true
+  }
+}
