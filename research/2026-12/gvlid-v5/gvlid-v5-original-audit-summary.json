@@ -1,0 +1,400 @@
+{
+  "source": "Original Mendeley Data GVLiD V5 archive, not the Hugging Face mirror alone",
+  "metadata_rows": 3477,
+  "matched_images": 3477,
+  "unique_sha256": 2409,
+  "missing_or_ambiguous_images": [],
+  "bad_images": [],
+  "folder_vs_metadata_confusion": {
+    "Black rot => Black Rot": 808,
+    "esca => Black Rot": 1,
+    "esca => Esca": 887,
+    "healthy => Healthy": 438,
+    "healthy => Leaf Blight": 671,
+    "leaf blight => Esca": 1,
+    "leaf blight => Healthy": 671
+  },
+  "folder_metadata_mismatch_rows": 1344,
+  "metadata_class_counts": {
+    "Black Rot": 809,
+    "Esca": 888,
+    "Healthy": 1109,
+    "Leaf Blight": 671
+  },
+  "folder_class_counts": {
+    "Black rot": 808,
+    "esca": 888,
+    "leaf blight": 672,
+    "healthy": 1109
+  },
+  "vineyard_ids": 28,
+  "vineyard_class_counts": {
+    "Vineyard_1": {
+      "Black Rot": 14,
+      "Esca": 34,
+      "Healthy": 38,
+      "Leaf Blight": 23
+    },
+    "Vineyard_10": {
+      "Black Rot": 34,
+      "Esca": 37,
+      "Healthy": 34,
+      "Leaf Blight": 20
+    },
+    "Vineyard_11": {
+      "Black Rot": 29,
+      "Esca": 41,
+      "Healthy": 40,
+      "Leaf Blight": 23
+    },
+    "Vineyard_12": {
+      "Black Rot": 33,
+      "Esca": 33,
+      "Healthy": 41,
+      "Leaf Blight": 27
+    },
+    "Vineyard_13": {
+      "Black Rot": 26,
+      "Esca": 29,
+      "Healthy": 41,
+      "Leaf Blight": 21
+    },
+    "Vineyard_14": {
+      "Black Rot": 30,
+      "Esca": 30,
+      "Healthy": 35,
+      "Leaf Blight": 22
+    },
+    "Vineyard_15": {
+      "Black Rot": 21,
+      "Esca": 30,
+      "Healthy": 35,
+      "Leaf Blight": 39
+    },
+    "Vineyard_16": {
+      "Black Rot": 18,
+      "Esca": 27,
+      "Healthy": 44,
+      "Leaf Blight": 20
+    },
+    "Vineyard_17": {
+      "Black Rot": 32,
+      "Esca": 31,
+      "Healthy": 35,
+      "Leaf Blight": 25
+    },
+    "Vineyard_18": {
+      "Black Rot": 29,
+      "Esca": 35,
+      "Healthy": 43,
+      "Leaf Blight": 15
+    },
+    "Vineyard_19": {
+      "Black Rot": 33,
+      "Esca": 31,
+      "Healthy": 27,
+      "Leaf Blight": 21
+    },
+    "Vineyard_2": {
+      "Black Rot": 24,
+      "Esca": 33,
+      "Healthy": 39,
+      "Leaf Blight": 26
+    },
+    "Vineyard_20": {
+      "Black Rot": 33,
+      "Esca": 16,
+      "Healthy": 41,
+      "Leaf Blight": 18
+    },
+    "Vineyard_21": {
+      "Black Rot": 30,
+      "Esca": 29,
+      "Healthy": 41,
+      "Leaf Blight": 20
+    },
+    "Vineyard_22": {
+      "Black Rot": 40,
+      "Esca": 26,
+      "Healthy": 47,
+      "Leaf Blight": 17
+    },
+    "Vineyard_23": {
+      "Black Rot": 32,
+      "Esca": 35,
+      "Healthy": 39,
+      "Leaf Blight": 29
+    },
+    "Vineyard_24": {
+      "Black Rot": 34,
+      "Esca": 40,
+      "Healthy": 40,
+      "Leaf Blight": 30
+    },
+    "Vineyard_25": {
+      "Black Rot": 39,
+      "Esca": 35,
+      "Healthy": 36,
+      "Leaf Blight": 24
+    },
+    "Vineyard_26": {
+      "Black Rot": 37,
+      "Esca": 37,
+      "Healthy": 47,
+      "Leaf Blight": 21
+    },
+    "Vineyard_27": {
+      "Black Rot": 26,
+      "Esca": 25,
+      "Healthy": 47,
+      "Leaf Blight": 27
+    },
+    "Vineyard_28": {
+      "Black Rot": 28,
+      "Esca": 37,
+      "Healthy": 41,
+      "Leaf Blight": 18
+    },
+    "Vineyard_3": {
+      "Black Rot": 33,
+      "Esca": 37,
+      "Healthy": 32,
+      "Leaf Blight": 21
+    },
+    "Vineyard_4": {
+      "Black Rot": 23,
+      "Esca": 27,
+      "Healthy": 43,
+      "Leaf Blight": 33
+    },
+    "Vineyard_5": {
+      "Black Rot": 27,
+      "Esca": 34,
+      "Healthy": 43,
+      "Leaf Blight": 23
+    },
+    "Vineyard_6": {
+      "Black Rot": 21,
+      "Esca": 27,
+      "Healthy": 48,
+      "Leaf Blight": 33
+    },
+    "Vineyard_7": {
+      "Black Rot": 24,
+      "Esca": 27,
+      "Healthy": 34,
+      "Leaf Blight": 22
+    },
+    "Vineyard_8": {
+      "Black Rot": 34,
+      "Esca": 37,
+      "Healthy": 30,
+      "Leaf Blight": 29
+    },
+    "Vineyard_9": {
+      "Black Rot": 25,
+      "Esca": 28,
+      "Healthy": 48,
+      "Leaf Blight": 24
+    }
+  },
+  "capture_dates": {
+    "2023-06-15": 3477
+  },
+  "devices": {
+    "Redmi Note 10 5G": 3477
+  },
+  "exact_duplicate_groups": 446,
+  "exact_duplicate_extra_copies": 1068,
+  "exact_duplicate_groups_cross_vineyard_ids": 437,
+  "exact_duplicate_groups_cross_metadata_labels": 3,
+  "exact_duplicate_groups_cross_folder_labels": 2,
+  "cross_metadata_label_duplicate_groups": {
+    "696e6db9ce66f1c920e867c6d4b952a6e048b28d37a6c87aec5d2ebe71df3001": [
+      {
+        "filename": "black rot793.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_20"
+      },
+      {
+        "filename": "black rot794.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_18"
+      },
+      {
+        "filename": "black rot795.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_16"
+      },
+      {
+        "filename": "black rot796.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_17"
+      },
+      {
+        "filename": "black rot797.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_4"
+      },
+      {
+        "filename": "black rot798.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_20"
+      },
+      {
+        "filename": "black rot799.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_6"
+      },
+      {
+        "filename": "black rot800.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_12"
+      },
+      {
+        "filename": "esca002.jpg",
+        "label": "Esca",
+        "vineyard": "Vineyard_11"
+      }
+    ],
+    "b2eca1b92917aa7332bed74a329e0833ef137260ac245a004e5012cfef1d79ed": [
+      {
+        "filename": "black rot801.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_28"
+      },
+      {
+        "filename": "black rot802.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_7"
+      },
+      {
+        "filename": "black rot803.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_10"
+      },
+      {
+        "filename": "black rot804.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_11"
+      },
+      {
+        "filename": "black rot805.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_24"
+      },
+      {
+        "filename": "black rot806.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_21"
+      },
+      {
+        "filename": "black rot807.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_14"
+      },
+      {
+        "filename": "black rot808.jpg",
+        "label": "Black Rot",
+        "vineyard": "Vineyard_14"
+      },
+      {
+        "filename": "esca248.jpg",
+        "label": "Esca",
+        "vineyard": "Vineyard_11"
+      }
+    ],
+    "a0071630456430be21aae2d077db819126263c89db5f1cd9e61a23ec0ca92bfb": [
+      {
+        "filename": "leaf blight001.jpg",
+        "label": "Esca",
+        "vineyard": "Vineyard_5"
+      },
+      {
+        "filename": "leaf blight002.jpg",
+        "label": "Healthy",
+        "vineyard": "Vineyard_12"
+      }
+    ]
+  },
+  "annotation_subset_audit": {
+    "rows": 200,
+    "matched_metadata_indices": 200,
+    "unmatched": [],
+    "round1_inter_agreement": 0.965,
+    "round1_inter_disagreements": 7,
+    "round2_inter_agreement": 0.99,
+    "round2_inter_disagreements": 2,
+    "metadata_matches_unanimous_round2": 198,
+    "metadata_disagrees_unanimous_round2": 0,
+    "folder_matches_unanimous_round2": 132,
+    "folder_disagrees_unanimous_round2": 66,
+    "cohen_kappa": {
+      "Expert_A_Label__Expert_B_Label": 0.9523679912901469,
+      "Expert_A_Label__Expert_A_Round2_Label": 0.9864005711760107,
+      "Expert_B_Label__Expert_B_Round2_Label": 0.9795946129778261
+    }
+  },
+  "decision": "NO_GO_TRAINING_PENDING_DUPLICATE_QUARANTINE_LABEL_SOURCE_ADJUDICATION_AND_GROUP_SPLIT",
+  "unique_sha256_by_metadata_label": {
+    "Black Rot": 100,
+    "Esca": 888,
+    "Healthy": 769,
+    "Leaf Blight": 655
+  },
+  "duplicate_groups_touching_metadata_label": {
+    "Black Rot": 99,
+    "Esca": 3,
+    "Healthy": 331,
+    "Leaf Blight": 16
+  },
+  "cross_vineyard_duplicate_groups_touching_metadata_label": {
+    "Black Rot": 99,
+    "Esca": 3,
+    "Healthy": 324,
+    "Leaf Blight": 14
+  },
+  "comparison_with_huggingface_mirror": {
+    "matching_basenames": 3477,
+    "matching_exact_sha256": 3477,
+    "mismatching_image_bytes": 0,
+    "conclusion": "Hugging Face Parquet mirror contains the same image bytes as the original Mendeley V5 archive; the integrity findings are not caused by a different image set."
+  },
+  "paper_claim_comparison": {
+    "paper_vineyards_claimed": 34,
+    "archive_vineyard_ids": 28,
+    "paper_capture_period_claimed": "July-November 2023",
+    "archive_capture_dates": [
+      "2023-06-15"
+    ],
+    "paper_devices_claimed": [
+      "Samsung Galaxy S21 Ultra",
+      "Redmi Note 10 5G"
+    ],
+    "archive_devices": [
+      "Redmi Note 10 5G"
+    ],
+    "paper_inter_rater_kappa_claimed": 0.86,
+    "paper_intra_rater_kappa_claimed": 0.92,
+    "recomputed_inter_rater_kappa_from_published_200_row_subset": 0.9523679912901469,
+    "recomputed_intra_rater_kappa_expert_A": 0.9864005711760107,
+    "recomputed_intra_rater_kappa_expert_B": 0.9795946129778261,
+    "note": "The supplied annotation subset and the released archive do not reproduce all paper-level claims; author clarification is required."
+  },
+  "phash_screen": {
+    "algorithm": "drplant-dct-phash-v1",
+    "threshold_hamming": 6,
+    "candidate_pairs": 183,
+    "distinct_images_in_pairs": 366,
+    "distance_counts": {
+      "0": 174,
+      "2": 6,
+      "4": 1,
+      "6": 2
+    },
+    "cross_metadata_label_pairs": 182,
+    "same_metadata_label_pairs": 1,
+    "note": "Labels were joined from the original metadata.json, not the folder name."
+  },
+  "conclusion": "Original archive verified against mirror. Metadata label is provisionally better supported than folder label by the supplied 200-row annotation subset (198 unanimous round-2 labels match metadata, 0 disagree; 66 of those 198 disagree with folder). However, the archive has severe exact/perceptual duplication, 28-vs-34 vineyard discrepancy, single-date/single-device metadata and annotation-kappa mismatch. NO-GO for model training or vineyard-disjoint evaluation pending author reconciliation and independent review."
+}
