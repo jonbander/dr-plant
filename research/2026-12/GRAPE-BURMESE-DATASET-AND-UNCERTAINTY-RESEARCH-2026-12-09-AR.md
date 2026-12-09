@@ -67,3 +67,46 @@ The external test results are particularly relevant:
 - Burmese dataset record: https://data.mendeley.com/datasets/k6gy38xv89/1
 - 2026 reliability paper: https://doi.org/10.3389/fpls.2026.1839652
 - Paper's external validation description and results: https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1839652/full
+
+
+## 4. Italy multispectral vineyard dataset — high-value modality candidate
+
+**Source:** Saccuti, Graziosi & Lodi Rizzini (2025), Zenodo DOI [10.5281/zenodo.14936376](https://doi.org/10.5281/zenodo.14936376).  
+**Package:** 4.8 GB ZIP; Zenodo explicitly lists **CC BY 4.0**.  
+**Collection:** two vineyards belonging to Cantine Riunite in Correggio, Emilia-Romagna, Italy; three Lambrusco cultivars (Ancellotta, Marani, Salamino).  
+**Capture:** MicaSense RedEdge-P with six bands (blue, green, red, red-edge, NIR, panchromatic) plus calibration panels and downwelling light sensor; 172 image captures.  
+**Structure:** raw data are grouped into unique SESSION folders corresponding to a specific vineyard plant; each capture contains six spectral-band images. Annotation JSON maps plant/session entries to health labels, vineyard location, acquisition period, vineyard type, and capture count.
+
+### Why it matters
+This is the strongest newly found candidate for a separate **multispectral / whole-vine expert**, not a drop-in RGB leaf classifier. It contains Esca and Flavescence dorée, and it has per-plant SESSION structure that can support grouping if the annotation JSON maps sessions consistently. It may provide color-independent spectral evidence (especially red-edge/NIR) that RGB-only models cannot observe.
+
+### Limitations and gates
+- Only 172 captures and two vineyards; plant-level observations, not thousands of independent leaves.
+- Disease/healthy counts are imbalanced.
+- Authors report that late acquisition allowed sunburn and nutritional symptoms to obscure disease cues.
+- Multispectral alignment, radiometric calibration, band-specific preprocessing, and sensor-specific validation are mandatory.
+- Must inspect the annotation JSON and SESSION-to-plant mapping before any split; all six bands from a capture and all captures from one plant must remain in the same fold.
+- Do not synthetically create six-channel inputs for existing RGB specialists or mix this data with RGB datasets as if sensor domains were equivalent.
+- Keep this as a separate research branch/module; no training before Phase 0 closes.
+
+**Decision:** HIGH PRIORITY for post-Phase-0 multimodal research, subject to session/plant audit and calibration checks. It is more useful for a future Esca/Flavescence whole-vine specialist than for the first RGB leaf MVP.
+
+## 5. Morocco grape-bunch powdery mildew severity dataset — separate organ task
+
+**Source:** Slimani (2026), Mendeley Data V1, DOI [10.17632/z2f3vdc6nh.1](https://doi.org/10.17632/z2f3vdc6nh.1).  
+**Reported package license:** CC BY 4.0.  
+**Data:** 2,068 field photographs of grape bunches collected during the 2023 fruiting season at one commercial vineyard in Bouarg, Nador Province, northeastern Morocco. Sony α230, 3872×2592.  
+**Labels:** ordinal visible powdery mildew severity: Healthy, Mild, Moderate, Severe (0–3), linked by image_id/global_degree with comments and exclusion indicator.
+
+### Decision
+This is **not leaf data** and must not be merged into the leaf classifier. It is a promising independent bunch/fruit severity module and could later extend Dr.Plant from leaf diagnosis to whole-vine organs. The source itself warns that it represents one vineyard and one season; it cannot establish regional generalization. Split original images before patching or augmentation, and keep every derivative with its parent image. No training until provenance, metadata, and expert label sampling are audited.
+
+## 6. Updated source priorities
+
+1. Finish Dryad human double-review and expert adjudication; this remains the immediate Phase 0 blocker.
+2. Request the Turkish 500-image four-vineyard external validation set and its vine/site keys from the 2026 reliability paper's corresponding author.
+3. Audit the Italian multispectral archive's SESSION/annotation structure and calibration pipeline before deciding whether it can support a separate plant-level split.
+4. Inspect Burmese original ZIP metadata and image provenance before deciding whether the 7.9 GB archive is worth acquiring.
+5. Audit the Morocco bunch dataset as a separate organ/severity task, not as leaf training data.
+
+These are source-audit priorities, not authorization to train. Production stays disabled.
