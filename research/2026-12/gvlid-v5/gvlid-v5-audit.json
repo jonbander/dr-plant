@@ -482,7 +482,22 @@
     "Exact duplicate image bytes recur under different vineyard IDs, so vineyard IDs cannot be trusted for a group-disjoint split without source-level reconciliation.",
     "Two exact-image groups cross class labels and require quarantine/manual expert review.",
     "No pHash/near-duplicate audit or overlap against every other Dr.Plant grape source is included in this audit.",
-    "This source audit does not independently verify the paper's expert annotation claims or establish Syrian/Mediterranean field validity."
+    "This source audit does not independently verify the paper's expert annotation claims or establish Syrian/Mediterranean field validity.",
+    "Project DCT pHash audit on 2,409 exact-unique images found 183 candidate near-duplicate pairs at Hamming distance <=6; 180 are cross-label (178 Esca/Leaf-blight), 174 at distance 0. All remain unreviewed and are quarantined from any split/training until manual image review."
   ],
-  "decision": "NO_GO_FOR_NEW_TRAINING_OR_VINEYARD_DISJOINT_EVALUATION_PENDING_SOURCE_RECONCILIATION_AND_MANUAL_REVIEW"
+  "decision": "NO_GO_FOR_NEW_TRAINING_OR_VINEYARD_DISJOINT_EVALUATION_PENDING_SOURCE_RECONCILIATION_EXACT_AND_PERCEPTUAL_DEDUPE_AND_MANUAL_REVIEW",
+  "phash_audit": {
+    "algorithm": "drplant-dct-phash-v1",
+    "threshold_hamming": 6,
+    "rows": 2409,
+    "unique_phashes": 2235,
+    "near_duplicate_pairs": 183,
+    "cross_label_pairs": 180,
+    "distance_counts": {
+      "0": 174,
+      "2": 6,
+      "4": 1,
+      "6": 2
+    }
+  }
 }
