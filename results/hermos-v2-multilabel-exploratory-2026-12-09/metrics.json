@@ -1,0 +1,136 @@
+{
+  "status": "exploratory_non_independent_multilabel_candidate",
+  "task": "image-level multi-label presence classification derived from Pascal VOC object labels",
+  "classes": [
+    "dead arm",
+    "downy mildew",
+    "healthy",
+    "powdery mildew"
+  ],
+  "images": 490,
+  "split_counts": {
+    "train": 341,
+    "validation": 75,
+    "test": 74
+  },
+  "groups_by_split": {
+    "train": 340,
+    "validation": 74,
+    "test": 74
+  },
+  "epochs": 8,
+  "learning_rate": 5e-05,
+  "batch_size": 16,
+  "initialized_from": "/workspace/dr-plant/results/grape-morphology-fusion-2026-11-26/grape-leaf-health-teacher-best.pt",
+  "teacher_classes": [
+    "Black_Rot",
+    "Brown_Spot",
+    "Downy_Mildew",
+    "Healthy",
+    "Mites"
+  ],
+  "best_validation_macro_f1": 0.6441455913533722,
+  "test": {
+    "macro_f1": 0.5299692622950819,
+    "micro_f1": 0.586046511627907,
+    "exact_match": 0.2702702702702703,
+    "per_class": {
+      "dead arm": {
+        "precision": 0.5483870967741935,
+        "recall": 0.5666666666666667,
+        "f1": 0.5573770491803278,
+        "support": 30,
+        "predicted_positive": 31
+      },
+      "downy mildew": {
+        "precision": 0.4,
+        "recall": 0.2857142857142857,
+        "f1": 0.3333333333333333,
+        "support": 7,
+        "predicted_positive": 5
+      },
+      "healthy": {
+        "precision": 0.43902439024390244,
+        "recall": 0.782608695652174,
+        "f1": 0.5625,
+        "support": 23,
+        "predicted_positive": 41
+      },
+      "powdery mildew": {
+        "precision": 0.7878787878787878,
+        "recall": 0.5777777777777777,
+        "f1": 0.6666666666666666,
+        "support": 45,
+        "predicted_positive": 33
+      }
+    },
+    "samples": 74
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.838344779357183,
+      "validation_macro_f1": 0.27727172958735735,
+      "validation_micro_f1": 0.3076923076923077,
+      "validation_exact_match": 0.12
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8091561897409277,
+      "validation_macro_f1": 0.26289160885511026,
+      "validation_micro_f1": 0.3258426966292135,
+      "validation_exact_match": 0.13333333333333333
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7595504186719744,
+      "validation_macro_f1": 0.29880212954747115,
+      "validation_micro_f1": 0.3891891891891892,
+      "validation_exact_match": 0.16
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7437544991193978,
+      "validation_macro_f1": 0.3731058644851748,
+      "validation_micro_f1": 0.47715736040609136,
+      "validation_exact_match": 0.17333333333333334
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6938134501756461,
+      "validation_macro_f1": 0.5032251082251082,
+      "validation_micro_f1": 0.5074626865671642,
+      "validation_exact_match": 0.18666666666666668
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6906984892408868,
+      "validation_macro_f1": 0.5294687544687544,
+      "validation_micro_f1": 0.5247524752475248,
+      "validation_exact_match": 0.22666666666666666
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6460557239146526,
+      "validation_macro_f1": 0.5668063667323089,
+      "validation_micro_f1": 0.5517241379310345,
+      "validation_exact_match": 0.24
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6384890727982843,
+      "validation_macro_f1": 0.6441455913533722,
+      "validation_micro_f1": 0.6090909090909091,
+      "validation_exact_match": 0.28
+    }
+  ],
+  "limitations": [
+    "HERMOS labels are dataset annotations and have not been independently expert-reviewed by Dr.Plant.",
+    "No biological vineyard/plant/session IDs; pHash-only group split is not an independent field split.",
+    "Image-level labels are derived from bounding-box labels; co-occurring healthy and disease objects are represented as multi-label.",
+    "Dog labels were quarantined; four remaining classes only.",
+    "The Mendeley landing page claims CC BY 4.0 but file-level rights and weight-distribution permission were not independently verified; keep artifacts local research-only.",
+    "This is not an object detector and does not localize lesions.",
+    "Not production validated and not integrated into the app classifier."
+  ]
+}
