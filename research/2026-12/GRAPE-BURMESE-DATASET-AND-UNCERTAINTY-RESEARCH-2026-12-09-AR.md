@@ -177,3 +177,20 @@ This is not a newly discovered archive: it is the existing Tardif Esca V2 source
 
 ### Decision
 This is a **vine morphology / structure** source, not a disease dataset. It may support a future organ-structure model (trunk/canes/nodes) and help localize leaf/shoot/bunch context in whole-vine images, but its artificial backdrop limits direct field transfer. Because of CC BY-NC-SA 4.0, it is **research-only unless a compatible use case and obligations are explicitly reviewed**; do not include it in any commercial model/package or redistribute derivatives without resolving the share-alike terms. It is not required for the first grape-leaf disease model and should remain lower priority than the expertized Tardif source.
+
+
+## 10. Architecture consequence: expert diagnosis must be multi-stage and multi-organ
+
+The evidence from Tardif and the Italian multispectral collection changes the target architecture for the grape expert. A single leaf softmax classifier cannot represent all of the evidence required for diseases such as Flavescence dorée and Esca.
+
+Proposed research architecture (not yet implemented or trained):
+1. **Image quality / scope gate:** reject non-grape, unusable, too-blurry, or unsupported images before disease inference.
+2. **Organ and context router:** detect whether the input contains leaf, shoot/cane, bunch, or whole vine; preserve organ identity and scale.
+3. **Specialist perception modules:** leaf RGB specialist; shoot/bunch symptom detector; optional whole-vine context model; later, a separately calibrated multispectral branch.
+4. **Symptom evidence layer:** describe observed symptoms (chlorosis, interveinal pattern, necrosis, deformation, powdery growth, bunch drying, shoot lignification state) without immediately equating one symptom to one pathogen.
+5. **Differential diagnosis layer:** compare disease, pest, nutrient, abiotic, and normal seasonal explanations. The CONF/CONF+ labels in Tardif are useful hard-negative evidence, not disease names.
+6. **Cross-organ reasoning:** combine evidence from multiple organs only when the same vine identity is known; do not combine unrelated leaf photos as if they came from one plant.
+7. **Uncertainty / abstention:** output a ranked differential or "insufficient evidence / expert review required" when organs conflict, the image is OOD, or the model has not been validated for the target region.
+8. **Local knowledge synchronization:** use the locally cached, versioned disease knowledge base during inference; sync verified updates only when connected.
+
+This architecture preserves the existing specialist weights while giving the system a path from image classification toward expert-like differential reasoning. Each module must have its own dataset, labels, grouped split, calibration, and acceptance gate. The system must never turn a weak or ambiguous visual pattern into a confident pathogen diagnosis.
