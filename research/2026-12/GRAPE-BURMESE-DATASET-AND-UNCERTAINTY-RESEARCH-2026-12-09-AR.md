@@ -110,3 +110,20 @@ This is **not leaf data** and must not be merged into the leaf classifier. It is
 5. Audit the Morocco bunch dataset as a separate organ/severity task, not as leaf training data.
 
 These are source-audit priorities, not authorization to train. Production stays disabled.
+
+
+### Multispectral session structure — additional audit detail
+
+The paper's session table resolves an important provenance point: a SESSION is intended to represent a specific grapevine plant, not merely a camera batch. The disease rows list these sessions:
+- Flavescence dorée: Marani 0001, 0003, 0005, 0006, 0009, 0010, 0011, 0014, 0016; Ancellotta 0020, 0021; Salamino 0023, 0024, 0025, 0026, 0029.
+- Esca: Marani 0007, 0008, 0012, 0015, 0016; Salamino 0025.
+- Healthy: Marani 0002, 0004, 0013, 0017, 0018; Ancellotta 0022; Salamino 0027, 0028.
+- Calibration panels: 0000 and 0019.
+
+Two sessions (0016, 0025) are explicitly shared across FD and Esca labels. This is not necessarily an annotation error: the paper says those captures contain plants affected by both diseases. The annotation is therefore potentially multi-label at plant/session level. Do not force a single mutually exclusive label without inspecting the JSON and the actual plant-level semantics. Session 0019 contains calibration panels for two cultivars in the same field and must not be treated as a disease sample.
+
+The collection protocol says agronomists visually identified plants; plants showing only confounding symptoms such as sunburn or nutrient deficiencies were labelled healthy. This makes the healthy class operationally "no target disease recognized in the field" rather than a laboratory-confirmed pathogen-negative control. The paper also warns that late-season sunburn/nutritional symptoms obscured FD/Esca on some plants.
+
+**Required split rule:** group all raw and processed outputs, all six bands, every capture angle, all file formats, and every derivative by the annotation's plant SESSION. The two mixed FD+Esca sessions must remain multi-label or be quarantined for expert adjudication. Calibration-panel sessions are excluded from disease training/evaluation. A split by individual capture or band would leak the same plant across folds.
+
+This structure materially improves the dataset's potential value, but it does not make the small two-vineyard sample sufficient for a stand-alone production expert.
