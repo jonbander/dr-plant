@@ -10,3 +10,10 @@
 تمت مزامنة التقارير والـ manifests والتسميات والمقاييس وسكربتات التدريب والتحقق إلى فرع GitHub البحثي عبر موصل GitHub. لكن `git push` من Box فشل لأن gh غير مسجل الدخول، ولذلك لم تُرفع ملفات الأوزان الثنائية إلى GitHub بعد. لا تعتبر وجود SHA256 في GitHub دليلاً على أن ملف الوزن نفسه موجود هناك.
 
 الأوزان محفوظة في Box؛ يلزم استعادة اعتماد GitHub داخل Box أو رفع الملفات الثنائية بطريقة موثوقة قبل اعتبار GitHub نسخة كاملة قابلة للتنزيل من النموذج.
+
+
+أضيفت أيضاً مخرجات تجربة full-unfreeze البديلة محلياً في Box:
+- `results/portela-grape-v1-full-unfreeze-refinement-2026-12-09/best-model.pt`
+- `results/portela-grape-v1-full-unfreeze-refinement-2026-12-09/portela-grape-five-class-full-unfreeze.onnx`
+
+هذه الملفات الثنائية أيضاً لم تُرفع إلى GitHub حتى الآن.
