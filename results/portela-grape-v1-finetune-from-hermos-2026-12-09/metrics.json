@@ -1,0 +1,213 @@
+{
+  "status": "research_only_date_grouped_field_candidate",
+  "dataset": "Portela North Portugal grape field data",
+  "images": 5255,
+  "split_counts": {
+    "train": 2725,
+    "validation": 795,
+    "test": 1735
+  },
+  "groups_by_split": {
+    "train": 9,
+    "validation": 3,
+    "test": 4
+  },
+  "train_class_counts": {
+    "Downy Mildew": 360,
+    "Erineum Mite": 651,
+    "Esca Complex": 781,
+    "Healthy": 585,
+    "Powdery Mildew": 348
+  },
+  "classes": [
+    "Downy Mildew",
+    "Esca Complex",
+    "Erineum Mite",
+    "Healthy",
+    "Powdery Mildew"
+  ],
+  "epochs": 12,
+  "initialized_from": "results/hermos-v2-multilabel-exploratory-2026-12-09/training-checkpoint.pt best_state",
+  "transferred_output_rows": [
+    "Downy Mildew",
+    "Healthy",
+    "Powdery Mildew"
+  ],
+  "new_output_rows_randomly_initialized": [
+    "Esca Complex",
+    "Erineum Mite"
+  ],
+  "best_validation_macro_f1": 0.4809286683323471,
+  "test": {
+    "accuracy": 0.4801152737752161,
+    "macro_f1": 0.5125455854691939,
+    "per_class": {
+      "Downy Mildew": {
+        "precision": 0.32463768115942027,
+        "recall": 0.34674922600619196,
+        "f1": 0.33532934131736525,
+        "support": 323,
+        "predicted": 345
+      },
+      "Esca Complex": {
+        "precision": 0.5666666666666667,
+        "recall": 0.9066666666666666,
+        "f1": 0.6974358974358974,
+        "support": 75,
+        "predicted": 120
+      },
+      "Erineum Mite": {
+        "precision": 0.5571428571428572,
+        "recall": 0.536697247706422,
+        "f1": 0.5467289719626168,
+        "support": 218,
+        "predicted": 210
+      },
+      "Healthy": {
+        "precision": 0.3856707317073171,
+        "recall": 0.6140776699029126,
+        "f1": 0.4737827715355805,
+        "support": 412,
+        "predicted": 656
+      },
+      "Powdery Mildew": {
+        "precision": 0.7004950495049505,
+        "recall": 0.4002828854314003,
+        "f1": 0.5094509450945095,
+        "support": 707,
+        "predicted": 404
+      }
+    },
+    "confusion_matrix": [
+      [
+        112,
+        20,
+        13,
+        134,
+        44
+      ],
+      [
+        2,
+        68,
+        2,
+        1,
+        2
+      ],
+      [
+        33,
+        10,
+        117,
+        41,
+        17
+      ],
+      [
+        79,
+        2,
+        20,
+        253,
+        58
+      ],
+      [
+        119,
+        20,
+        58,
+        227,
+        283
+      ]
+    ],
+    "samples": 1735
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5306112444728885,
+      "validation_accuracy": 0.35471698113207545,
+      "validation_macro_f1": 0.33354360065413263
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.3055033181129245,
+      "validation_accuracy": 0.389937106918239,
+      "validation_macro_f1": 0.38287507172928953
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.1600582022623185,
+      "validation_accuracy": 0.3937106918238994,
+      "validation_macro_f1": 0.3891585813277874
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.05324944959868,
+      "validation_accuracy": 0.43522012578616354,
+      "validation_macro_f1": 0.4330048992738759
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.9858642901849309,
+      "validation_accuracy": 0.4176100628930818,
+      "validation_macro_f1": 0.4263591597059542
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.9138450084476296,
+      "validation_accuracy": 0.4427672955974843,
+      "validation_macro_f1": 0.4469114403038314
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.8715547580675248,
+      "validation_accuracy": 0.45660377358490567,
+      "validation_macro_f1": 0.4597916005010296
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.8128001469975218,
+      "validation_accuracy": 0.4578616352201258,
+      "validation_macro_f1": 0.46046998931646205
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.7872235951729871,
+      "validation_accuracy": 0.4679245283018868,
+      "validation_macro_f1": 0.4638968839754057
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.7625624107658316,
+      "validation_accuracy": 0.4767295597484277,
+      "validation_macro_f1": 0.4809286683323471
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.7209625037438279,
+      "validation_accuracy": 0.4691823899371069,
+      "validation_macro_f1": 0.4738220751550206
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.6911363674741272,
+      "validation_accuracy": 0.4918238993710692,
+      "validation_macro_f1": 0.47667764384937356
+    }
+  ],
+  "limitations": [
+    "Portela labels are source-provided and not independently expert-reviewed by Dr.Plant.",
+    "Grouping uses filename capture date plus pHash duplicate links; no verified vineyard/plant/session identifiers.",
+    "Only 16 merged date groups; test and validation are date-held-out but not site-held-out.",
+    "12 records were excluded: duplicate/near-duplicate pairs and one cross-label pair.",
+    "This is source-domain fine-tuning, not Syrian field validation.",
+    "The HERMOS teacher was multi-label; only semantically identical downy, healthy and powdery output rows were transferred. Dead arm was not mapped to Esca; generic mites were not mapped to Erineum Mite.",
+    "Research-only; not an app production route."
+  ],
+  "onnxValidation": {
+    "status": "PASS",
+    "test_images_compared": 1735,
+    "max_absolute_logit_difference": 2.0384788513183594e-05,
+    "tolerance": 0.0001,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "dynamic_batch": true
+  }
+}
