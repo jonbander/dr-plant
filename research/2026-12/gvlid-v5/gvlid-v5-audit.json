@@ -1,0 +1,488 @@
+{
+  "dataset": "GVLiD Mendeley V5 mirrored as Hugging Face Project-AgML/gvlid_grapevine_leaf_disease",
+  "source": "https://data.mendeley.com/datasets/wkymf8bhcg/5",
+  "mirror": "https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease",
+  "license_claim": "CC BY 4.0 (Mendeley/HF dataset cards; attribution required)",
+  "parquet_shards": 4,
+  "images": 3477,
+  "unique_sha256": 2409,
+  "class_summary": {
+    "black_rot": {
+      "rows": 808,
+      "unique_sha256": 99,
+      "duplicate_rows": 808
+    },
+    "esca": {
+      "rows": 888,
+      "unique_sha256": 888,
+      "duplicate_rows": 2
+    },
+    "healthy": {
+      "rows": 1109,
+      "unique_sha256": 1093,
+      "duplicate_rows": 32
+    },
+    "leaf_blight": {
+      "rows": 672,
+      "unique_sha256": 331,
+      "duplicate_rows": 672
+    }
+  },
+  "exact_duplicate_groups": 446,
+  "exact_duplicate_extra_copies": 1068,
+  "exact_duplicate_groups_cross_vineyard_ids": 437,
+  "exact_duplicate_groups_cross_labels": 2,
+  "cross_label_duplicate_examples": [
+    [
+      {
+        "path": "black rot793.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_20"
+      },
+      {
+        "path": "black rot794.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_18"
+      },
+      {
+        "path": "black rot795.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_16"
+      },
+      {
+        "path": "black rot796.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_17"
+      },
+      {
+        "path": "black rot797.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_4"
+      },
+      {
+        "path": "black rot798.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_20"
+      },
+      {
+        "path": "black rot799.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_6"
+      },
+      {
+        "path": "black rot800.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_12"
+      },
+      {
+        "path": "esca002.jpg",
+        "label": "esca",
+        "vineyard": "Vineyard_11"
+      }
+    ],
+    [
+      {
+        "path": "black rot801.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_28"
+      },
+      {
+        "path": "black rot802.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_7"
+      },
+      {
+        "path": "black rot803.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_10"
+      },
+      {
+        "path": "black rot804.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_11"
+      },
+      {
+        "path": "black rot805.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_24"
+      },
+      {
+        "path": "black rot806.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_21"
+      },
+      {
+        "path": "black rot807.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_14"
+      },
+      {
+        "path": "black rot808.jpg",
+        "label": "black_rot",
+        "vineyard": "Vineyard_14"
+      },
+      {
+        "path": "esca248.jpg",
+        "label": "esca",
+        "vineyard": "Vineyard_11"
+      }
+    ]
+  ],
+  "metadata_label_mismatch_rows": 1344,
+  "metadata_label_mismatch_examples": [
+    {
+      "path": "esca001.jpg",
+      "folder_label": "esca",
+      "metadata_label": "Black Rot"
+    },
+    {
+      "path": "healthy329.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy330.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy331.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy332.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy333.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy334.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy335.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy336.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy337.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy338.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy339.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy340.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy341.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy342.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy343.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy344.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy345.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy346.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy347.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy348.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy349.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy350.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy351.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    },
+    {
+      "path": "healthy352.jpg",
+      "folder_label": "healthy",
+      "metadata_label": "Leaf Blight"
+    }
+  ],
+  "vineyard_ids_in_mirror": 28,
+  "vineyard_class_counts": {
+    "Vineyard_1": {
+      "black_rot": 14,
+      "esca": 34,
+      "healthy": 35,
+      "leaf_blight": 26
+    },
+    "Vineyard_10": {
+      "black_rot": 34,
+      "esca": 37,
+      "healthy": 35,
+      "leaf_blight": 19
+    },
+    "Vineyard_11": {
+      "black_rot": 29,
+      "esca": 41,
+      "healthy": 39,
+      "leaf_blight": 24
+    },
+    "Vineyard_12": {
+      "black_rot": 33,
+      "esca": 33,
+      "healthy": 44,
+      "leaf_blight": 24
+    },
+    "Vineyard_13": {
+      "black_rot": 26,
+      "esca": 29,
+      "healthy": 42,
+      "leaf_blight": 20
+    },
+    "Vineyard_14": {
+      "black_rot": 30,
+      "esca": 30,
+      "healthy": 39,
+      "leaf_blight": 18
+    },
+    "Vineyard_15": {
+      "black_rot": 21,
+      "esca": 30,
+      "healthy": 48,
+      "leaf_blight": 26
+    },
+    "Vineyard_16": {
+      "black_rot": 17,
+      "esca": 28,
+      "healthy": 40,
+      "leaf_blight": 24
+    },
+    "Vineyard_17": {
+      "black_rot": 32,
+      "esca": 31,
+      "healthy": 37,
+      "leaf_blight": 23
+    },
+    "Vineyard_18": {
+      "black_rot": 29,
+      "esca": 35,
+      "healthy": 28,
+      "leaf_blight": 30
+    },
+    "Vineyard_19": {
+      "black_rot": 33,
+      "esca": 31,
+      "healthy": 29,
+      "leaf_blight": 19
+    },
+    "Vineyard_2": {
+      "black_rot": 24,
+      "esca": 33,
+      "healthy": 40,
+      "leaf_blight": 25
+    },
+    "Vineyard_20": {
+      "black_rot": 33,
+      "esca": 16,
+      "healthy": 32,
+      "leaf_blight": 27
+    },
+    "Vineyard_21": {
+      "black_rot": 30,
+      "esca": 29,
+      "healthy": 40,
+      "leaf_blight": 21
+    },
+    "Vineyard_22": {
+      "black_rot": 40,
+      "esca": 26,
+      "healthy": 29,
+      "leaf_blight": 35
+    },
+    "Vineyard_23": {
+      "black_rot": 32,
+      "esca": 35,
+      "healthy": 47,
+      "leaf_blight": 21
+    },
+    "Vineyard_24": {
+      "black_rot": 34,
+      "esca": 40,
+      "healthy": 45,
+      "leaf_blight": 25
+    },
+    "Vineyard_25": {
+      "black_rot": 39,
+      "esca": 35,
+      "healthy": 37,
+      "leaf_blight": 23
+    },
+    "Vineyard_26": {
+      "black_rot": 37,
+      "esca": 37,
+      "healthy": 42,
+      "leaf_blight": 26
+    },
+    "Vineyard_27": {
+      "black_rot": 26,
+      "esca": 25,
+      "healthy": 45,
+      "leaf_blight": 29
+    },
+    "Vineyard_28": {
+      "black_rot": 28,
+      "esca": 37,
+      "healthy": 37,
+      "leaf_blight": 22
+    },
+    "Vineyard_3": {
+      "black_rot": 33,
+      "esca": 37,
+      "healthy": 34,
+      "leaf_blight": 19
+    },
+    "Vineyard_4": {
+      "black_rot": 23,
+      "esca": 27,
+      "healthy": 50,
+      "leaf_blight": 26
+    },
+    "Vineyard_5": {
+      "black_rot": 27,
+      "esca": 33,
+      "healthy": 39,
+      "leaf_blight": 28
+    },
+    "Vineyard_6": {
+      "black_rot": 21,
+      "esca": 27,
+      "healthy": 47,
+      "leaf_blight": 34
+    },
+    "Vineyard_7": {
+      "black_rot": 24,
+      "esca": 27,
+      "healthy": 41,
+      "leaf_blight": 15
+    },
+    "Vineyard_8": {
+      "black_rot": 34,
+      "esca": 37,
+      "healthy": 44,
+      "leaf_blight": 15
+    },
+    "Vineyard_9": {
+      "black_rot": 25,
+      "esca": 28,
+      "healthy": 44,
+      "leaf_blight": 28
+    }
+  },
+  "coordinate_variants_per_vineyard": {
+    "Vineyard_1": 1,
+    "Vineyard_10": 1,
+    "Vineyard_11": 1,
+    "Vineyard_12": 1,
+    "Vineyard_13": 1,
+    "Vineyard_14": 1,
+    "Vineyard_15": 1,
+    "Vineyard_16": 1,
+    "Vineyard_17": 1,
+    "Vineyard_18": 1,
+    "Vineyard_19": 1,
+    "Vineyard_2": 1,
+    "Vineyard_20": 1,
+    "Vineyard_21": 1,
+    "Vineyard_22": 1,
+    "Vineyard_23": 1,
+    "Vineyard_24": 1,
+    "Vineyard_25": 1,
+    "Vineyard_26": 1,
+    "Vineyard_27": 1,
+    "Vineyard_28": 1,
+    "Vineyard_3": 1,
+    "Vineyard_4": 1,
+    "Vineyard_5": 1,
+    "Vineyard_6": 1,
+    "Vineyard_7": 1,
+    "Vineyard_8": 1,
+    "Vineyard_9": 1
+  },
+  "capture_time_unique": 540,
+  "capture_dates": [
+    "2023-06-15"
+  ],
+  "lighting_counts": {
+    "Overcast": 1164,
+    "Natural sunlight": 1175,
+    "Partly cloudy": 1138
+  },
+  "weather_counts": {
+    "Humid": 1160,
+    "Clear": 1141,
+    "Windy": 1176
+  },
+  "dimensions": {
+    "(1080, 1080)": 3477
+  },
+  "missing_fields": {},
+  "bad_images": [],
+  "limitations": [
+    "The paper reports 34 vineyards and a July-November 2023 collection period; the HF mirror exposes 28 vineyard IDs and only 2023-06-15 timestamps.",
+    "Metadata disease_type_metadata disagrees with the class label for many rows; folder/class label was retained as the mirror label, not silently reconciled.",
+    "Exact duplicate image bytes recur under different vineyard IDs, so vineyard IDs cannot be trusted for a group-disjoint split without source-level reconciliation.",
+    "Two exact-image groups cross class labels and require quarantine/manual expert review.",
+    "No pHash/near-duplicate audit or overlap against every other Dr.Plant grape source is included in this audit.",
+    "This source audit does not independently verify the paper's expert annotation claims or establish Syrian/Mediterranean field validity."
+  ],
+  "decision": "NO_GO_FOR_NEW_TRAINING_OR_VINEYARD_DISJOINT_EVALUATION_PENDING_SOURCE_RECONCILIATION_AND_MANUAL_REVIEW"
+}
