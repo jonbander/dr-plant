@@ -140,3 +140,28 @@ This structure materially improves the dataset's potential value, but it does no
 This is a small but strategically useful **spectral physiology reference**, especially for investigating disease-vs-abiotic symptom separability and nutrient-stress confounders. It is not suitable as a substitute for natural field-image validation and must not be merged into RGB classifier training as ordinary images. Keep as a reference / future spectral branch. Audit class-level sample counts, disease identities, measurement protocol, and any shared leaves before use.
 
 Source page: https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi%3A10.57745%2FWW7TY7
+
+
+## 8. Reassessment of the French Tardif expertized dataset already held in Box
+
+This is not a newly discovered archive: it is the existing Tardif Esca V2 source previously audited in Box. The paper and Mendeley record confirm that it is one of the most relevant sources for Dr.Plant's target because it covers **Flavescence dorée (FD), Esca, and confounding biotic/abiotic symptoms across whole vines and multiple organs**.
+
+**Source:** Tardif et al. (2023), Mendeley Data V2, DOI [10.17632/3dr9r3w3jn.2](https://doi.org/10.17632/3dr9r3w3jn.2); article DOI [10.1016/j.dib.2023.109230](https://doi.org/10.1016/j.dib.2023.109230). Reported license: CC BY 4.0.  
+**Collection:** 1,483 RGB whole-vine images, acquired in Nouvelle-Aquitaine, France, during 2020–2021, across 14 vineyard blocks and five varieties: Cabernet Sauvignon, Cabernet Franc, Merlot, Ugni Blanc, Sauvignon Blanc. Images were acquired at 1–2 m using an industrial flash.  
+**Expert annotation:** field diagnosis at whole-vine scale; symptom-level labels on 744 images for FD-symptomatic leaves, Esca-symptomatic leaves, and confounding leaves; shoot and bunch annotations on 110 images; 128 segmentation masks for shoots/bunches.
+
+### Why this source is central
+- It encodes the fact that FD diagnosis is not a leaf-only task: leaves, shoots, and bunches jointly matter.
+- It includes confounding diseases and abiotic/biotic stress, which is essential for avoiding false FD/Esca diagnoses.
+- Expert field diagnosis and symptom-level annotations are distinct targets and must remain separate.
+- The CONF versus CONF+ division is explicitly described by the authors as an arbitrary split for difficult confounders; do not treat it as a biological taxonomy or a clean disease class.
+
+### Previously completed archive audit in Box (not yet fully mirrored to GitHub)
+- 1,483 JPEG, 744 JSON annotation files, 128 PNG masks.
+- 36 exact-duplicate groups and 67 non-exact pHash candidate pairs.
+- A same-SHA image has conflicting M21/CONF+ and M21/FD labels.
+- The audit did not find reliable per-image site/block/vine/session identifiers in the downloaded archive, despite the paper describing collection across 14 blocks and two years. Thus the paper-level acquisition design cannot automatically be converted into a valid group split from the available archive.
+- The mask palette has 367 RGB colors and requires a documented palette audit before using masks as segmentation targets.
+
+### Decision
+**Very high scientific priority, but still blocked for new training.** Preserve the expert field diagnosis and symptom annotations as separate tasks; quarantine conflicting duplicate labels; inspect the 67 pHash candidates; reconstruct block/year grouping only if the original authors can provide a reliable image-to-block/vine mapping. Do not assume image-level random splits are independent. This source should anchor a future multi-organ FD/Esca/confounder specialist once provenance and split gates are satisfied.
