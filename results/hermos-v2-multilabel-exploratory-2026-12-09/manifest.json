@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "modelId": "hermos-v2-multilabel-exploratory-2026-12-09",
+  "architecture": "MobileNetV3-Small",
+  "input": {
+    "name": "input",
+    "shape": [
+      1,
+      3,
+      160,
+      160
+    ],
+    "colorSpace": "RGB",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      1,
+      4
+    ],
+    "activation": "sigmoid",
+    "threshold": 0.5,
+    "multiLabel": true
+  },
+  "classes": [
+    "dead arm",
+    "downy mildew",
+    "healthy",
+    "powdery mildew"
+  ],
+  "weights": "hermos-multilabel-mobilenetv3-small.onnx",
+  "labels": "labels.json",
+  "metrics": "metrics.json",
+  "onnxValidation": {
+    "status": "PASS",
+    "test_images_compared": 74,
+    "max_absolute_logit_difference": 1.0788440704345703e-05,
+    "tolerance": 0.0001,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "input_shape": [
+      1,
+      3,
+      160,
+      160
+    ],
+    "output_shape": [
+      1,
+      4
+    ]
+  },
+  "lifecycle": "research_only",
+  "productionEnabled": false,
+  "limitations": [
+    "HERMOS labels are dataset annotations and have not been independently expert-reviewed by Dr.Plant.",
+    "No biological vineyard/plant/session IDs; pHash-only group split is not an independent field split.",
+    "Image-level labels are derived from bounding-box labels; co-occurring healthy and disease objects are represented as multi-label.",
+    "Dog labels were quarantined; four remaining classes only.",
+    "The Mendeley landing page claims CC BY 4.0 but file-level rights and weight-distribution permission were not independently verified; keep artifacts local research-only.",
+    "This is not an object detector and does not localize lesions.",
+    "Not production validated and not integrated into the app classifier."
+  ]
+}
