@@ -1,0 +1,373 @@
+{
+  "archive_key_rows": 2550,
+  "unique_key_locations": 2550,
+  "images": 4950,
+  "folder_counts": {
+    "Vitis vinifera I": 1000,
+    "Vitis vinifera II": 1000,
+    "Vitis vinifera III": 1000,
+    "Vitis vinifera IV": 1000,
+    "Vitis vinifera V": 950
+  },
+  "dimensions": {
+    "(2048, 1536)": 4946,
+    "(160, 120)": 3,
+    "(1536, 2048)": 1
+  },
+  "bad_images": [],
+  "unmatched_images": [
+    [
+      "Vitis vinifera I",
+      "K0181A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera II",
+      "K1267A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera II",
+      "K1267B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1575A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1575B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1711A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1711B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1712A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1712B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1713A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "K1713B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "L0135A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "L0135B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "L0135C.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera III",
+      "L0267A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0759A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0759B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0767A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0767B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0768A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0768B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0841A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0841B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0842A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0842B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0861A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0861B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0862A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0862B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0873A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0873B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0874A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0874B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0947A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera IV",
+      "L0947B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1278A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1278B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1323A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1323B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1324A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1324B.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1653A.jpg",
+      "no_key_match"
+    ],
+    [
+      "Vitis vinifera V",
+      "L1653B.jpg",
+      "no_key_match"
+    ]
+  ],
+  "ambiguous_images": [],
+  "unique_sha256": 4950,
+  "exact_duplicate_groups": 0,
+  "exact_duplicate_extra_copies": 0,
+  "unique_dvit_accessions": 1246,
+  "unique_vine_locations": 2451,
+  "french_images": 504,
+  "french_key_rows": 284,
+  "repo_french_key_rows": 284,
+  "archive": {
+    "original_dryad_doi": "10.5061/dryad.g79cnp5mn",
+    "zenodo_mirror_record": "5001792",
+    "license": "CC0-1.0",
+    "archive_bytes": 2323266660,
+    "archive_md5": "e1c622f8bb9c584c0b849c913373f70a",
+    "archive_sha256": "ee50bc6ca94caee684e9cf88859c646f0a263456b75118f2e501a4cfb0061eb1",
+    "local_sha256_verified": true,
+    "local_md5_verified": true,
+    "key_csv_sha256": "3835781e84a141af37c2ffa3f48392c521d7639c879a8500aed338385afb6359",
+    "key_matches_user_supplied_sha256": true
+  },
+  "image_key_mapping": {
+    "images": 4950,
+    "key_matched_images": 4907,
+    "unmatched_images": 43,
+    "ambiguous_images": 0,
+    "matched_vine_groups": 2429,
+    "matched_dvit_accessions": 1245,
+    "matched_raw_cultivar_strings": 1096,
+    "matched_countries": 53,
+    "unmatched_image_names": [
+      "K0181A.jpg",
+      "K1267A.jpg",
+      "K1267B.jpg",
+      "K1575A.jpg",
+      "K1575B.jpg",
+      "K1711A.jpg",
+      "K1711B.jpg",
+      "K1712A.jpg",
+      "K1712B.jpg",
+      "K1713A.jpg",
+      "K1713B.jpg",
+      "L0135A.jpg",
+      "L0135B.jpg",
+      "L0135C.jpg",
+      "L0267A.jpg",
+      "L0759A.jpg",
+      "L0759B.jpg",
+      "L0767A.jpg",
+      "L0767B.jpg",
+      "L0768A.jpg",
+      "L0768B.jpg",
+      "L0841A.jpg",
+      "L0841B.jpg",
+      "L0842A.jpg",
+      "L0842B.jpg",
+      "L0861A.jpg",
+      "L0861B.jpg",
+      "L0862A.jpg",
+      "L0862B.jpg",
+      "L0873A.jpg",
+      "L0873B.jpg",
+      "L0874A.jpg",
+      "L0874B.jpg",
+      "L0947A.jpg",
+      "L0947B.jpg",
+      "L1278A.jpg",
+      "L1278B.jpg",
+      "L1323A.jpg",
+      "L1323B.jpg",
+      "L1324A.jpg",
+      "L1324B.jpg",
+      "L1653A.jpg",
+      "L1653B.jpg"
+    ]
+  },
+  "french_subset": {
+    "images": 504,
+    "key_rows": 284,
+    "unique_vine_groups": 272,
+    "unique_dvit_accessions": 145,
+    "unique_cultivars": 125,
+    "all_images_key_matched": true
+  },
+  "pHash_interpretation": {
+    "raw_threshold_6_pairs": 2792,
+    "threshold_2_pairs": 26,
+    "threshold_2_distance_counts": {
+      "0": 1,
+      "2": 25
+    },
+    "mean_foreground_silhouette_iou_for_threshold_2_pairs": 0.7667341012339003,
+    "min_foreground_silhouette_iou": 0.6218476529670705,
+    "max_foreground_silhouette_iou": 0.8624219131766975,
+    "mean_global_ssim": 0.7989194855049064,
+    "exact_sha_duplicates": 0,
+    "interpretation": "pHash overflags similar leaf shapes on a morphology dataset. These are shape-similarity candidates, not duplicate verdicts. Do not use pHash<=6 as a dedupe gate; exact SHA has zero duplicates. One pHash=0 pair remains a manual review candidate."
+  },
+  "morphology_split_candidate": {
+    "images": 284,
+    "classes": 20,
+    "dvit_groups": 71,
+    "folds": 3,
+    "fold_image_counts": {
+      "0": 93,
+      "1": 96,
+      "2": 95
+    },
+    "fold_group_counts": {
+      "0": 25,
+      "1": 23,
+      "2": 23
+    },
+    "classes_present_in_every_fold": true,
+    "dvit_group_leakage": 0,
+    "status": "CANDIDATE_SPLIT_NOT_TRAINED",
+    "group_key": "dvit accession"
+  },
+  "leafmask_candidates": {
+    "images": 150,
+    "source": "French subset",
+    "unique_vine_groups": 150,
+    "unique_dvit": 145,
+    "unique_cultivars": 125,
+    "otsu_threshold_stability_mean_iou": 0.9965591065438983,
+    "independent_color_background_method_mean_iou": 0.997192621022867,
+    "independent_method_min_iou": 0.9660143897659177,
+    "independent_method_pairs_below_0_95": 0,
+    "human_reviews_completed": 0,
+    "accepted_gold_masks": 0,
+    "status": "PREANNOTATION_ONLY_NOT_GOLD",
+    "box_directory": "/workspace/research-data/dryad-vitis-zenodo/goldmask-candidates",
+    "box_zip": "/workspace/research-data/dryad-vitis-zenodo/dryad-french-150-leafmask-candidates-2026-12-09.zip",
+    "box_zip_bytes": 51509291,
+    "review_app": "review.html included in Box ZIP; offline mobile-friendly CSV decision export; reviewer ID required"
+  },
+  "task_scope": "Morphology / cultivar reference only. The images are controlled/backlit lightbox photos, not field disease images and carry cultivar metadata, not disease labels.",
+  "decision": "APPROVED_MORPHOLOGY_REFERENCE_ONLY_NO_DISEASE_TRAINING_BEFORE_PHASE0"
+}
