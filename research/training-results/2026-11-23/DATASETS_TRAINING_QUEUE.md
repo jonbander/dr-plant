@@ -6,7 +6,7 @@
 | Citrus Leaf Disease (Zenodo 11148332 v1) | 1,863 unique images trained; 81 exact duplicate copies excluded; 16 perceptual pairs grouped | Three-class exploratory baseline; source labels unverified by Dr Plant |
 | Grape Leaf Health Classification (Mendeley 378c69nwk5/1) | 3,001 raw entries audited; 427 exact duplicate copies removed; 2,574 unique raw images trained; 34 pHash pairs grouped; augmented derivatives excluded | Five-class exploratory baseline; 61.17% test accuracy / 55.08% macro-F1; weak result, not deployable |
 | North Portugal 2026 (Zenodo 17343473) | Zenodo API returns 410; archive unavailable | Blocked until archive becomes retrievable |
-| FieldVitis (Zenodo 17289931) | Compiled from other sources; license field blank; source overlap not resolved | Blocked pending rights and overlap audit |
+| FieldVitis V2 (Zenodo 17307846) | 555 images audited; 272 exact overlaps ESCA V1, 175 GVLiD, 20 PlantDoc; 158 Leaf_blight images map to Healthy/Esca in original GVLiD metadata; only 88 unmatched with no per-image lineage | Rejected as independent source; no training/evaluation until provenance and labels resolved. See cross-source audit. |
 | Grapevine bunch powdery mildew severity | 2,068 field bunch images; 4.21 GB download | Separate bunch-severity task; not a leaf classifier |
 | CitrusUAT | Segmentation annotations and license need audit | Keep segmentation separate |
 | Citrus orange-fruit COCO archive | Object-detection task | Keep separate from leaf classifier |
