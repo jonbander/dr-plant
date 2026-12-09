@@ -1,0 +1,15 @@
+{
+  "threshold": 2,
+  "pairs": 26,
+  "distance_counts": {
+    "2": 25,
+    "0": 1
+  },
+  "mean_leaf_silhouette_iou": 0.7667341012339003,
+  "min_leaf_silhouette_iou": 0.6218476529670705,
+  "max_leaf_silhouette_iou": 0.8624219131766975,
+  "mean_global_ssim": 0.7989194855049064,
+  "same_group_pairs": 0,
+  "cross_label_pairs": 26,
+  "note": "These pairs are shape-similarity candidates, not duplicates. Exact SHA-256 audit found zero duplicate images. Do not quarantine or merge accessions based on pHash alone."
+}
