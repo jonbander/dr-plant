@@ -1,0 +1,32 @@
+{
+  "source": "Dryad Vitis vinifera leaf images, Zenodo mirror 5001792, CC0",
+  "french_images_available": 504,
+  "unique_dvit_in_french_candidates": 145,
+  "selected_candidates": 150,
+  "unique_vine_groups_selected": 150,
+  "unique_dvit_selected": 145,
+  "unique_cultivars_selected": 125,
+  "folder_counts": {
+    "Vitis vinifera I": 27,
+    "Vitis vinifera II": 14,
+    "Vitis vinifera III": 34,
+    "Vitis vinifera IV": 44,
+    "Vitis vinifera V": 31
+  },
+  "mean_heuristic_quality_score": 0.9591159784271133,
+  "mean_stability_iou": 0.9965591065438983,
+  "mean_foreground_fraction": 0.26748424318101677,
+  "review_status": "NO_HUMAN_REVIEW_COMPLETED",
+  "accepted_gold_masks": 0,
+  "important": "All masks are automatic Otsu preannotations. They are not Gold Masks and must not be used for training until two independent reviewers and adjudication confirm leaf boundaries.",
+  "independent_color_background_method": {
+    "mean_iou_vs_gray_otsu": 0.997192621022867,
+    "median_iou": 0.9977752328567464,
+    "p10_iou": 0.9958798260264268,
+    "minimum_iou": 0.9660143897659177,
+    "count_iou_below_0_90": 0,
+    "count_iou_below_0_95": 0,
+    "method": "median border RGB background estimate + Otsu on color distance; same morphology cleanup",
+    "interpretation": "High algorithmic agreement supports mask stability but does not replace two independent human reviews or expert adjudication."
+  }
+}
