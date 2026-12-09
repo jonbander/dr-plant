@@ -208,23 +208,8 @@
       ],
       "taxonomyAudit": {
         "pap
-[... 49174 bytes omitted ...]
-f occurrence or validation in Syria.",
-      "currentDecision": "TOP_PRIORITY_GRAPEVINE_ERINEUM_MITE_AND_MULTIDISEASE_FIELD_DATASET_OPEN_LICENSE_AND_PUBLISHER_CHECKSUMS_RECORDED",
-      "evidenceNote": "Do not mark disease labels expert_confirmed: the paper reports symptom-based visual classification and independent QC, without laboratory confirmation. Treat as reported visual labels pending independent plant-pathologist review.",
-      "blockers": [
-        "Audit per-vine, vineyard, date and cultivar identifiers to prevent split leakage",
-        "Review symptom-only labels and distinguish confirmed pathogen from lookalike symptoms",
-        "Compare SHA-256/pHash with existing grapevine sources and FieldVitis",
-        "Retain natural field photos separately from any training-time augmented views",
-        "Download only the 770 MB resized archive first for controlled audit; preserve the 16.7 GB original archive unless higher resolution is specifically needed",
-        "After downloading, verify the publisher-provided MD5 checksums and compute local SHA-256 before ingest"
-      ],
-      "availability": "Open access; active published version 17343474. Parent concept DOI 17343473 currently returns 410/deleted; use version DOI 17343474."
-    },
-    {
-      "id": "peru-lemon-leafminer-1134-2026",
-      "name": "Early detection of citrus leafminer (Phyllocnistis citrella) in lemon trees using artificial intelligence",
+[... 50524 bytes omitted ...]
+ citrus leafminer (Phyllocnistis citrella) in lemon trees using artificial intelligence",
       "scope": {
         "images": 1134,
         "crops": 1,
@@ -389,28 +374,39 @@ f occurrence or validation in Syria.",
           "Viosinho",
           "Malvasia Fina"
         ],
-        "vineyard_locations_reported": 4
+        "vineyard_locations_reported": 4,
+        "images_audited": 5267,
+        "unique_sha256": 5257,
+        "exact_duplicate_groups": 10,
+        "exact_duplicate_extra_copies": 10,
+        "phash_candidate_pairs": 11,
+        "cross_label_duplicate_groups": 1,
+        "unique_capture_dates": 17
       },
       "license": {
         "article": "CC-BY-4.0",
-        "image_archive": "unknown_pending_replacement_Zenodo_record_or_author_confirmation",
-        "status": "not_verified_for_image_reuse"
+        "image_archive": "CC-BY-4.0_verified_on_active_Zenodo_record_17343474",
+        "status": "archive_downloaded_and_publisher_MD5_verified"
       },
       "sources": [
         "https://doi.org/10.1016/j.dib.2026.112743",
-        "https://doi.org/10.5281/zenodo.17343473",
+        "https://doi.org/10.5281/zenodo.17343474",
+        "https://zenodo.org/records/17343474",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/"
       ],
-      "provenance": "In-situ natural-light images from experimental/commercial vineyards in North Portugal; paper identifies four locations and three cultivars. Per-image vineyard/site/session metadata still needs archive audit.",
+      "provenance": "In-situ natural-light images from experimental/commercial vineyards in North Portugal; paper identifies four locations and three cultivars. Per-image vineyard/site/session metadata still needs archive audit. Active Zenodo v1 record 17343474 recovered and downloaded on 2026-12-09; resized archive 770,067,930 bytes, MD5 matches publisher. Audit: 5,267 images, all 1024x1024 and decodable, 5,257 unique SHA-256, 10 exact duplicate groups, one cross-label exact duplicate, 11 pHash pairs (10 distance 0, one distance 4). Filenames expose 17 dates (2024-06-28 to 2025-10-23) and healthy cultivar strings; archive contains no EXIF and no per-image vineyard/site/plant IDs or reviewer file.",
       "fieldSuitability": "High-priority field grape candidate for Esca, downy mildew, powdery mildew and erineum mite; Portuguese domain, not Syrian validation.",
-      "currentDecision": "HIGH_PRIORITY_BUT_ARCHIVE_RECORD_DELETED_HTTP_410_CONTACT_AUTHORS",
+      "currentDecision": "HIGH_PRIORITY_FIELD_CANDIDATE_NO_GO_TRAINING_AND_VINEYARD_DISJOINT_EVALUATION_PENDING_EXPERT_REVIEW_AND_SITE_IDS",
       "blockers": [
-        "Cited Zenodo record 17343473 returns API HTTP 410 and public record HTTP 404 as of 2026-12-09",
-        "Find a replacement archive or obtain data directly from corresponding author",
-        "Verify exact image-archive license and attribution terms separately from article license",
-        "Inspect per-image site/vine/cultivar metadata, class-label provenance, duplicates and source overlap",
-        "Create vineyard/site/session-disjoint split and independent expert review"
-      ]
+        "Obtain per-image vineyard/site IDs, GPS and plant/tree/leaf IDs from authors",
+        "Resolve cross-label exact duplicate pair Erineum Mite vs Healthy",
+        "Review all 11 pHash pairs; one pHash distance-4 pair and one cross-date pair",
+        "Review symptom-based labels with plant pathologist; no laboratory confirmation",
+        "Design date/site-aware split; 2024 images contain only Downy Mildew and Healthy, creating date/class confounding",
+        "Do not train before Phase 0 gate closes"
+      ],
+      "evidenceNote": "Exact SHA and pHash cross-source audit found no overlaps against GVLiD V5, FieldVitis V2, ESCA Mendeley V1 or PlantDoc. This confirms new image bytes relative to current local pool, not label correctness. Paper/record states labels are visible symptoms without laboratory confirmation; keep labels reported/symptom-based, not expert_confirmed.",
+      "availability": "Open access; active Zenodo v1 record 17343474; resized archive downloaded and MD5 verified."
     },
     {
       "id": "lld-lemon-leaf-2025",
