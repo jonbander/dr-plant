@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "test_images_compared": 1735,
+  "max_absolute_logit_difference": 2.86102294921875e-05,
+  "tolerance": 0.0001,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "dynamic_batch": true
+}
