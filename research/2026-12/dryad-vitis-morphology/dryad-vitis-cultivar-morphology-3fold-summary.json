@@ -1,0 +1,153 @@
+{
+  "task": "Vitis cultivar morphology classification only; not disease diagnosis",
+  "n_splits": 3,
+  "assignment_method": "deterministic_greedy_stratified_group_assignment",
+  "group_key": "dvit accession ID (same accession cannot cross folds)",
+  "images": 284,
+  "unique_dvit_groups": 71,
+  "cultivar_classes": 20,
+  "class_counts": {
+    "Black Hamburg": 13,
+    "Red Roumi": 11,
+    "Khalili": 13,
+    "Tokay": 10,
+    "Husseine": 12,
+    "Kishmishi": 12,
+    "Muscat Hamburg": 12,
+    "Seedless Tokay": 12,
+    "Black Kishmish": 13,
+    "Chardonay": 6,
+    "Catarratto": 11,
+    "Folle Blanche": 17,
+    "Zinfandel": 33,
+    "Cabernet Franc": 10,
+    "Carignane": 24,
+    "Chardonnay": 12,
+    "Gewurztraminer": 11,
+    "Palomino": 15,
+    "Pinot Noir": 27,
+    "Sylvaner": 10
+  },
+  "fold_image_counts": {
+    "0": 93,
+    "1": 96,
+    "2": 95
+  },
+  "fold_group_counts": {
+    "0": 25,
+    "1": 23,
+    "2": 23
+  },
+  "class_image_counts_by_fold": {
+    "Black Hamburg": {
+      "0": 2,
+      "1": 7,
+      "2": 4
+    },
+    "Black Kishmish": {
+      "0": 5,
+      "1": 4,
+      "2": 4
+    },
+    "Cabernet Franc": {
+      "0": 4,
+      "1": 4,
+      "2": 2
+    },
+    "Carignane": {
+      "0": 10,
+      "1": 7,
+      "2": 7
+    },
+    "Catarratto": {
+      "0": 4,
+      "1": 4,
+      "2": 3
+    },
+    "Chardonay": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "Chardonnay": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+    },
+    "Folle Blanche": {
+      "0": 4,
+      "1": 6,
+      "2": 7
+    },
+    "Gewurztraminer": {
+      "0": 4,
+      "1": 3,
+      "2": 4
+    },
+    "Husseine": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+    },
+    "Khalili": {
+      "0": 4,
+      "1": 4,
+      "2": 5
+    },
+    "Kishmishi": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+    },
+    "Muscat Hamburg": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+    },
+    "Palomino": {
+      "0": 4,
+      "1": 6,
+      "2": 5
+    },
+    "Pinot Noir": {
+      "0": 10,
+      "1": 9,
+      "2": 8
+    },
+    "Red Roumi": {
+      "0": 3,
+      "1": 4,
+      "2": 4
+    },
+    "Seedless Tokay": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+    },
+    "Sylvaner": {
+      "0": 4,
+      "1": 2,
+      "2": 4
+    },
+    "Tokay": {
+      "0": 1,
+      "1": 5,
+      "2": 4
+    },
+    "Zinfandel": {
+      "0": 12,
+      "1": 9,
+      "2": 12
+    }
+  },
+  "dvit_group_leakage_count": 0,
+  "classes_missing_in_any_fold": [],
+  "excluded_rows_from_full_manifest": 4666,
+  "status": "CANDIDATE_SPLIT_NOT_TRAINED",
+  "limitations": [
+    "Cultivar strings are source labels and may contain spelling variants; no silent synonym merge performed.",
+    "This controlled-lightbox dataset is not a field disease dataset.",
+    "43 images do not map to key.csv and are excluded; singleton/unknown cultivar labels are excluded from this split.",
+    "The split is a morphology research candidate only; Gold Mask review and Phase 0 gate remain open."
+  ]
+}
