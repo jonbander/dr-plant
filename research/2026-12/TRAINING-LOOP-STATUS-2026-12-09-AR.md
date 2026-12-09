@@ -29,3 +29,11 @@
 ## Current assessment
 
 Training now happens in a repeated cycle, but these two cycles do not yet create an expert grape diagnostician. The bottleneck is not the ability to optimize weights: it is source-domain shift, uncertain labels, missing biological group identifiers, and open-set confusion. Next model improvement must use expert-reviewed field labels and independent vineyard/site provenance, not simply more epochs on the same weak labels.
+
+
+### 3) Full-network refinement ablation
+- جرى فتح جميع طبقات Portela candidate بمعدلات تعلم منخفضة لمدة 6 عصور.
+- أفضل Validation Macro-F1 = 0.4769، أقل من النسخة الأب 0.4809؛ لذلك لم يتم اختيارها.
+- Test Macro-F1 الاستكشافي = 0.5438، لكن مجموعة الاختبار سبق الاطلاع عليها خلال دورة التطوير، فلا يُستخدم هذا الرقم لتجاوز قرار التحقق.
+- ONNX parity نجح على 1,735 صورة (max abs difference 2.86e-5).
+- القرار: حفظها كـ ablation فقط، والاحتفاظ بنسخة Portela السابقة كمرشح أفضل حسب التحقق.
