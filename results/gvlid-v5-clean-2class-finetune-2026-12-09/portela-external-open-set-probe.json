@@ -1,0 +1,80 @@
+{
+  "baseline_gvlid_v5": {
+    "samples": 5267,
+    "overall_prediction_counts": {
+      "0": 3373,
+      "1": 1894
+    },
+    "by_source_class": {
+      "Downy Mildew": {
+        "n": 1006,
+        "predicted_esca": 394,
+        "esca_prediction_rate": 0.39165009940357853,
+        "mean_esca_softmax_uncalibrated": 0.6075121866495855
+      },
+      "Erineum Mite": {
+        "n": 1013,
+        "predicted_esca": 436,
+        "esca_prediction_rate": 0.43040473840078974,
+        "mean_esca_softmax_uncalibrated": 0.5668617336032461
+      },
+      "Esca Complex": {
+        "n": 1000,
+        "predicted_esca": 72,
+        "esca_prediction_rate": 0.072,
+        "mean_esca_softmax_uncalibrated": 0.9159077641831245
+      },
+      "Healthy": {
+        "n": 1122,
+        "predicted_esca": 625,
+        "esca_prediction_rate": 0.5570409982174688,
+        "mean_esca_softmax_uncalibrated": 0.4474957988910846
+      },
+      "Powdery Mildew": {
+        "n": 1126,
+        "predicted_esca": 367,
+        "esca_prediction_rate": 0.3259325044404973,
+        "mean_esca_softmax_uncalibrated": 0.6594024336413491
+      }
+    }
+  },
+  "finetuned_candidate": {
+    "samples": 5267,
+    "overall_prediction_counts": {
+      "0": 3372,
+      "1": 1895
+    },
+    "by_source_class": {
+      "Downy Mildew": {
+        "n": 1006,
+        "predicted_esca": 405,
+        "esca_prediction_rate": 0.4025844930417495,
+        "mean_esca_softmax_uncalibrated": 0.5933527710104775
+      },
+      "Erineum Mite": {
+        "n": 1013,
+        "predicted_esca": 446,
+        "esca_prediction_rate": 0.44027640671273444,
+        "mean_esca_softmax_uncalibrated": 0.5592141720593794
+      },
+      "Esca Complex": {
+        "n": 1000,
+        "predicted_esca": 68,
+        "esca_prediction_rate": 0.068,
+        "mean_esca_softmax_uncalibrated": 0.9179387523612822
+      },
+      "Healthy": {
+        "n": 1122,
+        "predicted_esca": 622,
+        "esca_prediction_rate": 0.5543672014260249,
+        "mean_esca_softmax_uncalibrated": 0.44704303575359866
+      },
+      "Powdery Mildew": {
+        "n": 1126,
+        "predicted_esca": 354,
+        "esca_prediction_rate": 0.31438721136767317,
+        "mean_esca_softmax_uncalibrated": 0.6578896414168794
+      }
+    }
+  }
+}

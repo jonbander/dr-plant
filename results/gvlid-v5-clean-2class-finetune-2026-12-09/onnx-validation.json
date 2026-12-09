@@ -1,0 +1,17 @@
+{
+  "samples": 175,
+  "onnx_accuracy": 0.9942857142857143,
+  "onnx_macro_f1": 0.9928690762397621,
+  "onnx_confusion_matrix": [
+    [
+      126,
+      1
+    ],
+    [
+      0,
+      48
+    ]
+  ],
+  "max_abs_logit_difference_pt_vs_onnx": 3.147125244140625e-05,
+  "onnxruntime": "1.32.0"
+}

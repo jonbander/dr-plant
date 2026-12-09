@@ -1,0 +1,111 @@
+{
+  "status": "trained_and_tested",
+  "evaluation_scope": "group-isolated held-out test",
+  "architecture": "MobileNetV3-Small",
+  "pretrained_imagenet": false,
+  "freeze_backbone": false,
+  "unfreeze_last_blocks": 1,
+  "initialized_from": "results/gvlid-v5-clean-2class/best-model.pt",
+  "image_size": 160,
+  "seed": 42,
+  "epochs_requested": 3,
+  "epochs_completed": 3,
+  "manifest_sha256": "5a6147a6151eefe98e5f32b7badea93415a53a27da35e5826d7a26c22a5aa8fb",
+  "training_config": {
+    "image_root": "/workspace/research-data/gvlid-mendeley-v5/GVLiD GrapeVine Leaf identification of the Disease/original/DATASET",
+    "manifest_sha256": "5a6147a6151eefe98e5f32b7badea93415a53a27da35e5826d7a26c22a5aa8fb",
+    "batch_size": 16,
+    "learning_rate": 5e-05,
+    "seed": 42,
+    "image_size": 160,
+    "workers": 0,
+    "freeze_backbone": false,
+    "unfreeze_last_blocks": 1,
+    "exploratory_non_independent": false
+  },
+  "initialization": {
+    "pretrained_imagenet": false,
+    "init_from": "/workspace/dr-plant/results/gvlid-v5-clean-2class/best-model.pt",
+    "init_from_sha256": "41c5c17030ddfb5bf3a3d3bb73201237a9611ac75857d2190f36b8284bdc0307"
+  },
+  "best_validation_accuracy": 1.0,
+  "test_accuracy": 0.9942857142857143,
+  "test_macro_f1": 0.9928690762397621,
+  "classes": [
+    "Esca",
+    "Healthy"
+  ],
+  "test_classification_report": {
+    "Esca": {
+      "precision": 1.0,
+      "recall": 0.9921259842519685,
+      "f1-score": 0.9960474308300395,
+      "support": 127.0
+    },
+    "Healthy": {
+      "precision": 0.9795918367346939,
+      "recall": 1.0,
+      "f1-score": 0.9896907216494846,
+      "support": 48.0
+    },
+    "accuracy": 0.9942857142857143,
+    "macro avg": {
+      "precision": 0.9897959183673469,
+      "recall": 0.9960629921259843,
+      "f1-score": 0.9928690762397621,
+      "support": 175.0
+    },
+    "weighted avg": {
+      "precision": 0.994402332361516,
+      "recall": 0.9942857142857143,
+      "f1-score": 0.9943038763119444,
+      "support": 175.0
+    }
+  },
+  "test_confusion_matrix": [
+    [
+      126,
+      1
+    ],
+    [
+      0,
+      48
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.009031488029735801,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.011267843876627825,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.019135915556815545,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    }
+  ],
+  "images_per_split": {
+    "train": 953,
+    "test": 175,
+    "validation": 195
+  },
+  "groups_per_split": {
+    "train": 20,
+    "validation": 4,
+    "test": 4
+  },
+  "training_authorization": "User explicitly requested training on available data on 2026-12-09; this narrow exception is limited to the already audited GVLiD V5 Esca/Healthy subset. The general signed Phase 0 gate remains enabled for all other training entry points.",
+  "limitations": [
+    "Metrics apply only to these source datasets and this split, not Syrian coastal orchards.",
+    "Dataset class labels may not be laboratory-confirmed pathogens.",
+    "This is a baseline, not a production-validated model."
+  ]
+}

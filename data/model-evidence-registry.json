@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-09",
   "purpose": "Central index of audited Dr.Plant research models and evidence. This registry is not an ensemble and does not authorize clinical/agricultural diagnosis.",
   "productionModel": {
     "enabled": false,
@@ -417,6 +417,50 @@
         "Folder-derived labels have not been expert-reviewed.",
         "No Android runtime test, unknown-class rejection validation or production approval."
       ]
+    },
+    {
+      "id": "gvlid-v5-esca-healthy-finetune-2026-12-09",
+      "task": "grape Esca vs Healthy research classification; fine-tuned from preserved GVLiD V5 teacher",
+      "status": "research_only_finetuned_no_promotion_external_failure",
+      "datasetImages": 1323,
+      "classes": [
+        "Esca",
+        "Healthy"
+      ],
+      "architecture": "MobileNetV3-Small",
+      "initializedFrom": "results/gvlid-v5-clean-2class/best-model.pt",
+      "epochs": 3,
+      "bestValidationAccuracy": 1,
+      "testAccuracy": 0.9942857142857143,
+      "testMacroF1": 0.9928690762397621,
+      "split": "vineyard-disjoint reconstructed split: train 20 vineyards/953 images, validation 4/195, test 4/175; reconstructed from documented vineyard IDs and reported counts, not the missing original per-image split",
+      "onnxValidation": {
+        "status": "PASS",
+        "samples": 175,
+        "accuracy": 0.9942857142857143,
+        "macroF1": 0.9928690762397621,
+        "maxAbsLogitDifference": 0.00003147125244140625,
+        "runtime": "ONNX Runtime 1.32.0",
+        "sha256": "6c6bddbdf289d36f7901f8eef05641907b1a22a10b33ab9b474e85c4b1e03517"
+      },
+      "externalPortelaProbe": {
+        "status": "FAIL_OPEN_SET_GENERALIZATION",
+        "samples": 5267,
+        "baselineEscaRecallOnEscaComplex": 0.072,
+        "candidateEscaRecallOnEscaComplex": 0.068,
+        "baselineEscaFalsePositiveRateOnNonEsca": 0.427,
+        "candidateEscaFalsePositiveRateOnNonEsca": 0.428,
+        "details": "results/gvlid-v5-clean-2class-finetune-2026-12-09/portela-external-open-set-probe.json"
+      },
+      "artifacts": "results/gvlid-v5-clean-2class-finetune-2026-12-09/; binary artifacts preserved in connected Box workspace with SHA-256 register",
+      "limitations": [
+        "No improvement over original teacher on the internal held-out split.",
+        "External Portela probe shows severe failure: only 6.8% of Esca Complex samples predicted Esca and many non-Esca classes falsely predicted Esca.",
+        "Portela probe is a binary open-set warning test, not a five-class accuracy benchmark.",
+        "No Syrian coastal field validation; not a production diagnostic model.",
+        "Do not replace the existing app expert or combine binary logits with other class taxonomies."
+      ],
+      "datasetId": "gvlid-2026"
     }
   ],
   "blockedDatasets": [
