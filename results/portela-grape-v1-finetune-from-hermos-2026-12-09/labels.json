@@ -1,0 +1,33 @@
+[
+  {
+    "id": "Downy_Mildew",
+    "labelAr": "العفن الزغبي — تسمية المصدر فقط",
+    "sourceLabel": "Downy Mildew",
+    "cropId": "french_grape_leaf"
+  },
+  {
+    "id": "Esca_Complex",
+    "labelAr": "مركّب إيسكا — تسمية المصدر فقط",
+    "sourceLabel": "Esca Complex",
+    "cropId": "french_grape_leaf"
+  },
+  {
+    "id": "Erineum_Mite",
+    "labelAr": "عثّ الإرينوم — تسمية المصدر فقط",
+    "sourceLabel": "Erineum Mite",
+    "cropId": "french_grape_leaf"
+  },
+  {
+    "id": "Healthy",
+    "labelAr": "سليم وفق تسمية المصدر فقط",
+    "sourceLabel": "Healthy",
+    "cropId": "french_grape_leaf",
+    "healthy": true
+  },
+  {
+    "id": "Powdery_Mildew",
+    "labelAr": "البياض الدقيقي — تسمية المصدر فقط",
+    "sourceLabel": "Powdery Mildew",
+    "cropId": "french_grape_leaf"
+  }
+]
