@@ -32,6 +32,7 @@ This foundation is organized around four linked layers:
 - [13 — Olive decline and leaf-scorch differential](13-olive-decline-leaf-scorch-differential.md)
 - [14 — Walnut anthracnose and grape downy mildew: deep reading](14-walnut-anthracnose-grape-downy-mildew-deep-reading.md)
 - [15 — Knowledge-base consistency audit](15-knowledge-base-consistency-audit-2026-12-10.md)
+- [16 — Current-crop gap closure reading](16-current-crop-gap-closure-reading.md)
 
 ## Important diagnostic rule
 
@@ -54,7 +55,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; file 15 records the cross-file duplication/conflict audit and canonical ownership rules.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 16 record the cross-file consistency audit and subsequent gap-closure reading.
 
 ## Development rules
 
