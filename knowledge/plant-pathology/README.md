@@ -41,6 +41,7 @@ This foundation is organized around four linked layers:
 - [22 — Grapevine and lemon final evidence refinement](22-grapevine-lemon-final-evidence-refinement.md)
 - [23 — Walnut leaf differential deep reading](23-walnut-leaf-differential-deep-reading.md)
 - [24 — Olive leaf differential deep reading](24-olive-leaf-differential-deep-reading.md)
+- [25 — Four-crop knowledge closure audit and differential reasoning check](25-four-crop-knowledge-closure-audit-2026-12-11.md)
 
 ## Important diagnostic rule
 
@@ -63,7 +64,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–21 record subsequent crop gap-closure reading.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the current four-crop closure audit.
 
 ## Development rules
 
