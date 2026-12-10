@@ -34,6 +34,7 @@ This foundation is organized around four linked layers:
 - [15 — Knowledge-base consistency audit](15-knowledge-base-consistency-audit-2026-12-10.md)
 - [16 — Current-crop gap closure reading](16-current-crop-gap-closure-reading.md)
 - [17 — Citrus foliar differential deep reading](17-citrus-foliar-differential-deep-reading.md)
+- [18 — Grapevine arthropod, nutrient and walnut evidence update](18-grapevine-arthropod-nutrient-and-walnut-evidence-update.md)
 
 ## Important diagnostic rule
 
