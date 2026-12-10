@@ -1,0 +1,47 @@
+# Dr.Plant Plant Pathology Knowledge Base — Foundation V1
+
+**Status:** research foundation; not a validated diagnostic authority.  
+**Created:** 2026-12-10  
+**Scope:** scientific and extension knowledge, not image-dataset acquisition or model training.
+
+## Purpose
+
+Build a reusable plant-pathology reference that teaches the system to reason from a real field observation: host and cultivar, organ and leaf age, symptom morphology and distribution, signs of the causal agent, weather and orchard history, disease biology, and plausible alternatives. The objective is not to memorize disease names or map one color to one disease.
+
+This foundation is organized around four linked layers:
+
+1. **General plant pathology:** disease triangle, biotic/abiotic causes, symptoms vs signs, diagnostic process, epidemiology, and uncertainty.
+2. **Crop-specific disease dossiers:** grapevine, citrus, olive, and walnut first; the architecture is intended to expand to loquat and other Mediterranean crops.
+3. **Image-to-field reasoning:** what can and cannot be inferred from a photograph, what context is missing, and when to abstain or request laboratory confirmation.
+4. **Evidence provenance:** every claim must be traceable to a source, version, evidence class, and geographic/cultivar context.
+
+## Contents
+
+- [01 — Diagnostic reasoning framework](01-diagnostic-reasoning-framework.md)
+- [02 — Mediterranean crop dossiers](02-mediterranean-crop-dossiers.md)
+- [03 — Image-to-field bridge and model requirements](03-image-to-field-bridge.md)
+- [04 — Source register and evidence policy](04-source-register.md)
+
+## Important diagnostic rule
+
+A leaf symptom is an observation, not a pathogen identification. Yellowing, necrosis, spots, curling, and dieback can arise from pathogens, insects/mites, nutrient imbalance, water/temperature stress, herbicide injury, root problems, or combinations. A photograph may support a ranked differential diagnosis; it rarely proves the causal organism.
+
+## Current crop priorities
+
+- **Grapevine:** Esca/GLSD and trunk-disease foliar expression; downy mildew; powdery mildew; mite and thrips injury; nutrient and seasonal look-alikes.
+- **Citrus/lemon:** citrus canker, scab, melanose, greasy spot, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress.
+- **Olive:** peacock spot (Venturia oleaginea), cercospora leaf spot (Pseudocercospora cladosporioides), mite injury, and abiotic chlorosis/necrosis.
+- **Walnut:** bacterial blight (Xanthomonas arboricola pv. juglandis), fungal leaf spots/anthracnose, and normal seasonal senescence.
+
+## Evidence status
+
+This is a **V1 foundation**, not an exhaustive textbook. It intentionally distinguishes well-established patterns from ambiguous or context-dependent claims. The current source set includes university extension references and peer-reviewed reviews/studies. Crop-specific coverage and regional adaptation remain incomplete; no model should be enabled or described as expert on the basis of this knowledge base alone.
+
+## Development rules
+
+- Keep `main` untouched; this branch is research-only.
+- Do not mix knowledge acquisition with image harvesting or training.
+- Do not turn a symptom association into a causal claim without supporting evidence.
+- Preserve historical and regional variation; do not universalize a symptom seen in one cultivar or region.
+- Never infer a treatment recommendation from symptom recognition alone.
+- Extend with reviewed disease dossiers and update the evidence register as sources are read.
