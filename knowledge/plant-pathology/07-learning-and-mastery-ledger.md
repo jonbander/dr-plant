@@ -25,6 +25,14 @@ No disease is “expert mastered” solely because its source has been read. L4 
 | Citrus diseases | UC IPM / UF IFAS / Texas A&M references discovered; partial excerpts | L1 | Initial differential framework only | Full reading of canker, scab, melanose, greasy spot, leaf miner; compare symptoms and confirmation |
 | AI field diagnosis limitations | Jafar et al. 2024 full indexed text read (broad review) | L2 | Domain shift, look-alikes, mixed causes, field-image limitations and evaluation caveats | Prioritize primary field validation studies over generic benchmark claims |
 
+## New advanced reading entries
+
+| Topic | Evidence read | Current level | What has been learned | Remaining work |
+|---|---|---:|---|---|
+| Esca ecophysiology in Bordeaux | Full indexed text; eight Cabernet-Sauvignon vines over two years | L2 | Whole-vine sap flow may change before visible leaf symptoms; leaf-level measures variable; small study cannot set universal thresholds | Replicate across cultivars/sites; expert case comparison |
+| Esca wood mycobiome and foliar symptoms | Full indexed text; 12 vines, 48 wood samples | L2–L3 | *P. chlamydospora* detected in 60.4% of wood samples but qPCR amount not associated with foliar category; white rot/Hymenochaetaceae and Botryosphaeriaceae associations require causal restraint | Independent studies, tissue-specific sampling, pathology confirmation |
+| French walnut branch dieback/fruit blight | 2025 full indexed text; 12 southern French orchards; husks/twigs | L2 | Multi-taxon twig/husk syndrome; defoliation may be secondary; evidence cannot be repurposed as proof of leaf spot etiology | Dedicated leaf-focused studies; local cases; test classical anthracnose |
+
 ## New crop-specific learning entries
 
 | Topic | Evidence read | Current level | What has been learned | Remaining work |
