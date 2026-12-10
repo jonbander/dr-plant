@@ -256,3 +256,20 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 49. **“Proposal of Critical Nutrient Levels in Soil and Citrus Leaves Using the Boundary Line Method” (2025).** PMCID PMC12197041. https://pmc.ncbi.nlm.nih.gov/articles/PMC12197041/ — Full indexed text; commercial Brazilian citrus, region-specific nutrient ranges only.
 
 50. **EPPO Standard PM 3/90 (1) (2020), “Inspection of citrus fruits consignments.”** https://doi.org/10.1111/epp.12684 — Official fruit symptom and sampling reference for canker, Elsinoë scab and greasy-spot fruit symptoms.
+
+
+## Additional sources read in dossier 23
+
+51. **“Effects of Leaf Wetness Duration, Temperature, and Host Phenological Stage on Infection of Walnut by Xanthomonas arboricola pv. juglandis” (2023).** PMCID PMC10421262. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/ — Full indexed text; young vs mature leaf susceptibility, wetness/temperature response and 12 Mediterranean field-exposure validation trials using inoculated potted Chandler plants.
+
+52. **“Morphology and phylogeny of ascomycetes associated with walnut trees (Juglans regia) in Sichuan province, China” (2022).** PMCID PMC9632355. https://pmc.ncbi.nlm.nih.gov/articles/PMC9632355/ — Full indexed text; O. leptostyla microscopy, leaf pathogenicity/reisolation, and co-occurring leaf pathogens.
+
+53. **“Identification and pathogenicity analysis of leaf brown spot of Juglans regia in China” (2023).** PMCID PMC10122669. https://pmc.ncbi.nlm.nih.gov/articles/PMC10122669/ — Full indexed text; N. quercina field syndrome, multilocus ID, leaf inoculation and reisolation in Sichuan.
+
+54. **“Combined Metabarcoding and Multi-locus approach for Genetic characterization of Colletotrichum species associated with common walnut (Juglans regia) anthracnose in France” (2018).** PMCID PMC6050315. https://pmc.ncbi.nlm.nih.gov/articles/PMC6050315/ — Full indexed text; French own pathogenicity assay used wounded Lara fruits; separate Chinese C. fioriniae leaf-spot experiment is discussed and must not be conflated.
+
+55. **“Physiological symptoms induced by drought stress outweigh vascular pathogen infection in walnut” (2025).** PMCID PMC12062578. https://pmc.ncbi.nlm.nih.gov/articles/PMC12062578/ — Full indexed text; severe deficit irrigation caused late-experiment leaf yellowing and abscission irrespective of inoculation by D. mutila/N. parvum.
+
+56. **“Comparative Genomics of Xanthomonas euroxanthea and Xanthomonas arboricola pv. juglandis Strains Isolated from a Single Walnut Host Tree” (2021).** PMCID PMC8003016. https://pmc.ncbi.nlm.nih.gov/articles/PMC8003016/ — Full indexed text; distinct Xanthomonas species co-isolated from one Portuguese walnut tree; detection alone does not prove pathovar or causality.
+
+57. **“Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025).** PMID 41020761. https://pubmed.ncbi.nlm.nih.gov/41020761/ — Full indexed text; 12 French orchards sampled twigs and husks, not a dedicated leaf-lesion cohort.
