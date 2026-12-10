@@ -30,8 +30,8 @@ No disease is “expert mastered” solely because its source has been read. L4 
 | Topic | Evidence read | Current level | What has been learned | Remaining work |
 |---|---|---:|---|---|
 | Grapevine Eutypa vs Botryosphaeria vs Esca | Hmicha et al. 2022 full indexed review plus Del Frari et al. 2021 | L2–L3 | Overlapping foliar syndromes; wood anatomy and pruning wounds add key evidence; multiple causal fungi; year-to-year symptom variability | Primary French field studies; blind differentials; regional expert review |
-| Grapevine downy mildew | Selected abstracts and review abstract | L1 | Oomycete biology; upper oil spots and lower downy sporulation as a paired clue; wetness-dependent infection | Full-text symptom/epidemiology studies and field differential |
-| Grapevine powdery mildew | Review abstract and selected sources | L1 | Superficial colonies on either leaf surface; no free water requirement for infection | Full-text morphology, microscopy and field differential |
+| Grapevine downy mildew | 2024 pathogenicity review full indexed text; selected epidemiology study | L2 | Oomycete vs true fungus; overwintering oospores; zoospore movement in water films; stomatal entry; oil spots; humid-condition sporulation and repeated cycles | Dedicated field diagnostic review; French field cases; blind testing |
+| Grapevine powdery mildew | 2021 resistance review full indexed text (morphology introduction and pathogen biology) | L2 (limited scope) | *E. necator* is an obligate biotroph; whitish roughly circular epiphytic colonies become powdery with conidia; all green tissues can be infected | A dedicated disease biology/field diagnosis review and microscopy-based differential still needed |
 | Grape erineum mite | Selected abstracts | L1 | Upper blisters paired with lower erineum; species confirmation needs microscopy | Full-text diagnostic source and local case testing |
 | Walnut anthracnose / fungal leaf spots | Not yet fully read | L0 | Differential placeholder only | Full source review before teaching detailed rules |
 
