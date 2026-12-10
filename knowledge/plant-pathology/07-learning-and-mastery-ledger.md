@@ -52,22 +52,29 @@ No disease is “expert mastered” solely because its source has been read. L4 
 Do not merge evidence levels. Keep leaf, twig, wood, fruit and husk findings separate unless the study directly tests multiple tissues.
 
 ## Knowledge gaps that block expert-teacher claims
-1. No comprehensive full-text citrus diagnostic dossier.
+1. Citrus now has a first structured L2 dossier (file 17), but current official distribution/protocol checks, Mediterranean greasy-spot etiology, local nutrient calibration and citrus mite/thrips remain open.
 2. No completed grape E. necator disease-cycle/field differential dossier.
 3. Grape mite and thrips evidence remains preliminary.
-4. No deep walnut/loquat regional disease coverage beyond the dossiers listed.
+4. Walnut still needs European leaf-specific O. leptostyla cultivar/field evidence; walnut Xaj wetness/temperature evidence is stronger but not Syrian validation.
 5. No Syrian-coast prevalence or cultivar-specific field evidence.
 6. No independent blind case evaluation.
 7. Taxonomy and official diagnostic standards are not checked for every organism.
 
 ## Next study sequence
-1. Grapevine: Erysiphe necator life cycle and field differential; then Colomerus vitis, thrips and abiotic/nutritional mimics.
-2. Walnut: European cultivar susceptibility and field epidemiology of O. leptostyla; strengthen separation from Xaj.
-3. Olive: microscopy and epidemiology distinguishing Venturia oleaginea and Pseudocercospora cladosporioides, including mixed infections.
-4. Citrus: complete full-text disease dossiers.
-5. Build genuinely unseen case tests only after enough discriminating knowledge is documented.
+1. Grapevine: French/European Erysiphe necator phenology and field differential; then Colomerus vitis and grape-specific thrips.
+2. Walnut: European cultivar susceptibility and field epidemiology of O. leptostyla; strengthen leaf-focused separation from Xaj.
+3. Olive: microscopy, pathogenicity and epidemiology distinguishing Venturia oleaginea and Pseudocercospora cladosporioides, including mixed infections.
+4. Citrus: current official distribution/diagnostic standards, citrus mites/thrips, Mediterranean nutrient/abiotic differential and unresolved greasy-spot-like symptoms.
+5. Cross-crop consistency audit and genuinely unseen case tests only after enough discriminating knowledge is documented.
 
 ## Gate before any model/training/programming changes
 No architecture, labels, runtime routing, training or weights may change merely because the knowledge base has grown. Any later transition requires source-to-claim traceability, reviewed ontology, explicit uncertainty rules, blind reasoning tests, separate image-to-phenotype evaluation, regional expert review and the project's Phase 0 data gates.
 
 The intended future system is a hypothesis, not an implemented or validated capability.
+
+
+| Citrus canker Xanthomonas citri subsp. citri | 2003 profile abstract; 2010 LAMP full indexed text; 2022 MALDI-TOF full indexed text | L2 | Corky erumpent lesions; canker mimics phytotoxicity; MALDI-TOF is lab proof-of-concept, not image diagnosis; historical Mediterranean absence statement is dated | Current EPPO status and diagnostic standard; Mediterranean field cases |
+| Citrus scab Elsinoë fawcettii / E. australis | EFSA 2017 full indexed text; 2019 E. fawcettii genome paper full indexed text | L2 | Distinct taxa/pathotypes and host ranges; raised wart-like lesions; genome candidates are predictions, not diagnostic markers | Current official distribution; Mediterranean cultivar/field progression |
+| Citrus greasy-spot-like lesions | 2017 Panama/Spain primary study, full indexed text | L2–L3 provisional | Spain isolates identified as Amycosphaerella africana; pathogenicity not reproduced on tested Ortanique; Panama Z. citri-griseum complex pathogenicity demonstrated and reisolated | Etiology of Spanish/Sicilian-like lesions; local multilocus/pathogenicity evidence |
+| Citrus leaf miner Phyllocnistis citrella | 2002 Mediterranean abstract; 2021 Punjab Kinnow full indexed text | L2 | Serpentine mines on tender flush; young leaf susceptibility; foreign climate thresholds not transferable | Mediterranean current phenology and local pest pressure |
+| Citrus nutrient/abiotic differential | 2025 Brazil leaf/soil threshold study, full indexed text | L1–L2 | Leaf-analysis ranges are site/cultivar-specific; color-only diagnosis unreliable | Mediterranean rootstock/soil/water-calibrated ranges |
