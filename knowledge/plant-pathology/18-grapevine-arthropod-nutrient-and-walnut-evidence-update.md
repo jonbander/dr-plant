@@ -87,3 +87,6 @@ A 2025 survey sampled 12 commercial French orchards in the two main production r
 10. **“Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025).** Full indexed text; 12 orchards, sampled twigs and husks, not dedicated leaf lesions. Paper ID: 6557979099735299114.
 
 **Canonical ownership:** this file owns the updated grapevine thrips/erineum/nutrient evidence and the French walnut tissue-specific Colletotrichum correction. Dossiers 08, 10 and 14 remain the canonical earlier differential sources for their respective core disease topics.
+
+
+**Current canonical update (2026-12-11):** expanded grapevine evidence is owned by dossiers 20/22; walnut leaf-specific evidence by dossier 23. This file remains a preliminary reading/update record and is not the latest detailed owner for those topics.
