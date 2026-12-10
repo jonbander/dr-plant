@@ -221,3 +221,6 @@ A 2025 three-year leaf-litter experiment found strong correlations between the p
 7. “Interactions of the Fungal Community in the Complex Patho-System of Esca, a Grapevine Trunk Disease” (2022). Full indexed text read; 12 vines/48 wood samples; *P. chlamydospora* qPCR detection was not significantly linked to foliar symptom category. https://pmc.ncbi.nlm.nih.gov/articles/PMC9736784/
 
 **Reading boundary:** the trunk-disease review was read in indexed full text. Downy/powdery and mite sections combine established plant pathology knowledge with abstracts/selected sources; they are marked as needing deeper full-text review and must not be represented as equivalent evidence depth.
+
+
+**Current canonical update (2026-12-11):** the broad grapevine differential remains the base reference. Expanded powdery mildew, erineum mite, thrips and French leaf-age evidence is in [dossier 20](20-grapevine-powdery-mildew-erineum-thrips-gap-closure.md) and [dossier 22](22-grapevine-lemon-final-evidence-refinement.md). The older reading-boundary note above is historical; those topics received further full-text review in dossiers 20 and 22.
