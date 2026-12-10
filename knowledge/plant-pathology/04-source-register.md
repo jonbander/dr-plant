@@ -204,30 +204,30 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 - Walnut leaf-specific European O. leptostyla cultivar susceptibility and local Xaj leaf epidemiology remain open.
 
 
-## Dossier source additions — 20–21
+## Additional sources read in dossiers 20–21
 
-| Topic | New evidence | Current level | What is now supported | Remaining work |
-|---|---|---:|---|---|
-| Grapevine Erysiphe necator | Pirrello et al. 2019 full text; Csikós et al. 2020 full text | L3 provisional | Two overwintering routes; superficial colonies; leaf-age/ontogenic resistance; genotype A/B shortcut rejected by Hungarian seasonal sampling | French/Mediterranean phenology, cultivar-stratified field cohorts, unseen cases |
-| Grapevine Colomerus vitis | 2024 full-text Saudi detached-leaf-disk predator study; 2020 morphology paper abstract | L2 | Paired lower erineum/upper blister phenotype; microscopy needed for species/strain; lab predator results are not vineyard field efficacy | European/Mediterranean field seasonality, microscopy-linked case series, cultivar data |
-| Grapevine thrips | 2026 European viticulture review full text; Mound 2022 full text; EFSA R. syriacus 2021 full text | L2 | D. reuteri/F. occidentalis/Thrips spp. associated with grape; spring/summer shoot and fruit-set-to-harvest damage; R. syriacus has historical Syria record and silver-scar phenotype | Specimen-linked local injury, current official distribution, species-specific grape leaf atlas |
-| Citrus Scirtothrips aurantii | EFSA 2017 full text | L2 | Young flush feeding; silvering/linear thickening and frass; adult slide ID, immature stages difficult; dated EU status | Current distribution, Syrian field confirmation and lemon cultivar data |
-| Citrus Scirtothrips citri | EFSA 2017 full text | L2 | Young tissue feeding and fruit scar patterns; adult slide ID; distribution uncertainty noted by EFSA | Current distribution and local confirmation |
-| Citrus mites (P. oleivora, E. orientalis) | Southern Spain diversity survey abstract; 2012 mite invasion abstract; 2023 field study full indexed text | L1–L2 | E. orientalis recorded in Andalusia; P. oleivora and E. orientalis studied on orange; mite identity requires specimens | Full symptom/seasonal cohort evidence, microscopy-linked lemon cases, local prevalence |
-| Citrus P. citrella leaf miner | Valencia 2003 abstract; lemon natural-control 2015 abstract | L2 | Serpentine mines on tender flush; seasonal predation/parasitism differ | Full text for natural-enemy study, current local flush/season data |
-| Citrus greasy-spot-like syndrome | Guarnaccia et al. 2017 full text; Sicilian 2016 abstract | L3 provisional | Spain A. africana did not reproduce symptoms in tested Ortanique; Panama Z. citri-griseum complex pathogenic and reisolated; Sicilian abstract excludes Z. citri-griseum in sampled material | Etiology of Spain/Sicily-like symptoms, additional isolates/hosts, local multilocus/pathogenicity work |
+27. **Pirrello et al. (2019), “Emergent Ascomycetes in Viticulture: An Interdisciplinary Overview.”** PMCID PMC6883492. https://pmc.ncbi.nlm.nih.gov/articles/PMC6883492/ — Full indexed text read for E. necator disease cycle, field symptom assessment, ontogenic resistance and microscopy.
 
-## Updated blocking gaps
-1. No Syrian-coast field series with expert-confirmed grapevine or lemon pest/pathogen cases.
-2. Grapevine thrips and C. vitis remain specimen/microscopy problems; visual patterns are not species confirmation.
-3. French/Mediterranean E. necator season-long phenology and cultivar data remain incomplete.
-4. Citrus mites need better Mediterranean leaf-level symptom and species-linked evidence; some studies are abstract-only.
-5. Citrus leaf-miner natural-enemy seasonality source is abstract-only in this pass.
-6. Mediterranean greasy-spot-like symptoms remain etiologically unresolved in the cited Spain/Sicily material.
-7. Current EPPO/national distribution and diagnostic protocol checks remain required; EFSA 2017/2021 statuses are dated assessments.
-8. No independent blind-case test set has been completed.
+28. **Csikós et al. (2020), “A Fresh Look at Grape Powdery Mildew (Erysiphe necator) A and B Genotypes Revealed Frequent Mixed Infections and Only B Genotypes in Flag Shoot Samples.”** PMCID PMC7570353. https://pmc.ncbi.nlm.nih.gov/articles/PMC7570353/ — Full indexed text; Hungarian seven-vineyard seasonal genotyping study; rejects simplistic genotype-to-overwintering shortcut.
 
-## Next sequence
-1. Finish any remaining grapevine and lemon-specific gaps, especially French/INRAE/IFV field phenology, specimen-linked thrips/mite evidence, current official phytosanitary records and local nutrient/abiotic context.
-2. Then close walnut leaf-specific O. leptostyla/Xaj and olive Venturia/Pseudocercospora evidence, with tissue-specific causal standards.
-3. Only after all four crop reviews, conduct cross-file audit and unseen differential cases. No model/training/code change without separate explicit authorization and data gates.
+29. **“Vineyard Design, Cultural Practices and Physical Methods for Controlling Grapevine Pests and Disease Vectors in Europe: A Review” (2026).** PMCID PMC12842279. https://pmc.ncbi.nlm.nih.gov/articles/PMC12842279/ — Full indexed text; D. reuteri, F. occidentalis and Thrips spp. host ecology and grapevine damage periods.
+
+30. **Mound (2022), “Problems with the Concept of ‘Pest’ among the Diversity of Pestiferous Thrips.”** PMCID PMC8780980. https://pmc.ncbi.nlm.nih.gov/articles/PMC8780980/ — Full indexed text; D. reuteri noted as a vine-leaf pest in southern Europe.
+
+31. **EFSA PLH Panel (2021), “Pest categorisation of Retithrips syriacus.”** PMCID PMC8573539. https://pmc.ncbi.nlm.nih.gov/articles/PMC8573539/ — Full indexed text; host range, feeding symptoms, identification and dated distribution records including Syria.
+
+32. **Al-Azzazy & Alhewairini (2024), “The Potential of Two Phytoseiid Mites as Predators of the Grape Erineum Mite, Colomerus vitis.”** PMCID PMC11280693. https://pmc.ncbi.nlm.nih.gov/articles/PMC11280693/ — Full indexed text; detached-leaf-disk laboratory study, not field efficacy.
+
+33. **EFSA PLH Panel (2017), “Pest categorisation of Scirtothrips aurantii.”** PMCID PMC7009615. https://pmc.ncbi.nlm.nih.gov/articles/PMC7009615/ — Full indexed text; young flush feeding, silvering/linear leaf thickening, frass and adult slide-identification limits.
+
+34. **EFSA PLH Panel (2017), “Pest categorisation of Scirtothrips citri.”** PMCID PMC7009695. https://pmc.ncbi.nlm.nih.gov/articles/PMC7009695/ — Full indexed text; citrus flush/fruit injury and adult/immature identification limits.
+
+35. **“Mite diversity … in citrus orchards in southern Spain, with special reference to Eutetranychus orientalis” (2017).** PMID 29022207. https://pubmed.ncbi.nlm.nih.gov/29022207/ — Abstract/metadata only; Andalusia orchard survey 2002–2007.
+
+36. **“New mite invasions in citrus in the early years of the 21st century” (2012).** PMID 23135361. https://pubmed.ncbi.nlm.nih.gov/23135361/ — Abstract/metadata only; reports E. orientalis detection in southern Spain in 2001.
+
+37. **Urbaneja et al. (2003), “Impact of Phyllocnistis citrella on leaf area development and yield of mature citrus trees in the Mediterranean area.”** PMID 12403423. https://pubmed.ncbi.nlm.nih.gov/12403423/ — Abstract/metadata only; Valencia seasonal field observations.
+
+38. **“Impact of natural control agents of the citrus leafminer Phyllocnistis citrella on lemon trees varies among seasons” (2015).** PMID 26344662. https://pubmed.ncbi.nlm.nih.gov/26344662/ — Abstract only; seasonal pattern differed between predation and parasitism.
+
+39. **“Analysis of the Fungal Diversity in Citrus Leaves with Greasy Spot Disease Symptoms” (2016).** PMID 27752718. https://pubmed.ncbi.nlm.nih.gov/27752718/ — Abstract only; Sicilian study excluded Z. citri-griseum as the cause in sampled symptoms.
