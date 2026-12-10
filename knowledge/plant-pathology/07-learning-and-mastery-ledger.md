@@ -151,3 +151,18 @@ Proceed to walnut leaf-specific O. leptostyla/Xaj evidence, then olive Venturia/
 
 ### Walnut closure status
 Leaf-specific evidence for Xaj and O. leptostyla is now substantially stronger. N. quercina is added as a geographically restricted differential. French Colletotrichum fruit and leaf claims have been separated correctly. Walnut is ready for cross-crop comparison, but not field-validated: local confirmed cases and blind differential tests remain missing.
+
+
+## Updated olive differential record — dossier 24 (2026-12-11)
+
+| Topic | New evidence | Level | Supported conclusion | Remaining boundary |
+|---|---|---:|---|---|
+| Venturia oleaginea | 2023 full review + 2021 Greece local isolate/model field validation | L3 | Concentric upper-surface spots, latent infection, wetness/temperature biology; field models can overpredict severity | Local model calibration required; no Syrian field validation |
+| Pseudocercospora cladosporioides | 2019 Portugal community survey + 2026 Palestinian microscopy survey | L2–L3 | Irregular upper chlorosis/necrosis with corresponding lower grey/sooty sporulation; microscopy supports suspicion | 2026 Palestine lacked molecular confirmation; no completed pathogenicity proof in that survey |
+| Mixed fungal communities | 2019 Portugal 300-tree study | L2–L3 | V. oleaginea and P. cladosporioides are strongly associated with symptomatic trees; other fungi also present | Co-occurrence does not prove mixed infection of each lesion or each organism's causal share |
+| Xylella fastidiosa subsp. pauca | 2017 Salento qPCR/culture/inoculation study | L3 | OQDS branch/twig desiccation and systemic colonization supported; severity/timing cultivar-dependent | Outbreak-specific cultivars and region; no image-only confirmation |
+| Abiotic heat/drought/salinity | 2023 olive stress review | L2 | Heat/drought can cause yellowing, rolling, marginal/tip browning and defoliation | Field thresholds and paired blind cases remain open |
+| Cultivar susceptibility | 2023 Koroneiki/Nocellara field comparison; Portugal survey | L2–L3 | Cultivar response differs; richness and susceptibility are distinct measures | Do not generalize rankings across countries/conditions |
+
+### Olive closure status
+The major leaf-spot differential is now documented at a useful reference level. Keep V. oleaginea at L3 provisional, P. cladosporioides at L2–L3 due to uneven molecular/pathogenicity evidence, Xylella scorch as a separate lab-confirmation syndrome, and abiotic stress as an overlapping differential. No Syrian-coast confirmed cases or blind test set are complete.
