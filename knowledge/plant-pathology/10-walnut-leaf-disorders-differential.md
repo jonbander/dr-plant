@@ -135,7 +135,13 @@ A 2025 study of 12 commercial walnut orchards in southern France examined sympto
 
 **Critical limit:** this study supports a complex branch-dieback/fruit-blight syndrome and shows that defoliation may accompany woody-tissue disease. It does not establish that these fungi caused individual leaf spots. Do not infer a leaf pathogen from twig/husk isolation. See dossier 12 for methods, evidence boundaries and distinctions among detection, association and pathogenicity.
 
-## 11. Sources read and limitations
+## 11. Deepened Ophiognomonia leptostyla evidence
+
+A 2022 morphology/phylogeny study from Sichuan describes *O. leptostyla* on walnut leaves and reports dark, subepidermal acervuli that erupt through the epidermis, plus hyaline lunate/reniform macroconidia and smaller microconidia. The same study tested several fungi isolated from walnut tissues: *O. leptostyla*, *Periconia byssoides*, *Cladosporium tenuissimum* and *Sphaerulina juglandina* caused leaf necrosis in the inoculation experiments and were reisolated; *Neofusicoccum sichuanense* caused twig lesions. This is evidence of pathogenic capacity for the tested isolate-host combinations, not proof that all are common in France or Syria. It reinforces that walnut leaf spot is a syndrome with multiple possible causes. See dossier 14 for the full morphology and geographic caveats.
+
+A Swiss Agroscope factsheet notes that walnut anthracnose and Xaj bacterial blight can be difficult to distinguish visually. Compare lesion pattern, early water-soaking, yellow halos, black fungal structures, organ distribution and wetness history; laboratory confirmation may be needed.
+
+## 12. Sources read and limitations
 
 1. Moragón et al. (2023), “Effects of Leaf Wetness Duration, Temperature, and Host Phenological Stage on Infection of Walnut by Xanthomonas arboricola pv. juglandis.” Full indexed text read. Controlled inoculation, leaf/fruit age, wetness and temperature experiments, and Mediterranean field validation. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/
 2. Kim et al. (2021), “Identification and Characterization of Xanthomonas arboricola pv. juglandis Causing Bacterial Blight of Walnuts in Korea.” Abstract reviewed; full text not licensed in the reader. https://pmc.ncbi.nlm.nih.gov/articles/PMC8053845/
