@@ -197,12 +197,21 @@ A future Dr.Plant grape record should separate:
 
 Do not train a flat class “Esca” from a detached leaf without preserving the ambiguity with Eutypa/Botryosphaeria and abiotic mimics.
 
-## 9. Sources read and evidence boundaries
+## 9. Advanced Esca interpretation: wood disease, leaf expression and physiology
+
+Two additional studies refine the Esca section. A Bordeaux Cabernet-Sauvignon field study compared four vines that repeatedly expressed Esca foliar symptoms with four asymptomatic vines over two years. Whole-vine sap flow/transpiration was lower in vines that developed symptoms, and differences could be detected before visible tiger stripes; however, leaf-level water-potential and gas-exchange results were variable and not a stable visual diagnostic marker. The study is small and cultivar/site-specific, so it does not establish a universal threshold or prove that every Esca case is simply water deficit.
+
+A separate wood-myobiome study examined 12 vines and 48 wood samples. *Phaeomoniella chlamydospora* DNA was detected in 29/48 samples (60.4%), but its measured abundance was not significantly associated with foliar symptom category (p=0.126). White rot was associated with Hymenochaetaceae; Botryosphaeriaceae was an indicator group in one combined symptom/wood category. These findings reinforce that organism detection, wood association and leaf-symptom causation are different claims. See dossier 12 for study design, limits and reasoning checks.
+
+## 10. Sources read and evidence boundaries
 
 1. Hmicha et al. (2022), “A Panoramic View on Grapevine Trunk Diseases Threats: Case of Eutypa Dieback, Botryosphaeria Dieback, and Esca Disease.” Full indexed text read; review. https://pmc.ncbi.nlm.nih.gov/articles/PMC9224927/
 2. Del Frari et al. (2021), Esca/GLSD review previously recorded in dossier 05. Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8469066/
 3. “The pathogenicity of Plasmopara viticola: a review of evolutionary dynamics, infection strategies and effector molecules” (2024). Full indexed text read for life cycle, infection route, oil-spot development and sporulation conditions. https://pmc.ncbi.nlm.nih.gov/articles/PMC11040782/
 4. “Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance” (2021). Full indexed text read; morphology and obligate biotrophy extracted from the introduction; most of the review concerns fungicide resistance rather than field diagnosis. https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/
 5. Research on *Colomerus vitis* and grape erineum mite; abstracts reviewed, not a full diagnostic review. https://pmc.ncbi.nlm.nih.gov/articles/PMC11280693/
+
+6. Bortolami et al. (2020), “Ecophysiological impacts of Esca, a devastating grapevine trunk disease, on Vitis vinifera L.” Full indexed text read; eight-vine Bordeaux Cabernet-Sauvignon field study. https://pmc.ncbi.nlm.nih.gov/articles/PMC6752872/
+7. “Interactions of the Fungal Community in the Complex Patho-System of Esca, a Grapevine Trunk Disease” (2022). Full indexed text read; 12 vines/48 wood samples; *P. chlamydospora* qPCR detection was not significantly linked to foliar symptom category. https://pmc.ncbi.nlm.nih.gov/articles/PMC9736784/
 
 **Reading boundary:** the trunk-disease review was read in indexed full text. Downy/powdery and mite sections combine established plant pathology knowledge with abstracts/selected sources; they are marked as needing deeper full-text review and must not be represented as equivalent evidence depth.
