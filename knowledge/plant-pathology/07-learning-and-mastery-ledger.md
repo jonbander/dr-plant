@@ -116,3 +116,23 @@ The intended future system is a hypothesis, not an implemented or validated capa
 1. Finish any remaining grapevine and lemon-specific gaps, especially French/INRAE/IFV field phenology, specimen-linked thrips/mite evidence, current official phytosanitary records and local nutrient/abiotic context.
 2. Then close walnut leaf-specific O. leptostyla/Xaj and olive Venturia/Pseudocercospora evidence, with tissue-specific causal standards.
 3. Only after all four crop reviews, conduct cross-file audit and unseen differential cases. No model/training/code change without separate explicit authorization and data gates.
+
+
+## Updated crop gap record — dossier 22 (2026-12-11)
+
+| Topic | New evidence | Updated level | Supported conclusion | Remaining boundary |
+|---|---|---:|---|---|
+| E. necator French phenology | 2018 Bordeaux INRA full-text study, field-collected shoots and laboratory bioassays on Cabernet Sauvignon/Merlot | L3 | Young sink leaves more susceptible; ontogenic resistance increases with leaf maturation; leaf age/position must be controlled | Not a natural disease-incidence calendar; no Syrian validation |
+| Grapevine phenotyping | 2022 full-text review | L3 | Vineyard, greenhouse and detached-leaf scores measure different endpoints and cannot be compared without protocol harmonization | No diagnostic inference from resistance scores alone |
+| Grapevine visual field references | 2026 Portugal dataset, 5,267 images; full text | L2–L3 reference-only | Natural field images across four sites and five classes exist | Symptom-only labels, no lab confirmation; cultivar/time/site imbalance and occlusion limitations |
+| Citrus canker | EPPO PM 7/44 (2) 2023 + 2019/2020 full-text PCR studies | L3 | Canker/scab overlap; official confirmation uses lab diagnostics; PCR performance depends on panel/assay and controls | Local official surveillance and confirmed cases still required |
+| Citrus scab | EPPO PM 3/90 (1) 2020 | L2 | E. fawcettii scabs often irregular/warty/fissured vs E. australis tendencies | Fruit-based tendencies not a complete leaf key; species confirmation needs lab |
+| Citrus greasy-spot-like syndrome | Dossier 21 + full-text Spain/Panama pathogenicity results | L3 provisional | Z. citri-griseum causal role is region-dependent; Spanish A. africana isolates failed to reproduce symptoms on tested Ortanique | Mediterranean cases remain etiologically unresolved |
+| Citrus leaf miner | Valencia abstract + Pakistan 2021 full text | L2 | Tender flush is key context; mines are more informative than diffuse chlorosis | Pakistan degree-day/leaf-size data not transferable to Mediterranean lemons |
+| Citrus nutrient mimics | Corsica greenhouse genotype study + Mg physiology + Brazil nutrient-range study | L2 | Symptoms and nutrient response vary with genotype/rootstock; leaf analysis and local calibration needed | No local threshold or blind field validation |
+
+### Closure decision for grapevine and lemon
+Reference coverage is now adequate to proceed to the remaining two crops **without declaring field mastery**. Keep E. necator at L3 provisional; C. vitis and thrips at L2–L3; citrus canker at L3 for differential but lab-confirmation required; greasy-spot-like etiology unresolved; leaf miner and nutrient mimics at L2. Blind cases and local expert-confirmed cases remain uncompleted.
+
+### Next sequence
+Proceed to walnut leaf-specific O. leptostyla/Xaj evidence, then olive Venturia/Pseudocercospora evidence. After both, run a four-crop cross-file audit and blind differential case set. No model/training/code changes.
