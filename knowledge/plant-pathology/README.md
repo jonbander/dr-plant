@@ -36,6 +36,8 @@ This foundation is organized around four linked layers:
 - [17 — Citrus foliar differential deep reading](17-citrus-foliar-differential-deep-reading.md)
 - [18 — Grapevine arthropod, nutrient and walnut evidence update](18-grapevine-arthropod-nutrient-and-walnut-evidence-update.md)
 - [19 — Cross-file consistency audit after dossiers 17–18](19-cross-file-consistency-audit-2026-12-11.md)
+- [20 — Grapevine powdery mildew, erineum mite and thrips gap closure](20-grapevine-powdery-mildew-erineum-thrips-gap-closure.md)
+- [21 — Citrus mites, thrips, leaf miner and greasy-spot uncertainty](21-citrus-mites-thrips-leafminer-greasy-spot-gap-closure.md)
 
 ## Important diagnostic rule
 
@@ -43,8 +45,8 @@ A leaf symptom is an observation, not a pathogen identification. Yellowing, necr
 
 ## Current crop priorities
 
-- **Grapevine:** Esca/GLSD vs Eutypa vs Botryosphaeria foliar expression; downy vs powdery mildew; erineum mite/thrips; nutrient, water, heat and herbicide mimics. See dossier 08.
-- **Citrus/lemon:** citrus canker, scab, melanose, greasy-spot-like disorders, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress. See dossier 17 for canker/scab/greasy-spot-like/leaf-miner and first-pass nutrition differential.
+- **Grapevine:** Esca/GLSD vs Eutypa vs Botryosphaeria foliar expression; downy vs powdery mildew; erineum mite/thrips; nutrient, water, heat and herbicide mimics. See dossier 08 and the expanded evidence in dossier 20.
+- **Citrus/lemon:** citrus canker, scab, melanose, greasy-spot-like disorders, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress. See dossier 17 for canker/scab/melanose and first-pass leaf-miner/nutrition differential; dossier 21 expands mites, thrips, leaf miner and greasy-spot uncertainty.
 - **Olive:** peacock spot (*Venturia oleaginea*) vs Cercospora leaf spot (*Pseudocercospora cladosporioides*), mixed/latent infection and abiotic mimics. See dossier 09.
 - **Walnut:** bacterial blight (*Xanthomonas arboricola* pv. *juglandis*), fungal leaf spots/anthracnose, frost/chemical injury and normal seasonal senescence. See dossier 10.
 
@@ -58,7 +60,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 record subsequent crop gap-closure reading.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–21 record subsequent crop gap-closure reading.
 
 ## Development rules
 
