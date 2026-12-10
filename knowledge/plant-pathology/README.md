@@ -33,6 +33,7 @@ This foundation is organized around four linked layers:
 - [14 — Walnut anthracnose and grape downy mildew: deep reading](14-walnut-anthracnose-grape-downy-mildew-deep-reading.md)
 - [15 — Knowledge-base consistency audit](15-knowledge-base-consistency-audit-2026-12-10.md)
 - [16 — Current-crop gap closure reading](16-current-crop-gap-closure-reading.md)
+- [17 — Citrus foliar differential deep reading](17-citrus-foliar-differential-deep-reading.md)
 
 ## Important diagnostic rule
 
@@ -41,7 +42,7 @@ A leaf symptom is an observation, not a pathogen identification. Yellowing, necr
 ## Current crop priorities
 
 - **Grapevine:** Esca/GLSD vs Eutypa vs Botryosphaeria foliar expression; downy vs powdery mildew; erineum mite/thrips; nutrient, water, heat and herbicide mimics. See dossier 08.
-- **Citrus/lemon:** citrus canker, scab, melanose, greasy spot, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress.
+- **Citrus/lemon:** citrus canker, scab, melanose, greasy-spot-like disorders, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress. See dossier 17 for canker/scab/greasy-spot-like/leaf-miner and first-pass nutrition differential.
 - **Olive:** peacock spot (*Venturia oleaginea*) vs Cercospora leaf spot (*Pseudocercospora cladosporioides*), mixed/latent infection and abiotic mimics. See dossier 09.
 - **Walnut:** bacterial blight (*Xanthomonas arboricola* pv. *juglandis*), fungal leaf spots/anthracnose, frost/chemical injury and normal seasonal senescence. See dossier 10.
 
