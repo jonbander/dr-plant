@@ -179,3 +179,25 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 - Citrus nutrient thresholds need Mediterranean/rootstock/soil/water calibration.
 - Dedicated citrus mite/thrips and additional leaf-spot differentials remain open.
 - Continue grape thrips/erineum-mite and French phenology sources, walnut European leaf-specific anthracnose/Xaj evidence, and olive pathogen microscopy/pathogenicity evidence before declaring current crops closed.
+
+
+## Additional sources read in dossier 18 — grapevine and walnut
+
+44. **“Vineyard Design, Cultural Practices and Physical Methods for Controlling Grapevine Pests and Disease Vectors in Europe: A Review” (2026).** Full indexed text; lists Drepanothrips reuteri, Frankliniella occidentalis and Thrips spp. among grapevine-associated pests; not a species-specific symptom atlas. Paper ID: 7597987819576451118.
+45. **“Biorational Management And Mycosis Studies Of Grape Thrips” (2021).** Abstract-level only; Indian management trial, not diagnostic atlas. Paper ID: 8857162969233777484.
+46. **“Morphological and molecular characterization of the Colomerus vitis erineum strain…” (2020).** Abstract-level in this pass. Paper ID: 8811625882749402593.
+47. **“Alterations induced by Colomerus vitis on the structural and physiological leaf features of two grape cultivars” (2024).** Metadata/abstract-level; full text unavailable in this pass. Paper ID: 1884059650362609667.
+48. **“Eriophyoid mite damage in Vitis vinifera… Calepitrimerus vitis and Colomerus vitis…” (2005).** Abstract-level; three-year replicated Australian field work. Paper ID: 4656791604391478729.
+49. **“A Fresh Look at Grape Powdery Mildew (Erysiphe necator) A and B Genotypes…” (2020).** Full indexed text; Hungarian field data including 71 flag shoots and mixed genotypes. Paper ID: 3801839842458995458.
+50. **“Potassium and Magnesium Mediate the Light and CO2 Photosynthetic Responses of Grapevines” (2020).** Full indexed text; hydroponic miniature Shiraz and Chardonnay; symptom patterns and cultivar limitations. Paper ID: 5044342195821278235.
+51. **“The activation of iron deficiency responses of grapevine rootstocks is dependent to the availability of the nitrogen forms” (2024).** Full indexed text; hydroponic Fercal and 3309 C comparison. Paper ID: 6963316759479802881.
+52. **“Combined Metabarcoding and Multi-locus approach for Genetic characterization of Colletotrichum species associated with common walnut anthracnose in France” (2018).** Full indexed text; French isolates and fruit-focused pathogenicity tests. Paper ID: 6031975703412959405.
+53. **“Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025).** Full indexed text; 12 French orchards, twig/husk cohort and tissue-specific pathogenicity; not a leaf-lesion study. Paper ID: 6557979099735299114.
+
+## Updated cross-crop gaps after dossier 18
+
+- Grapevine thrips are now documented as crop-associated taxa in a European review, but species-linked injury descriptions and Mediterranean field cases remain inadequate for visual diagnosis.
+- C. vitis paired-surface erineum phenotype is better specified; microscopy and Mediterranean season/cultivar evidence remain needed.
+- Grapevine K/Mg/Fe disorders have better physiological evidence, but field thresholds and local rootstock/soil/water calibration remain open.
+- French walnut Colletotrichum evidence is fruit-focused; French branch dieback evidence is twig/husk-focused. Neither establishes leaf-lesion causation.
+- Walnut leaf-specific European O. leptostyla cultivar susceptibility and local Xaj leaf epidemiology remain open.
