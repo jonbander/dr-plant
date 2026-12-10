@@ -31,6 +31,7 @@ This foundation is organized around four linked layers:
 - [12 — Advanced reading: Esca biology and walnut causal evidence](12-advanced-reading-esca-walnut-causality.md)
 - [13 — Olive decline and leaf-scorch differential](13-olive-decline-leaf-scorch-differential.md)
 - [14 — Walnut anthracnose and grape downy mildew: deep reading](14-walnut-anthracnose-grape-downy-mildew-deep-reading.md)
+- [15 — Knowledge-base consistency audit](15-knowledge-base-consistency-audit-2026-12-10.md)
 
 ## Important diagnostic rule
 
@@ -50,6 +51,10 @@ The branch is an active learning system, not a link collection. Each source read
 ## Evidence status
 
 This is a **V1 foundation**, not an exhaustive textbook. It intentionally distinguishes well-established patterns from ambiguous or context-dependent claims. The current source set includes university extension references and peer-reviewed reviews/studies. Crop-specific coverage and regional adaptation remain incomplete; no model should be enabled or described as expert on the basis of this knowledge base alone.
+
+## Knowledge consistency control
+
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; file 15 records the cross-file duplication/conflict audit and canonical ownership rules.
 
 ## Development rules
 
