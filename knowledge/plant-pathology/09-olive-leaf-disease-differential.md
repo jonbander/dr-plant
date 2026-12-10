@@ -124,3 +124,6 @@ A seasonal olive phyllosphere study detected *Pseudocercospora cladosporioides* 
 7. “Olive Nutritional Status and Tolerance to Biotic and Abiotic Stresses” (2019). Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC6769400/
 
 **Evidence boundary:** strong review-level basis for peacock spot; field/ecological evidence for overlap with Cercospora; exact Cercospora visual rules and Syrian-coast prevalence still require additional primary diagnostic sources and expert-reviewed local cases.
+
+
+**Current canonical update (2026-12-11):** use [dossier 24](24-olive-leaf-differential-deep-reading.md) for the latest Venturia vs Pseudocercospora differential and microscopy/field evidence. The 2026 Palestinian Pseudocercospora observations remain morphology-consistent/suspected because molecular confirmation was not performed. Xylella scorch and abiotic mimics are integrated in dossiers 13 and 24.
