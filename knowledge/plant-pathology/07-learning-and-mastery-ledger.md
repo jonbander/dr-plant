@@ -29,6 +29,13 @@ No disease is “expert mastered” solely because its source has been read. L4 
 
 | Topic | Evidence read | Current level | What has been learned | Remaining work |
 |---|---|---:|---|---|
+| Walnut anthracnose *Ophiognomonia leptostyla* | Full indexed 2022 morphology/phylogeny and pathogenicity study; Swiss and European technical factsheets; Mediterranean orchard abstract | L2–L3 | Lesion morphology, eruptive acervuli, conidial forms, litter survival and wetness-driven cycles; walnut leaf spots can have multiple fungal causes; visual overlap with Xaj | France/Syria leaf-level sampling; expert confirmation; cultivar-specific field cases |
+| Grapevine downy mildew *Plasmopara viticola* | Full indexed 2022 review and 2025 three-year litter/oospore study | L2–L3 | Oomycete biology, latent phase, oil spots and conditional underside sporulation; infected litter contributes to primary inoculum | Compare with powdery mildew on real field cases; France/Syria seasonal validation |
+
+## New advanced reading entries
+
+| Topic | Evidence read | Current level | What has been learned | Remaining work |
+|---|---|---:|---|---|
 | Olive OQDS vs branch/twig dieback and abiotic scorch | Full indexed review of Salento decline; full phyllosphere metabarcoding study; full olive nutrition review | L2–L3 | Leaf-tip scorch and cigarette-like rolling are nonspecific; wood cankers/discoloration and laboratory confirmation matter; hot/salty wind, B/K deficiency, frost and waterlogging can mimic; fungal detection in leaves is not proof of lesion causation | France/Syria local cases; official Xylella sampling protocols; cultivar-specific field validation |
 
 ## New advanced reading entries
