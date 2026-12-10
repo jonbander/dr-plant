@@ -28,6 +28,7 @@ This foundation is organized around four linked layers:
 - [09 — Olive leaf disease differential](09-olive-leaf-disease-differential.md)
 - [10 — Walnut leaf disorders differential](10-walnut-leaf-disorders-differential.md)
 - [11 — Diagnostic reasoning exercises: grape, olive and walnut](11-diagnostic-reasoning-exercises-grape-olive-walnut.md)
+- [12 — Advanced reading: Esca biology and walnut causal evidence](12-advanced-reading-esca-walnut-causality.md)
 
 ## Important diagnostic rule
 
