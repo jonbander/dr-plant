@@ -30,6 +30,7 @@ This foundation is organized around four linked layers:
 - [11 — Diagnostic reasoning exercises: grape, olive and walnut](11-diagnostic-reasoning-exercises-grape-olive-walnut.md)
 - [12 — Advanced reading: Esca biology and walnut causal evidence](12-advanced-reading-esca-walnut-causality.md)
 - [13 — Olive decline and leaf-scorch differential](13-olive-decline-leaf-scorch-differential.md)
+- [14 — Walnut anthracnose and grape downy mildew: deep reading](14-walnut-anthracnose-grape-downy-mildew-deep-reading.md)
 
 ## Important diagnostic rule
 
