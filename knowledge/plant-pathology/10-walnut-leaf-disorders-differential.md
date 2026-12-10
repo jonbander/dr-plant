@@ -54,7 +54,20 @@ Walnut anthracnose and other fungal leaf spots can produce dark brown to black n
 
 Do not assign a fungal species based only on dark spots. This dossier does not yet contain a fully read walnut anthracnose diagnostic review; this section is a differential placeholder and requires source expansion.
 
-## 4. Abiotic injury
+## 4. Walnut anthracnose and leaf-spot fungi: do not merge distinct syndromes
+
+The word “anthracnose” is used for more than one walnut pathosystem. In France, a *Colletotrichum*-associated walnut anthracnose epidemic was documented, but the 2018 French population study focused chiefly on fruit/husk lesions and tested pathogenicity on wounded fruits. It identified several species in the *C. acutatum* complex (especially *C. godetiae* and *C. fioriniae*) and one isolate in the *C. gloeosporioides* complex. It must not be used as direct proof that every dark walnut leaf spot in France is caused by those species.
+
+The classical walnut anthracnose/leaf-spot literature also includes *Ophiognomonia leptostyla* (older name *Gnomonia leptostyla*). A different, more recent report from Sichuan described walnut leaf brown spot caused by *Nothophoma quercina*: initial small black spots enlarged into tan/brown lesions, commonly near leaflet margins, with a yellow halo and a dark central protrusion; in late stages, small pycnidia developed and leaves could fall early. The study used morphology, multilocus sequence data and pathogenicity testing on tender detached leaves. This is a geographically specific first report, not evidence that *N. quercina* is common in France or Syria.
+
+**Diagnostic consequence:** keep at least three records separate:
+1. *Colletotrichum* walnut anthracnose — strongest evidence here concerns fruit/husk disease and pathogen diversity in France.
+2. *Ophiognomonia leptostyla* — classical walnut anthracnose/leaf spot; more dedicated leaf symptom and local epidemiology reading is still required.
+3. *Nothophoma quercina* leaf brown spot — a distinct report with dark marginal spots, yellow halo and pycnidia; do not generalize beyond its reported region without new evidence.
+
+For a leaf-only case, inspect pycnidia/conidiomata under magnification and submit material for fungal identification if necessary. Do not label a lesion “Colletotrichum anthracnose” simply because a walnut fruit in the same orchard has anthracnose.
+
+## 5. Abiotic injury
 
 - **Frost:** sudden injury following a cold event; exposed young tissue may blacken, wilt or become water-soaked before drying. Distribution follows cold exposure and phenological vulnerability.
 - **Hail/wind:** tears, punctures, bruising and mechanical lesions with a weather-event pattern.
@@ -62,7 +75,7 @@ Do not assign a fungal species based only on dark spots. This dossier does not y
 - **Chemical/phytotoxic injury:** irregular necrosis, distortion or repeated contact/droplet patterns after spraying; compare treated and untreated areas and reconstruct product/date/weather.
 - **Root or vascular stress:** generalized canopy decline or uneven chlorosis can mimic leaf disease; inspect roots, trunk, soil moisture and distribution.
 
-## 5. Normal seasonal senescence vs disease
+## 6. Normal seasonal senescence vs disease
 
 Normal senescence is more likely when:
 - it occurs at the expected seasonal stage;
@@ -79,7 +92,7 @@ Disease or stress becomes more plausible when:
 
 These are probability cues, not absolute rules. Senescence can coexist with disease, and drought or root stress can accelerate normal aging.
 
-## 6. Field differential table
+## 7. Field differential table
 
 | Observation | Raises suspicion | Important alternatives / next check |
 |---|---|---|
@@ -90,7 +103,7 @@ These are probability cues, not absolute rules. Senescence can coexist with dise
 | Marginal scorch after hot dry period | Water/heat stress | Potassium or other nutrient imbalance; tissue/soil analysis |
 | Distorted/necrotic tissue after spraying | Phytotoxicity | Disease; map symptoms against spray pattern and date |
 
-## 7. Sample and confirmation protocol
+## 8. Sample and confirmation protocol
 
 1. Photograph the whole tree, affected branch, full compound leaf and close-up of both leaflet surfaces.
 2. Include young and mature leaves, plus fruit/flowers/twigs if symptomatic.
@@ -99,7 +112,7 @@ These are probability cues, not absolute rules. Senescence can coexist with dise
 5. Ask a plant diagnostic laboratory for bacterial isolation/PCR when Xaj confirmation matters; request fungal microscopy/culture or molecular tests for suspected fungal disease.
 6. Record whether the result identifies an organism, associates it with a lesion, or demonstrates causation. These are not interchangeable claims.
 
-## 8. Machine-teaching implications
+## 9. Machine-teaching implications
 
 The future walnut module must encode leaf age and season as first-class fields. A model that sees yellow leaves without phenology will systematically confuse disease with normal aging.
 
@@ -116,10 +129,12 @@ Separate:
 - wetness/temperature context;
 - lab evidence and alternative diagnoses.
 
-## 9. Sources read and limitations
+## 10. Sources read and limitations
 
 1. Moragón et al. (2023), “Effects of Leaf Wetness Duration, Temperature, and Host Phenological Stage on Infection of Walnut by Xanthomonas arboricola pv. juglandis.” Full indexed text read. Controlled inoculation, leaf/fruit age, wetness and temperature experiments, and Mediterranean field validation. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/
 2. Kim et al. (2021), “Identification and Characterization of Xanthomonas arboricola pv. juglandis Causing Bacterial Blight of Walnuts in Korea.” Abstract reviewed; full text not licensed in the reader. https://pmc.ncbi.nlm.nih.gov/articles/PMC8053845/
 3. “Xanthomonas arboricola pv. juglandis and pv. corylina: Brothers or distant relatives?” Abstract reviewed; full text not read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8578823/
+4. “Combined Metabarcoding and Multi-locus approach for Genetic characterization of Colletotrichum species associated with common walnut anthracnose in France” (2018). Full indexed text read; the pathogenicity experiments were on fruit, so the evidence must not be overextended to leaf lesions. https://pmc.ncbi.nlm.nih.gov/articles/PMC6050315/
+5. “Identification and pathogenicity analysis of leaf brown spot of Juglans regia in China” (2023). Full indexed text read; morphology, multilocus identification and detached-leaf pathogenicity reported for *Nothophoma quercina*. https://pmc.ncbi.nlm.nih.gov/articles/PMC10122669/
 
 **Evidence boundary:** Xaj biology and wetness/phenology relationship have a strong experimental basis. Detailed walnut anthracnose differentials, regional cultivars and normal senescence phenology on the Syrian coast remain open research tasks.
