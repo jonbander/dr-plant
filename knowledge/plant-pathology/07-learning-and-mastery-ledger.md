@@ -33,6 +33,14 @@ No disease is “expert mastered” solely because its source has been read. L4 
 | Olive decline / leaf scorch differential | Salento decline review, olive phyllosphere study and nutrition review, indexed full text | L2–L3 | Xylella-associated decline, wood-associated fungi and abiotic mimics overlap; laboratory confirmation and tissue context matter | Official protocols; France/Syria local cases |
 | AI field diagnosis limitations | Jafar et al. 2024 indexed full text | L2 | Domain shift, look-alikes, mixed causes and benchmark limitations | Prioritize primary field-validation studies |
 
+| Grapevine powdery mildew Erysiphe necator | 2020 Hungarian field-genotyping study, full indexed text | L2–L3 provisional | Two overwintering routes; genotype A/B not a reliable flag-shoot shortcut; mixed genotypes observed | French phenology/cultivar work and field differential |
+| Grape erineum mite Colomerus vitis | 2024 laboratory predator study, full indexed text; 2020 morphology paper abstract | L2 | Lower white erineum with corresponding upper blister; species-level microscopy needed; laboratory predator results are not field efficacy | European cultivar/season studies and local cases |
+| Grape thrips | EFSA Retithrips syriacus risk assessment and general thrips review | L1 | General feeding injury is nonspecific; grape-specific local diagnosis remains unsupported | Dedicated grape species/symptom and field evidence |
+| Citrus melanose Diaporthe citri | 2022 review, full indexed text | L2 | Dead-wood inoculum, pycnidia/conidia, rain splash, wetness-related infection; leaf and fruit symptoms kept separate | Mediterranean field differential and cultivar-specific evidence |
+| Citrus Alternaria brown spot | 2016 Italy/Spain isolate study, full indexed text | L2 | Selected isolates pathogenic on leaves/fruit in tests; species/pathotype diversity; detection alone is not diagnosis | Cultivar-specific field symptom progression and comparison with canker/scab |
+| Walnut Xaj cultivar response | 2022 four-cultivar study, full indexed text; inoculation emphasized fruit | L2 | Cultivar responses differ in tested Chinese material; cannot infer leaf resistance or local cultivar ranking | European/local leaf-focused cultivar studies |
+| Olive peacock spot vs Cercospora | 2019 Portuguese fungal-community study and 2023 Venturia review, full indexed text; 2026 Palestinian abstract/full indexed passages | L2–L3 | Two principal pathogens, overlapping communities, association is not lesion causation; Palestinian morphology not molecularly confirmed | Microscopy/pathogenicity, mixed-infection and cultivar-stratified studies |
+
 ## Evidence vocabulary and mandatory limits
 - detected: target DNA/organism observed in a sample; not proof of disease causation.
 - isolated: organism cultured/recovered from tissue; tissue and lesion linkage must be recorded.
