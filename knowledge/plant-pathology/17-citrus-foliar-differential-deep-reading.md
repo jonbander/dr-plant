@@ -100,3 +100,6 @@ This dossier does not make citrus expert-ready, establish Syrian-coast prevalenc
 10. “Proposal of Critical Nutrient Levels in Soil and Citrus Leaves Using the Boundary Line Method” (2025). Full indexed text; Brazilian orchard-derived thresholds, not directly transferable. Paper ID: 1440498613192159422.
 
 **Canonical ownership:** this file owns detailed citrus canker/scab/greasy-spot-like/leaf-miner and first-pass nutrient differential content. Older files should link here rather than duplicate the detailed passages.
+
+
+**Current canonical update (2026-12-11):** use [dossier 21](21-citrus-mites-thrips-leafminer-greasy-spot-gap-closure.md) for expanded mite/thrips/leaf-miner evidence and Mediterranean greasy-spot uncertainty, and [dossier 22](22-grapevine-lemon-final-evidence-refinement.md) for EPPO canker confirmation and nutrient mimic boundaries. This file remains the core canker/scab/melanose differential.
