@@ -96,7 +96,7 @@ Many Botryosphaeriaceae species are associated with grapevine decline (including
 
 ### 3.1 Downy mildew — *Plasmopara viticola*
 
-This is an oomycete, not a true fungus. It infects through stomata and colonizes leaf tissues. The familiar early upper-surface phenotype is a translucent yellowish “oil spot” (appearance varies with leaf age and cultivar). Under humid conditions, white downy sporulation may develop on the corresponding lower surface. Lesions can later become brown and necrotic; severe disease can cause leaf loss and reduce functional leaf area.
+This is an oomycete, not a true fungus. It overwinters as oospores in leaf litter/soil; zoospores are released in wet conditions, move in water films and enter through stomata. The pathogen is an obligate biotroph and can complete repeated secondary cycles during the growing season. The familiar early phenotype is a translucent yellowish “oil spot” on the upper surface. Zoospores move in a water film and encyst at stomata, typically on the lower surface; after colonization of the mesophyll, sporangiophores emerge from stomata and produce sporangia. Under very humid conditions (the reviewed source describes relative humidity above 90% and 20–25 °C as favorable for sporulation), white downy growth may develop on the lower surface corresponding to the oil spot. Lesions can later become brown and necrotic; severe disease can cause leaf loss and reduce functional leaf area.
 
 **Clues that strengthen the differential**
 - oily/translucent spots on the upper surface;
@@ -111,7 +111,7 @@ This is an oomycete, not a true fungus. It infects through stomata and colonizes
 
 ### 3.2 Powdery mildew — *Erysiphe necator*
 
-A true obligate biotrophic fungus. The common leaf sign is superficial white-grey powdery growth, which can occur on either surface and may become patchy or coalesce. Infections can cause chlorotic areas, leaf distortion and reduced photosynthetic function. Unlike downy mildew, powdery mildew does not require free water on the leaf surface for infection; humidity and canopy conditions still influence disease development.
+A true obligate biotrophic ascomycete fungus. Early colonies are whitish and roughly circular; epiphytic growth and abundant asexual conidia create the characteristic powdery appearance. It can infect all green tissues, not only leaves. Colonies may become patchy or coalesce; inspect both leaf surfaces rather than assuming a fixed side. Infections can cause chlorotic areas, leaf distortion and reduced photosynthetic function. Unlike downy mildew, powdery mildew does not require free water on the leaf surface for infection; humidity and canopy conditions still influence disease development.
 
 **Clues that strengthen the differential**
 - superficial powdery colonies rather than a translucent oil spot;
@@ -201,8 +201,8 @@ Do not train a flat class “Esca” from a detached leaf without preserving the
 
 1. Hmicha et al. (2022), “A Panoramic View on Grapevine Trunk Diseases Threats: Case of Eutypa Dieback, Botryosphaeria Dieback, and Esca Disease.” Full indexed text read; review. https://pmc.ncbi.nlm.nih.gov/articles/PMC9224927/
 2. Del Frari et al. (2021), Esca/GLSD review previously recorded in dossier 05. Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8469066/
-3. “The pathogenicity of Plasmopara viticola: a review of evolutionary dynamics, infection strategies and effector molecules” (2024). Abstract reviewed; full text not yet read. https://pmc.ncbi.nlm.nih.gov/articles/PMC11040782/
-4. “Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance” (2021). Abstract reviewed; full text not yet read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/
+3. “The pathogenicity of Plasmopara viticola: a review of evolutionary dynamics, infection strategies and effector molecules” (2024). Full indexed text read for life cycle, infection route, oil-spot development and sporulation conditions. https://pmc.ncbi.nlm.nih.gov/articles/PMC11040782/
+4. “Grapevine Powdery Mildew: Fungicides for Its Management and Advances in Molecular Detection of Markers Associated with Resistance” (2021). Full indexed text read; morphology and obligate biotrophy extracted from the introduction; most of the review concerns fungicide resistance rather than field diagnosis. https://pmc.ncbi.nlm.nih.gov/articles/PMC8307186/
 5. Research on *Colomerus vitis* and grape erineum mite; abstracts reviewed, not a full diagnostic review. https://pmc.ncbi.nlm.nih.gov/articles/PMC11280693/
 
 **Reading boundary:** the trunk-disease review was read in indexed full text. Downy/powdery and mite sections combine established plant pathology knowledge with abstracts/selected sources; they are marked as needing deeper full-text review and must not be represented as equivalent evidence depth.
