@@ -1,0 +1,140 @@
+# 04 — Source register and evidence policy
+
+## How sources are used
+
+Priority order:
+1. peer-reviewed review articles and primary studies with accessible methods/results;
+2. university extension and plant diagnostic clinic references;
+3. official phytosanitary databases and diagnostic standards (EPPO, IPPC, national plant protection organizations);
+4. established textbooks and professional society glossaries.
+
+Search excerpts are discovery aids, not sufficient evidence for high-impact claims. Sources must be read and claims checked against their actual content. A paper's abstract is not equivalent to a full-text review. Dataset papers are not automatically disease biology authorities.
+
+## General diagnosis and terminology
+
+1. **Purdue Extension — Plant Problem Diagnosis: An Illustrated Glossary.**  
+   https://www.extension.purdue.edu/extmedia/BP/BP-164-W.pdf  
+   Diagnostic terminology and illustrated symptoms/signs; explicitly cautions that symptoms alone do not conclusively diagnose a problem.
+
+2. **NC State Extension — Diseases and Disorders.**  
+   https://content.ces.ncsu.edu/extension-gardener-handbook/5-diseases-and-disorders  
+   Biotic vs abiotic causes and diagnostic process; useful for separating infection from environmental/cultural disorders.
+
+3. **Virginia Cooperative Extension — Plant Pathology chapter.**  
+   https://pressbooks.lib.vt.edu/emgtraining/chapter/4/  
+   Pathogen groups, symptoms vs signs, and diagnostic context/history.
+
+4. **Washington State University Extension — Plant Pathology.**  
+   https://extension.wsu.edu/pnw-gardeners-handbook/chapter-17-plant-pathology/  
+   Major pathogen categories and biotic/abiotic framing.
+
+5. **Jafar et al. (2024), “Revolutionizing agriculture with artificial intelligence: plant disease detection methods, applications, and their limitations.”**  
+   PMCID: PMC10965613. https://pmc.ncbi.nlm.nih.gov/articles/PMC10965613/  
+   Read full text passages on real-world image variability, similar symptoms, dataset imbalance, geographic variation, and multiple concurrent diseases. Useful for the image-to-field bridge, not as the primary authority for crop disease biology.
+
+6. **Vollenweider & Günthardt-Goerg (2005/2006), “Diagnosis of abiotic and biotic stress factors using the visible symptoms in foliage.”**  
+   https://pubmed.ncbi.nlm.nih.gov/16005758/  
+   Diagnostic framework for distinguishing abiotic and biotic stress from foliage patterns. Indexed abstract only in the source retrieval used for this version.
+
+## Grapevine
+
+7. **Del Frari et al. (2021), “White Rot Fungi (Hymenochaetales) and Esca of Grapevine: Insights from Recent Microbiome Studies.”**  
+   PMCID: PMC8469066. https://pmc.ncbi.nlm.nih.gov/articles/PMC8469066/  
+   Review of Esca etiology, wood microbiome, leaf symptom association and uncertainty. Full-text passages inspected.
+
+8. **Kenfaoui et al. (2022), “A Panoramic View on Grapevine Trunk Diseases Threats: Case of Eutypa Dieback, Botryosphaeria Dieback, and Esca Disease.”**  
+   PMCID: PMC9224927. https://pmc.ncbi.nlm.nih.gov/articles/PMC9224927/  
+   Review comparing GTDs, symptoms, biology, epidemiology and diagnostic complexity. Full text inspected.
+
+9. **UC IPM — Grape Downy Mildew.**  
+   https://ipm.ucanr.edu/agriculture/grape/downy-mildew/  
+   Leaf lesion morphology, white cottony sporulation, moisture dependence and epidemiology. Page content inspected.
+
+10. **UC IPM — Grape Powdery Mildew.**  
+    https://ipm.ucanr.edu/agriculture/grape/powdery-mildew/  
+    Chlorotic early spots and white powdery mycelium/sporulation; use in differential diagnosis against downy mildew.
+
+11. **UC IPM — Esca (Black Measles).**  
+    https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/  
+    Extension disease description and foliar stripe symptoms; page discovery source, further full text review pending.
+
+12. **Ouadi et al. (2021), “Sap Flow Disruption in Grapevine Is the Early Signal Predicting the Structural, Functional, and Genetic Responses to Esca Disease.”**  
+    PMCID: PMC8281252. https://pmc.ncbi.nlm.nih.gov/articles/PMC8281252/  
+    Physiological evidence that water transport changes can precede visible foliar expression; reinforces that leaf photos alone are incomplete.
+
+## Citrus
+
+13. **UC IPM — Citrus: Diseases and Disorders of Leaves and Twigs.**  
+    https://ipm.ucanr.edu/PMG/C107/m107bpleaftwigdis.html  
+    Broad visual differential including canker, anthracnose, sooty mold, frost, herbicide injury, mineral deficiencies/toxicities, wind injury and mesophyll collapse. The retrieved page is explicitly archived; use for historical reference and verify current recommendations elsewhere.
+
+14. **University of Florida IFAS — A Guide to Citrus Disease Identification (HS-798/CH159).**  
+    https://ask.ifas.ufl.edu/publication/ch159  
+    Citrus disease identification reference; retrieved search excerpt includes greasy spot leaf-surface symptom description. Full content review pending.
+
+15. **Texas A&M AgriLife — Citrus Diseases, Plant Disease Handbook.**  
+    https://plantdiseasehandbook.tamu.edu/food-crops/fruit-crops/citrus-diseases/  
+    Crop-specific symptom and causal-agent tables including melanose and other citrus diseases. Search excerpts inspected; full content review pending.
+
+16. **USDA APHIS — Citrus Diseases.**  
+    https://www.aphis.usda.gov/plant-pests-diseases/citrus-diseases  
+    Official plant-health information for regulated/exotic citrus diseases; consult for jurisdiction-specific reporting, not as a substitute for laboratory diagnosis.
+
+## Olive
+
+17. **Buonaurio et al. (2023), “Olive leaf spot caused by Venturia oleaginea: An updated review.”**  
+    PMCID: PMC9868462; DOI: 10.3389/fpls.2022.1061136. https://pmc.ncbi.nlm.nih.gov/articles/PMC9868462/  
+    Review covers taxonomy, life cycle, epidemiology, diagnosis and control of peacock spot; Mediterranean relevance. Full text indexed and relevant passages inspected.
+
+18. **Varanda et al. (2019), “Fungal Communities Associated with Peacock and Cercospora Leaf Spots in Olive.”**  
+    PMCID: PMC6630884; DOI: 10.3390/plants8060169. https://pmc.ncbi.nlm.nih.gov/articles/PMC6630884/  
+    Distinguishes *Venturia oleaginea* peacock spot from *Pseudocercospora cladosporioides* cercosporiosis and studies symptomatic/asymptomatic olive trees in Portugal.
+
+19. **Al-Nazer & Sghaier-Hammami (2026), “Variation in Suspected Cercospora Leaf Spot Incidence and Host Physiological and Fruit Traits Across Olive Tree Age Classes and Governorates in Palestinian Orchards.”**  
+    PMCID: PMC13705752. https://pmc.ncbi.nlm.nih.gov/articles/PMC13705752/  
+    Recent regional observational study. Important qualification: field identification was morphology-consistent but not molecularly confirmed; the paper explicitly distinguishes peacock spot from Cercospora leaf spot nomenclature.
+
+## Walnut
+
+20. **UC IPM — Walnut Blight / Walnut Pest Management Guidelines.**  
+    https://ipm.ucanr.edu/agriculture/walnut/walnut-blight/  
+    Symptoms on leaves/shoots and epidemiology: overwintering in dormant buds, rain-driven spread, green-tissue susceptibility and cultivar/leafing-time effects. Page content inspected.
+
+21. **Kałużna et al. (2021), “Xanthomonas arboricola pv. juglandis and pv. corylina: Brothers or distant relatives? Genetic clues, epidemiology, and insights for disease management.”**  
+    PMCID: PMC8578823; DOI: 10.1111/mpp.13073. https://pmc.ncbi.nlm.nih.gov/articles/PMC8578823/  
+    Review of walnut bacterial blight and related pathovars; metadata/abstract inspected; full text not available in the retrieval used here.
+
+22. **Kim et al. (2021), “Identification and Characterization of Xanthomonas arboricola pv. juglandis Causing Bacterial Blight of Walnuts in Korea.”**  
+    https://pmc.ncbi.nlm.nih.gov/articles/PMC8053845/  
+    Primary identification/pathogenicity study; search excerpt describes brown irregular leaf spots with yellow halos. Full text review pending.
+
+23. **Wang et al. (2023), “Identification and pathogenicity analysis of leaf brown spot of Juglans regia in China.”**  
+    PMCID: PMC10122669. https://pmc.ncbi.nlm.nih.gov/articles/PMC10122669/  
+    Regional report of *Nothophoma quercina* associated with walnut brown leaf spot; pathogen identification included morphology and multilocus sequence analysis. Do not assume regional prevalence elsewhere.
+
+## Official nomenclature and phytosanitary sources to integrate
+
+24. **EPPO Global Database — *Xanthomonas arboricola* pv. *juglandis* (XANTJU).**  
+    https://gd.eppo.int/taxon/XANTJU  
+    Preferred name and taxonomy; add EPPO diagnostic protocol and distribution data before building a regulatory/diagnostic dossier.
+
+25. **EPPO Global Database — organism-specific records.**  
+    https://gd.eppo.int/  
+    Use for accepted names, synonyms, host records, geographic distribution, pest status and diagnostic standards. A database overview is not proof of local occurrence.
+
+## Known gaps for V1
+
+- Full-text inspection still needed for citrus scab, canker, greasy spot and leaf miner; current citrus dossier is an initial synthesis.
+- Add disease dossiers for grape mites/thrips, grape nutrient disorders, citrus mite injury, olive mites, loquat leaf diseases and Mediterranean walnut anthracnose.
+- Add EPPO diagnostic standards and current official distribution/host records for each priority pathogen.
+- Add Syrian-coast field observations and expert-reviewed cases; do not infer local prevalence from foreign references.
+- Add more primary studies with microscopy/molecular confirmation and cultivar/season stratification.
+- Add source-level metadata (access date, version, license/usage notes) and review cadence in subsequent commits.
+
+## Evidence labels for future entries
+
+- **Peer-reviewed review:** synthesis of multiple studies; check cited primary evidence.
+- **Peer-reviewed primary study:** observations/experiments in a defined region, host/cultivar and period.
+- **University extension:** practical field descriptions; geographic recommendations may not transfer.
+- **Official phytosanitary source:** nomenclature, distribution, regulation or diagnostic protocol.
+- **Unverified report:** leads only; never use as a confirmed label.
