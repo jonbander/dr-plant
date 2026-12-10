@@ -21,6 +21,9 @@ This foundation is organized around four linked layers:
 - [02 — Mediterranean crop dossiers](02-mediterranean-crop-dossiers.md)
 - [03 — Image-to-field bridge and model requirements](03-image-to-field-bridge.md)
 - [04 — Source register and evidence policy](04-source-register.md)
+- [05 — Deep-reading notebook: Esca and olive leaf spots](05-deep-reading-notebook-esca-olive.md)
+- [06 — Diagnostic reasoning exercises](06-diagnostic-reasoning-exercises.md)
+- [07 — Learning and mastery ledger](07-learning-and-mastery-ledger.md)
 
 ## Important diagnostic rule
 
@@ -32,6 +35,10 @@ A leaf symptom is an observation, not a pathogen identification. Yellowing, necr
 - **Citrus/lemon:** citrus canker, scab, melanose, greasy spot, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress.
 - **Olive:** peacock spot (Venturia oleaginea), cercospora leaf spot (Pseudocercospora cladosporioides), mite injury, and abiotic chlorosis/necrosis.
 - **Walnut:** bacterial blight (Xanthomonas arboricola pv. juglandis), fungal leaf spots/anthracnose, and normal seasonal senescence.
+
+## How learning is recorded
+
+The branch is an active learning system, not a link collection. Each source read must produce extracted concepts, causal explanations, symptom progression, differential diagnoses, uncertainty notes, and teachable diagnostic exercises. See the deep-reading notebook and mastery ledger. A source is not marked fully read unless its full text or a clearly documented accessible portion was actually examined.
 
 ## Evidence status
 
