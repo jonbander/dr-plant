@@ -296,3 +296,8 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 66. **“Relative Susceptibility of New Olive Cultivars to Spilocaea oleagina, Colletotrichum acutatum, and Pseudocercospora cladosporioides” (2015).** PMID 30699745. https://pubmed.ncbi.nlm.nih.gov/30699745/ — Abstract/metadata only; 15 cultivars, multi-year field evaluation.
 
 67. **“Characterisation and epitypification of Pseudocercospora cladosporioides, the causal organism of Cercospora leaf spot of olives” (2005).** PMID 16175790. https://pubmed.ncbi.nlm.nih.gov/16175790/ — Abstract/metadata only; taxonomic epitypification.
+
+
+## Four-crop closure audit index — dossier 25
+
+Current detailed topic owners and evidence limits are mapped in [25-four-crop-knowledge-closure-audit-2026-12-11.md](25-four-crop-knowledge-closure-audit-2026-12-11.md). Latest detailed dossiers: grapevine 20/22, citrus 21/22, walnut 23, olive 24. Historical audit files 15 and 19 remain snapshots; file 25 is the current cross-crop audit.
