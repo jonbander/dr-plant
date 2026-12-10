@@ -136,3 +136,18 @@ Reference coverage is now adequate to proceed to the remaining two crops **witho
 
 ### Next sequence
 Proceed to walnut leaf-specific O. leptostyla/Xaj evidence, then olive Venturia/Pseudocercospora evidence. After both, run a four-crop cross-file audit and blind differential case set. No model/training/code changes.
+
+
+## Updated walnut leaf differential record — dossier 23 (2026-12-11)
+
+| Topic | New evidence | Level | Supported conclusion | Remaining boundary |
+|---|---|---:|---|---|
+| Xaj bacterial blight | 2023 full-text infection study, Chandler/Vina; 12 Mediterranean field-exposure validation trials | L3 | Young leaves much more susceptible; mature leaves ~90% lower severity in experiment; wetness required; model optimum around 25°C and severe risk across 20–30°C | Potted artificially inoculated plants, not natural orchard incidence; lab confirmation still needed |
+| O. leptostyla | 2022 full-text Sichuan morphology and inoculation/re-isolation study | L3 | Microscopy traits and leaf pathogenicity of tested isolates supported; other fungi also caused leaf necrosis | Geographic/cultivar transfer to France/Syria unresolved |
+| N. quercina | 2023 full-text Sichuan field outbreak and leaf pathogenicity | L2–L3 | Walnut leaf pathogen supported by morphology, multilocus sequencing, inoculation and reisolation | First walnut report; not evidence of European/Syrian prevalence |
+| French Colletotrichum | 2018 full-text France study | L3 for fruit; leaf status separate | French trial inoculated wounded Lara fruits; separate Chinese C. fioriniae leaf pathogenicity was cited | Do not claim French leaf pathogenicity from this experiment |
+| Drought senescence | 2025 full-text walnut deficit-irrigation study | L2 | Severe water deficit caused late yellowing/abscission regardless of wood-pathogen inoculation | Does not define field thresholds or exclude co-infection |
+| Xanthomonas co-colonization | 2021 Portugal genome study | L2 | Pathogenic Xaj and X. euroxanthea can co-occur in one tree; isolation/detection alone is insufficient | Local epidemiological relevance and pathogenicity of each strain need case-specific evidence |
+
+### Walnut closure status
+Leaf-specific evidence for Xaj and O. leptostyla is now substantially stronger. N. quercina is added as a geographically restricted differential. French Colletotrichum fruit and leaf claims have been separated correctly. Walnut is ready for cross-crop comparison, but not field-validated: local confirmed cases and blind differential tests remain missing.
