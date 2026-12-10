@@ -202,3 +202,32 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 - Grapevine K/Mg/Fe disorders have better physiological evidence, but field thresholds and local rootstock/soil/water calibration remain open.
 - French walnut Colletotrichum evidence is fruit-focused; French branch dieback evidence is twig/husk-focused. Neither establishes leaf-lesion causation.
 - Walnut leaf-specific European O. leptostyla cultivar susceptibility and local Xaj leaf epidemiology remain open.
+
+
+## Dossier source additions — 20–21
+
+| Topic | New evidence | Current level | What is now supported | Remaining work |
+|---|---|---:|---|---|
+| Grapevine Erysiphe necator | Pirrello et al. 2019 full text; Csikós et al. 2020 full text | L3 provisional | Two overwintering routes; superficial colonies; leaf-age/ontogenic resistance; genotype A/B shortcut rejected by Hungarian seasonal sampling | French/Mediterranean phenology, cultivar-stratified field cohorts, unseen cases |
+| Grapevine Colomerus vitis | 2024 full-text Saudi detached-leaf-disk predator study; 2020 morphology paper abstract | L2 | Paired lower erineum/upper blister phenotype; microscopy needed for species/strain; lab predator results are not vineyard field efficacy | European/Mediterranean field seasonality, microscopy-linked case series, cultivar data |
+| Grapevine thrips | 2026 European viticulture review full text; Mound 2022 full text; EFSA R. syriacus 2021 full text | L2 | D. reuteri/F. occidentalis/Thrips spp. associated with grape; spring/summer shoot and fruit-set-to-harvest damage; R. syriacus has historical Syria record and silver-scar phenotype | Specimen-linked local injury, current official distribution, species-specific grape leaf atlas |
+| Citrus Scirtothrips aurantii | EFSA 2017 full text | L2 | Young flush feeding; silvering/linear thickening and frass; adult slide ID, immature stages difficult; dated EU status | Current distribution, Syrian field confirmation and lemon cultivar data |
+| Citrus Scirtothrips citri | EFSA 2017 full text | L2 | Young tissue feeding and fruit scar patterns; adult slide ID; distribution uncertainty noted by EFSA | Current distribution and local confirmation |
+| Citrus mites (P. oleivora, E. orientalis) | Southern Spain diversity survey abstract; 2012 mite invasion abstract; 2023 field study full indexed text | L1–L2 | E. orientalis recorded in Andalusia; P. oleivora and E. orientalis studied on orange; mite identity requires specimens | Full symptom/seasonal cohort evidence, microscopy-linked lemon cases, local prevalence |
+| Citrus P. citrella leaf miner | Valencia 2003 abstract; lemon natural-control 2015 abstract | L2 | Serpentine mines on tender flush; seasonal predation/parasitism differ | Full text for natural-enemy study, current local flush/season data |
+| Citrus greasy-spot-like syndrome | Guarnaccia et al. 2017 full text; Sicilian 2016 abstract | L3 provisional | Spain A. africana did not reproduce symptoms in tested Ortanique; Panama Z. citri-griseum complex pathogenic and reisolated; Sicilian abstract excludes Z. citri-griseum in sampled material | Etiology of Spain/Sicily-like symptoms, additional isolates/hosts, local multilocus/pathogenicity work |
+
+## Updated blocking gaps
+1. No Syrian-coast field series with expert-confirmed grapevine or lemon pest/pathogen cases.
+2. Grapevine thrips and C. vitis remain specimen/microscopy problems; visual patterns are not species confirmation.
+3. French/Mediterranean E. necator season-long phenology and cultivar data remain incomplete.
+4. Citrus mites need better Mediterranean leaf-level symptom and species-linked evidence; some studies are abstract-only.
+5. Citrus leaf-miner natural-enemy seasonality source is abstract-only in this pass.
+6. Mediterranean greasy-spot-like symptoms remain etiologically unresolved in the cited Spain/Sicily material.
+7. Current EPPO/national distribution and diagnostic protocol checks remain required; EFSA 2017/2021 statuses are dated assessments.
+8. No independent blind-case test set has been completed.
+
+## Next sequence
+1. Finish any remaining grapevine and lemon-specific gaps, especially French/INRAE/IFV field phenology, specimen-linked thrips/mite evidence, current official phytosanitary records and local nutrient/abiotic context.
+2. Then close walnut leaf-specific O. leptostyla/Xaj and olive Venturia/Pseudocercospora evidence, with tissue-specific causal standards.
+3. Only after all four crop reviews, conduct cross-file audit and unseen differential cases. No model/training/code change without separate explicit authorization and data gates.
