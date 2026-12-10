@@ -38,6 +38,7 @@ This foundation is organized around four linked layers:
 - [19 — Cross-file consistency audit after dossiers 17–18](19-cross-file-consistency-audit-2026-12-11.md)
 - [20 — Grapevine powdery mildew, erineum mite and thrips gap closure](20-grapevine-powdery-mildew-erineum-thrips-gap-closure.md)
 - [21 — Citrus mites, thrips, leaf miner and greasy-spot uncertainty](21-citrus-mites-thrips-leafminer-greasy-spot-gap-closure.md)
+- [22 — Grapevine and lemon final evidence refinement](22-grapevine-lemon-final-evidence-refinement.md)
 
 ## Important diagnostic rule
 
