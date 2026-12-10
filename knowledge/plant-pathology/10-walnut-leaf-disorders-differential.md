@@ -152,3 +152,6 @@ A Swiss Agroscope factsheet notes that walnut anthracnose and Xaj bacterial blig
 4. “Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025). Full indexed text read; samples were husks and twigs, so evidence concerns woody/fruit disease and secondary defoliation, not direct leaf lesion causation. https://pubmed.ncbi.nlm.nih.gov/41020761/
 
 **Evidence boundary:** Xaj biology and wetness/phenology relationship have a strong experimental basis. Detailed walnut anthracnose differentials, regional cultivars and normal senescence phenology on the Syrian coast remain open research tasks.
+
+
+**Current canonical update (2026-12-11):** use [dossier 23](23-walnut-leaf-differential-deep-reading.md) for the latest leaf-specific Xaj, O. leptostyla, N. quercina and tissue-specific Colletotrichum evidence. The older open-gap wording above is historical and is superseded for literature coverage, but local cultivar/field validation remains open.
