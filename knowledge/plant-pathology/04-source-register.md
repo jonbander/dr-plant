@@ -122,6 +122,26 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
     https://gd.eppo.int/  
     Use for accepted names, synonyms, host records, geographic distribution, pest status and diagnostic standards. A database overview is not proof of local occurrence.
 
+## Additional sources read in dossier 16
+
+26. **“A Fresh Look at Grape Powdery Mildew (Erysiphe necator) A and B Genotypes Revealed Frequent Mixed Infections and Only B Genotypes in Flag Shoot Samples” (2020).** Full indexed text. Hungarian field samples, cultivars Kékfrankos and Blauburger; genotype conclusions are region- and study-specific. https://pmc.ncbi.nlm.nih.gov/articles/PMC7570353/ DOI: 10.3390/plants9091156.
+
+27. **“The Potential of Two Phytoseiid Mites as Predators of the Grape Erineum Mite, Colomerus vitis” (2024).** Full indexed text. Laboratory leaf-disk predator experiments at 33 ± 1 °C and 60 ± 5% RH; not field efficacy evidence. https://pmc.ncbi.nlm.nih.gov/articles/PMC11280693/ DOI: 10.3390/plants13141953.
+
+28. **“Diaporthe citri: A Fungal Pathogen Causing Melanose Disease” (2022).** Full indexed review; leaf, shoot and fruit tissue descriptions, dead-wood inoculum and disease cycle. https://pmc.ncbi.nlm.nih.gov/articles/PMC9227384/ DOI: 10.3390/plants11121600.
+
+29. **“Characterization of Citrus-Associated Alternaria Species in Mediterranean Areas” (2016).** Full indexed primary study; selected isolates from Italy and Spain, pathogenicity assays on leaves and fruit. https://pmc.ncbi.nlm.nih.gov/articles/PMC5026349/ DOI: 10.1371/journal.pone.0163255.
+
+30. **“Protocatechuic acid, ferulic acid and relevant defense enzymes correlate closely with walnut resistance to Xanthomonas arboricola pv. juglandis” (2022).** Full indexed primary study; four Chinese cultivars, with key inoculation results on fruit. https://pmc.ncbi.nlm.nih.gov/articles/PMC9764544/ DOI: 10.1186/s12870-022-03997-9.
+
+31. **“A Fresh Look…” source above** and **“Morphology and phylogeny of ascomycetes associated with walnut trees (Juglans regia) in Sichuan province, China” (2022).** Full indexed text; the latter supports organism-specific morphology/pathogenicity evidence but not regional prevalence. https://pmc.ncbi.nlm.nih.gov/articles/PMC9632355/ DOI: 10.3389/fmicb.2022.1016548.
+
+32. **“Fungal Communities Associated with Peacock and Cercospora Leaf Spots in Olive” (2019).** Full indexed primary study; 300 Portuguese trees, 788 isolates, community association rather than proof that every isolate caused lesions. https://pmc.ncbi.nlm.nih.gov/articles/PMC6630884/ DOI: 10.3390/plants8060169.
+
+33. **“Olive leaf spot caused by Venturia oleaginea: An updated review” (2023).** Full indexed review. https://pmc.ncbi.nlm.nih.gov/articles/PMC9868462/ DOI: 10.3389/fpls.2022.1061136.
+
+34. **“Variation in Suspected Cercospora Leaf Spot Incidence…” (2026).** Abstract and indexed passages; Palestinian field morphology consistent with P. cladosporioides but no molecular confirmation. https://pmc.ncbi.nlm.nih.gov/articles/PMC13705752/ DOI: 10.3390/jof12100792.
+
 ## Known gaps for V1
 
 - Full-text inspection still needed for citrus scab, canker, greasy spot and leaf miner; current citrus dossier is an initial synthesis.
