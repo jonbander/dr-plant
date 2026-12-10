@@ -106,11 +106,21 @@ Represent separately:
 
 Missing underside imagery should lower confidence rather than be silently treated as “no sporulation.”
 
-## 9. Sources read
+## 9. Broader olive decline differential
+
+A separate literature review compares Xylella-associated Olive Quick Decline Syndrome (OQDS) with Neofusicoccum-associated branch/twig dieback and abiotic mimics. It adds an important warning: leaf-tip scorch, cigarette-like rolling, chlorosis, leaf fall and dieback overlap across diseases and stresses. In the Salento cases, apical scorch was an early OQDS clue but was explicitly not pathognomonic. Hot/salty winds, boron deficiency, potassium deficiency and frost can mimic parts of the pattern; waterlogging can cause cigarette-like rolling. Some *Neoscytalidium dimidiatum* cases in Turkish Gemlik olive showed direct leaf infection with lower-surface pycnidia, but this was cultivar-specific and cannot be generalized to all Botryosphaeriaceae.
+
+A seasonal olive phyllosphere study detected *Pseudocercospora cladosporioides* frequently in leaves and *Colletotrichum* species especially in ripe fruit but also in other organs. Detection in a leaf does not prove that an organism caused a visible lesion. An olive nutrition review identifies potassium as a major nutritional disorder and recommends leaf analysis, sampled at the appropriate phenological time, rather than color-only diagnosis. See dossier 13 for the complete differential and source limitations.
+
+## 10. Sources read
 
 1. Buonaurio et al. (2023), “Olive leaf spot caused by Venturia oleaginea: An updated review.” Full indexed text read previously; taxonomy, life cycle, epidemiology, diagnosis and control. https://pmc.ncbi.nlm.nih.gov/articles/PMC9868462/
 2. Varanda et al. (2019), “Fungal Communities Associated with Peacock and Cercospora Leaf Spots in Olive.” Full indexed text read; field sampling and fungal community associations. https://pmc.ncbi.nlm.nih.gov/articles/PMC6630884/
 3. “Evaluation of Two Predictive Models for Forecasting Olive Leaf Spot in Northern Greece” (2021). Abstract and full indexed text passages reviewed; wetness/temperature study and field validation. https://pmc.ncbi.nlm.nih.gov/articles/PMC8231239/
 4. “Variation in Suspected Cercospora Leaf Spot Incidence…” (2026). Abstract reviewed; morphological identification without molecular confirmation, therefore treated as suspected. https://pmc.ncbi.nlm.nih.gov/articles/PMC13705752/
+
+5. “Xylella fastidiosa subsp. pauca, Neofusicoccum spp. and the Decline of Olive Trees in Salento (Apulia, Italy): Comparison of Symptoms, Possible Interactions, Certainties and Doubts” (2023). Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC10609838/
+6. “Metabarcoding Analysis of Fungal Diversity in the Phyllosphere and Carposphere of Olive” (2015). Full indexed text read; seasonal leaf/flower/fruit community study. https://pmc.ncbi.nlm.nih.gov/articles/PMC4489200/
+7. “Olive Nutritional Status and Tolerance to Biotic and Abiotic Stresses” (2019). Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC6769400/
 
 **Evidence boundary:** strong review-level basis for peacock spot; field/ecological evidence for overlap with Cercospora; exact Cercospora visual rules and Syrian-coast prevalence still require additional primary diagnostic sources and expert-reviewed local cases.
