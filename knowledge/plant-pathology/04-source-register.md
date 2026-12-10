@@ -144,8 +144,9 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 
 ## Known gaps for V1
 
-- Full-text inspection still needed for citrus scab, canker, greasy spot and leaf miner; current citrus dossier is an initial synthesis.
-- Add disease dossiers for grape mites/thrips, grape nutrient disorders, citrus mite injury, olive mites, loquat leaf diseases and Mediterranean walnut anthracnose.
+- Citrus canker/scab/greasy-spot-like/leaf-miner have a first structured L2 synthesis in dossier 17; current official distribution/protocol checks, unresolved Mediterranean greasy-spot-like etiology and local field validation remain open.
+- Grapevine thrips/erineum/nutrient evidence has a preliminary update in dossier 18; species-specific thrips diagnosis and local cases remain open. Walnut French Colletotrichum fruit and branch-dieback/twig/husk evidence is separated in dossier 18; European leaf-specific O. leptostyla work remains open.
+- Continue olive species-specific microscopy/pathogenicity, citrus mites/thrips, and regional nutrient/abiotic differentials; add loquat leaf disease coverage before claiming the current crop set is closed.
 - Add EPPO diagnostic standards and current official distribution/host records for each priority pathogen.
 - Add Syrian-coast field observations and expert-reviewed cases; do not infer local prevalence from foreign references.
 - Add more primary studies with microscopy/molecular confirmation and cultivar/season stratification.
