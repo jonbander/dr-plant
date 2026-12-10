@@ -24,6 +24,9 @@ This foundation is organized around four linked layers:
 - [05 — Deep-reading notebook: Esca and olive leaf spots](05-deep-reading-notebook-esca-olive.md)
 - [06 — Diagnostic reasoning exercises](06-diagnostic-reasoning-exercises.md)
 - [07 — Learning and mastery ledger](07-learning-and-mastery-ledger.md)
+- [08 — Grapevine foliar differential: France and Mediterranean](08-grapevine-foliar-differential-france-mediterranean.md)
+- [09 — Olive leaf disease differential](09-olive-leaf-disease-differential.md)
+- [10 — Walnut leaf disorders differential](10-walnut-leaf-disorders-differential.md)
 
 ## Important diagnostic rule
 
@@ -31,10 +34,10 @@ A leaf symptom is an observation, not a pathogen identification. Yellowing, necr
 
 ## Current crop priorities
 
-- **Grapevine:** Esca/GLSD and trunk-disease foliar expression; downy mildew; powdery mildew; mite and thrips injury; nutrient and seasonal look-alikes.
+- **Grapevine:** Esca/GLSD vs Eutypa vs Botryosphaeria foliar expression; downy vs powdery mildew; erineum mite/thrips; nutrient, water, heat and herbicide mimics. See dossier 08.
 - **Citrus/lemon:** citrus canker, scab, melanose, greasy spot, leaf miner, mites, nutrient disorders, phytotoxicity, and root/water stress.
-- **Olive:** peacock spot (Venturia oleaginea), cercospora leaf spot (Pseudocercospora cladosporioides), mite injury, and abiotic chlorosis/necrosis.
-- **Walnut:** bacterial blight (Xanthomonas arboricola pv. juglandis), fungal leaf spots/anthracnose, and normal seasonal senescence.
+- **Olive:** peacock spot (*Venturia oleaginea*) vs Cercospora leaf spot (*Pseudocercospora cladosporioides*), mixed/latent infection and abiotic mimics. See dossier 09.
+- **Walnut:** bacterial blight (*Xanthomonas arboricola* pv. *juglandis*), fungal leaf spots/anthracnose, frost/chemical injury and normal seasonal senescence. See dossier 10.
 
 ## How learning is recorded
 
