@@ -203,7 +203,13 @@ Two additional studies refine the Esca section. A Bordeaux Cabernet-Sauvignon fi
 
 A separate wood-myobiome study examined 12 vines and 48 wood samples. *Phaeomoniella chlamydospora* DNA was detected in 29/48 samples (60.4%), but its measured abundance was not significantly associated with foliar symptom category (p=0.126). White rot was associated with Hymenochaetaceae; Botryosphaeriaceae was an indicator group in one combined symptom/wood category. These findings reinforce that organism detection, wood association and leaf-symptom causation are different claims. See dossier 12 for study design, limits and reasoning checks.
 
-## 10. Sources read and evidence boundaries
+## 10. Downy mildew: latent period and leaf-litter inoculum
+
+The 2022 review of *Plasmopara viticola* clarifies that the pathogen is an oomycete, not a true fungus. It enters through stomata after zoospores encyst in free water, grows intercellularly with haustoria, and has a latent phase with no visible symptoms. Oil spots appear on the upper leaf surface; humid conditions permit white downy sporulation on the corresponding lower surface. Therefore, no sporulation during a dry inspection does not by itself exclude downy mildew.
+
+A 2025 three-year leaf-litter experiment found strong correlations between the proportion of infected leaves in overwintered litter, oospore abundance and molecular infestation index, and found an effect on primary infection timing. This supports leaf litter as an important inoculum source in the studied vineyard system, not as a universal measure of disease pressure. See dossier 14.
+
+## 11. Sources read and evidence boundaries
 
 1. Hmicha et al. (2022), “A Panoramic View on Grapevine Trunk Diseases Threats: Case of Eutypa Dieback, Botryosphaeria Dieback, and Esca Disease.” Full indexed text read; review. https://pmc.ncbi.nlm.nih.gov/articles/PMC9224927/
 2. Del Frari et al. (2021), Esca/GLSD review previously recorded in dossier 05. Full indexed text read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8469066/
