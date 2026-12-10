@@ -27,6 +27,7 @@ This foundation is organized around four linked layers:
 - [08 — Grapevine foliar differential: France and Mediterranean](08-grapevine-foliar-differential-france-mediterranean.md)
 - [09 — Olive leaf disease differential](09-olive-leaf-disease-differential.md)
 - [10 — Walnut leaf disorders differential](10-walnut-leaf-disorders-differential.md)
+- [11 — Diagnostic reasoning exercises: grape, olive and walnut](11-diagnostic-reasoning-exercises-grape-olive-walnut.md)
 
 ## Important diagnostic rule
 
