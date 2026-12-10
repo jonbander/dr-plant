@@ -166,3 +166,17 @@ Leaf-specific evidence for Xaj and O. leptostyla is now substantially stronger. 
 
 ### Olive closure status
 The major leaf-spot differential is now documented at a useful reference level. Keep V. oleaginea at L3 provisional, P. cladosporioides at L2–L3 due to uneven molecular/pathogenicity evidence, Xylella scorch as a separate lab-confirmation syndrome, and abiotic stress as an overlapping differential. No Syrian-coast confirmed cases or blind test set are complete.
+
+
+## Four-crop literature phase status — audit 25 (2026-12-11)
+
+**Decision:** grapevine, lemon/citrus, walnut and olive now have sufficient reference-level literature coverage to stop expanding disease lists and move to consolidation and independent case-set preparation. This is not field mastery or model readiness.
+
+| Crop | Current reference owners | Literature phase | Mastery ceiling today | Blocking next evidence |
+|---|---|---|---|---|
+| Grapevine | 08, 20, 22; Esca 05/12; downy 14 | Reference foundation adequate | L2–L3 | Expert-labelled field cases; microscopy-confirmed mite/thrips specimens; blind test set |
+| Lemon/citrus | 17, 21, 22 | Reference foundation adequate | L2–L3 | Current local pest distribution; lab-confirmed regional cases; stronger full-text Mediterranean leaf-miner cohort |
+| Walnut | 10, 14, 23 | Reference foundation adequate | L2–L3 | European/Syrian cultivar-specific leaf evidence; expert-confirmed local cases |
+| Olive | 09, 13, 24 | Reference foundation adequate | L2–L3 | Molecular/pathogenicity confirmation for some Pseudocercospora cases; local Xylella/abiotic differential cases |
+
+The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4 requires independent unseen cases with reliable expert labels. No training, model/runtime, code or weights changed. New crop species remain deferred.
