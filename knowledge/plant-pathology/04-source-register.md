@@ -231,3 +231,28 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 38. **“Impact of natural control agents of the citrus leafminer Phyllocnistis citrella on lemon trees varies among seasons” (2015).** PMID 26344662. https://pubmed.ncbi.nlm.nih.gov/26344662/ — Abstract only; seasonal pattern differed between predation and parasitism.
 
 39. **“Analysis of the Fungal Diversity in Citrus Leaves with Greasy Spot Disease Symptoms” (2016).** PMID 27752718. https://pubmed.ncbi.nlm.nih.gov/27752718/ — Abstract only; Sicilian study excluded Z. citri-griseum as the cause in sampled symptoms.
+
+
+## Additional sources read in dossier 22
+
+40. **Calonnec et al. (2018), “Pathogenicity Traits Correlate With the Susceptible Vitis vinifera Leaf Physiology Transition in the Biotroph Fungus Erysiphe necator.”** PMCID PMC6297386. https://pmc.ncbi.nlm.nih.gov/articles/PMC6297386/ — Full indexed text; Bordeaux INRA field-collected Cabernet Sauvignon/Merlot shoots and laboratory bioassays on leaf ontogenic resistance.
+
+41. **“Phenotyping for QTL identification: A case study of resistance to Plasmopara viticola and Erysiphe necator in grapevine” (2022).** PMCID PMC9403010. https://pmc.ncbi.nlm.nih.gov/articles/PMC9403010/ — Full indexed text; compares vineyard, greenhouse and in-vitro phenotyping protocols and sources of variation.
+
+42. **“Dataset of RGB images of healthy grapevine leaves and with downy mildew, powdery mildew, Esca complex, and erineum mite symptoms” (2026).** PMCID PMC13098524; DOI 10.5281/zenodo.17343473. https://pmc.ncbi.nlm.nih.gov/articles/PMC13098524/ — Full indexed text; 5,267 in-situ images from four northern Portuguese vineyard locations; annotations explicitly symptom-based without laboratory confirmation.
+
+43. **EPPO Standard PM 7/44 (2) (2023), “Xanthomonas citri pv. citri and Xanthomonas citri pv. aurantifolii.”** https://doi.org/10.1111/epp.12913 — Official diagnostic standard revised January 2023; citrus canker diagnostic and sampling framework.
+
+44. **“Development and comparative validation of genomic-driven PCR-based assays to detect Xanthomonas citri pv. citri in citrus plants” (2020).** PMCID PMC7528614. https://pmc.ncbi.nlm.nih.gov/articles/PMC7528614/ — Full indexed text; XAC1051 PCR/qPCR, broad strain panel and plant internal control.
+
+45. **“Detection and identification of Xanthomonas pathotypes associated with citrus diseases using comparative genomics and multiplex PCR” (2019).** PMCID PMC6777491. https://pmc.ncbi.nlm.nih.gov/articles/PMC6777491/ — Full indexed text; pathotype discrimination and infected-leaf exudate sensitivity.
+
+46. **“Environmental variables influence the developmental stages of the citrus leafminer, infestation level and mined leaves physiological response of Kinnow mandarin” (2021).** PMCID PMC8032831. https://pmc.ncbi.nlm.nih.gov/articles/PMC8032831/ — Full indexed text; Pakistan only, not transferable as Mediterranean thresholds.
+
+47. **“Nutrient Deficiency Tolerance in Citrus Is Dependent on Genotype or Ploidy Level” (2019).** PMCID PMC6396732. https://pmc.ncbi.nlm.nih.gov/articles/PMC6396732/ — Full indexed text; Corsica greenhouse/rootstock experiment with foliar mineral analysis.
+
+48. **“Magnesium-Deficiency Effects on Pigments, Photosynthesis and Photosynthetic Electron Transport of Leaves, and Nutrients of Leaf Blades and Veins in Citrus sinensis Seedlings” (2019).** PMCID PMC6843125. https://pmc.ncbi.nlm.nih.gov/articles/PMC6843125/ — Indexed full text; retrieved symptom-position summary cautiously because detailed passage retrieval was limited.
+
+49. **“Proposal of Critical Nutrient Levels in Soil and Citrus Leaves Using the Boundary Line Method” (2025).** PMCID PMC12197041. https://pmc.ncbi.nlm.nih.gov/articles/PMC12197041/ — Full indexed text; commercial Brazilian citrus, region-specific nutrient ranges only.
+
+50. **EPPO Standard PM 3/90 (1) (2020), “Inspection of citrus fruits consignments.”** https://doi.org/10.1111/epp.12684 — Official fruit symptom and sampling reference for canker, Elsinoë scab and greasy-spot fruit symptoms.
