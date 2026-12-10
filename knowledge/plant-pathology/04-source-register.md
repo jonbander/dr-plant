@@ -273,3 +273,26 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 56. **“Comparative Genomics of Xanthomonas euroxanthea and Xanthomonas arboricola pv. juglandis Strains Isolated from a Single Walnut Host Tree” (2021).** PMCID PMC8003016. https://pmc.ncbi.nlm.nih.gov/articles/PMC8003016/ — Full indexed text; distinct Xanthomonas species co-isolated from one Portuguese walnut tree; detection alone does not prove pathovar or causality.
 
 57. **“Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025).** PMID 41020761. https://pubmed.ncbi.nlm.nih.gov/41020761/ — Full indexed text; 12 French orchards sampled twigs and husks, not a dedicated leaf-lesion cohort.
+
+
+## Additional sources read in dossier 24
+
+58. **Buonaurio et al. (2023), “Olive leaf spot caused by Venturia oleaginea: An updated review.”** PMCID PMC9868462. https://pmc.ncbi.nlm.nih.gov/articles/PMC9868462/ — Full indexed text; peacock spot lesion morphology, latent infections, life cycle and epidemiology.
+
+59. **“Evaluation of Two Predictive Models for Forecasting Olive Leaf Spot in Northern Greece” (2021).** PMCID PMC8231239. https://pmc.ncbi.nlm.nih.gov/articles/PMC8231239/ — Full indexed text; local isolate temperature/wetness experiments and 2016–2018 field validation, including model false-positive risk.
+
+60. **“Fungal Communities Associated with Peacock and Cercospora Leaf Spots in Olive” (2019).** PMCID PMC6630884. https://pmc.ncbi.nlm.nih.gov/articles/PMC6630884/ — Full indexed text; 300 Alentejo trees, three cultivars, 788 isolates/21 OTUs, fungal-community association.
+
+61. **“Variation in Suspected Cercospora Leaf Spot Incidence and Host Physiological and Fruit Traits Across Olive Tree Age Classes and Governorates in Palestinian Orchards” (2026).** PMCID PMC13705752. https://pmc.ncbi.nlm.nih.gov/articles/PMC13705752/ — Full indexed text; nine rain-fed orchards, ‘Roumi’, microscopic morphology consistent with P. cladosporioides but no molecular confirmation.
+
+62. **“Isolation and pathogenicity of Xylella fastidiosa associated to the olive quick decline syndrome in southern Italy” (2017).** PMCID PMC5735170. https://pmc.ncbi.nlm.nih.gov/articles/PMC5735170/ — Full indexed text; Salento qPCR/culture and inoculation evidence for X. fastidiosa subsp. pauca.
+
+63. **“NGS transcriptomic analysis uncovers the possible resistance mechanisms of olive to Spilocea oleagina leaf spot infection” (2023).** PMCID PMC10388255. https://pmc.ncbi.nlm.nih.gov/articles/PMC10388255/ — Full indexed text; Koroneiki vs Nocellara del Belice field susceptibility contrast.
+
+64. **“Confronting stresses affecting olive cultivation from the holobiont perspective” (2023).** PMCID PMC10661416. https://pmc.ncbi.nlm.nih.gov/articles/PMC10661416/ — Full indexed text; heat, drought and salinity abiotic stress differential.
+
+65. **“Deciphering plant health status: The link between secondary metabolites, fungal community and disease incidence in olive tree” (2023).** PMCID PMC10073708. https://pmc.ncbi.nlm.nih.gov/articles/PMC10073708/ — Full indexed text; cultivar and disease-incidence associations, not causal proof.
+
+66. **“Relative Susceptibility of New Olive Cultivars to Spilocaea oleagina, Colletotrichum acutatum, and Pseudocercospora cladosporioides” (2015).** PMID 30699745. https://pubmed.ncbi.nlm.nih.gov/30699745/ — Abstract/metadata only; 15 cultivars, multi-year field evaluation.
+
+67. **“Characterisation and epitypification of Pseudocercospora cladosporioides, the causal organism of Cercospora leaf spot of olives” (2005).** PMID 16175790. https://pubmed.ncbi.nlm.nih.gov/16175790/ — Abstract/metadata only; taxonomic epitypification.
