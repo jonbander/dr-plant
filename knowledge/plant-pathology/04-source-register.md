@@ -158,3 +158,24 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 - **University extension:** practical field descriptions; geographic recommendations may not transfer.
 - **Official phytosanitary source:** nomenclature, distribution, regulation or diagnostic protocol.
 - **Unverified report:** leads only; never use as a confirmed label.
+
+
+## Additional sources read in dossier 17 — citrus foliar differential
+
+35. **“Xanthomonas citri: breaking the surface” (2003).** Abstract/profile indexed; canker lesion progression and taxonomy. Firecrawl paper ID: 1946442145120749577. Abstract-level.
+36. **“Rapid and sensitive detection of Citrus Bacterial Canker by loop-mediated isothermal amplification…” (2010).** Full indexed text; LAMP specificity and a historical (not current) statement about Mediterranean distribution. Paper ID: 8597630548456421893.
+37. **“MALDI-TOF Mass Spectrometry for the Diagnosis of Citrus Canker Caused by Xanthomonas citri subsp. citri” (2022).** Full indexed text; laboratory comparison of canker, healthy and herbicide-phytotoxic leaf tissue. Paper ID: 7626463694409907649.
+38. **EFSA Panel on Plant Health, “Pest categorisation of Elsinoë fawcettii and E. australis” (2017).** Full indexed text; EU pest categorisation, host range and uncertainties. Paper ID: 8899494931328404165.
+39. **“Genome mining of the citrus pathogen Elsinoë fawcettii…” (2019).** Full indexed text; one Australian isolate and computationally predicted candidate virulence factors, not validated diagnostic markers. Paper ID: 7654720049658078024.
+40. **“Characterization of Mycosphaerellaceae species associated with citrus greasy spot in Panama and Spain” (2017).** Full indexed text; 42 isolates, ITS + EF-1α, morphology, growth temperature and pathogenicity tests. Critical finding: Spain isolates were identified as Amycosphaerella africana; pathogenicity was demonstrated for Panamanian Zasmidium citri-griseum-complex isolates, not for the Spanish A. africana isolates. Paper ID: 6976990404436065149.
+41. **“Impact of Phyllocnistis citrella on leaf area development and yield of mature citrus trees in the Mediterranean area” (2002).** Abstract-level; seasonal observations in sampled Mediterranean orchards. Paper ID: 592587029376483308.
+42. **“Environmental variables influence the developmental stages of the citrus leafminer…” (2021).** Full indexed text; Punjab Kinnow study, not Mediterranean; supports flush/leaf-age effects but not transferable local thresholds. Paper ID: 8020614882126055748.
+43. **“Proposal of Critical Nutrient Levels in Soil and Citrus Leaves Using the Boundary Line Method” (2025).** Full indexed text; Brazilian commercial-orchard thresholds, not directly transferable to Mediterranean/Syrian orchards. Paper ID: 1440498613192159422.
+
+## Updated gaps after dossier 17
+
+- Citrus canker/scab/greasy-spot-like/leaf-miner now have a first structured L2 synthesis; current official distribution and diagnostic protocols remain unverified.
+- The Spanish greasy-spot-like symptom cause remains unresolved in the cited 2017 study; do not equate it with Z. citri-griseum.
+- Citrus nutrient thresholds need Mediterranean/rootstock/soil/water calibration.
+- Dedicated citrus mite/thrips and additional leaf-spot differentials remain open.
+- Continue grape thrips/erineum-mite and French phenology sources, walnut European leaf-specific anthracnose/Xaj evidence, and olive pathogen microscopy/pathogenicity evidence before declaring current crops closed.
