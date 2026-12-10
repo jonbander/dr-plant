@@ -129,12 +129,20 @@ Separate:
 - wetness/temperature context;
 - lab evidence and alternative diagnoses.
 
-## 10. Sources read and limitations
+## 10. French branch dieback and secondary defoliation
+
+A 2025 study of 12 commercial walnut orchards in southern France examined symptomatic/asymptomatic husks and twigs (not a dedicated leaf-lesion sample set) from 2020–2022. It described fruit blight/necrosis, twig/shoot necrosis, dead buds, branch cankers, branch/tree dieback and defoliation. *Botryosphaeria*, *Neofusicoccum*, *Diaporthe*, *Colletotrichum* and *Fusarium* were among the taxa found. *B. dothidea* and *C. godetiae* were more associated with symptomatic husks; *D. eres* and *F. juglandicola* were more frequent in symptomatic twigs. Some taxa also occurred in asymptomatic tissues. In attached-twig field inoculations, *N. parvum* and one *B. dothidea* isolate caused lesions significantly longer than controls; results differed from detached-twig tests.
+
+**Critical limit:** this study supports a complex branch-dieback/fruit-blight syndrome and shows that defoliation may accompany woody-tissue disease. It does not establish that these fungi caused individual leaf spots. Do not infer a leaf pathogen from twig/husk isolation. See dossier 12 for methods, evidence boundaries and distinctions among detection, association and pathogenicity.
+
+## 11. Sources read and limitations
 
 1. Moragón et al. (2023), “Effects of Leaf Wetness Duration, Temperature, and Host Phenological Stage on Infection of Walnut by Xanthomonas arboricola pv. juglandis.” Full indexed text read. Controlled inoculation, leaf/fruit age, wetness and temperature experiments, and Mediterranean field validation. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/
 2. Kim et al. (2021), “Identification and Characterization of Xanthomonas arboricola pv. juglandis Causing Bacterial Blight of Walnuts in Korea.” Abstract reviewed; full text not licensed in the reader. https://pmc.ncbi.nlm.nih.gov/articles/PMC8053845/
 3. “Xanthomonas arboricola pv. juglandis and pv. corylina: Brothers or distant relatives?” Abstract reviewed; full text not read. https://pmc.ncbi.nlm.nih.gov/articles/PMC8578823/
 4. “Combined Metabarcoding and Multi-locus approach for Genetic characterization of Colletotrichum species associated with common walnut anthracnose in France” (2018). Full indexed text read; the pathogenicity experiments were on fruit, so the evidence must not be overextended to leaf lesions. https://pmc.ncbi.nlm.nih.gov/articles/PMC6050315/
 5. “Identification and pathogenicity analysis of leaf brown spot of Juglans regia in China” (2023). Full indexed text read; morphology, multilocus identification and detached-leaf pathogenicity reported for *Nothophoma quercina*. https://pmc.ncbi.nlm.nih.gov/articles/PMC10122669/
+
+4. “Etiology and epidemiology of branch dieback and fruit blight and necrosis of English walnut in France” (2025). Full indexed text read; samples were husks and twigs, so evidence concerns woody/fruit disease and secondary defoliation, not direct leaf lesion causation. https://pubmed.ncbi.nlm.nih.gov/41020761/
 
 **Evidence boundary:** Xaj biology and wetness/phenology relationship have a strong experimental basis. Detailed walnut anthracnose differentials, regional cultivars and normal senescence phenology on the Syrian coast remain open research tasks.
