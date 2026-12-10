@@ -13,17 +13,27 @@ This ledger prevents the project from confusing source collection with expertise
 
 No disease is “expert mastered” solely because its source has been read. L4 requires case testing; L5 requires independent field validation.
 
-## Current learning record — 2026-12-10
+## Current learning record — 2026-12-10 (updated after dossier expansion)
 
 | Topic | Evidence read | Current level | What has been learned | Remaining work |
 |---|---|---:|---|---|
 | General diagnostic reasoning | Purdue diagnostic glossary, NC State Extension, Virginia Tech, WSU Extension (source descriptions/selected material) | L1–L2 | Symptoms vs signs; biotic/abiotic categories; structured differential | Read full chapters and build crop-neutral case bank |
-| Esca / GLSD | Del Frari et al. 2021, full indexed text read | L2–L3 | Tiger-stripe progression; trunk-disease complex; white-rot associations; competing toxin/wood-degradation/microbiome hypotheses; uncertainty | Read primary studies; compare with Eutypa, Botryosphaeria, nutrient and hydraulic disorders; test cases |
+| Esca / GLSD | Del Frari et al. 2021 and Hmicha et al. 2022, full indexed text read | L3 (provisional) | Tiger-stripe progression; apoplexy; trunk-disease complex; white-rot associations; competing mechanisms; overlaps with Eutypa/Botryosphaeria | Primary study synthesis; blind case testing; French/Syrian expert review |
 | Olive peacock spot | Buonaurio et al. 2023, full indexed text read | L2–L3 | Lesion progression; surface-specific features; taxonomy/synonyms; conidia; wetness-driven cycle; latency; microscopy/qPCR | Read primary epidemiology and cultivar studies; compare with local Mediterranean cases |
-| Olive Cercospora leaf spot | Varanda et al. 2019, full indexed text read | L2–L3 | Upper/lower surface differences; grey lower-surface structures; shared outcomes; cultivar and fungal-community context; detection ≠ causation | Add microscopy descriptions and more primary pathogenicity/diagnostic studies |
-| Walnut bacterial blight | Kim et al. 2021 indexed; full text not licensed in reader | L1 | Candidate symptoms and study lead only | Obtain accessible full text or authoritative extension/EPPO protocol; do not claim deep mastery |
+| Olive Cercospora leaf spot | Varanda et al. 2019 full indexed text; 2026 Palestinian survey abstract | L2–L3 | Upper/lower surface differences; grey/sooty lower-surface structures; co-occurrence; evidence-label discipline | More primary pathogenicity/microscopy studies; local expert cases |
+| Walnut bacterial blight | Moragón et al. 2023 full indexed text; Kim et al. 2021 abstract | L2 | Water-soaked spots, chlorotic halos, young-leaf susceptibility, wetness/temperature and phenology effects; Xaj confirmation limits | More diagnostic pathology and extension protocols; compare anthracnose; regional field cases |
 | Citrus diseases | UC IPM / UF IFAS / Texas A&M references discovered; partial excerpts | L1 | Initial differential framework only | Full reading of canker, scab, melanose, greasy spot, leaf miner; compare symptoms and confirmation |
 | AI field diagnosis limitations | Jafar et al. 2024 full indexed text read (broad review) | L2 | Domain shift, look-alikes, mixed causes, field-image limitations and evaluation caveats | Prioritize primary field validation studies over generic benchmark claims |
+
+## New crop-specific learning entries
+
+| Topic | Evidence read | Current level | What has been learned | Remaining work |
+|---|---|---:|---|---|
+| Grapevine Eutypa vs Botryosphaeria vs Esca | Hmicha et al. 2022 full indexed review plus Del Frari et al. 2021 | L2–L3 | Overlapping foliar syndromes; wood anatomy and pruning wounds add key evidence; multiple causal fungi; year-to-year symptom variability | Primary French field studies; blind differentials; regional expert review |
+| Grapevine downy mildew | Selected abstracts and review abstract | L1 | Oomycete biology; upper oil spots and lower downy sporulation as a paired clue; wetness-dependent infection | Full-text symptom/epidemiology studies and field differential |
+| Grapevine powdery mildew | Review abstract and selected sources | L1 | Superficial colonies on either leaf surface; no free water requirement for infection | Full-text morphology, microscopy and field differential |
+| Grape erineum mite | Selected abstracts | L1 | Upper blisters paired with lower erineum; species confirmation needs microscopy | Full-text diagnostic source and local case testing |
+| Walnut anthracnose / fungal leaf spots | Not yet fully read | L0 | Differential placeholder only | Full source review before teaching detailed rules |
 
 ## Knowledge gaps that block “expert teacher” status
 
