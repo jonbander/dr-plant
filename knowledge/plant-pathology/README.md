@@ -35,6 +35,7 @@ This foundation is organized around four linked layers:
 - [16 — Current-crop gap closure reading](16-current-crop-gap-closure-reading.md)
 - [17 — Citrus foliar differential deep reading](17-citrus-foliar-differential-deep-reading.md)
 - [18 — Grapevine arthropod, nutrient and walnut evidence update](18-grapevine-arthropod-nutrient-and-walnut-evidence-update.md)
+- [19 — Cross-file consistency audit after dossiers 17–18](19-cross-file-consistency-audit-2026-12-11.md)
 
 ## Important diagnostic rule
 
@@ -57,7 +58,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 16 record the cross-file consistency audit and subsequent gap-closure reading.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 record subsequent crop gap-closure reading.
 
 ## Development rules
 
