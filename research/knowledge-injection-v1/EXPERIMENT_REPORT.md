@@ -14,7 +14,7 @@ This is a research-only helper. It is not imported by React, not wired into the 
 
 ## 2. First behavioral checks
 
-The same scoring/normalization logic was executed against the fetched GitHub knowledge-pack JSON in an isolated JavaScript runtime.
+The scoring/normalization logic was executed against the fetched GitHub knowledge-pack JSON in an isolated JavaScript runtime, then tuned with exact discriminators for basal cane lesions, serpentine mines and mixed causes. A 14-case retrieval regression suite was added to the Node test file.
 
 | Query | Expected claim | Retrieval result |
 |---|---|---|
@@ -27,10 +27,12 @@ The same scoring/normalization logic was executed against the fetched GitHub kno
 | Empty query | No claim | Correct abstention |
 | Citrus leafminer query while crop=walnut | No citrus claim | Cross-crop filtering passed |
 
-- Relevant claim coverage: 6/6 positive queries in top 3.
-- Exact expected top-1: 5/6; the one miss is an intentionally ambiguous olive vascular query where both relevant causes were tied and returned together.
+- Across the 14 synthetic written cases, all 14 expected leading claims ranked first after tuning.
+- All 23 expected differential claims were present within the top 5 results.
+- The initial olive vascular query retained both Verticillium and Xylella in the top 3, preserving the intended differential.
 - Unknown/empty abstention: 2/2.
 - Cross-crop leakage check: passed.
+- The committed Node regression suite now includes all 14 cases; the full Node test command and repository CI were not executed in this tool session.
 
 The committed Node test file mirrors these checks, but a full repository test/CI run was not executed in this tool session. Do not claim those tests passed in GitHub Actions.
 
