@@ -147,3 +147,15 @@ A candidate is not admitted to the sealed test until all required items pass:
 - Siam et al., “Large-Scale Lemon Leaf Disease and Pest Image Dataset from Bangladesh,” Mendeley Data v1, DOI 10.17632/8d9fv6kpt3.1, CC BY 4.0: https://data.mendeley.com/datasets/8d9fv6kpt3/1
 - “Field-Based Citrus Leaf Disease Image Dataset,” Lanfrica record for Mendeley Data szsms728jf, CC BY 4.0 catalog entry: https://lanfrica.com/en/record/field-based-citrus-leaf-disease-image-dataset
 - Alshammari et al. (2022), “Olive Disease Classification Based on Vision Transformer and CNN Models,” Computational Intelligence and Neuroscience, DOI 10.1155/2022/3998193: https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/
+
+
+## Direct archive qualification update — dossier 27 (2026-12-11)
+
+Dossier 27 supersedes catalog-only qualification assumptions above where the exact archive has now been inspected. Direct ZIP audit found:
+- walnut v3: 51 exact-duplicate groups (52 excess images), all duplicate groups cross class folders; the archive lacks tree-case metadata. This dataset is not suitable as Gold and does not cover walnut Xaj or O. leptostyla.
+- Morocco citrus v4: 610 unique image hashes but 22/610 metadata paths do not resolve after normalizing directory order; metadata split counts disagree with archive split counts; five of 14 Tree_IDs and 14 Leaf_IDs cross splits. It is exploratory Silver only, not tree-independent Gold.
+- Olive Khaos CCZero: 3,400 JPGs; 84 exact-duplicate groups (94 excess images), including 24 groups across train/test. The provided split is contaminated; use only after deduplication and retain lack of tree-grouping caveat.
+- Grapevine Mendeley v2: field expert vine-scale labels and CC BY 4.0, but 36 duplicate excess JPGs and case/tree grouping remains unverified; Silver candidate.
+- Bangladesh lemon Mendeley v3: expert-reviewed 17,586 image-level categories, but detached leaves are photographed against plain white backgrounds; reference-only for natural field scenes and Silver only for controlled visual symptom recognition.
+
+No blind diagnosis has yet been run. Current pilot designation is Silver/reference-source exploratory only; no dataset is admitted to Gold. See [27 — Direct archive intake and dataset quality audit](27-direct-archive-intake-and-dataset-quality-audit-2026-12-11.md) for counts, archive SHA-256 digests and source boundaries.
