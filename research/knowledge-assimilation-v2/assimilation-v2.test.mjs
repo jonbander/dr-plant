@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -124,4 +124,20 @@ test('self-test normalization labels code-derived counterfactuals and preserves 
   assert.ok(normalized.counterfactual_tests[0].changed_observation.includes('Remove the observed sign'));
   assert.equal(normalized.counterfactual_tests[0].normalization_origin,'code_derived_from_model_proposed_positive_sign_not_model_authored_counterfactual');
   assert.equal(normalized.abstention_boundary.required_action,'abstain_or_ask');
+});
+
+
+test('consolidation is deterministic and preserves unresolved gaps', () => {
+  const specialistScope={specialist_id:'insects_mites',scope:'Insect and mite injury patterns only.'};
+  const stages={
+    extract:{concepts:[{name:'erineum mite',summary:'paired blisters and erineum',source_claim_ids:['GRAPE-MITES-001']}]},
+    relate:{relations:[]},
+    contrast:{contrast_rules:[],unresolved_questions:['No supported discriminator for other eriophyids.']},
+    apply:{application_rules:[{rule:'If paired signs are observed, consider the claim only as a differential.',when_not_to_apply:'No specimen for species confirmation.',source_claim_ids:['GRAPE-MITES-001']}]},
+    self_test:{counterfactual_tests:[{changed_observation:'Remove erineum',expected_reasoning_change:'reduce support',source_claim_ids:['GRAPE-MITES-001']}],abstention_boundary:{condition:'No relevant signs',required_action:'abstain_or_ask',source_claim_ids:['GRAPE-MITES-001']},unresolved_questions:[]}
+  };
+  const consolidated=buildConsolidatedMemory(specialistScope,stages,['GRAPE-MITES-001']);
+  assert.ok(consolidated.consolidated_memory.includes('No contrast rule was accepted'));
+  assert.ok(consolidated.consolidated_memory.includes('No supported discriminator'));
+  assert.equal(consolidated.consolidation_method,'deterministic_assembly_from_validated_stage_artifacts');
 });
