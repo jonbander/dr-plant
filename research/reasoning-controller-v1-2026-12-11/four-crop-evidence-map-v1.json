@@ -1,0 +1,1550 @@
+{
+  "schema_version": "1.0.0",
+  "title": "DrPlant four-crop evidence-to-differential map",
+  "created": "2026-12-11",
+  "status": "research_only_unreviewed_mapping",
+  "source_knowledge_pack": "knowledge/plant-pathology/knowledge-pack-v1.json",
+  "scope": [
+    "grapevine",
+    "citrus",
+    "olive",
+    "walnut"
+  ],
+  "policy": {
+    "retrieval_is_not_case_evidence": true,
+    "feature_observation_required": true,
+    "reference_confidence_not_diagnostic_confidence": true,
+    "visual_pattern_never_equals_lab_confirmation": true,
+    "regional_prevalence_not_inferred": true,
+    "allow_mixed_causes": true,
+    "allow_abstention": true,
+    "all_species_level_pest_claims_require_specimen_when_stated": true
+  },
+  "features": [
+    {
+      "id": "G_OILY",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Translucent oily lesions on the upper leaf surface.",
+      "sources": [
+        "D14",
+        "D48"
+      ]
+    },
+    {
+      "id": "G_WHITE_DOWN",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "White downy sporulation on the corresponding lower surface under humid conditions.",
+      "sources": [
+        "D14",
+        "D48"
+      ]
+    },
+    {
+      "id": "G_POWDER",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Superficial powdery colonies on green tissues.",
+      "sources": [
+        "D16",
+        "D51"
+      ]
+    },
+    {
+      "id": "G_DRY_HOT",
+      "crop": "grapevine",
+      "kind": "context",
+      "specificity": "low",
+      "description": "Dry or hot conditions; context only and not a disease discriminator.",
+      "sources": [
+        "D01",
+        "D48"
+      ]
+    },
+    {
+      "id": "G_TIGER",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Interveinal tiger-stripe necrosis/discoloration consistent with a trunk-disease foliar syndrome.",
+      "sources": [
+        "D05",
+        "D12",
+        "D48"
+      ]
+    },
+    {
+      "id": "G_WOOD",
+      "crop": "grapevine",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Same-vine trunk/cane/arm symptoms or recurrent decline documented.",
+      "sources": [
+        "D05",
+        "D12"
+      ]
+    },
+    {
+      "id": "G_BLACK_PYCNIDIA",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Black pycnidia within discrete tan-to-brown leaf lesions.",
+      "sources": [
+        "D49"
+      ]
+    },
+    {
+      "id": "G_CIRC_TAN",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Discrete circular cream/tan-to-reddish-brown leaf lesions.",
+      "sources": [
+        "D49"
+      ]
+    },
+    {
+      "id": "G_BASAL_CANE",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Basal young-shoot/internode lesions after budbreak.",
+      "sources": [
+        "D49"
+      ]
+    },
+    {
+      "id": "G_CANE_PYCNIDIA",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Pycnidia associated with basal cane lesions.",
+      "sources": [
+        "D49"
+      ]
+    },
+    {
+      "id": "G_SHOT_HOLE",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Vein-associated shot-hole leaf lesions.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "G_BERRY_BIRDSEYE",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "high",
+      "description": "Bird’s-eye-like berry lesions or elongated young-shoot cankers in the same vine.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "G_GRAY_MOLD",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Dense gray sporulation on affected grape tissue.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "G_SENESCENT_ORGAN",
+      "crop": "grapevine",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Cool-wet context with senescent flower parts, rachis or wounded/compact clusters affected.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "G_ERINEUM",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Felt-like erineum on the lower leaf surface paired with upper-surface blisters.",
+      "sources": [
+        "D20",
+        "D47"
+      ]
+    },
+    {
+      "id": "G_MITE_SPECIMEN",
+      "crop": "grapevine",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Eriophyid specimen collected from affected tissue and identified by microscopy.",
+      "sources": [
+        "D20",
+        "D47"
+      ]
+    },
+    {
+      "id": "G_SILVER_SCAR",
+      "crop": "grapevine",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Silvering or linear feeding scars on young leaves/shoots.",
+      "sources": [
+        "D43",
+        "D47"
+      ]
+    },
+    {
+      "id": "G_THRIPS_FRASS",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Black fecal specks or thrips observed on the same affected growth.",
+      "sources": [
+        "D43",
+        "D47"
+      ]
+    },
+    {
+      "id": "G_THRIPS_SPECIMEN",
+      "crop": "grapevine",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Collected adult thrips identified morphologically by an appropriate key.",
+      "sources": [
+        "D43",
+        "D47"
+      ]
+    },
+    {
+      "id": "C_CORKY",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Raised, rough, corky or crater-like lesions on leaves/fruit/twigs.",
+      "sources": [
+        "D45",
+        "D48",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_OILY_EARLY",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Early oily/water-soaked lesion, often first apparent on lower leaf surface.",
+      "sources": [
+        "D45",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_OFFICIAL_XC",
+      "crop": "citrus",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Appropriate official plant-health laboratory confirmation for Xanthomonas citri pv. citri.",
+      "sources": [
+        "D45"
+      ]
+    },
+    {
+      "id": "C_MINE_FRASS",
+      "crop": "citrus",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Continuous serpentine mine in tender leaf with visible frass trail.",
+      "sources": [
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_TENDER_FLUSH",
+      "crop": "citrus",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Affected leaf is young, expanding citrus flush.",
+      "sources": [
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_BLOTCHY_ASYM",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Asymmetric blotchy mottle across the midrib.",
+      "sources": [
+        "D45",
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_HLB_TEST",
+      "crop": "citrus",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Validated molecular plant-health test supporting HLB/CLas.",
+      "sources": [
+        "D45"
+      ]
+    },
+    {
+      "id": "C_WART_DISTORT",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Raised irregular wart-like scabs with distortion of young leaves.",
+      "sources": [
+        "D48",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_GREASY_LOWER",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Lower-surface swelling/greasy lesions with corresponding upper-surface mottling.",
+      "sources": [
+        "D48",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_GREASY_CAUSE_TEST",
+      "crop": "citrus",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Tissue-specific multilocus/pathogenicity evidence resolving the causal agent.",
+      "sources": [
+        "D48",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_DEAD_TWIGS",
+      "crop": "citrus",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Dead twig inoculum present with warm wet/rain-splash context.",
+      "sources": [
+        "D16",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_DARK_SPECKS",
+      "crop": "citrus",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Dark fungal fruiting bodies within flat tan lesions with purple margin.",
+      "sources": [
+        "D50"
+      ]
+    },
+    {
+      "id": "C_WET_FLUSH",
+      "crop": "citrus",
+      "kind": "context",
+      "specificity": "low",
+      "description": "Young susceptible flush during warm wet conditions.",
+      "sources": [
+        "D16",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_ROOT_DECAY",
+      "crop": "citrus",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Fine-root decay or crown/collar lesions documented on the same tree.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "C_WHOLE_TREE_DECLINE",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Whole-tree yellowing, poor growth, leaf drop or twig dieback.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "C_SOIL_ROOT_CONTEXT",
+      "crop": "citrus",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Drainage, waterlogging, irrigation, rootstock or soil context consistent with root disease.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "C_INTERVEINAL_PATTERN",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Chlorosis with a described vein/interveinal pattern and leaf-age distribution.",
+      "sources": [
+        "D50",
+        "D53"
+      ]
+    },
+    {
+      "id": "C_LEAF_TISSUE_ANALYSIS",
+      "crop": "citrus",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Appropriate leaf-tissue and soil/water analysis interpreted for cultivar, leaf age and region.",
+      "sources": [
+        "D50",
+        "D53"
+      ]
+    },
+    {
+      "id": "C_MITE_EGGS_WEB",
+      "crop": "citrus",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Mite/eggs/webbing directly observed on affected leaf by magnified inspection.",
+      "sources": [
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_STIPPLING",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Fine stippling/bronzing on leaf surfaces.",
+      "sources": [
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "C_MITE_SPECIMEN",
+      "crop": "citrus",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Collected mite specimen identified by microscopy.",
+      "sources": [
+        "D47",
+        "D50"
+      ]
+    },
+    {
+      "id": "W_WATERSOAKED",
+      "crop": "walnut",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Young-leaf water-soaked spots at early stage.",
+      "sources": [
+        "D42",
+        "D48",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_YELLOW_HALO",
+      "crop": "walnut",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Yellow-green halo around expanding brown/black leaf lesion.",
+      "sources": [
+        "D42",
+        "D48",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_XAJ_LAB",
+      "crop": "walnut",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Culture plus pathovar-specific molecular/validated laboratory evidence for Xaj.",
+      "sources": [
+        "D42",
+        "D45"
+      ]
+    },
+    {
+      "id": "W_GRAY_BROWN_SPOTS",
+      "crop": "walnut",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Irregular gray-brown leaf spots progressing to brown necrosis.",
+      "sources": [
+        "D46",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_ACERVULI",
+      "crop": "walnut",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Dark subepidermal acervuli/fruiting structures observed microscopically.",
+      "sources": [
+        "D46",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_FUNGAL_ID",
+      "crop": "walnut",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Microscopy plus sequence/multilocus identification of a lesion-associated fungus.",
+      "sources": [
+        "D46",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_TAN_PYCNIDIA",
+      "crop": "walnut",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Tan spots with dark central protrusions/pycnidia and yellow margin.",
+      "sources": [
+        "D23",
+        "D49"
+      ]
+    },
+    {
+      "id": "W_TENDER_LEAF",
+      "crop": "walnut",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Affected walnut tissue is tender/young.",
+      "sources": [
+        "D23",
+        "D42"
+      ]
+    },
+    {
+      "id": "W_APHID_COLONY",
+      "crop": "walnut",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Aphids or colonies directly present on affected leaf/shoot.",
+      "sources": [
+        "D47"
+      ]
+    },
+    {
+      "id": "W_HONEYDEW_CURL",
+      "crop": "walnut",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Leaf curling/distortion with honeydew/feeding evidence on same growth.",
+      "sources": [
+        "D47"
+      ]
+    },
+    {
+      "id": "W_BROAD_CANOPY_YELLOW",
+      "crop": "walnut",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Broad canopy yellowing and synchronized leaf fall.",
+      "sources": [
+        "D48",
+        "D53"
+      ]
+    },
+    {
+      "id": "W_DROUGHT_HEAT",
+      "crop": "walnut",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Documented drought/heat or irrigation deficit preceding symptoms.",
+      "sources": [
+        "D48",
+        "D53"
+      ]
+    },
+    {
+      "id": "W_NORMAL_SEASON",
+      "crop": "walnut",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Seasonal timing and leaf age consistent with normal senescence.",
+      "sources": [
+        "D48",
+        "D53"
+      ]
+    },
+    {
+      "id": "W_NUTRIENT_TEST",
+      "crop": "walnut",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Appropriate leaf tissue/soil analysis for a specific nutrient hypothesis.",
+      "sources": [
+        "D53"
+      ]
+    },
+    {
+      "id": "O_RINGS",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "high",
+      "description": "Round upper-surface lesions with characteristic concentric olive/gray/dark rings.",
+      "sources": [
+        "D24",
+        "D48",
+        "D51"
+      ]
+    },
+    {
+      "id": "O_YELLOW_HALO",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Yellow halo around olive leaf spot lesion.",
+      "sources": [
+        "D24",
+        "D48"
+      ]
+    },
+    {
+      "id": "O_LOWER_VEIN_STREAK",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Dark streaking along the lower-surface main vein.",
+      "sources": [
+        "D24",
+        "D48"
+      ]
+    },
+    {
+      "id": "O_GREY_LOWER_SPORE",
+      "crop": "olive",
+      "kind": "sign",
+      "specificity": "high",
+      "description": "Diffuse lead-grey/sooty sporulation on lower leaf surface.",
+      "sources": [
+        "D24",
+        "D48",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_DIFFUSE_UPPER",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Diffuse irregular chlorotic/brown upper-surface blotches.",
+      "sources": [
+        "D24",
+        "D48",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_PAIRED_PIT_SWELL",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "high",
+      "description": "Upper-surface pitting/yellow-white spots paired with lower-surface swellings/deformation.",
+      "sources": [
+        "D47",
+        "D51"
+      ]
+    },
+    {
+      "id": "O_LEAF_ORIENTATION",
+      "crop": "olive",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Upper/lower surface orientation and leaf maturity recorded; natural lower-surface silver trichomes are not pest evidence.",
+      "sources": [
+        "D24",
+        "D51",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_MITE_SPECIMEN",
+      "crop": "olive",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Eriophyid mite collected and identified by microscopy.",
+      "sources": [
+        "D47",
+        "D51"
+      ]
+    },
+    {
+      "id": "O_DARK_FRUIT_SPOTS",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Dark fruit lesions/rot pattern accompanying leaf symptoms.",
+      "sources": [
+        "D49",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_FUNGAL_CONFIRM",
+      "crop": "olive",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Microscopy/culture/molecular evidence for the implicated fungal agent.",
+      "sources": [
+        "D49",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_VASCULAR_DECLINE",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Progressive branch/canopy wilt or dieback pattern consistent with vascular decline.",
+      "sources": [
+        "D51",
+        "D53"
+      ]
+    },
+    {
+      "id": "O_XYLELLA_TEST",
+      "crop": "olive",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Official validated Xylella sampling and laboratory protocol result.",
+      "sources": [
+        "D45",
+        "D54"
+      ]
+    },
+    {
+      "id": "O_VERTICILLIUM_PATTERN",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "One-sided/sectorial wilt or dieback pattern with vascular context.",
+      "sources": [
+        "D51",
+        "D53"
+      ]
+    },
+    {
+      "id": "O_VASCULAR_SAMPLE",
+      "crop": "olive",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Appropriate vascular tissue laboratory testing for Verticillium or other vascular pathogen.",
+      "sources": [
+        "D51",
+        "D53"
+      ]
+    },
+    {
+      "id": "X_UNSPECIFIED",
+      "crop": "cross_crop",
+      "kind": "context",
+      "specificity": "low",
+      "description": "Only vague nonspecific discoloration/scorch or “unhealthy” description without a discriminating sign.",
+      "sources": [
+        "D01",
+        "D03",
+        "D25",
+        "D54"
+      ]
+    },
+    {
+      "id": "X_MULTIPLE_CAUSES",
+      "crop": "cross_crop",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Independent evidence supports more than one simultaneous biotic/abiotic process.",
+      "sources": [
+        "D01",
+        "D03",
+        "D25"
+      ]
+    },
+    {
+      "id": "G_SHOOT_COLONY",
+      "crop": "grapevine",
+      "kind": "sign",
+      "specificity": "moderate",
+      "description": "Powdery colony also observed on a young shoot or other green tissue.",
+      "sources": [
+        "D16",
+        "D51"
+      ]
+    },
+    {
+      "id": "C_GREASY_UPPER",
+      "crop": "citrus",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Corresponding upper-surface mottling over lower-surface greasy lesions.",
+      "sources": [
+        "D48",
+        "D50"
+      ]
+    },
+    {
+      "id": "O_YELLOW_WHITE_SPOTS",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "moderate",
+      "description": "Yellow-white upper-surface spots corresponding to underside swellings.",
+      "sources": [
+        "D47",
+        "D51"
+      ]
+    },
+    {
+      "id": "C_ROOT_STRESS_CONTEXT",
+      "crop": "citrus",
+      "kind": "context",
+      "specificity": "moderate",
+      "description": "Root-zone, pH, salinity, drainage or water-stress context relevant to nutrient uptake.",
+      "sources": [
+        "D50",
+        "D53"
+      ]
+    },
+    {
+      "id": "O_CERCOSPORA_MICROSCOPY",
+      "crop": "olive",
+      "kind": "test",
+      "specificity": "high",
+      "description": "Microscopy of characteristic lower-surface sporulation; species attribution remains bounded by available validated tests.",
+      "sources": [
+        "D24",
+        "D54"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "GRAPE-DOWNY-001",
+      "crop": "grapevine",
+      "topic": "downy_mildew",
+      "supports": [
+        "G_OILY",
+        "G_WHITE_DOWN"
+      ],
+      "required_signs": [
+        "G_WHITE_DOWN"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D14",
+        "D48"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "White underside sporulation is a key sign; a dry negative inspection does not exclude the disease.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-POWDERY-001",
+      "crop": "grapevine",
+      "topic": "powdery_mildew",
+      "supports": [
+        "G_POWDER",
+        "G_SHOOT_COLONY"
+      ],
+      "required_signs": [
+        "G_POWDER"
+      ],
+      "contradicts": [
+        "G_WHITE_DOWN"
+      ],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D16",
+        "D51"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Powdery colony must be distinguished from dust/residue and downy sporulation.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 1
+    },
+    {
+      "id": "GRAPE-ESCA-001",
+      "crop": "grapevine",
+      "topic": "trunk_disease_foliar_expression",
+      "supports": [
+        "G_TIGER",
+        "G_WOOD"
+      ],
+      "required_signs": [
+        "G_WOOD"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D05",
+        "D12",
+        "D48"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Leaf syndrome cannot identify the wood pathogen; keep Esca/Eutypa/Botryosphaeria dieback as a complex differential.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-BLACKROT-001",
+      "crop": "grapevine",
+      "topic": "black_rot",
+      "supports": [
+        "G_CIRC_TAN",
+        "G_BLACK_PYCNIDIA"
+      ],
+      "required_signs": [
+        "G_BLACK_PYCNIDIA"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D49"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "A brown spot without pycnidia or supporting organ pattern is insufficient for causal certainty.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-PHOMOPSIS-001",
+      "crop": "grapevine",
+      "topic": "excoriose",
+      "supports": [
+        "G_BASAL_CANE",
+        "G_CANE_PYCNIDIA"
+      ],
+      "required_signs": [
+        "G_CANE_PYCNIDIA"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D49"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Leaf-only images are weak; inspect basal internodes, buds and canes.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-ANTHRACNOSE-001",
+      "crop": "grapevine",
+      "topic": "anthracnose",
+      "supports": [
+        "G_SHOT_HOLE",
+        "G_BERRY_BIRDSEYE"
+      ],
+      "required_signs": [
+        "G_BERRY_BIRDSEYE"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Hail and excoriose are important mimics; species-level attribution needs further evidence.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-BOTRYTIS-001",
+      "crop": "grapevine",
+      "topic": "botrytis",
+      "supports": [
+        "G_GRAY_MOLD",
+        "G_SENESCENT_ORGAN"
+      ],
+      "required_signs": [
+        "G_GRAY_MOLD"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Gray sporulation is a sign; separate affected organ and secondary bunch-rot complexes.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "GRAPE-MITES-001",
+      "crop": "grapevine",
+      "topic": "eriophyid_mites",
+      "supports": [
+        "G_ERINEUM"
+      ],
+      "required_signs": [
+        "G_ERINEUM"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D20",
+        "D47"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Paired upper blister/lower erineum supports a syndrome; species/strain needs specimen microscopy.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 1,
+      "confirmation_tests": [
+        "G_MITE_SPECIMEN"
+      ]
+    },
+    {
+      "id": "GRAPE-THRIPS-001",
+      "crop": "grapevine",
+      "topic": "thrips",
+      "supports": [
+        "G_SILVER_SCAR",
+        "G_THRIPS_FRASS"
+      ],
+      "required_signs": [
+        "G_THRIPS_FRASS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D43",
+        "D47"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Silvering alone is nonspecific; species identity requires collected adult specimens.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "G_THRIPS_SPECIMEN"
+      ]
+    },
+    {
+      "id": "CITRUS-CANKER-001",
+      "crop": "citrus",
+      "topic": "citrus_canker_suspected",
+      "supports": [
+        "C_OILY_EARLY",
+        "C_CORKY"
+      ],
+      "required_signs": [
+        "C_CORKY"
+      ],
+      "contradicts": [],
+      "confirmation_level": "official",
+      "source_refs": [
+        "D45",
+        "D48",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Suspected only from visual pattern; official laboratory/plant-health protocol required for confirmation.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 1,
+      "confirmation_tests": [
+        "C_OFFICIAL_XC"
+      ]
+    },
+    {
+      "id": "CITRUS-LEAFMINER-001",
+      "crop": "citrus",
+      "topic": "leafminer",
+      "supports": [
+        "C_MINE_FRASS",
+        "C_TENDER_FLUSH"
+      ],
+      "required_signs": [
+        "C_MINE_FRASS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D47",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "A mine is strong evidence for leafminer syndrome; it does not prove secondary bacterial infection.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "CITRUS-HLB-001",
+      "crop": "citrus",
+      "topic": "huanglongbing",
+      "supports": [
+        "C_BLOTCHY_ASYM",
+        "C_WHOLE_TREE_DECLINE"
+      ],
+      "required_signs": [
+        "C_BLOTCHY_ASYM"
+      ],
+      "contradicts": [],
+      "confirmation_level": "official",
+      "source_refs": [
+        "D45",
+        "D47",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Asymmetric blotchy mottle is a clue, not confirmation; validated molecular test and whole-tree context required.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "C_HLB_TEST"
+      ]
+    },
+    {
+      "id": "CITRUS-SCAB-001",
+      "crop": "citrus",
+      "topic": "scab",
+      "supports": [
+        "C_WART_DISTORT",
+        "C_TENDER_FLUSH"
+      ],
+      "required_signs": [
+        "C_WART_DISTORT"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D48",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Scab and canker overlap; morphology alone may not resolve the causal organism.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "CITRUS-GREASY-001",
+      "crop": "citrus",
+      "topic": "greasy_spot_like_syndrome",
+      "supports": [
+        "C_GREASY_LOWER",
+        "C_GREASY_CAUSE_TEST",
+        "C_GREASY_UPPER"
+      ],
+      "required_signs": [
+        "C_GREASY_LOWER"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D48",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Do not automatically assign Zasmidium citri-griseum in Mediterranean greasy-spot-like cases; causal identity remains unresolved in some studies.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "C_GREASY_CAUSE_TEST"
+      ]
+    },
+    {
+      "id": "CITRUS-MELANOSE-001",
+      "crop": "citrus",
+      "topic": "melanose",
+      "supports": [
+        "C_DEAD_TWIGS",
+        "C_WET_FLUSH"
+      ],
+      "required_signs": [
+        "C_DEAD_TWIGS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D16",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Warm wet rain-splash context supports; visual lesions alone do not establish Diaporthe citri.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "CITRUS-ALTERNARIA-001",
+      "crop": "citrus",
+      "topic": "alternaria_brown_spot",
+      "supports": [
+        "C_DARK_SPECKS",
+        "C_WET_FLUSH"
+      ],
+      "required_signs": [
+        "C_DARK_SPECKS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D16",
+        "D50"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Cultivar/host and flush context matter; do not transfer Florida cultivar rankings to Syria.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "CITRUS-PHYTOPHTHORA-001",
+      "crop": "citrus",
+      "topic": "phytophthora_root_rot",
+      "supports": [
+        "C_ROOT_DECAY",
+        "C_WHOLE_TREE_DECLINE",
+        "C_SOIL_ROOT_CONTEXT"
+      ],
+      "required_signs": [
+        "C_ROOT_DECAY"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Leaf symptoms are secondary; leaf-only diagnosis is not possible.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "CITRUS-NUTRIENT-001",
+      "crop": "citrus",
+      "topic": "nutrient_or_abiotic_chlorosis",
+      "supports": [
+        "C_INTERVEINAL_PATTERN",
+        "C_ROOT_STRESS_CONTEXT"
+      ],
+      "required_signs": [
+        "C_INTERVEINAL_PATTERN"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D50",
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Color alone cannot name a nutrient; leaf age, soil/root context and analysis are needed.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "C_LEAF_TISSUE_ANALYSIS"
+      ]
+    },
+    {
+      "id": "WALNUT-XAJ-001",
+      "crop": "walnut",
+      "topic": "walnut_bacterial_blight_suspected",
+      "supports": [
+        "W_WATERSOAKED",
+        "W_YELLOW_HALO"
+      ],
+      "required_signs": [
+        "W_WATERSOAKED"
+      ],
+      "contradicts": [],
+      "confirmation_level": "laboratory",
+      "source_refs": [
+        "D42",
+        "D45",
+        "D48",
+        "D49"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Water-soaking/halo on young leaves supports suspicion but does not identify Xaj/pathovar; laboratory confirmation required.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "W_XAJ_LAB"
+      ]
+    },
+    {
+      "id": "WALNUT-ANTHRACNOSE-001",
+      "crop": "walnut",
+      "topic": "walnut_fungal_leaf_blotch_differential",
+      "supports": [
+        "W_GRAY_BROWN_SPOTS",
+        "W_ACERVULI"
+      ],
+      "required_signs": [
+        "W_ACERVULI"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D46",
+        "D49"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Multiple fungi can produce similar walnut necrosis; do not force Ophiognomonia from necrosis alone.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "W_FUNGAL_ID"
+      ]
+    },
+    {
+      "id": "WALNUT-APHID-001",
+      "crop": "walnut",
+      "topic": "aphid_feeding",
+      "supports": [
+        "W_APHID_COLONY",
+        "W_HONEYDEW_CURL"
+      ],
+      "required_signs": [
+        "W_APHID_COLONY"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D47"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Direct colony evidence supports aphid presence; do not assume it explains all leaf symptoms.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "WALNUT-ABIOTIC-001",
+      "crop": "walnut",
+      "topic": "walnut_abiotic_or_seasonal_senescence",
+      "supports": [
+        "W_BROAD_CANOPY_YELLOW",
+        "W_DROUGHT_HEAT",
+        "W_NORMAL_SEASON"
+      ],
+      "required_signs": [
+        "W_BROAD_CANOPY_YELLOW"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D48",
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Broad yellowing/abscission is a syndrome; drought, frost, senescence and nutrition need context.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "OLIVE-PEACOCK-001",
+      "crop": "olive",
+      "topic": "peacock_spot",
+      "supports": [
+        "O_RINGS",
+        "O_YELLOW_HALO",
+        "O_LOWER_VEIN_STREAK"
+      ],
+      "required_signs": [
+        "O_RINGS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "visual_pattern",
+      "source_refs": [
+        "D24",
+        "D48",
+        "D51"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Concentric rings and whole-leaf/canopy context matter; a halo or dark spot alone is weak.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2
+    },
+    {
+      "id": "OLIVE-CERCOSPORA-001",
+      "crop": "olive",
+      "topic": "cercosporiosis",
+      "supports": [
+        "O_DIFFUSE_UPPER",
+        "O_GREY_LOWER_SPORE"
+      ],
+      "required_signs": [
+        "O_GREY_LOWER_SPORE"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D24",
+        "D48",
+        "D54"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Lower lead-grey sporulation is a key clue; preserve microscopy/species uncertainty.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "O_CERCOSPORA_MICROSCOPY"
+      ]
+    },
+    {
+      "id": "OLIVE-ANTHRACNOSE-001",
+      "crop": "olive",
+      "topic": "olive_anthracnose_reference_only",
+      "supports": [
+        "O_DARK_FRUIT_SPOTS",
+        "O_FUNGAL_CONFIRM"
+      ],
+      "required_signs": [
+        "O_DARK_FRUIT_SPOTS"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D49",
+        "D54"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Leaf-only appearance and taxonomy are insufficient; use fruit/organ context and mycology.",
+      "review_status": "reference_only_not_rankable_pending_stronger_leaf_phenotype_evidence",
+      "minimum_support_hits": 2,
+      "enabled_for_ranking": false
+    },
+    {
+      "id": "OLIVE-MITE-001",
+      "crop": "olive",
+      "topic": "olive_eriophyid_mite_syndrome",
+      "supports": [
+        "O_PAIRED_PIT_SWELL",
+        "O_YELLOW_WHITE_SPOTS"
+      ],
+      "required_signs": [
+        "O_PAIRED_PIT_SWELL"
+      ],
+      "contradicts": [],
+      "confirmation_level": "specimen",
+      "source_refs": [
+        "D47",
+        "D51"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Natural silvery lower-surface trichomes are not pest damage; species attribution requires microscopy.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "O_MITE_SPECIMEN"
+      ]
+    },
+    {
+      "id": "OLIVE-VERTICILLIUM-001",
+      "crop": "olive",
+      "topic": "verticillium_wilt_suspected",
+      "supports": [
+        "O_VERTICILLIUM_PATTERN",
+        "O_VASCULAR_DECLINE"
+      ],
+      "required_signs": [
+        "O_VASCULAR_DECLINE"
+      ],
+      "contradicts": [],
+      "confirmation_level": "laboratory",
+      "source_refs": [
+        "D51",
+        "D53"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Leaf scorch alone is not diagnostic; vascular sampling/testing required for causal attribution.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "O_VASCULAR_SAMPLE"
+      ]
+    },
+    {
+      "id": "OLIVE-XYLELLA-001",
+      "crop": "olive",
+      "topic": "xylella_decline_suspected",
+      "supports": [
+        "O_VASCULAR_DECLINE",
+        "O_XYLELLA_TEST"
+      ],
+      "required_signs": [
+        "O_VASCULAR_DECLINE"
+      ],
+      "contradicts": [],
+      "confirmation_level": "official",
+      "source_refs": [
+        "D45",
+        "D48",
+        "D54"
+      ],
+      "evidence_class": "curated_differential_features",
+      "limits": "Never infer Xylella from scorch alone; official sampling and validated lab protocol required.",
+      "review_status": "research_curated_needs_pathologist_review",
+      "minimum_support_hits": 2,
+      "confirmation_tests": [
+        "O_XYLELLA_TEST"
+      ]
+    }
+  ],
+  "abstention_rules": [
+    {
+      "id": "ABSTAIN-UNSPECIFIED-001",
+      "when": [
+        "only_vague_discoloration_or_scorch",
+        "no_crop_specific_discriminating_sign",
+        "evidence_conflict_not_resolved"
+      ],
+      "action": "abstain_and_request_best_next_observation",
+      "sources": [
+        "D01",
+        "D03",
+        "D25",
+        "D54"
+      ]
+    },
+    {
+      "id": "OPEN-SET-001",
+      "when": [
+        "observed_pattern_not_covered_by_candidate_claims",
+        "crop_or_tissue_outside_scope"
+      ],
+      "action": "report_out_of_scope_or_unknown_without_forcing_nearest_label",
+      "sources": [
+        "D01",
+        "D03",
+        "D25",
+        "D54"
+      ]
+    },
+    {
+      "id": "MIXED-CAUSES-001",
+      "when": [
+        "independent_evidence_supports_multiple_processes"
+      ],
+      "action": "allow_multiple_coexisting_differentials_without_forcing_single_cause",
+      "sources": [
+        "D01",
+        "D03",
+        "D25"
+      ]
+    }
+  ]
+}
