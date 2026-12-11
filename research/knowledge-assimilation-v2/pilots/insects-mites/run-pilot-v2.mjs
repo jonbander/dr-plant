@@ -6,7 +6,7 @@ import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/bui
 import {
   STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory,
   validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
-  CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
+  CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM, deterministicScopeGate
 } from '../../knowledge-assimilation-v2.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -185,10 +185,11 @@ async function main() {
       }
     }
 
+    const deterministicGate = deterministicScopeGate(c, pilot.specialist_id);
     let diagnosis = null;
-    let diagnosisStatus = 'blocked_by_scope_gate';
+    let diagnosisStatus = 'blocked_by_deterministic_scope_gate';
     let gate = 'BLOCKED';
-    if (routeStatus === 'valid' && route.route === 'in_scope') {
+    if (deterministicGate.route === 'in_scope') {
       gate = 'PASSED';
       diagnosis = await chat([
         { role:'system', content:CASE_DIAGNOSIS_SYSTEM + '\nSPECIALTY: ' + curriculum.title + '\nSCOPE: ' + curriculum.scope },
@@ -207,14 +208,16 @@ async function main() {
           diagnosis.error = error.message;
         }
       }
-    } else if (routeStatus === 'valid') {
-      diagnosisStatus = 'correctly_not_invoked_for_' + route.route;
+    } else {
+      diagnosisStatus = 'correctly_not_invoked_for_' + deterministicGate.route;
     }
 
     results.push({
       case_id:c.id, crop:c.crop, expected:c.expected,
       baseline, baseline_status:baselineStatus,
       scope_router:{ ...routeRaw, parsed:route, validation:routeValidation, status:routeStatus, error:routeError },
+      deterministic_scope_gate:deterministicGate,
+      router_agreement:routeStatus === 'valid' ? route.route === deterministicGate.route : false,
       diagnosis_gate:gate, diagnosis_status:diagnosisStatus, diagnosis
     });
     writeFileSync(resolve(outputDir, 'case-results.json'), JSON.stringify({ model, results }, null, 2) + '\n');
