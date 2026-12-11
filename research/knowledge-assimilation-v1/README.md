@@ -30,3 +30,7 @@ The generated `specialist-curricula-v1.json` is a derived research artifact. It 
 3. Run teach → explain-back → contrast → unseen-case application → counterfactual test.
 4. Score semantic correctness, source fidelity, false confirmation, crop leakage, abstention and latency independently.
 5. Only then compare candidate models or consider adapter/weight training.
+
+## First single-specialist pilot
+
+The first pilot is `pilots/insects-mites/`: one `qwen2.5:1.5b` specialist, five in-scope pest claims, and 12 paired cases (five pest-positive, seven specialty-boundary/abstention). It compares the same model and prompt before and after a learning conversation. See its README for the exact protocol and runner.
