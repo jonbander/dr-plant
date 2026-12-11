@@ -516,3 +516,8 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 81. **UC IPM — Olive Peacock Spot.** https://ipm.ucanr.edu/agriculture/olive/peacock-spot/ — lesion/latency/defoliation reference.
 82. **UC IPM — Olive Verticillium Wilt.** https://ipm.ucanr.edu/agriculture/olive/verticillium-wilt/ — symptom and biology extract; full page retrieval unavailable in this pass.
 83. **Frontiers in Plant Science (2023), Confronting stresses affecting olive cultivation from the holobiont perspective.** https://doi.org/10.3389/fpls.2023.1261754 — olive mite guilds and stress interactions.
+
+
+## Four-crop theoretical scope inventory — dossier 52 (2026-12-11)
+
+84. **Project canonical crop scope inventory** — dossier 52 consolidates the branch's existing crop-specific disease/pest topics and separates theory gaps from empirical/local validation dependencies. It is an internal synthesis of dossiers 02, 17–25, 36–51 and the source register, not a new external biological source.
