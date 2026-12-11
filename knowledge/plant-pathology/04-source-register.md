@@ -317,3 +317,18 @@ Dossier 26 records the evidence-grade decisions, caveats and blind-test protocol
 
 5. **Mohammed et al. — A Labeled Walnut Leaf Disease Original Image Dataset.** Mendeley Data v3, DOI 10.17632/b67kf865yr.3; published 22 September 2026; CC BY 4.0 declared. Natural orchard images from Hawraman–Halabja, Iraqi Kurdistan; expert visual labels for walnut blister mite, healthy foliage, Macrophomina-associated charcoal rot/necrosis, and pear lace bug. Candidate Silver source only; inspect diagnosis protocol, label semantics and orchard/tree grouping before blind use. https://data.mendeley.com/datasets/b67kf865yr
 6. **Wei et al. (2025) — A precision grading method for walnut leaf brown spot disease integrating hierarchical feature selection and dynamic multi-scale convolution.** Frontiers in Plant Science 16:1641677; DOI 10.3389/fpls.2025.1641677; open article CC BY. Describes field-collected walnut brown spot severity images, but raw image access/license and independent case split were not established in this pass. Reference-only candidate pending data-availability verification. https://pmc.ncbi.nlm.nih.gov/articles/PMC12532251/
+
+
+## Direct dataset/archive audit sources — dossier 27 (2026-12-11)
+
+These records were read at current versions and, for walnut KRI, Morocco citrus and olive Khaos, archive files were downloaded and inspected directly for counts, exact hashes, metadata/split consistency, and label-folder structure. Qualification limits are recorded in dossier 27.
+
+- **Grapevine expertized FD/confounder dataset**, Mendeley Data v2, DOI 10.17632/3dr9r3w3jn.2, CC BY 4.0: https://data.mendeley.com/datasets/3dr9r3w3jn/2
+- **Morocco field-based citrus visual dataset**, Mendeley Data v4, DOI 10.17632/szsms728jf.4, CC BY 4.0: https://data.mendeley.com/datasets/szsms728jf/4
+- **Halabja–Hawraman walnut original field images**, Mendeley Data v3, DOI 10.17632/b67kf865yr.3, CC BY 4.0: https://data.mendeley.com/datasets/b67kf865yr/3
+- **Olive leaf diseases**, Khaos UMA/ISI2A2 CKAN record; CCZero declared; archive download and CKAN API record audited: https://khaos.uma.es/isidros-opendata/dataset/enfermedades-hoja-de-olivo and https://khaos.uma.es/isidros-opendata/api/3/action/package_show?id=enfermedades-hoja-de-olivo
+- **Large-Scale Lemon Leaf Disease and Pest Image Dataset from Bangladesh**, Mendeley Data v3, DOI 10.17632/8d9fv6kpt3.3, CC BY 4.0: https://data.mendeley.com/datasets/8d9fv6kpt3/3
+- **Walnut leaf brown spot (*Ophiognomonia leptostyla*) severity dataset**, Wei, Zeng & Zheng (2025), Frontiers in Plant Science 16:1641677. Raw data stated available from authors without undue reservation, but no public direct dataset link found in this pass: https://doi.org/10.3389/fpls.2025.1641677
+- **Olive dataset source cross-identification**: Alshammari et al. (2022) paper describes 3,400 images and engineer-assisted class labels; Kaggle mirror states Denizli, Turkey spring/summer origin and class distribution. These are source-identification context only, not independent license authority: https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/ ; https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset
+
+Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate group statistics, cross-split leakage and metadata inconsistencies. No image archive itself was committed to GitHub.
