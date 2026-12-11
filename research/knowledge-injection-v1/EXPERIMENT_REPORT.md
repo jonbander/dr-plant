@@ -1,0 +1,51 @@
+# 56 — Research-only retrieval injection V1: implementation and first checks (2026-12-11)
+
+## 1. Research artifact
+
+Created isolated folder research/knowledge-injection-v1/:
+- README.md — experiment boundaries and run instructions.
+- retrieve.mjs — dependency-free lexical retrieval baseline.
+- retrieve.test.mjs — Node built-in test cases.
+- Corpus: knowledge/plant-pathology/knowledge-pack-v1.json, 29 claims with Arabic/English retrieval terms.
+
+The retriever requires an explicit crop, normalizes Arabic letters/diacritics, scores exact bilingual retrieval phrases and token overlap, filters out other crops, and returns source pointers, differential alternatives, follow-up observations and limits. If crop is missing/unknown, query is empty, or no supported claim matches, it abstains.
+
+This is a research-only helper. It is not imported by React, not wired into the current app, not connected to any production classifier and not a diagnosis engine.
+
+## 2. First behavioral checks
+
+The same scoring/normalization logic was executed against the fetched GitHub knowledge-pack JSON in an isolated JavaScript runtime.
+
+| Query | Expected claim | Retrieval result |
+|---|---|---|
+| Arabic grape oily spots + white underside growth | GRAPE-DOWNY-001 | Correct claim ranked first |
+| Arabic citrus serpentine mines | CITRUS-LEAFMINER-001 | Correct claim ranked first |
+| Walnut Xanthomonas bacterial blight | WALNUT-XAJ-001 | Correct claim ranked first |
+| Arabic olive peacock eye / circular black spots | OLIVE-PEACOCK-001 | Correct claim ranked first |
+| Olive branch wilt + Xylella/Verticillium | Both OLIVE-VERTICILLIUM-001 and OLIVE-XYLELLA-001 | Both returned in top 3; tied score, Verticillium sorted first |
+| Unknown crop | No claim | Correct abstention |
+| Empty query | No claim | Correct abstention |
+| Citrus leafminer query while crop=walnut | No citrus claim | Cross-crop filtering passed |
+
+- Relevant claim coverage: 6/6 positive queries in top 3.
+- Exact expected top-1: 5/6; the one miss is an intentionally ambiguous olive vascular query where both relevant causes were tied and returned together.
+- Unknown/empty abstention: 2/2.
+- Cross-crop leakage check: passed.
+
+The committed Node test file mirrors these checks, but a full repository test/CI run was not executed in this tool session. Do not claim those tests passed in GitHub Actions.
+
+## 3. Interpretation
+
+The lexical baseline can retrieve relevant source-linked theory and preserve uncertainty fields. It is not semantic search and may rank related differentials together; this is desirable for ambiguous syndromes but can reduce top-1 precision. It does not establish that an LLM will use retrieved context correctly.
+
+## 4. Next experiment stages
+
+1. Add a compact prompt-context formatter that passes only top-k claims, alternatives, limits and source references to an LLM; keep it detached from production.
+2. Compare no injection vs retrieval injection vs full-context injection on the same 14 written cases.
+3. Score differential coverage, unsupported certainty, correct abstention, source traceability and latency.
+4. Add a semantic retrieval option only if lexical retrieval misses relevant cases; avoid paid APIs and model keys.
+5. Do not alter main runtime, production manifest, labels or weights. Do not start image-model training; Phase 0 image-data gates remain NO-GO.
+
+## 5. Status
+
+Research-only knowledge injection V1 started. The theoretical reference remains closed for its defined scope. The current runtime and all model weights remain unchanged. Track B field validation remains open.
