@@ -345,3 +345,14 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **Multi-format sweet orange leaf dataset**, Mendeley Data v2, DOI 10.17632/f7cr74mwpj.2, CC BY 4.0. Described as field-collected and pathologist-labeled; original 5.03 GB archive not directly inspected. https://data.mendeley.com/datasets/f7cr74mwpj/2 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11295629/
 - **Qiu et al. citrus complex-background dataset**, PMC10711083; article/supplement reviewed, but raw image archive not found accessible. Reference-only pending data access. https://pmc.ncbi.nlm.nih.gov/articles/PMC10711083/
 - Dossier 30 records direct archive hashes, class counts, license and case-quality caveats. Dossiers 31–32 record the lemon pilot pack and its semi-blind result.
+
+
+## Olive dataset qualification sources — dossier 33 (2026-12-11)
+
+- **Alshammari et al. (2022), Olive Disease Classification Based on Vision Transformer and CNN Models**, DOI 10.1155/2022/3998193. The paper states an agricultural engineer with subject-matter expertise classified 3,400 olive leaves into Healthy, *Aculus olearius* and Olive Peacock Spot. https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/
+- **Olive Leaf Image Dataset**, Kaggle CC0: https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset ; Khaos/UMA CC0 record: https://khaos.uma.es/isidros-opendata/dataset/enfermedades-hoja-de-olivo ; upstream repository: https://github.com/sinanuguz/CNN_olive_dataset
+- **2026 Springer multi-country olive dataset paper**, Tunisia/Lebanon field data, raw archive not found in linked repository: https://link.springer.com/article/10.1007/s44163-026-01441-7 ; code repository: https://github.com/optim762-prog/olive_leaf_diseases
+- **2025 Al-Jouf olive field dataset paper**, 784 images, no public raw archive/license verified: https://www.sciencedirect.com/science/article/pii/S1110016825010221
+- **2026 MDPI/Kaggle 954-image olive dataset**, controlled lightbox; dataset-specific Kaggle license not verified: https://www.mdpi.com/2073-4395/16/11/1057 ; https://www.kaggle.com/datasets/serhathoca/zeytin
+- Roboflow candidate records: HAhmedAI https://universe.roboflow.com/hahmedai-whou6/olive-s-leaf-diseases ; Baraah https://universe.roboflow.com/baraah/olive-bpehy ; new-olive-data https://universe.roboflow.com/workspace-nukcs/new-olive-data-mez6i ; Yarmouk University https://universe.roboflow.com/yarmouk-university-pcyng/olive-plant . Dossier 33 documents declared licenses and missing provenance/label validation.
+- Dossiers 34–35 document the 20-case olive pilot pack and semi-blind results. The selected images are detached leaves on a light background; top-1 was 45%, macro F1≈0.42; nominal top-3 is not meaningful because all three source classes were enumerated in each differential.
