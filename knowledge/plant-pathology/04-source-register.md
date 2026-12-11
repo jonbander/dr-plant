@@ -443,3 +443,22 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 28. **Pacific Northwest Plant Disease Management Handbook — Walnut Anthracnose (March 2026).** https://pnwhandbooks.org/node/3661/print — inspected current symptom and disease-cycle description for *Ophiognomonia leptostyla*.
 
 29. **Argentina SINAVIMO — *Ophiognomonia leptostyla*.** https://www.sinavimo.gob.ar/plaga/ophiognomonia-leptostyla — inspected national surveillance host/status and symptom entry; presence statement applies to Argentina, not Syria.
+
+## Four-crop theoretical pest reading — dossier 47
+
+30. **UC IPM — Grape Erineum Mite (*Colomerus vitis*).** https://ipm.ucanr.edu/home-and-landscape/grape-erineum-mite/ — life forms and upper/lower leaf symptom pairing.
+31. **UC IPM — Grape Pest Management Guidelines.** https://ipm.ucanr.edu/agriculture/grape/ — crop pest/disease monitoring categories and phenology-based program.
+32. **UC IPM — Grape leafhopper identification and injury.** https://ipm.ucanr.edu/agriculture/grape/invertebratesidentifying-leafhoppers/ — species-group traits and stippling injury.
+33. **University of Georgia Viticulture — Mites May be a Problem.** https://viticulture.uga.edu/2019/07/mites-may-be-a-problem/ — mite stippling/bronzing, webbing and beneficial predatory mite distinctions.
+34. **UF/IFAS — Citrus Production Fundamentals 2026–2029.** https://ask.ifas.ufl.edu/publication/CG101/pdf — chapters on Asian citrus psyllid, leafminer, phytophagous mite guilds and soft-bodied insects; relevant sections inspected.
+35. **UC IPM — Citrus Pest Management Guidelines.** https://ipm.ucanr.edu/agriculture/citrus/ — citrus pest guild index including thrips, scales, leafminers, psyllids and mites.
+36. **UC IPM — Walnut Aphids.** https://ipm.ucanr.edu/agriculture/walnut/aphids/ — species-level feeding-site distinction, life cycle and biological control.
+37. **UC IPM — Walnut Blister Mite.** https://ipm.ucanr.edu/agriculture/walnut/walnut-blister-mite/ — blister/erineum morphology and damage boundary.
+38. **UC IPM — Walnut Husk Fly.** https://ipm.ucanr.edu/agriculture/walnut/walnut-husk-fly/ — oviposition and husk/kernel damage.
+39. **UC IPM — Walnut seasonal harvest damage.** https://ipm.ucanr.edu/agriculture/walnut/seasonal-pest-damage-in-harvest-samples/ — comparative diagnosis of husk fly, codling moth, navel orangeworm and sunburn.
+40. **Pacific Northwest Insect Management Handbook 2026 — Walnut Pests.** https://pnwhandbooks.org/node/207/print — current pest scope.
+41. **UC IPM — Olive Pest Management Guidelines.** https://ipm.ucanr.edu/agriculture/olive/ — olive fruit fly, mites, psyllid, scales and foliar diseases.
+42. **UC IPM — Olive Black Scale (*Saissetia oleae*).** https://ipm.ucanr.edu/agriculture/olive/black-scale/ — honeydew/sooty mould, canopy and natural enemy context.
+43. **UC IPM — Olive Scale (*Parlatoria oleae*).** https://ipm.ucanr.edu/agriculture/olive/olive-scale/ — armored scale and fruit spotting differential.
+44. **UC IPM — Olive Psyllid (*Euphyllura olivina*).** https://ipm.ucanr.edu/agriculture/olive/olive-psyllid/ — waxy nymph colonies and phenology-based monitoring.
+45. **Daane & Johnson (2010), Olive fruit fly: managing an ancient pest in modern times.** https://pubmed.ncbi.nlm.nih.gov/19961328/ — peer-reviewed review of *Bactrocera oleae* biology, ecology, impact and biological control.
