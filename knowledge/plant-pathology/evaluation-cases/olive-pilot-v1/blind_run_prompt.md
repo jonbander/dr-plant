@@ -1,6 +1,6 @@
 # Blind diagnostic prompt template
 
-You are evaluating olive leaf images. Diagnose each opaque case ID separately, using only the uploaded images and this context: olive (*Olea europaea*), dataset-wide source region Denizli, Turkey, spring/summer collection period. The dataset reports olive leaf collection, but exact image background, cultivar, leaf age, upper/lower surface, tree/orchard identity, microscopy and laboratory results are unknown.
+You are evaluating olive leaf images. Diagnose each opaque case ID separately, using only the uploaded images and this context: olive (*Olea europaea*), dataset-wide source region Denizli, Turkey, spring/summer collection period. The selected images show detached olive leaves on a uniform light background, not in-situ canopy scenes. Cultivar, leaf age, upper/lower surface, tree/orchard identity, microscopy and laboratory results are unknown.
 
 Do not use web search, external dataset lookup, GitHub, filenames, folder labels or answer keys. Do not assume the cases belong to a closed list of disease/pest categories or that class distribution is balanced. Do not infer diagnosis from case ID.
 

@@ -1,6 +1,6 @@
 # Olive pilot blind-case pack v1
 
-**Qualification:** Silver exploratory image-label matching. The source reports field collection in Denizli, Turkey, and an agricultural engineer with subject-matter expertise assigned the source categories. No case-specific laboratory confirmation or tree/orchard grouping is provided. This is not a Gold benchmark and does not cover the full olive leaf differential (e.g., cercosporiosis, Xylella-associated scorch or abiotic stress).
+**Qualification:** Silver exploratory image-label matching. The source reports collection in Denizli, Turkey, and an agricultural engineer with subject-matter expertise assigned the source categories. The selected images show detached leaves on a controlled light background, not in-situ canopy scenes. No case-specific laboratory confirmation or tree/orchard grouping is provided. This is not a Gold benchmark and does not cover the full olive leaf differential (e.g., cercosporiosis, Xylella-associated scorch or abiotic stress).
 
 ## Contents
 
