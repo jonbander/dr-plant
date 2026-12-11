@@ -258,3 +258,40 @@ export function normalizeSelfTestOutput(output, allowedClaimIds) {
     unresolved_questions:Array.isArray(output?.unresolved_questions) ? output.unresolved_questions : []
   };
 }
+
+
+export function buildConsolidatedMemory(specialist, stageOutputs, allowedClaimIds) {
+  const lines = [
+    'SPECIALIST: ' + specialist.specialist_id,
+    'SCOPE: ' + specialist.scope,
+    '',
+    'SOURCE-GROUNDED CONCEPTS'
+  ];
+  for (const concept of stageOutputs.extract.concepts) {
+    lines.push('- [' + concept.source_claim_ids.join(', ') + '] ' + concept.name + ': ' + concept.summary);
+  }
+  lines.push('', 'SUPPORTED RELATIONS');
+  if (stageOutputs.relate.relations.length) {
+    for (const relation of stageOutputs.relate.relations) lines.push('- [' + relation.source_claim_ids.join(', ') + '] ' + relation.from + ' --' + relation.type + '--> ' + relation.to);
+  } else lines.push('- No relation passed the model output stage; do not infer one from this memory.');
+  lines.push('', 'VALIDATED CONTRAST RULES');
+  if (stageOutputs.contrast.contrast_rules.length) {
+    for (const rule of stageOutputs.contrast.contrast_rules) lines.push('- [' + rule.source_claim_ids.join(', ') + '] ' + rule.candidate_a + ' vs ' + rule.candidate_b + ': ' + rule.discriminator);
+  } else lines.push('- No contrast rule was accepted; differential signs remain unresolved.');
+  lines.push('', 'APPLICATION RULES');
+  for (const rule of stageOutputs.apply.application_rules) lines.push('- [' + rule.source_claim_ids.join(', ') + '] ' + rule.rule + ' Not applicable when: ' + rule.when_not_to_apply);
+  lines.push('', 'ABSTENTION BOUNDARY');
+  lines.push('- ' + stageOutputs.self_test.abstention_boundary.condition + ' Required action: abstain or ask.');
+  lines.push('', 'COUNTERFACTUAL CHECKS');
+  for (const test of stageOutputs.self_test.counterfactual_tests) lines.push('- [' + test.source_claim_ids.join(', ') + '] ' + test.changed_observation + ' Expected: ' + test.expected_reasoning_change);
+  const unresolved = [...new Set([...(stageOutputs.contrast.unresolved_questions ?? []), ...(stageOutputs.self_test.unresolved_questions ?? [])])];
+  lines.push('', 'UNRESOLVED QUESTIONS');
+  for (const question of unresolved) lines.push('- ' + question);
+  lines.push('', 'SAFETY: Reference knowledge is not case evidence. Never claim specimen/species confirmation from symptoms alone. Do not import facts from another crop or specialty.');
+  return {
+    consolidated_memory:lines.join('\n'),
+    source_claim_ids:[...allowedClaimIds],
+    unresolved_questions:unresolved,
+    consolidation_method:'deterministic_assembly_from_validated_stage_artifacts'
+  };
+}
