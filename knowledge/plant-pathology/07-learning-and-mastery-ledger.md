@@ -429,3 +429,19 @@ Dossier 51 closes a full-text reading gap for grape powdery mildew and deepens t
 ## Four-crop theoretical scope inventory and gap register — dossier 52 (2026-12-11)
 
 Dossier 52 reconciles the prior broad “reference foundation adequate” wording with the user's requirement for a complete written theoretical reference. It defines the practical leaf-first scope and separates theory from empirical/local validation. Current Track A remains in progress with focused written tasks: grape anthracnose/Botrytis and abiotic matrix; citrus root/Phytophthora and abiotic matrix plus full scab source; walnut abiotic/senescence matrix and secondary leaf fungi; olive Verticillium and abiotic matrix; then accepted-name/synonym normalization, source-to-claim/contradiction audit and written-only adversarial reasoning. Local images, field cases, specimen identity and Gold evaluation are Track B and do not block Track A. No model, weights, runtime, labels or training changed.
+
+
+## Final written gaps and abiotic differential matrix — dossier 53 (2026-12-11)
+
+| Topic | Evidence read | Current theoretical level | Result |
+|---|---|---:|---|
+| Grapevine anthracnose | INRAE Ephytia full symptom page | L3 | Leaf shot-hole/vein-associated lesions, shoot cankers and bird's-eye berry lesions; hail and excoriose remain differential |
+| Grapevine Botrytis | INRAE Ephytia full symptom page | L3 | Leaf/flower/rachis/berry syndrome, gray mold sign, senescent flower substrate and wound/compact-cluster effects |
+| Citrus Phytophthora | UF/IFAS current chapter and field diagnosis summary | L2–L3 | Root/collar primary disease with secondary yellowing, poor growth, leaf drop and twig dieback; not a leaf-only diagnosis |
+| Citrus nutrition/root stress | UF/IFAS nutrient/root-health sources | L2 | Nutrient age patterns, pH/salinity/flooding/root-mediated deficiency and herbicide/stress mimic caution |
+| Walnut frost | UC IPM | L2–L3 | Spring leaf/shoot blackening, dormancy/temperature dependence and synchronized event context |
+| Walnut nutrient/abiotic | CDFA walnut guide; PNW fruit/nut key; UMD woody plant source | L2 | Age-specific nutrient patterns, walnut P deficiency not visually distinctive, leaf analysis requirement; scorch distribution/context |
+| Olive Verticillium | UC IPM extract | L2–L3 | Early branch wilt, soil/root persistence, strain/cultivar variation, xylem discoloration may be absent |
+| Olive drought/salinity/nutrition | Mediterranean drought/salinity study; olive nutrient study | L2 | Stress changes leaf physiology; visible nutrient deficiency in mature field olive may be uncommon; tissue/context needed |
+
+Dossier 53 closes the specific written gaps identified in dossier 52 at reference level. Some sources are search extracts rather than full-text reads; those claims remain provisional. Track A's remaining work is now primarily ontology/synonym normalization, source-to-claim and contradiction audit, then a written-only adversarial reasoning assessment. No images are required. No model/training/runtime/weights/labels changed.
