@@ -465,3 +465,8 @@ Created `knowledge-pack-v1.json` with 29 source-linked claims (grapevine 9, citr
 ## Research-only knowledge injection V1 — dossier 56 (2026-12-11)
 
 A dependency-free lexical retriever and Node test file were added under `research/knowledge-injection-v1/`, detached from production runtime. It retrieves Arabic/English source-linked claims, enforces crop filtering, and returns differentials/follow-up/limits. Behavioral execution of the same scoring logic against the fetched JSON pack: 6/6 relevant claims in top 3, 5/6 exact top-1 (olive vascular ambiguity returned both relevant causes), empty/unknown abstention 2/2, cross-crop filter passed. Node repository tests/CI were not executed. Experiment remains research-only; no runtime, weights, labels or manifests changed.
+
+
+## Retrieval injection V1 — executed validation (2026-12-11)
+
+Added `build-context.mjs` to format retrieved claims into a constrained context preserving evidence class, differential, follow-up, limits and source dossier pointers. Added a regression test for Arabic HLB-like asymmetric midrib mottle. Executed in Box Node v24.21.0: **11 tests passed, 0 failed**. The 14 synthetic scenarios now retrieve the expected leading claim at top-1; expected alternatives are preserved in top-5. CLI sample correctly ranked HLB first and nutrient deficiency second, with molecular-confirmation and no-local-status caveats. This remains a lexical retrieval experiment; no app CI, production integration, model training or runtime change.
