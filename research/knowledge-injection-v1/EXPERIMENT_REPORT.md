@@ -58,3 +58,8 @@ Research-only knowledge injection V1 started. The theoretical reference remains 
 Command: `node --test research/knowledge-injection-v1/retrieve.test.mjs`
 
 Result: **11 passed, 0 failed** (Node v24.21.0). The first run after adding HLB Arabic cues surfaced an outdated expected top-1 in the earlier regression case; the expected result was corrected to HLB because asymmetric midrib mottle plus psyllids made it the intended leading differential, with nutrient deficiency retained as an alternative. The rerun passed all 11 tests. The CLI context builder was also run on an Arabic HLB-like description; it returned HLB first, nutrient deficiency second, and included the requirement for validated molecular testing and the regional-status limitation.
+
+
+## 7. Broader repository engineering checks — 2026-12-11
+
+After installing project dependencies temporarily in Box (the repository has a Bun lockfile but Bun was unavailable in this workspace; no npm lockfile is tracked), broader checks were executed: app unit tests **60/60 passed**; Python script tests **28/28 passed**; knowledge catalog validation passed (**15 disease records, 27 datasets**); TypeScript `tsc --noEmit` passed; production Vite build passed. Vite emitted a non-blocking warning regarding `__dirname` in the native config loader. These checks do not compare LLM answer quality under no-injection/retrieval/full-context conditions. Generated local package-lock was removed; no app/runtime/weights/labels/manifest changes were committed. See dossier 57 for the engineering record.
