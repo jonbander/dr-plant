@@ -209,6 +209,7 @@ export function normalizeApplicationOutput(output, allowedClaimIds) {
   const allowed = new Set(allowedClaimIds);
   const application_rules = output.application_rules.map(item => {
     const sourceIds = [...allowed].filter(id => String(item.rule ?? '').includes(id) || String(item.observed_sign ?? '').includes(id));
+    if (sourceIds.length === 0 && allowed.size === 1) sourceIds.push([...allowed][0]);
     if (sourceIds.length !== 1) return { ...item, source_claim_ids:[] };
     const sign = item.observed_sign || 'the claim-specific observed sign';
     const limit = item.condition || 'the source claim confirmation limit is not met';
