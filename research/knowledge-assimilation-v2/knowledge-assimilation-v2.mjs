@@ -181,3 +181,17 @@ export function normalizeExtractOutput(output, sourceClaim) {
   });
   return { concepts };
 }
+
+
+export function normalizeContrastOutput(output) {
+  if (Array.isArray(output?.contrast_rules)) return {
+    contrast_rules:output.contrast_rules,
+    unresolved_questions:Array.isArray(output.unresolved_questions) ? output.unresolved_questions : []
+  };
+  if (output?.contrast_rules && typeof output.contrast_rules === 'object') {
+    const unresolved = Array.isArray(output.unresolved_questions) ? [...output.unresolved_questions] : [];
+    for (const claimId of Object.keys(output.contrast_rules)) unresolved.push('No accepted discriminator for ' + claimId + ': model output was a narrative summary, not a contrast rule.');
+    return { contrast_rules:[], unresolved_questions:[...new Set(unresolved)] };
+  }
+  return { contrast_rules:[], unresolved_questions:Array.isArray(output?.unresolved_questions) ? output.unresolved_questions : ['Model did not produce a structured contrast; human review required.'] };
+}
