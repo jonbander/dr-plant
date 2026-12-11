@@ -302,8 +302,8 @@ function hasCue(text, pattern) {
   const re = new RegExp(pattern.source, flags);
   let match;
   while ((match = re.exec(text)) !== null) {
-    const prefix = text.slice(Math.max(0, match.index - 32), match.index);
-    if (!/\b(no|not|without|absent|none|never)\b[^.;,]{0,24}$/i.test(prefix)) return true;
+    const prefix = text.slice(Math.max(0, match.index - 40), match.index).replace(/[;,]+/g, ' ');
+    if (!/\b(no|not|without|absent|none|never)\b[^.;]{0,32}$/i.test(prefix)) return true;
     if (match[0].length === 0) re.lastIndex++;
   }
   return false;
