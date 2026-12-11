@@ -44,3 +44,10 @@ Detailed predictions and reference key are published in the case-pack branch:
 - Scorecard: https://github.com/jonbander/dr-plant/blob/knowledge/blind-cases-lemon-pilot-v1-2026-12-11/knowledge/plant-pathology/evaluation-cases/lemon-pilot-v1/results/scorecard.md
 
 No model, runtime, code, weights, training or integration changes were made.
+
+
+## Reference-label ontology addendum — subsequent source review (dossier 37)
+
+The dataset paper itself explicitly notes that Citrus Canker and Bacterial Blight look very similar and labeling was difficult. It defines “Curl Virus” broadly to include nonviral causes of curling, “Deficiency Leaf” as a multi-nutrient umbrella, and “Dry Leaf” with a generic dried-leaf/culinary description. “Spider Mites” is not species-specific. The two Xanthomonas labels lack pathovar-specific or case-level laboratory evidence.
+
+This does not erase the 40% top-1 result; it changes its interpretation: it is a match to expert-assisted visual folder labels with significant ontology ambiguity, not a validated causal-diagnosis score. Dossier 37 provides the detailed morphology and lab-confirmation boundaries. The pilot is not retested after this knowledge update.
