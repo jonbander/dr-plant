@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+
+const claims = [
+  { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
+  { id:'GRAPE-THRIPS-001', crop:'grapevine', topic:'thrips feeding', statement:'Silvering, scarred young tissue and black fecal specks can support thrips feeding.' }
+];
+const specialist = { specialist_id:'insects_mites', title:'Insects and mites', scope:'Insect and mite injury patterns only.' };
+
+test('defines six separately executable learning stages', () => {
+  assert.deepEqual(STAGES, ['extract','relate','contrast','apply','self_test','consolidate']);
+  for (const stage of STAGES) {
+    const messages = buildStageMessages({ stage, specialist, claims, prior:{} });
+    assert.equal(messages.length, 2);
+    assert.ok(messages[1].content.includes(stage.toUpperCase()));
+  }
+});
+test('each stage rejects unsupported or uncited source references', () => {
+  const result = validateStageOutput('extract', { concepts:[{name:'x',summary:'y',source_claim_ids:['GRAPE-DOWNY-001']}] }, claims.map(x=>x.id));
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(x=>x.includes('out_of_scope_source')));
+});
+test('relation stage rejects unknown relation types', () => {
+  const result = validateStageOutput('relate', { relations:[{from:'a',type:'causes_maybe',to:'b',source_claim_ids:['GRAPE-MITES-001']}] }, claims.map(x=>x.id));
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes('invalid_relation_type:causes_maybe'));
+});
+test('malformed or truncated JSON fails closed', () => {
+  assert.throws(() => parseModelJson('{"concepts": ['));
+  assert.deepEqual(parseModelJson('{"concepts":[]}'), {concepts:[]});
+});
+test('scope router cannot pass an in-scope case without observed support', () => {
+  const result = validateScopeDecision({route:'in_scope',reason:'looks related',observed_facts:[],evidence_for_scope:[]});
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes('in_scope_without_observed_support'));
+});
+test('out-of-scope routes cannot carry positive scope evidence', () => {
+  const result = validateScopeDecision({route:'out_of_specialty',reason:'fungal pattern',observed_facts:['downy growth'],evidence_for_scope:['mite']});
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes('non_in_scope_route_has_positive_scope_evidence'));
+});
+test('assembled record includes only stage artifacts and passes source validation', () => {
+  const id='GRAPE-MITES-001';
+  const outputs={
+    extract:{concepts:[{name:'erineum',summary:'felt-like growth',source_claim_ids:[id]}]},
+    relate:{relations:[{from:'mite injury',type:'occurs_on',to:'grape leaf',source_claim_ids:[id]}]},
+    contrast:{contrast_rules:[{candidate_a:'mite injury',candidate_b:'other injury',discriminator:'erineum',source_claim_ids:[id]}]},
+    apply:{application_rules:[{rule:'require observed sign',when_not_to_apply:'generic yellowing',source_claim_ids:[id]}]},
+    self_test:{counterfactual_tests:[{changed_observation:'remove erineum',expected_reasoning_change:'lower support',rationale:'source says it is associated',source_claim_ids:[id]}],unresolved_questions:['species identity']},
+    consolidate:{consolidated_memory:'Use observed signs; do not infer specimen identity.',source_claim_ids:[id],unresolved_questions:['local prevalence']}
+  };
+  const record=assembleLearningRecord('insects_mites',outputs);
+  const valid=validateLearningRecordV2(record,specialist,claims.map(x=>x.id));
+  assert.equal(valid.valid,true,valid.errors.join(','));
+  assert.equal(record.concepts.length,1);
+  assert.equal(record.unresolved_questions.length,2);
+});
+test('learning record rejects foreign specialist claims', () => {
+  const record={specialist_id:'insects_mites',source_claim_ids:['GRAPE-DOWNY-001'],concepts:[{name:'x',summary:'y',source_claim_ids:['GRAPE-DOWNY-001']}],relations:[],contrast_rules:[],unresolved_questions:[],counterfactual_tests:[],consolidated_memory:'x'};
+  const valid=validateLearningRecordV2(record,specialist,claims.map(x=>x.id));
+  assert.equal(valid.valid,false);
+});
