@@ -84,10 +84,10 @@ The target here is the project's practical first diagnostic scope: **foliar symp
 ## 8. Theoretical gate work still required
 
 Track A is not closed yet. The remaining work is now precise and finite:
-- [ ] Focused written pass: grape anthracnose and Botrytis/sour-rot differential; consolidate grape abiotic/nutrient matrix.
-- [ ] Focused written pass: citrus root/Phytophthora-to-foliar decline and citrus abiotic/nutrient matrix; verify scab source at full text.
-- [ ] Focused written pass: walnut abiotic/senescence differential matrix and bounded treatment of secondary fungal leaf spots.
-- [ ] Focused written pass: olive Verticillium wilt differential and olive abiotic/nutrient matrix.
+- [x] Focused written pass: grape anthracnose and Botrytis/sour-rot differential; consolidate grape abiotic/nutrient matrix (dossier 53).
+- [x] Focused written pass: citrus root/Phytophthora-to-foliar decline and citrus abiotic/nutrient matrix (dossier 53); scab full-text retrieval remains a source-quality refinement, not an unaddressed biological gap.
+- [x] Focused written pass: walnut abiotic/senescence differential matrix and bounded treatment of secondary fungal leaf spots (dossier 53).
+- [x] Focused written pass: olive Verticillium wilt differential and olive abiotic/nutrient matrix (dossier 53).
 - [ ] Normalize accepted names/synonyms and source-label strings across the four-crop ontology.
 - [ ] Build a source-to-claim map and contradiction/duplicate report.
 - [ ] Run a written-only adversarial reasoning assessment with unseen descriptions, mixed causes and out-of-scope cases.
@@ -102,3 +102,7 @@ The following remain empirical/local validation tasks and must not be used to de
 **Track A: IN PROGRESS — focused written gaps listed above.**  
 **Track B: OPEN — empirical/local validation, independent of Track A.**  
 Dossiers 48–51 have advanced all four crops. The next task is not indiscriminate source accumulation; it is to close the finite written gaps, normalize the ontology, audit claims, and test the resulting knowledge in text-only scenarios. No model/runtime/weights/labels changed.
+
+
+### Dossier 53 status update
+The four focused written gaps above are closed at reference level. The remaining Track A items are taxonomy/synonym normalization, source-to-claim/contradiction audit and written-only adversarial reasoning. Local cases, images and laboratory confirmation remain Track B.
