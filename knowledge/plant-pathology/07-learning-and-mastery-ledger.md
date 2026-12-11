@@ -302,3 +302,10 @@ Dossier 37 adds authoritative symptom patterns for canker, anthracnose, nutrient
 The pilot's Healthy-vs-source-“Aculus olearius” confusion is now reviewed against leaf anatomy and eriophyid taxonomy. Mature olive leaves naturally have dense peltate trichomes on the lower surface, producing a silvery/gray appearance; several Healthy images predicted as mite-associated show that surface. This is a plausible confounder, not a proven case-by-case cause.
 
 A regional Greek eriophyid source reports *Aculus olearius* on inflorescences/young fruit in its observations, while other olive eriophyids (including *Oxycenus maxwelli* and *Ditrymacus athiasella*) have documented leaf symptoms. This makes the dataset's leaf-only species attribution unverified without mite specimens/microscopy; it does not prove the Turkish source labels false. Dossier 38 refines peacock spot versus cercosporiosis and preserves the species-confirmation boundary. The unlocked olive pack has not been retested.
+
+
+## Walnut pilot semi-blind result — dossier 40 (2026-12-11)
+
+The 20-case Halabja–Hawraman pilot matched the source visual labels top-1 in 17/20 (85%); macro precision 0.887, recall 0.850 and F1 0.845. Top-3 was 20/20 with the four-class set known in-session. All five Macrophomina-associated necrosis and all five Stephanitis pyri cases matched top-1; one Eriophyes case was called Macrophomina, and two Healthy cases were called Stephanitis.
+
+This is a strong **narrow source-category pilot**, not a full walnut diagnosis score. The source labels are expert visual categories without case-specific lab confirmation; the Macrophomina class is treated as a visual reference label. The set does not test Xaj bacterial blight or O. leptostyla brown spot. Pack is unlocked development material; no retest after knowledge update.
