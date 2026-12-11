@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
 import {
-  STAGES, buildStageMessages, validateStageOutput, parseModelJson,
+  STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput,
   validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
   CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
 } from '../../knowledge-assimilation-v2.mjs';
@@ -73,9 +73,10 @@ async function main() {
     const raw = await chat(messages, stageTokenBudget, 'json');
     writeFileSync(resolve(outputDir, 'stage-extract-' + claim.id + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
     assertNotTruncated(raw, stageTokenBudget, 'extract-' + claim.id);
-    const parsed = parseModelJson(raw.text);
+    const modelParsed = parseModelJson(raw.text);
+    const parsed = normalizeExtractOutput(modelParsed, claim);
     const validation = validateStageOutput('extract', parsed, [claim.id]);
-    stageRaw.extract.push({ claim_id:claim.id, ...raw, parsed, validation });
+    stageRaw.extract.push({ claim_id:claim.id, ...raw, model_parsed:modelParsed, parsed, validation });
     if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:extract:' + claim.id + ':' + validation.errors.join(','));
     extractedConcepts.push(...parsed.concepts);
     writeFileSync(resolve(outputDir, 'stage-extract-' + claim.id + '.json'), JSON.stringify(stageRaw.extract.at(-1), null, 2) + '\n');
