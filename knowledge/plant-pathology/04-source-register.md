@@ -301,3 +301,15 @@ Search excerpts are discovery aids, not sufficient evidence for high-impact clai
 ## Four-crop closure audit index — dossier 25
 
 Current detailed topic owners and evidence limits are mapped in [25-four-crop-knowledge-closure-audit-2026-12-11.md](25-four-crop-knowledge-closure-audit-2026-12-11.md). Latest detailed dossiers: grapevine 20/22, citrus 21/22, walnut 23, olive 24. Historical audit files 15 and 19 remain snapshots; file 25 is the current cross-crop audit.
+
+
+## Dataset provenance sources reviewed for dossier 26 — 2026-12-11
+
+These records are candidate case sources, not disease-biology authorities. License and diagnostic evidence must be qualified at file/case level before blind use.
+
+1. **Tardif — An expertized grapevine disease image database focused on Flavescence dorée and its confounding diseases.** Mendeley Data v1, DOI 10.17632/3dr9r3w3jn.1. CC BY 4.0. Field proximal images in France, expert vine-scale annotation, with symptom boxes and masks. https://data.mendeley.com/datasets/3dr9r3w3jn/1
+2. **Siam et al. — Large-Scale Lemon Leaf Disease and Pest Image Dataset from Bangladesh.** Mendeley Data v1, DOI 10.17632/8d9fv6kpt3.1. CC BY 4.0. Record describes 17,609 images from four farm locations and expert labels; case-level adjudication, duplicates and label semantics remain to be inspected. https://data.mendeley.com/datasets/8d9fv6kpt3/1
+3. **Field-Based Citrus Leaf Disease Image Dataset.** Lanfrica catalog entry linked to Mendeley Data szsms728jf; catalog reports 611 images from Fes-Meknes, Morocco, expert manual annotations and CC BY 4.0. Direct record and underlying files require verification. https://lanfrica.com/en/record/field-based-citrus-leaf-disease-image-dataset
+4. **Alshammari et al. (2022) — Olive Disease Classification Based on Vision Transformer and CNN Models.** Computational Intelligence and Neuroscience, DOI 10.1155/2022/3998193; open article under CC BY. Reported 3,400 images with healthy, Aculus olearius and peacock spot classes; underlying dataset license, field provenance and independent case units not established from article alone. https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/
+
+Dossier 26 records the evidence-grade decisions, caveats and blind-test protocol. Do not treat a dataset's asserted expert label or CC BY catalog label as automatic Gold status or as permission to republish every underlying image.
