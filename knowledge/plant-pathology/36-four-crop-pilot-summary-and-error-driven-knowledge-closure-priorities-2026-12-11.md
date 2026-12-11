@@ -67,3 +67,7 @@ The olive pilot's five Healthy→Aculus top-1 errors plausibly reflect the natur
 
 ## Grapevine pilot error audit pointer
 Dossier 41 records the 0/5 top-1 Leaf Blight category failure and the GVLiD source ontology boundary. The dataset's Leaf Blight folder is an expert visual lesion category without a pathogen-specific definition in the paper's described annotation procedure; this is a source-label limitation, not proof of mislabeled images. Black Rot/Esca were each 4/5 top-1; Healthy was 3/5. No retest was run after knowledge review.
+
+
+## Walnut core-disease test readiness pointer
+Dossier 42 records the Xaj vs *Ophiognomonia leptostyla* differential and the lack of a qualified open field case set for these pathogens. The Halabja 85% pilot did not test them; a full walnut differential blind Gold test is not yet ready. https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/42-walnut-core-disease-blind-test-readiness-gap-xaj-vs-ophiognomonia-2026-12-11.md
