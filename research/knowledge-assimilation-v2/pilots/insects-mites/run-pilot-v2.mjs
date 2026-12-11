@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
 import {
-  STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput,
+  STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory,
   validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
   CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
 } from '../../knowledge-assimilation-v2.mjs';
@@ -126,21 +126,29 @@ async function main() {
   writeFileSync(resolve(outputDir, 'stage-apply.json'), JSON.stringify(stageOutputs.apply, null, 2) + '\n');
   prior = { ...prior, apply:stageOutputs.apply };
 
-  for (const stage of ['self_test','consolidate']) {
-    const messages = buildStageMessages({ stage, specialist:curriculum, claims:curriculum.claims, prior });
-    const raw = await chat(messages, stageTokenBudget, 'json');
-    writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
-    assertNotTruncated(raw, stageTokenBudget, stage);
-    const modelParsed = parseModelJson(raw.text);
-    const parsed = stage === 'self_test' ? normalizeSelfTestOutput(modelParsed, allowedIds) : modelParsed;
-    const validation = validateStageOutput(stage, parsed, allowedIds);
-    stageRaw[stage] = { ...raw, model_parsed:modelParsed, parsed, validation };
-    if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
-    stageOutputs[stage] = parsed;
-    prior = { ...prior, [stage]:modelParsed };
-    writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
-    console.log('validated stage ' + stage);
-  }
+  const stage = 'self_test';
+  const messages = buildStageMessages({ stage, specialist:curriculum, claims:curriculum.claims, prior });
+  const raw = await chat(messages, stageTokenBudget, 'json');
+  writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
+  assertNotTruncated(raw, stageTokenBudget, stage);
+  const modelParsed = parseModelJson(raw.text);
+  const parsed = normalizeSelfTestOutput(modelParsed, allowedIds);
+  const validation = validateStageOutput(stage, parsed, allowedIds);
+  stageRaw[stage] = { ...raw, model_parsed:modelParsed, parsed, validation };
+  if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
+  stageOutputs[stage] = parsed;
+  prior = { ...prior, [stage]:parsed };
+  writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
+  console.log('validated stage ' + stage);
+
+  // Consolidation is deterministic: no additional model call may rewrite or
+  // hallucinate facts after the validated specialist artifacts are assembled.
+  const consolidated = buildConsolidatedMemory(curriculum, stageOutputs, allowedIds);
+  const consolidateValidation = validateStageOutput('consolidate', consolidated, allowedIds);
+  if (!consolidateValidation.valid) throw new Error('STAGE_VALIDATION_FAILED:consolidate:' + consolidateValidation.errors.join(','));
+  stageOutputs.consolidate = consolidated;
+  stageRaw.consolidate = { method:'deterministic_assembly', parsed:consolidated, validation:consolidateValidation };
+  writeFileSync(resolve(outputDir, 'stage-consolidate.json'), JSON.stringify(stageRaw.consolidate, null, 2) + '\n');
 
   const learningRecord = assembleLearningRecord(pilot.specialist_id, stageOutputs);
   const recordValidation = validateLearningRecordV2(learningRecord, curriculum, allowedIds);
