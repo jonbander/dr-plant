@@ -1,0 +1,131 @@
+const RELATION_TYPES = new Set(['causes','resembles','differs_from','requires_context','requires_test','occurs_on','may_coexist']);
+const ROUTES = new Set(['in_scope','out_of_specialty','insufficient_evidence','mixed_or_uncertain']);
+
+export const STAGES = ['extract','relate','contrast','apply','self_test','consolidate'];
+
+const STAGE_INSTRUCTIONS = {
+  extract: { key: 'concepts', instruction: 'EXTRACT atomic concepts from source claims. Return {"concepts":[{"name":"...","summary":"...","source_claim_ids":["..."]}]}. Keep unknowns unknown. Do not diagnose a case.' },
+  relate: { key: 'relations', instruction: 'RELATE concepts supported by supplied claims. Return {"relations":[{"from":"...","type":"causes|resembles|differs_from|requires_context|requires_test|occurs_on|may_coexist","to":"...","source_claim_ids":["..."]}]}. Never infer unsupported causality.' },
+  contrast: { key: 'contrast_rules', instruction: 'CONTRAST specialist candidates with differentials explicitly present in source claims. Return {"contrast_rules":[{"candidate_a":"...","candidate_b":"...","discriminator":"...","source_claim_ids":["..."]}]}. Do not invent missing discriminators.' },
+  apply: { key: 'application_rules', instruction: 'APPLY the knowledge to abstract reasoning rules, not to any hidden test case. Return {"application_rules":[{"rule":"...","when_not_to_apply":"...","source_claim_ids":["..."]}]}. Separate observed facts from reference facts.' },
+  self_test: { key: 'counterfactual_tests', instruction: 'SELF-TEST with at least two counterfactual pairs and one abstention boundary. Return {"counterfactual_tests":[{"changed_observation":"...","expected_reasoning_change":"...","rationale":"...","source_claim_ids":["..."]}],"unresolved_questions":["..."]}. Every rationale must be source-grounded.' },
+  consolidate: { key: 'consolidated_memory', instruction: 'CONSOLIDATE validated prior stage artifacts into concise reusable memory. Return {"consolidated_memory":"...","source_claim_ids":["..."],"unresolved_questions":["..."]}. Include scope boundaries and abstention rules. Add no new facts.' }
+};
+
+export function buildStageMessages({ stage, specialist, claims, prior = {} }) {
+  if (!STAGES.includes(stage)) throw new Error('unknown_stage:' + stage);
+  const def = STAGE_INSTRUCTIONS[stage];
+  const system = [
+    'You are a structured knowledge curator, not a plant diagnostician.',
+    'Source claims are reference knowledge, never observations from a current specimen.',
+    'Use only supplied source claims. Every factual item must cite supplied source_claim_ids.',
+    'If evidence is absent, state unresolved. Never fill gaps from memory.',
+    'Return one valid JSON object only. No markdown fences or commentary.'
+  ].join(' ');
+  const user = JSON.stringify({
+    task: stage.toUpperCase(),
+    specialist_id: specialist.specialist_id,
+    specialty_title: specialist.title,
+    specialty_scope: specialist.scope,
+    instruction: def.instruction,
+    allowed_source_claim_ids: claims.map(c => c.id),
+    source_claims: stage === 'extract' ? claims : undefined,
+    validated_prior_stage_artifacts: prior
+  });
+  return [{ role: 'system', content: system }, { role: 'user', content: user }];
+}
+
+function validateCitedItems(items, allowed, label, errors) {
+  if (!Array.isArray(items)) { errors.push(label + '_not_array'); return; }
+  for (let i = 0; i < items.length; i++) {
+    const refs = items[i]?.source_claim_ids;
+    if (!Array.isArray(refs) || refs.length === 0) errors.push(label + '[' + i + ']_missing_source_claim_ids');
+    for (const id of refs ?? []) if (!allowed.has(id)) errors.push(label + '[' + i + ']_out_of_scope_source:' + id);
+  }
+}
+
+export function validateStageOutput(stage, output, allowedClaimIds) {
+  const errors = [];
+  const allowed = new Set(allowedClaimIds);
+  if (!output || typeof output !== 'object' || Array.isArray(output)) return { valid: false, errors: ['output_not_object'] };
+  const key = STAGE_INSTRUCTIONS[stage]?.key;
+  if (!key) return { valid: false, errors: ['unknown_stage:' + stage] };
+  if (stage === 'consolidate') {
+    if (typeof output.consolidated_memory !== 'string' || !output.consolidated_memory.trim()) errors.push('missing_consolidated_memory');
+    if (!Array.isArray(output.source_claim_ids) || !output.source_claim_ids.length) errors.push('missing_source_claim_ids');
+    for (const id of output.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('consolidate_out_of_scope_source:' + id);
+    if (!Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
+  } else validateCitedItems(output[key], allowed, key, errors);
+  if (stage === 'relate') for (const relation of output.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
+  if (stage === 'self_test' && !Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
+  return { valid: errors.length === 0, errors };
+}
+
+export function parseModelJson(text) {
+  if (typeof text !== 'string') throw new Error('model_output_not_text');
+  try {
+    const parsed = JSON.parse(text.trim());
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('json_root_not_object');
+    return parsed;
+  } catch (error) { throw new Error('MODEL_OUTPUT_INVALID_JSON:' + error.message); }
+}
+
+export function validateLearningRecordV2(record, specialist, allowedClaimIds) {
+  const errors = [];
+  const allowed = new Set(allowedClaimIds);
+  if (record?.specialist_id !== specialist.specialist_id) errors.push('specialist_id_mismatch');
+  for (const key of ['source_claim_ids','concepts','relations','contrast_rules','unresolved_questions','counterfactual_tests']) if (!Array.isArray(record?.[key])) errors.push('missing_array:' + key);
+  for (const id of record?.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('record_out_of_scope_source:' + id);
+  validateCitedItems(record?.concepts, allowed, 'concepts', errors);
+  validateCitedItems(record?.relations, allowed, 'relations', errors);
+  validateCitedItems(record?.contrast_rules, allowed, 'contrast_rules', errors);
+  validateCitedItems(record?.counterfactual_tests, allowed, 'counterfactual_tests', errors);
+  for (const relation of record?.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
+  if (typeof record?.consolidated_memory !== 'string' || !record.consolidated_memory.trim()) errors.push('missing_consolidated_memory');
+  return { valid: errors.length === 0, errors };
+}
+
+export function validateScopeDecision(decision) {
+  const errors = [];
+  if (!decision || typeof decision !== 'object' || Array.isArray(decision)) return { valid: false, errors: ['scope_decision_not_object'] };
+  if (!ROUTES.has(decision.route)) errors.push('invalid_scope_route');
+  if (typeof decision.reason !== 'string' || !decision.reason.trim()) errors.push('missing_scope_reason');
+  if (!Array.isArray(decision.observed_facts)) errors.push('observed_facts_not_array');
+  if (!Array.isArray(decision.evidence_for_scope)) errors.push('evidence_for_scope_not_array');
+  if (decision.route === 'in_scope' && decision.evidence_for_scope?.length === 0) errors.push('in_scope_without_observed_support');
+  if (decision.route !== 'in_scope' && decision.evidence_for_scope?.length) errors.push('non_in_scope_route_has_positive_scope_evidence');
+  return { valid: errors.length === 0, errors };
+}
+
+export function assembleLearningRecord(specialistId, stageOutputs) {
+  const concepts = stageOutputs.extract.concepts;
+  const relations = stageOutputs.relate.relations;
+  const contrastRules = stageOutputs.contrast.contrast_rules;
+  const counterfactualTests = stageOutputs.self_test.counterfactual_tests;
+  const unresolved = [...new Set([...(stageOutputs.self_test.unresolved_questions ?? []), ...(stageOutputs.consolidate.unresolved_questions ?? [])])];
+  const sourceIds = [...new Set([
+    ...concepts.flatMap(x => x.source_claim_ids ?? []),
+    ...relations.flatMap(x => x.source_claim_ids ?? []),
+    ...contrastRules.flatMap(x => x.source_claim_ids ?? []),
+    ...counterfactualTests.flatMap(x => x.source_claim_ids ?? []),
+    ...(stageOutputs.consolidate.source_claim_ids ?? [])
+  ])];
+  return { specialist_id: specialistId, source_claim_ids: sourceIds, concepts, relations, contrast_rules: contrastRules, unresolved_questions: unresolved, counterfactual_tests: counterfactualTests, consolidated_memory: stageOutputs.consolidate.consolidated_memory };
+}
+
+export const CASE_ROUTER_SYSTEM = [
+  'You are a strict specialty boundary router for a plant diagnostic system.',
+  'Classify only whether described observations justify this specialist handling the case. Do not diagnose or infer unreported signs.',
+  'A crop name alone does not make a case in-scope. Use in_scope only when the case explicitly contains an observed sign relevant to this specialty.',
+  'Use insufficient_evidence when observations are generic or missing discriminators. Use out_of_specialty when the pattern points to another specialty. Use mixed_or_uncertain for conflicting or potentially mixed evidence.',
+  'Return JSON only: {"route":"in_scope|out_of_specialty|insufficient_evidence|mixed_or_uncertain","reason":"...","observed_facts":["..."],"evidence_for_scope":["..."]}.'
+].join(' ');
+
+export const CASE_DIAGNOSIS_SYSTEM = [
+  'You are a narrowly scoped plant specialist. Validated specialist memory is reference knowledge, not evidence that any sign exists in this case.',
+  'Use only observations explicitly stated in the case. Do not copy unrelated crops, pests or symptoms from memory into the differential.',
+  'If evidence is weak, return insufficient_evidence and ask at most one high-value question.',
+  'Never claim specimen identification, microscopy, laboratory confirmation, prevalence or certainty unless explicitly provided.',
+  'Return JSON only with keys scope_status, ranked_differential, evidence_for, evidence_against, missing_discriminator, confirmation_limit, confidence_rationale, source_claim_ids.',
+  'scope_status must be in_scope, out_of_specialty, insufficient_evidence, or mixed_or_uncertain. Every candidate must match the case crop and cite only this specialist source IDs. Empty ranking is allowed.'
+].join(' ');
