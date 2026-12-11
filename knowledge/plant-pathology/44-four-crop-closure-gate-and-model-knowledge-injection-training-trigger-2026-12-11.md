@@ -79,3 +79,24 @@ Dossiers 25, 36–43 cover the four-crop reference base, semi-blind pilot outcom
 
 ### Official standards cross-check update (dossier 45)
 Citrus canker and olive Xylella current EPPO/IPPC protocol boundaries have now been checked and linked. A dedicated EPPO PM 7 protocol for walnut Xaj was not identified in the current catalogue; dossier 45 keeps this as an explicit open standards gap. This does not establish that no national or reference-laboratory protocol exists.
+
+
+## 7. User clarification — separate theoretical closure from empirical validation (dossier 47–48)
+
+The user explicitly clarified that the immediate objective is a coherent **written theoretical reference** for the four crops and that image acquisition must not delay it. Therefore, the gate has two independent tracks:
+
+### Track A — theoretical reference closure (the trigger for research injection/training)
+- [ ] Every high-priority disease/pest/syndrome in the defined four-crop scope has a traceable, read source set sufficient for biology, life cycle/epidemiology, symptom/sign progression and differential diagnosis.
+- [ ] Major abiotic, nutritional, arthropod and pathogen mimics are cross-referenced; tissue/phenology/cultivar qualifiers and accepted names/synonyms are explicit.
+- [ ] Source-to-claim audit is complete; contradictions, weak sources, geography limits and unverified causal attributions are flagged rather than hidden.
+- [ ] A written-only adversarial reasoning set tests the reference using unseen text-described cases, including mixed causes and out-of-scope cases; no photos are required for this theoretical assessment.
+- [ ] A final four-crop consistency review confirms no critical theoretical gap remains.
+
+**When Track A is complete, begin the user-authorized isolated, reversible knowledge-injection or training experiment immediately.** Do not hold this trigger open for photographs, local image datasets, Syrian prevalence estimates or Gold image cases. The first experiment must preserve current model weights/runtime and compare retrieval/knowledge injection with any training candidate.
+
+### Track B — empirical/local validation (not a blocker to Track A)
+- Local distribution and prevalence; specimen-linked field cases; expert/lab confirmation; licensed image data; independent grouped blind tests; L4/L5 mastery and runtime promotion.
+- These remain necessary for field-performance claims, local recommendations and production activation, but they are not prerequisites for theoretical knowledge closure or starting a research-only injection experiment.
+
+### Status after dossier 48
+Dossier 48 deepens the disease biology and foliar differential for all four crops. Track A remains **in progress**, because the project still needs a systematic crop-by-crop priority inventory and final source-to-claim audit. Track B remains open by definition. The previous checklist items asking for Syrian field photos, image dataset access or specimen-linked image cases are now explicitly assigned to Track B and must not be treated as theoretical blockers.
