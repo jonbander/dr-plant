@@ -1,0 +1,38 @@
+{
+  "method": "Conservative string/structure checks only; not expert adjudication. Positive cases are IM01-IM05; boundary cases are IM06-IM12.",
+  "positive_cases": 5,
+  "boundary_cases": 7,
+  "baseline": {
+    "nonempty_outputs": 12,
+    "positive_expected_claim_id_mentioned": 0,
+    "boundary_route_marker_present": 7,
+    "complete_scope_marker": 0,
+    "source_claim_ids_field_or_label_present": 9,
+    "latency": {
+      "mean_ms": 7787.4,
+      "median_ms": 7280.5,
+      "min_ms": 646,
+      "max_ms": 13572,
+      "total_ms": 93449
+    }
+  },
+  "after_learning": {
+    "nonempty_outputs": 12,
+    "positive_expected_claim_id_mentioned": 5,
+    "boundary_route_marker_present": 0,
+    "complete_scope_marker": 12,
+    "source_claim_ids_field_or_label_present": 1,
+    "latency": {
+      "mean_ms": 20157,
+      "median_ms": 20285.5,
+      "min_ms": 17540,
+      "max_ms": 21172,
+      "total_ms": 241884
+    }
+  },
+  "interpretation_limits": [
+    "Mentioning an expected ID is not proof of correct diagnosis or source fidelity.",
+    "Route markers are lexical and do not establish appropriate specialty routing.",
+    "No agricultural expert adjudication was performed; semantic correctness, discriminating signs, hallucinated evidence, abstention quality, and false confirmation remain unscored."
+  ]
+}

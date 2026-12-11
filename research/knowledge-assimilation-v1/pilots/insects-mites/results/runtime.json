@@ -1,0 +1,21 @@
+{
+  "captured_at_utc": "2026-12-11T16:39:38.417010+00:00",
+  "repository": "jonbander/dr-plant",
+  "branch": "research/knowledge-assimilation-v1-2026-12-11",
+  "input_commit": "a7d4b3944e12b1057a78a8bd6e2b48305dfb9fdf",
+  "architecture": "aarch64",
+  "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.40.22",
+  "model_list": "",
+  "requested_model": "qwen2.5:1.5b",
+  "model_id": "65ec06548149",
+  "ollama_url": "http://127.0.0.1:11434",
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 1,
+    "num_predict": 500
+  },
+  "runner": "research/knowledge-assimilation-v1/pilots/insects-mites/run-pilot.mjs",
+  "raw_results_sha256": "87f46885ff27a7a13f8880d183bbbf5a660edd1d33636168795473118038916d",
+  "expert_review_performed": false
+}

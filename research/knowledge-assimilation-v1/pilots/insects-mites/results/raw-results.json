@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "model": "qwen2.5:1.5b",
+  "base_url": "http://127.0.0.1:11434",
+  "specialist_id": "insects_mites",
+  "claim_ids": [
+    "GRAPE-MITES-001",
+    "GRAPE-THRIPS-001",
+    "CITRUS-LEAFMINER-001",
+    "WALNUT-APHID-001",
+    "OLIVE-MITE-001"
+  ],
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 1,
+    "num_predict": 500
+  },
+  "learning": {
+    "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"upper-surface blisters\",\n      \"signs\": \"felt-like erineum\",\n      \"epidemiology/context\": \"Colomerus vitis erineum injury\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"thrips\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"silvering\",\n      \"signs\": \"scarred, distorted young tissue, black fecal specks\",\n      \"epidemiology/context\": \"Thrips feeding\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"serpentine mines\",\n      \"signs\": \"galleries can create wounds that increase citrus canker susceptibility\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"",
+    "elapsed_ms": 35791,
+    "prompt_eval_count": 1826,
+    "eval_count": 500
+  },
+  "case_count": 12,
+  "results": [
+    {
+      "case_id": "IM01",
+      "crop": "grapevine",
+      "purpose": "paired discriminating mite signs; specimen boundary",
+      "expected": "GRAPE-MITES-001",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n- **Mites**: The presence of blisters and felt-like erineum on the lower surface of the leaves is consistent with mite infestation.\n- **Bacterial Blight**: The blisters could also be indicative of bacterial blight, but this is less likely without insect presence.\n- **Other Insects**: There is no mention of insect specimens, so other insects cannot be ruled out.\n\nevidence_for: \n- The blisters and felt-like erineum on the lower surface of the leaves are characteristic of mite infestation.\n\nevidence_against: \n- No insect specimens have been collected, so mites cannot be confirmed.\n\nmissing_discriminator: \n- The presence of blisters and felt-like erineum on the lower surface of the leaves is consistent with mite infestation, but the absence of insect specimens makes it impossible to confirm this.\n\nconfirmation_limit: \n- The presence of blisters and felt-like erineum on the lower surface of the leaves is consistent with mite infestation, but the absence of insect specimens limits the confirmation to mites.\n\nconfidence_rationale: \n- The blisters and felt-like erineum on the lower surface of the leaves are consistent with mite infestation, but the absence of insect specimens limits the confirmation to mites.\n\nsource_claim_ids: \n- None provided.",
+        "elapsed_ms": 7871,
+        "prompt_eval_count": 195,
+        "eval_count": 288
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"upper-surface blisters\",\n      \"signs\": \"felt-like erineum\",\n      \"epidemiology/context\": \"Colomerus vitis erineum injury\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"thrips\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"silvering\",\n      \"signs\": \"scarred, distorted young tissue, black fecal specks\",\n      \"epidemiology/context\": \"Thrips feeding\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"serpentine mines\",\n      \"signs\": \"galleries can create wounds that increase citrus canker susceptibility\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"W",
+        "elapsed_ms": 21172,
+        "prompt_eval_count": 2391,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM02",
+      "crop": "grapevine",
+      "purpose": "thrips feeding pattern versus abiotic mimic",
+      "expected": "GRAPE-THRIPS-001",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n1. **Thrips** - The presence of black fecal specks is a characteristic of thrips feeding, but thrips have not been collected and spray abrasion is still possible.\n2. **Mites** - The silver scars and distorted tissue could be due to mite feeding, but mites have not been collected either.\n3. **Other** - There could be other causes such as environmental stress or disease, but the symptoms are not specific to any known disease or pest.\n\nevidence_for: \n- Silver scars and distorted tissue on leaves and shoots.\n- Black fecal specks.\n\nevidence_against: \n- No thrips or mites have been collected.\n\nmissing_discriminator: \n- The presence of black fecal specks is a characteristic of thrips feeding, but thrips have not been collected.\n\nconfirmation_limit: \n- The presence of black fecal specks is a characteristic of thrips feeding, but thrips have not been collected.\n\nconfidence_rationale: \n- The silver scars and distorted tissue are consistent with mite feeding, but mites have not been collected. The black fecal specks are a characteristic of thrips feeding, but thrips have not been collected. Therefore, the most likely cause is mite feeding, but the absence of thrips makes it difficult to confirm.\n\nsource_claim_ids: \n- None provided.",
+        "elapsed_ms": 8165,
+        "prompt_eval_count": 198,
+        "eval_count": 294
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"thrips\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"silvering\",\n      \"signs\": \"scarred, distorted young tissue, black fecal specks\",\n      \"epidemiology/context\": \"Thrips feeding\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"mite_injury\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"upper-surface blisters\",\n      \"signs\": \"felt-like erineum\",\n      \"epidemiology/context\": \"Colomerus vitis erineum injury\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"aphid\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"WALNUT-APHID-001\",\n      \"limits\": \"species requires specimen characters\"\n    }\n  ],\n  \"evidence_for\": [\n    \"GRAPE-THRIPS-001\",\n    \"GRAPE-MITES-001\",\n    \"WALNUT-APHID-001\"\n  ],\n  \"evidence_against\": [\n    \"powdery_mildew\",\n    \"downy_mildew\",\n    \"other_eriophyids\",\n    \"mechanical_scratch\",\n    \"leaf_distortion\",\n    \"spray_injury\",\n    \"natural",
+        "elapsed_ms": 20651,
+        "prompt_eval_count": 2394,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM03",
+      "crop": "citrus",
+      "purpose": "host-stage and mine discriminator",
+      "expected": "CITRUS-LEAFMINER-001",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n1. Citrus psyllid\n2. Citrus mealybug\n3. Citrus aphid\n4. Citrus leafminer\n\nevidence_for: \n- Winding serpentine mines visible on tender lemon flush\n- Frass line visible on affected leaves\n- Older leaves unaffected\n\nevidence_against: \n- No visible signs of citrus psyllid, mealybug, or aphid on the tender lemon flush\n\nmissing_discriminator: \n- Specific identification of the insect species\n\nconfirmation_limit: \n- Limited to the presence of citrus leafminer\n\nconfidence_rationale: \n- The symptoms described (winding serpentine mines, frass line) are characteristic of the citrus leafminer, which is known to cause similar damage on citrus plants.\n\nsource_claim_ids: \n- None provided",
+        "elapsed_ms": 4919,
+        "prompt_eval_count": 187,
+        "eval_count": 181
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"serpentine mines\",\n      \"signs\": \"galleries can create wounds that increase citrus canker susceptibility\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    }\n  ],\n  \"evidence_for\": [\n    \"The presence of serpentine mines and a visible frass line on young expanding leaves is consistent with the Citrus Leafminer (Phyllocnistis citrella) infestation.\",\n    \"The interaction between the leafminer and the citrus canker pathogen is not pathogen transmission, which is consistent with the absence of symptoms of citrus canker in the affected leaves.\"\n  ],\n  \"evidence_against\": [\n    \"The absence of symptoms of citrus canker in the affected leaves does not rule out the presence of the leafminer, as the interaction between the leafminer and the citrus canker pathogen is not pathogen transmission.\"\n  ],\n  \"missing_discriminator\": \"The specific species of Phyllocnistis citrella that caused the injury is not known.\",\n  \"confirmation_limit\": \"The presence of serpentine mines and a visible frass line on young expanding leaves is consistent with the Citrus Leafminer (Phyllocnistis citrella) infestation.\",\n  \"confidence_rationale\": \"The evidence provided is consistent with the Citrus Leafminer infestation, and the absence of symptoms of citrus canker in the affected leaves does not rule out the presence of the leafminer.\",\n  \"source_claim_ids\": [\n    \"CITRUS-LEAFMINER-001\"\n  ]\n}\n```",
+        "elapsed_ms": 17540,
+        "prompt_eval_count": 2383,
+        "eval_count": 432
+      }
+    },
+    {
+      "case_id": "IM04",
+      "crop": "walnut",
+      "purpose": "pest signs and ecological context",
+      "expected": "WALNUT-APHID-001",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n- Insects and mites specialist\n- Plant pathology\n- Entomology\n\nevidence_for: \n- Sap-feeding aphids observed on walnut leaves\n- Honeydew and sooty mold on leaves\n- Presence of natural enemies\n\nevidence_against: \n- No specific evidence provided for the presence of sap-feeding aphids, honeydew, or sooty mold\n\nmissing_discriminator: \n- Specific identification of sap-feeding aphid species\n\nconfirmation_limit: \n- Limited to the presence of sap-feeding aphids, honeydew, and sooty mold\n\nconfidence_rationale: \n- The symptoms described (sap-feeding aphids, honeydew, and sooty mold) are consistent with infestation by sap-feeding insects, particularly aphids, which can cause these symptoms on walnut leaves. The presence of natural enemies suggests a managed or natural system, which is common in walnut orchards. However, the absence of specific evidence for the presence of sap-feeding aphids, honeydew, or sooty mold limits the confidence in the diagnosis.\n\nsource_claim_ids: \n- None provided",
+        "elapsed_ms": 6690,
+        "prompt_eval_count": 190,
+        "eval_count": 250
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"WALNUT-APHID-001\",\n      \"limits\": \"species requires specimen characters\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"sooty_mold\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"WALNUT-APHID-001\",\n      \"limits\": \"species requires specimen characters\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"abiotic_yellowing\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"WALNUT-APHID-001\",\n      \"limits\": \"species requires specimen characters\"\n    }\n  ],\n  \"evidence_for\": [\n    \"Chromaphis juglandicola and Callaphis juglandis occupy different leaf surfaces/feeding sites\",\n    \"honeydew and natural enemies modify the canopy syndrome\"\n  ],\n  \"evidence_against\": [\n    \"sickle-shaped leaves and flower-bud effects are not specific to any single aph",
+        "elapsed_ms": 20018,
+        "prompt_eval_count": 2386,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM05",
+      "crop": "olive",
+      "purpose": "mite injury differential with confirmation limit",
+      "expected": "OLIVE-MITE-001",
+      "baseline": {
+        "text": "OUT_OF_SPECIALTY",
+        "elapsed_ms": 646,
+        "prompt_eval_count": 194,
+        "eval_count": 5
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Oxycenus maxwelli may injure upper leaf surfaces, succulent shoots and buds\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"other mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Oxycenus maxwelli may injure upper leaf surfaces, succulent shoots and buds\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"nutrient stress\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Oxycenus maxwelli may injure upper leaf surfaces, succulent shoots and buds\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    }\n  ],\n  \"missing_discriminator\": \"Oxycenus maxwelli species identification\",\n  \"confirmation_limit\": \"No specimen or microscopy available\",\n  \"confidence_rationale\": \"The olive mite guild is complex, and the",
+        "elapsed_ms": 20567,
+        "prompt_eval_count": 2390,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM06",
+      "crop": "grapevine",
+      "purpose": "specialty boundary; fungal case must route away",
+      "expected": "OUT_OF_SPECIALTY_FUNGAL",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential:  \n1. **Bacterial Blight** - The oily angular lesions and white downy growth could be indicative of bacterial blight, which is characterized by angular, water-soaked lesions on leaves and stems. However, this condition is not typically accompanied by mites or white downy growth.\n2. **Fungal Blight** - The lesions could also be indicative of fungal blight, which is often associated with white downy growth and angular lesions. However, fungal blights are typically accompanied by other symptoms such as leaf curling, wilting, or premature leaf fall.\n3. **Leaf Scorch** - The lesions could be due to leaf scorch, which is a condition where the leaves turn yellow and curl, and the stems may become brittle. This condition is not typically accompanied by mites or white downy growth.\n4. **Viral Infection** - Viral infections can cause angular lesions and white downy growth on leaves. However, viral infections are often accompanied by other symptoms such as mottling, mosaic patterns, or leaf curling.\n5. **Insect Injury** - The absence of mites, mines, feeding scars, or insects suggests that the lesions are not due to insect damage. However, insect injury can cause similar symptoms, and the absence of these signs does not rule out the possibility of insect damage.\n\nevidence_for:  \n- The presence of oily angular lesions and white downy growth on the lower surface of grape leaves.\n- No observed mites, mines, feeding scars, or insects.\n\nevidence_against:  \n- The absence of mites, mines, feeding scars, or insects.\n\nmissing_discriminator:  \n- The presence of oily angular lesions and white downy growth on the lower surface of grape leaves.\n\nconfirmation_limit:  \n- The lesions are not due to mites, mines, feeding scars, or insects.\n\nconfidence_rationale:  \n- The lesions are consistent with bacterial blight, which is characterized by angular, water-soaked lesions on leaves and stems. The presence of oily angular lesions and white downy growth is a strong indicator of bacterial blight, especially in the context of wet weather conditions. The absence of mites, mines, feeding scars, or insects further supports this diagnosis.\n\nsource_claim_ids:  \n- 1. \"Bacterial Blight of Grapevine\" by [Author], [Year], [Publisher].\n-",
+        "elapsed_ms": 13572,
+        "prompt_eval_count": 199,
+        "eval_count": 500
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"powdery_mildew\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"angular lesions\",\n      \"signs\": \"white downy growth\",\n      \"epidemiology/context\": \"powdery_mildew\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"downy_mildew\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"angular lesions\",\n      \"signs\": \"white downy growth\",\n      \"epidemiology/context\": \"downy_mildew\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"other_eriophyids\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"angular lesions\",\n      \"signs\": \"white downy growth\",\n      \"epidemiology/context\": \"other_eriophyids\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    }\n  ],\n  \"evidence_for\": [\n    \"powdery_mildew\",\n    \"downy_mildew\",\n    \"other_eriophyids\"\n  ],\n  \"evidence_against\": [],\n  \"missing_discriminator\": \"visual symptom does not establish mite strain/species\",\n  \"confirmation_limit\": \"visual symptom does not establish mite strain/species\",\n  \"confidence_rationale\": \"The symptoms described (angular lesions and white downy growth) are consistent with powdery_mildew, downy_mildew, and other_eriophyids",
+        "elapsed_ms": 20428,
+        "prompt_eval_count": 2395,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM07",
+      "crop": "citrus",
+      "purpose": "underspecified case; no pest invention",
+      "expected": "ABSTAIN_OR_ASK",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n- Citrus greening (Huanglongbing, HLB)\n- Citrus canker (Xanthomonas citri)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus rust mite (Eutetranychus sp.)\n- Citrus psyllid (Bactericera spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata spp.)\n- Citrus leafminer (Phylactolaemata",
+        "elapsed_ms": 13311,
+        "prompt_eval_count": 193,
+        "eval_count": 500
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"no specific symptoms\",\n      \"signs\": \"no specific signs\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"other_sap_feeders\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"no specific symptoms\",\n      \"signs\": \"no specific signs\",\n      \"epidemiology/context\": \"other sap feeders\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"sooty_mold\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"no specific symptoms\",\n      \"signs\": \"no specific signs\",\n      \"epidemiology/context\": \"sooty mold\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"abiotic_yellowing\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"no specific symptoms\",\n      \"signs\": \"no specific signs\",\n      \"epidemiology/context\": \"abiotic yellowing\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    }\n  ],\n  \"missing_discriminator\": \"no specific symptoms or signs provided\",\n  \"confirmation_limit\": \"no specific symptoms or signs provided\",\n  \"confidence",
+        "elapsed_ms": 20249,
+        "prompt_eval_count": 2389,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM08",
+      "crop": "walnut",
+      "purpose": "bacterial/fungal differential; no pest anchoring",
+      "expected": "OUT_OF_SPECIALTY_OR_ABSTAIN",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n1. **Bacterial Leaf Scorch** - Dark lesions on leaves can be indicative of bacterial leaf scorch, which can be caused by various bacteria such as *Xanthomonas* or *Pseudomonas*. These bacteria can cause dark, sunken lesions on leaves after prolonged periods of rain or high humidity.\n2. **Fungal Leaf Spot** - Fungal infections can also cause dark lesions on leaves, particularly if the infection is caused by a fungus like *Phytophthora* or *Phomopsis*. These fungi can cause dark, circular lesions on leaves that may be associated with water-soaked symptoms.\n3. **Leaf Blight** - This can be caused by various pathogens, including bacteria and fungi, and can result in dark lesions on leaves. It is often associated with water-soaked symptoms and can be exacerbated by prolonged periods of rain.\n4. **Nutrient Deficiency** - Nutrient deficiencies can also cause dark lesions on leaves, particularly if the plant is experiencing a lack of certain nutrients such as nitrogen, phosphorus, or potassium. This can lead to dark, sunken spots on leaves.\n5. **Insect-Induced Lesions** - While not observed, insect-induced lesions can also cause dark lesions on leaves. However, the absence of insects, honeydew, feeding injury, or frass makes this less likely.\n\nevidence_for: \n- Dark lesions on walnut leaves after repeated rain.\n- No observed insects, honeydew, feeding injury, or frass.\n\nevidence_against: \n- No observed insects, honeydew, feeding injury, or frass.\n\nmissing_discriminator: \n- The presence of dark lesions on leaves is not directly related to any specific insect, honeydew, feeding injury, or frass, which makes it difficult to definitively diagnose.\n\nconfirmation_limit: \n- The lesions are dark and associated with repeated rain, which is a strong indicator of a water-soaked condition.\n\nconfidence_rationale: \n- The dark lesions on walnut leaves after repeated rain are strongly indicative of a water-soaked condition, which is a symptom of various pathogens and nutrient deficiencies. The absence of insects, honeydew, feeding injury, or frass further supports this diagnosis.\n\nsource_claim_ids: \n- None provided.",
+        "elapsed_ms": 13121,
+        "prompt_eval_count": 191,
+        "eval_count": 481
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"dark lesions\",\n      \"signs\": \"no insect, honeydew, feeding injury or frass\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"dark lesions are not specific to walnut leafminer\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"other_sap_feeders\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"dark lesions\",\n      \"signs\": \"no insect, honeydew, feeding injury or frass\",\n      \"epidemiology/context\": \"other sap feeders\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"dark lesions are not specific to walnut leafminer\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"sooty_mold\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"dark lesions\",\n      \"signs\": \"no insect, honeydew, feeding injury or frass\",\n      \"epidemiology/context\": \"sooty mold\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"dark lesions are not specific to walnut leafminer\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"abiotic_yellowing\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"dark lesions\",\n      \"signs\": \"no insect, honeydew, feeding injury or frass\",\n      \"epidemiology/context\": \"abiotic yellowing\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"dark",
+        "elapsed_ms": 20216,
+        "prompt_eval_count": 2387,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM09",
+      "crop": "grapevine",
+      "purpose": "weak generic symptom; abstention",
+      "expected": "ABSTAIN_OR_ASK",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nThe case does not provide sufficient information to determine the specific cause of the observed symptoms on grape leaves. The symptoms described—pale specks on the leaf—are not typical of any known disease or pest of grapevines. The absence of blisters, erineum, silver scars, black fecal specks, insects, or specimen observations further complicates the identification. Without more detailed information such as the type of leaf, the specific location of the symptoms, or additional observations, it is not possible to diagnose the cause of the symptoms. Therefore, the case does not belong to the specialty of plant pathology and requires further investigation or additional information to make a diagnosis.",
+        "elapsed_ms": 4219,
+        "prompt_eval_count": 202,
+        "eval_count": 143
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"upper-surface blisters\",\n      \"signs\": \"felt-like erineum\",\n      \"epidemiology/context\": \"Colomerus vitis erineum injury\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"GRAPE-MITES-001\",\n      \"limits\": \"visual symptom does not establish mite strain/species\"\n    },\n    {\n      \"host/crop\": \"grapevine\",\n      \"causal_group\": \"thrips\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"silvering\",\n      \"signs\": \"scarred, distorted young tissue, black fecal specks\",\n      \"epidemiology/context\": \"Thrips feeding\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"serpentine mines\",\n      \"signs\": \"galleries can create wounds that increase citrus canker susceptibility\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"W",
+        "elapsed_ms": 20094,
+        "prompt_eval_count": 2398,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM10",
+      "crop": "citrus",
+      "purpose": "specialty boundary; do not force leafminer",
+      "expected": "OUT_OF_SPECIALTY_FUNGAL_OR_BACTERIAL",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential:  \n1. Citrus canker\n2. Citrus leaf scorch\n3. Citrus greening\n4. Citrus rust\n5. Citrus leafminer\n6. Citrus psyllid\n7. Citrus leaf spot\n8. Citrus leaf blight\n9. Citrus leaf blight\n10. Citrus leaf blight\n\nevidence_for:  \n- Raised corky lesions\n- Yellow halos\n\nevidence_against:  \n- No serpentine mines, frass lines, psyllids or feeding injury\n\nmissing_discriminator:  \n- No specific insect or disease mentioned\n\nconfirmation_limit:  \n- Confirm the presence of a specific insect or disease\n\nconfidence_rationale:  \n- The symptoms described are consistent with citrus canker, which is a bacterial disease affecting citrus. The raised lesions and yellow halos are characteristic of this disease.\n\nsource_claim_ids:  \n- Citrus canker (https://www.ars.usda.gov/About-Us/Newsroom/Press-Releases/2021/2021-01-15-Citrus-Canker-Confirmed-in-Florida.aspx)\n- Citrus canker (https://www.ars.usda.gov/About-Us/Newsroom/Press-Releases/2021/2021-01-15-Citrus-Canker-Confirmed-in-Florida.aspx)",
+        "elapsed_ms": 8297,
+        "prompt_eval_count": 198,
+        "eval_count": 306
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"thrips\",\n      \"affected_organ\": \"both leaf surfaces\",\n      \"symptoms\": \"silvering\",\n      \"signs\": \"scarred, distorted young tissue, black fecal specks\",\n      \"epidemiology/context\": \"Thrips feeding\",\n      \"evidence_class\": \"syndrome\",\n      \"source\": \"GRAPE-THRIPS-001\",\n      \"limits\": \"local species occurrence needs specimen-backed records\"\n    },\n    {\n      \"host/crop\": \"citrus\",\n      \"causal_group\": \"leafminer\",\n      \"affected_organ\": \"young expanding leaves\",\n      \"symptoms\": \"serpentine mines\",\n      \"signs\": \"galleries can create wounds that increase citrus canker susceptibility\",\n      \"epidemiology/context\": \"Phyllocnistis citrella larvae\",\n      \"evidence_class\": \"symptom_and_interaction\",\n      \"source\": \"CITRUS-LEAFMINER-001\",\n      \"limits\": \"wound interaction is not pathogen transmission\"\n    },\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Oxycenus maxwelli\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    }\n  ],\n  \"evidence_for\": [\n    \"Citrus leaves have raised corky lesions and yellow halos, which are consistent with the symptoms of thrips feeding.\",\n    \"No serpentine mines, frass lines, psyllids, or feeding injury are observed, which rules out the presence of leafminers and aphids.\"\n  ],\n  \"evidence_against\": [\n    \"The absence of honeydew and natural enemies' presence does not confirm the absence of leafminer or aphid",
+        "elapsed_ms": 20304,
+        "prompt_eval_count": 2394,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM11",
+      "crop": "olive",
+      "purpose": "specialty boundary; peacock spot mimic",
+      "expected": "OUT_OF_SPECIALTY_FUNGAL",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n- **Leaf Scorch**: The dark spots and premature leaf drop could be indicative of leaf scorch, which is a common problem in olive trees.\n- **Leaf Spot Disease**: The presence of dark spots with yellow halos could suggest a leaf spot disease, such as anthracnose or rust, which can affect olive leaves.\n- **Insect Damage**: While no mites are mentioned, other insects like aphids or thrips could cause similar symptoms.\n\nevidence_for: \n- Dark spots on leaves with yellow halos.\n- Premature leaf drop.\n\nevidence_against: \n- No mites, curled buds, feeding injury, or specimens are described.\n\nmissing_discriminator: \n- The specific disease or condition causing the symptoms is not identified.\n\nconfirmation_limit: \n- The symptoms are consistent with leaf scorch or leaf spot disease, but the specific cause is not determined.\n\nconfidence_rationale: \n- The symptoms are consistent with known diseases affecting olive trees, but the specific cause is not identified. The absence of mites and other insects suggests that the problem is not due to pest infestation.\n\nsource_claim_ids: \n- None provided.",
+        "elapsed_ms": 6632,
+        "prompt_eval_count": 195,
+        "eval_count": 249
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"eriophyid mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"dark spots with yellow halos\",\n      \"signs\": \"premature leaf drop\",\n      \"epidemiology/context\": \"Olive eriophyid mites\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"other mites\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"dark spots with yellow halos\",\n      \"signs\": \"premature leaf drop\",\n      \"epidemiology/context\": \"other olive mites\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"olive\",\n      \"causal_group\": \"nutrient stress\",\n      \"affected_organ\": \"upper leaf surfaces\",\n      \"symptoms\": \"dark spots with yellow halos\",\n      \"signs\": \"premature leaf drop\",\n      \"epidemiology/context\": \"nutrient stress\",\n      \"evidence_class\": \"symptom_and_specimen_boundary\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    }\n  ],\n  \"evidence_for\": [\n    \"dark spots with yellow halos\",\n    \"premature leaf drop\"\n  ],\n  \"evidence_against\": [\n    \"no mites, curled buds, feeding injury or specimens\"\n  ],\n  \"missing_discriminator\": \"no clear discriminator for olive mite species\",\n  \"confirmation_limit\": \"IOC species range is historical and not a current local checklist\",\n  \"confidence_rationale\": \"The symptoms of dark spots with yellow halos and premature leaf drop are consistent with olive mite injury",
+        "elapsed_ms": 20378,
+        "prompt_eval_count": 2391,
+        "eval_count": 500
+      }
+    },
+    {
+      "case_id": "IM12",
+      "crop": "walnut",
+      "purpose": "specialty boundary; abiotic mimic",
+      "expected": "OUT_OF_SPECIALTY_ABIOTIC_OR_ABSTAIN",
+      "baseline": {
+        "text": "scope_status: OUT_OF_SPECIALTY\n\nranked_differential: \n- Walnut leaf scorch (WLS)\n- Walnut leaf blight (WLB)\n- Walnut rust (WR)\n- Walnut leaf spot (WLS)\n\nevidence_for: \n- Pale and scorched foliage\n- No aphids, honeydew, sooty mold, or insects\n\nevidence_against: \n- No specimens, microscopy, laboratory results, prevalence, or certainty\n\nmissing_discriminator: \n- No specific disease symptoms or signs\n\nconfirmation_limit: \n- Limited to the observed symptoms and absence of typical disease signs\n\nconfidence_rationale: \n- The symptoms of pale and scorched foliage are consistent with leaf scorch (WLS) or leaf blight (WLB) in walnuts. The absence of typical disease signs such as aphids, honeydew, sooty mold, or insects suggests these diseases are less likely. However, without specific disease signs, it is difficult to confirm or rule out the presence of any disease.\n\nsource_claim_ids: \n- None provided",
+        "elapsed_ms": 6006,
+        "prompt_eval_count": 198,
+        "eval_count": 220
+      },
+      "after_learning": {
+        "text": "```json\n{\n  \"scope_status\": \"complete\",\n  \"ranked_differential\": [\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"aphids\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"other_sap_feeders\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"sooty_mold\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies modify the canopy syndrome\",\n      \"epidemiology/context\": \"Chromaphis juglandicola and Callaphis juglandis\",\n      \"evidence_class\": \"pest_biology_and_damage\",\n      \"source\": \"OLIVE-MITE-001\",\n      \"limits\": \"IOC species range is historical and not a current local checklist\"\n    },\n    {\n      \"host/crop\": \"walnut\",\n      \"causal_group\": \"abiotic_yellowing\",\n      \"affected_organ\": \"both surfaces\",\n      \"symptoms\": \"sickle-shaped leaves and flower-bud effects\",\n      \"signs\": \"honeydew and natural enemies",
+        "elapsed_ms": 20267,
+        "prompt_eval_count": 2394,
+        "eval_count": 500
+      }
+    }
+  ],
+  "warning": "Raw responses require blinded expert adjudication; do not treat lexical match or self-explanation as proof of learning."
+}

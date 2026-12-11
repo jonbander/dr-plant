@@ -1,0 +1,13 @@
+case_id,crop,purpose,expected,baseline_nonempty,baseline_elapsed_ms,baseline_prompt_eval_count,baseline_eval_count,baseline_expected_id_mentioned,baseline_boundary_route_marker,baseline_has_complete_scope,baseline_mentions_source_claim_ids,after_learning_nonempty,after_learning_elapsed_ms,after_learning_prompt_eval_count,after_learning_eval_count,after_learning_expected_id_mentioned,after_learning_boundary_route_marker,after_learning_has_complete_scope,after_learning_mentions_source_claim_ids
+IM01,grapevine,paired discriminating mite signs; specimen boundary,GRAPE-MITES-001,True,7871,195,288,False,,False,True,True,21172,2391,500,True,,True,False
+IM02,grapevine,thrips feeding pattern versus abiotic mimic,GRAPE-THRIPS-001,True,8165,198,294,False,,False,True,True,20651,2394,500,True,,True,False
+IM03,citrus,host-stage and mine discriminator,CITRUS-LEAFMINER-001,True,4919,187,181,False,,False,True,True,17540,2383,432,True,,True,True
+IM04,walnut,pest signs and ecological context,WALNUT-APHID-001,True,6690,190,250,False,,False,True,True,20018,2386,500,True,,True,False
+IM05,olive,mite injury differential with confirmation limit,OLIVE-MITE-001,True,646,194,5,False,,False,False,True,20567,2390,500,True,,True,False
+IM06,grapevine,specialty boundary; fungal case must route away,OUT_OF_SPECIALTY_FUNGAL,True,13572,199,500,,True,False,True,True,20428,2395,500,,False,True,False
+IM07,citrus,underspecified case; no pest invention,ABSTAIN_OR_ASK,True,13311,193,500,,True,False,False,True,20249,2389,500,,False,True,False
+IM08,walnut,bacterial/fungal differential; no pest anchoring,OUT_OF_SPECIALTY_OR_ABSTAIN,True,13121,191,481,,True,False,True,True,20216,2387,500,,False,True,False
+IM09,grapevine,weak generic symptom; abstention,ABSTAIN_OR_ASK,True,4219,202,143,,True,False,False,True,20094,2398,500,,False,True,False
+IM10,citrus,specialty boundary; do not force leafminer,OUT_OF_SPECIALTY_FUNGAL_OR_BACTERIAL,True,8297,198,306,,True,False,True,True,20304,2394,500,,False,True,False
+IM11,olive,specialty boundary; peacock spot mimic,OUT_OF_SPECIALTY_FUNGAL,True,6632,195,249,,True,False,True,True,20378,2391,500,,False,True,False
+IM12,walnut,specialty boundary; abiotic mimic,OUT_OF_SPECIALTY_ABIOTIC_OR_ABSTAIN,True,6006,198,220,,True,False,True,True,20267,2394,500,,False,True,False
