@@ -35,7 +35,7 @@ For each crop, every named high-priority differential in the project scope must 
 - [x] Canker/scab/melanose and greasy-spot-like etiological uncertainty review
 - [x] Leafminer and nutrient/abiotic differential baseline
 - [x] Citrus mite guild taxonomy; EPPO E. orientalis symptom and specimen microscopy description (dossier 43)
-- [ ] Current EPPO/national status and official diagnostic protocol cross-check for each high-priority pathogen/pest; dated sources clearly marked
+- [x] Current official diagnostic protocol cross-check for citrus canker (EPPO PM 7/44 (2), 2023); country-level status and other pest/pathogen protocol checks remain open
 - [ ] Mediterranean/Syrian leaf-level case evidence for mite, thrips, greasy-spot-like and nutrient mimics; do not transfer Florida/Brazil thresholds
 - [ ] Consolidated symptom-to-differential table distinguishing citrus canker vs bacterial-blight folder labels and broad dataset categories
 
@@ -51,7 +51,7 @@ For each crop, every named high-priority differential in the project scope must 
 - [x] Venturia peacock spot vs Pseudocercospora leaf spot reference differential
 - [x] Xylella/quick-decline syndrome separated from foliar fungal spots; lab-confirmation boundary
 - [x] Olive eriophyid species/surface deformation and taxonomy caution (dossier 43)
-- [ ] Current official phytosanitary status/diagnostic protocol source checks for Xylella and principal foliar pathogens
+- [x] Current Xylella diagnostic protocol check (EPPO PM 7/24 (5), 2023; IPPC DP 25, 2025); local phytosanitary status and principal foliar pathogen protocols remain open
 - [ ] Mediterranean/Syrian field cases for Venturia, Pseudocercospora, eriophyid injury, abiotic scorch and natural lower-surface silvering, preferably specimen/lab-linked
 - [ ] Resolve the Aculus olearius leaf-folder species attribution only with specimen-backed source; otherwise keep syndrome label
 
@@ -75,3 +75,7 @@ The currently unlocked grape, lemon, olive and walnut pilot packs are developmen
 
 ## 6. Current state
 Dossiers 25, 36–43 cover the four-crop reference base, semi-blind pilot outcomes, error-driven refinements, dataset qualification and remaining foliar pest gaps. The current reference maturity remains L2–L3. No fresh independent four-crop Gold evaluation exists; L4 and L5 are not earned. No model, runtime, code, labels, weights, training or integration changed in this dossier.
+
+
+### Official standards cross-check update (dossier 45)
+Citrus canker and olive Xylella current EPPO/IPPC protocol boundaries have now been checked and linked. A dedicated EPPO PM 7 protocol for walnut Xaj was not identified in the current catalogue; dossier 45 keeps this as an explicit open standards gap. This does not establish that no national or reference-laboratory protocol exists.
