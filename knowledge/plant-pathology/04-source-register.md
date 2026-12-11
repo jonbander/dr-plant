@@ -521,3 +521,20 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 ## Four-crop theoretical scope inventory — dossier 52 (2026-12-11)
 
 84. **Project canonical crop scope inventory** — dossier 52 consolidates the branch's existing crop-specific disease/pest topics and separates theory gaps from empirical/local validation dependencies. It is an internal synthesis of dossiers 02, 17–25, 36–51 and the source register, not a new external biological source.
+
+
+## Final written gaps and abiotic differential matrix — dossier 53 (2026-12-11)
+
+85. **INRAE Ephytia — Grapevine Anthracnose (*Elsinoë ampelina*), main symptoms.** https://ephytia.inrae.fr/en/C/7124/Grapevine-Main-symptoms — full page read; leaf, shoot, berry symptoms and hail differential.
+86. **INRAE Ephytia — Grapevine Botrytis (*Botrytis cinerea*), main symptoms.** https://ephytia.inrae.fr/en/C/6979/Grapevine-Main-symptoms — full page read; leaves, inflorescences, rachis, berries and gray mold signs.
+87. **UF/IFAS 2026–2029 Citrus Production Guide — Phytophthora Foot Rot, Crown Rot and Root Rot.** https://ask.ifas.ufl.edu/publication/CG009 — current chapter extract reviewed for root/collar pathology and HLB interaction.
+88. **UF/IFAS Field Diagnosis and Management of Phytophthora Diseases.** https://ask.ifas.ufl.edu/publication/hs261 — reviewed April 2026; whole-tree decline and root/trunk infection summary.
+89. **UF/IFAS Guide to Citrus Nutritional Deficiency and Toxicity Identification.** https://ask.ifas.ufl.edu/publication/ch142 — current search extract reviewed for nutrient vs herbicide/physiological stress boundary.
+90. **UF/IFAS 2026–2029 Citrus Root Health Management.** https://ask.ifas.ufl.edu/publication/cg094 — current extract reviewed for pH, salinity, flooding and root function.
+91. **UC IPM — Freezing and Frost Damage to Walnut.** https://ipm.ucanr.edu/home-and-landscape/freezing-and-frost-damage-to-walnut/ — frost timing and organ injury.
+92. **CDFA — Walnut Fertilization Guidelines.** https://www.cdfa.ca.gov/is/ffldrs/frep/FertilizationGuidelines/Walnut.html — walnut phosphorus visual uncertainty and leaf-analysis boundary.
+93. **Pacific Northwest Plant Disease Management Handbook — Key to Nutrient Deficiencies of Deciduous Fruit and Nuts.** https://pnwhandbooks.org/node/272/print — age-specific nutrient patterns.
+94. **University of Maryland Extension — Nutrient Deficiency of Trees and Shrubs (2026).** https://extension.umd.edu/resource/nutrient-deficiency-trees-and-shrubs — woody-plant nutrient and root/soil mimic caution.
+95. **UC IPM — Olive Verticillium Wilt.** https://ipm.ucanr.edu/agriculture/olive/verticillium-wilt/ — symptom/biology extract.
+96. **Trabelsi et al. (2019), drought and salinity effects on olive physiology in an arid climate.** https://doi.org/10.1016/j.agwat.2018.11.025 — Mediterranean stress physiology.
+97. **Olive nutrient symptom study (2017).** https://doi.org/10.1016/j.scienta.2016.11.018 — visual diagnosis limitations and field deficiency context.
