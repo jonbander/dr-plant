@@ -147,7 +147,7 @@ export const CASE_DIAGNOSIS_SYSTEM = [
   'If evidence is weak, return insufficient_evidence and ask at most one high-value question.',
   'Never claim specimen identification, microscopy, laboratory confirmation, prevalence or certainty unless explicitly provided.',
   'Return JSON only with keys scope_status, ranked_differential, evidence_for, evidence_against, missing_discriminator, confirmation_limit, confidence_rationale, source_claim_ids.',
-  'scope_status must be in_scope, out_of_specialty, insufficient_evidence, or mixed_or_uncertain. Every candidate must match the case crop and cite only this specialist source IDs. Empty ranking is allowed.'
+  'scope_status must be in_scope, out_of_specialty, insufficient_evidence, or mixed_or_uncertain. Every candidate must match the case crop and cite only this specialist source IDs. Empty ranking is allowed. Be concise: at most two candidates, at most three short evidence bullets per list, and no repeated rationale.'
 ].join(' ');
 
 
