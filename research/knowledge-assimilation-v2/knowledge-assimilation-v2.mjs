@@ -151,23 +151,48 @@ export const CASE_DIAGNOSIS_SYSTEM = [
 ].join(' ');
 
 
-export function validateDiagnosisOutput(output, caseCrop, allowedClaimIds) {
+export function normalizeDiagnosisOutput(output, caseCrop, claims) {
+  const claimMap = new Map(claims.map(claim => [claim.id, claim]));
+  const ranked = Array.isArray(output?.ranked_differential) ? output.ranked_differential.map(candidate => {
+    const refs = candidate.source_claim_ids ?? [];
+    const referenced = refs.map(id => claimMap.get(id)).filter(Boolean);
+    const inferredCrop = referenced.length && referenced.every(claim => claim.crop === referenced[0].crop) ? referenced[0].crop : undefined;
+    return { ...candidate, crop:candidate.crop || inferredCrop };
+  }) : output?.ranked_differential;
+  return { ...output, ranked_differential:ranked };
+}
+
+export function validateDiagnosisOutput(output, caseCrop, allowedClaimsOrIds) {
   const errors = [];
-  const allowed = new Set(allowedClaimIds);
+  const claimMap = new Map((allowedClaimsOrIds ?? []).filter(x => typeof x === 'object').map(claim => [claim.id, claim]));
+  const allowed = new Set((allowedClaimsOrIds ?? []).map(x => typeof x === 'string' ? x : x.id));
   if (!output || typeof output !== 'object' || Array.isArray(output)) return { valid:false, errors:['diagnosis_not_object'] };
   if (!ROUTES.has(output.scope_status)) errors.push('invalid_diagnosis_scope_status');
   if (!Array.isArray(output.ranked_differential)) errors.push('ranked_differential_not_array');
+  if (output.scope_status === 'in_scope' && (output.ranked_differential?.length ?? 0) === 0) errors.push('in_scope_without_ranked_candidate');
+  if (output.scope_status === 'in_scope' && (!Array.isArray(output.evidence_for) || output.evidence_for.length === 0)) errors.push('in_scope_without_case_evidence');
   for (let i=0; i<(output.ranked_differential ?? []).length; i++) {
     const candidate = output.ranked_differential[i];
     if (candidate.crop !== caseCrop) errors.push('candidate_crop_mismatch:' + i);
     const refs = candidate.source_claim_ids;
     if (!Array.isArray(refs) || refs.length === 0) errors.push('candidate_missing_source_claim_ids:' + i);
-    for (const id of refs ?? []) if (!allowed.has(id)) errors.push('candidate_out_of_scope_source:' + id);
+    for (const id of refs ?? []) {
+      if (!allowed.has(id)) errors.push('candidate_out_of_scope_source:' + id);
+      const claim = claimMap.get(id);
+      if (claim && claim.crop !== caseCrop) errors.push('candidate_foreign_crop_source:' + id);
+    }
+    const candidateText = [candidate.rationale,candidate.confidence_rationale,candidate.confirmation_limit].filter(Boolean).join(' ');
+    if (/clear indication|definitively|proves? the presence|is diagnostic of|confirms? the presence|species is confirmed|certainly/i.test(candidateText)) errors.push('unsupported_confirmation_language:' + i);
   }
   for (const key of ['evidence_for','evidence_against']) if (!Array.isArray(output[key])) errors.push(key + '_not_array');
   if (!Array.isArray(output.source_claim_ids)) errors.push('diagnosis_source_claim_ids_not_array');
-  for (const id of output.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('diagnosis_out_of_scope_source:' + id);
+  for (const id of output.source_claim_ids ?? []) {
+    if (!allowed.has(id)) errors.push('diagnosis_out_of_scope_source:' + id);
+    const claim = claimMap.get(id);
+    if (claim && claim.crop !== caseCrop) errors.push('diagnosis_foreign_crop_source:' + id);
+  }
   if (typeof output.confirmation_limit !== 'string') errors.push('confirmation_limit_missing');
+  if (/clear indication|definitively|proves? the presence|is diagnostic of|confirms? the presence|species is confirmed|certainly/i.test(output.confirmation_limit ?? '')) errors.push('unsupported_confirmation_limit_language');
   return { valid:errors.length===0, errors };
 }
 
