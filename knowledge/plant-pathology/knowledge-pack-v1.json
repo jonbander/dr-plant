@@ -184,7 +184,11 @@
         "Phomopsis viticola",
         "Diaporthe ampelina",
         "فوموبسيس",
-        "تقرحات قاعدة الأفرع"
+        "تقرحات قاعدة الأفرع",
+        "basal internode lesions",
+        "bleached canes",
+        "basal shoots",
+        "cracked cane lesions"
       ]
     },
     {
@@ -366,7 +370,10 @@
         "Phyllocnistis citrella",
         "حافرة أوراق الحمضيات",
         "أنفاق متعرجة",
-        "صانعة الأنفاق"
+        "صانعة الأنفاق",
+        "serpentine mines",
+        "winding leaf mines",
+        "frass line"
       ]
     },
     {
@@ -923,7 +930,11 @@
         "unresolved",
         "سبب غير معروف",
         "إصابة مختلطة",
-        "امتناع عن التشخيص"
+        "امتناع عن التشخيص",
+        "mixed causes",
+        "multiple simultaneous causes",
+        "unresolved diagnosis",
+        "unknown syndrome"
       ]
     }
   ]
