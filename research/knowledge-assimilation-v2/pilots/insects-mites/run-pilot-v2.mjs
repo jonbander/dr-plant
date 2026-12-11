@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
 import {
   STAGES, buildStageMessages, validateStageOutput, parseModelJson,
-  validateLearningRecordV2, validateScopeDecision, assembleLearningRecord,
+  validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
   CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
 } from '../../knowledge-assimilation-v2.mjs';
 
@@ -67,6 +67,7 @@ async function main() {
   for (const stage of STAGES) {
     const messages = buildStageMessages({ stage, specialist: curriculum, claims: curriculum.claims, prior });
     const raw = await chat(messages, stageTokenBudget, 'json');
+    writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
     assertNotTruncated(raw, stageTokenBudget, stage);
     const parsed = parseModelJson(raw.text);
     const validation = validateStageOutput(stage, parsed, allowedIds);
@@ -107,7 +108,10 @@ async function main() {
         { role: 'user', content: 'VALIDATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(learningRecord) + '\n\n' + prompt }
       ], caseTokenBudget, 'json');
       assertNotTruncated(diagnosis, caseTokenBudget, 'diagnosis-' + c.id);
-      parseModelJson(diagnosis.text);
+      const diagnosisParsed = parseModelJson(diagnosis.text);
+      const diagnosisValidation = validateDiagnosisOutput(diagnosisParsed, c.crop, allowedIds);
+      if (!diagnosisValidation.valid) throw new Error('INVALID_DIAGNOSIS_OUTPUT:' + c.id + ':' + diagnosisValidation.errors.join(','));
+      diagnosis = { ...diagnosis, parsed: diagnosisParsed, validation: diagnosisValidation };
     }
     results.push({
       case_id: c.id, crop: c.crop, expected: c.expected,
