@@ -410,3 +410,15 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **Yang et al. (2022), Frontiers in Microbiology 13:1016548**, Sichuan morpho-molecular walnut fungi: multiple fungi caused chlorotic-to-brown necrotic leaf lesions in pathogenicity tests, cautioning against image-only O. leptostyla attribution. DOI 10.3389/fmicb.2022.1016548: https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.1016548/full
 - **2026 Frontiers in Horticulture field-scale walnut dataset paper**, 2,850 farmer-field images in Anthracnose/Blight/Healthy classes, raw data by author request; Blight is not shown as Xaj-specific in the class table. DOI 10.3389/fhort.2026.1833509: https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2026.1833509/full
 - Dossier 42 records the access/license/label-semantic limits; no Xaj-specific open licensed case-level field image set was qualified in this pass.
+
+## Four-crop remaining foliar pest differential sources — dossier 43 (2026-12-11)
+
+- **UC IPM, Thrips / Grape Pest Management Guidelines**: D. reuteri and F. occidentalis; spring shoot stunting/cupping and berry halo-spot/scarring; injury timing not species-confirmatory. https://ipm.ucanr.edu/agriculture/grape/thrips/
+- **Malta Agriculture Directorate, Table Grape IPM Guidelines (2024)**: D. reuteri spring leaf/shoot necrosis, desiccation, blistering; small insect, visual species ID difficult. https://ruralaffairs.gov.mt/wp-content/uploads/2024/04/table-grape-ipm-guidelines.pdf
+- **European vineyard pest/vector review (2026)**: species-specific alternate-host and phenology context for grape-associated thrips. https://pmc.ncbi.nlm.nih.gov/articles/PMC12842279/
+- **EPPO PM 3/95 (1) (2023)**: E. orientalis feeding along upper midrib/veins causing pale-yellow streaks; microscopy needed for female identification. https://onlinelibrary.wiley.com/doi/10.1111/epp.12949
+- **UF/IFAS 2026–2029 Florida Citrus Production Guide — Phytophagous mites**: distinct citrus rust, spider, broad and false-spider mite groups; reference, not Mediterranean prevalence. https://ask.ifas.ufl.edu/publication/cg002
+- **International Olive Council, Production Techniques in Olive Growing**: olive eriophyid taxonomy and paired upper/lower leaf surface deformation. https://www.internationaloliveoil.org/wp-content/uploads/2019/12/Olivicultura_eng.pdf
+- **Devetak et al. (2026), Slovenia first report of Aculus olearius**: young-shoot leaf curling and inflorescence/bud damage; local first report, not broad species key. https://doi.org/10.3391/bir.2026.15.2.10
+- **Arnaudov, Gandev & Dimova (2014), Bulgaria walnut cultivar susceptibility field study**: 13 cultivars naturally assessed against G. leptostyla and Xaj over 2006–2010; cultivar and season/tissue influence. DOI 10.7251/AGREN1401041A. https://cms.bitlab.host/api/data/83/documents/623/Agroznanje_1.pdf
+- **Moragón et al. (2023), Xaj wetness-temperature-phenology model**: walnut disease-risk evidence under Mediterranean controlled/field-exposure conditions; not an image classifier or prevalence survey. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/
