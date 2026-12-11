@@ -233,7 +233,7 @@ export function normalizeSelfTestOutput(output, allowedClaimIds) {
   for (const item of rawTests) {
     const id = item.source_claim_id || item.source_claim_ids?.[0];
     if (!allowed.has(id)) continue;
-    const positive = item.changed_observation || item.test || item.observation;
+    const positive = item.changed_observation || item.test || item.test_statement || item.observation;
     if (typeof positive !== 'string' || !positive.trim()) continue;
     const match = positive.match(/shows?\s+(.+?)(?:, consider|;|$)/i);
     const sign = (match?.[1] || positive).trim().replace(/[.]+$/, '');
