@@ -385,3 +385,15 @@ The user clarified that theoretical written knowledge—not image acquisition—
 Theoretical knowledge closure is now explicitly separated from empirical/local validation. No images are required for the written theory gate. Once the crop-priority inventory, source-to-claim audit, taxonomy/contradiction review and written-only adversarial reasoning assessment are complete, begin the authorized isolated/reversible knowledge-injection or training experiment. Local images, specimen-linked cases, Gold tests and L4/L5 validation remain separate empirical gates and do not block that research experiment.
 
 No model, weights, runtime, labels or training changed in dossier 48.
+
+
+## Mediterranean grape, walnut and olive disease deep reading — dossier 49 (2026-12-11)
+
+| Topic | Sources read | Current theoretical level | Key additions | Remaining boundary |
+|---|---|---:|---|---|
+| Grapevine black rot | INRAE Ephytia full symptom page | L3 | Lower-canopy early lesions, dark margins, pycnidia, multi-organ signs and berry mummification; differential against Phomopsis/downy/anthracnose | Add full life-cycle source and local cultivar/season context |
+| Grapevine excoriose / Phomopsis | INRAE Ephytia symptom and biology pages | L3 | Basal shoot lesions, pycnidia, bud/wood survival, rain splash, young tissue susceptibility | Current taxonomic mapping and region-specific evidence |
+| Walnut anthracnose | UC IPM full page; Frontiers 2022 full article | L3 | Acervuli, multi-organ lesions, litter survival and primary/secondary cycles; overlap with Xaj retained | Modern synonym/taxonomy reconciliation and Mediterranean cultivar field work |
+| Olive anthracnose | Brugneti et al. 2026 full review | L3 | 19 associated Colletotrichum species in global records; species complexes, coexistence, variable virulence and molecular identification need | Species-level local evidence and leaf-vs-fruit attribution remain open |
+
+The 2026 olive review materially updates older single-species olive anthracnose labels: preserve the *Colletotrichum* complex and species-level uncertainty. Morphology/colony colour alone is not reliable for species assignment. Dossier 49 does not claim Syrian occurrence. No image acquisition or model/training/runtime change.
