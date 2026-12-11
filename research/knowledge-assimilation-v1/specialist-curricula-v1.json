@@ -1,0 +1,985 @@
+{
+  "schema_version": "1.0.0",
+  "status": "research_only_curriculum_not_model_learning",
+  "source": "knowledge/plant-pathology/knowledge-pack-v1.json",
+  "specialist_count": 5,
+  "shared_crop_context": {
+    "crops": [
+      "grapevine",
+      "citrus",
+      "olive",
+      "walnut"
+    ],
+    "dimensions": [
+      "phenology",
+      "plant_organ",
+      "leaf_age",
+      "cultivar_when_known",
+      "season",
+      "weather_history",
+      "irrigation_and_soil_context",
+      "canopy_distribution",
+      "orchard_or_vineyard_pattern"
+    ],
+    "policy": "Attach only relevant observed context to each specialist; this layer is shared metadata, not a disease-specialist curriculum."
+  },
+  "curricula": {
+    "fungal_oomycete": {
+      "specialist_id": "fungal_oomycete",
+      "title": "Fungal and oomycete pathology",
+      "scope": "Fungal and oomycete diseases, their signs, life-cycle clues, differentials and confirmation limits.",
+      "claims": [
+        {
+          "id": "GRAPE-DOWNY-001",
+          "crop": "grapevine",
+          "topic": "downy_mildew",
+          "statement": "Plasmopara viticola is an oomycete; young leaves may show oily translucent lesions that become angular or necrotic, with white underside sporulation under favorable humidity.",
+          "evidence_class": "symptom_and_sign",
+          "confidence": "high_reference",
+          "differential": [
+            "powdery_mildew",
+            "abiotic_chlorosis",
+            "spray_residue"
+          ],
+          "follow_up": [
+            "inspect corresponding upper/lower surfaces",
+            "record leaf age and wetness history",
+            "microscopy if uncertain"
+          ],
+          "limits": [
+            "weather thresholds from California/French sources are not Syrian thresholds"
+          ],
+          "sources": [
+            "D14",
+            "D48"
+          ],
+          "retrieval_terms": [
+            "downy mildew",
+            "Plasmopara viticola",
+            "البياض الزغبي",
+            "بقع زيتية",
+            "زغب أبيض أسفل الورقة"
+          ]
+        },
+        {
+          "id": "GRAPE-POWDERY-001",
+          "crop": "grapevine",
+          "topic": "powdery_mildew",
+          "statement": "Erysiphe necator forms superficial powdery colonies on green tissues and can overwinter as dormant bud mycelium or cleistothecia; it does not require a free-water film in the same way as downy mildew.",
+          "evidence_class": "biology_and_symptom",
+          "confidence": "high_reference",
+          "differential": [
+            "downy_mildew",
+            "erineum_mite",
+            "dust_or_residue"
+          ],
+          "follow_up": [
+            "inspect both leaf surfaces and shoots",
+            "check colony structure",
+            "do not infer genotype from flag shoots"
+          ],
+          "limits": [
+            "cultivar sensitivity and seasonal timing vary by region"
+          ],
+          "sources": [
+            "D16",
+            "D51"
+          ],
+          "retrieval_terms": [
+            "powdery mildew",
+            "Erysiphe necator",
+            "البياض الدقيقي",
+            "طبقة بيضاء مسحوقية",
+            "flag shoot"
+          ]
+        },
+        {
+          "id": "GRAPE-ESCA-001",
+          "crop": "grapevine",
+          "topic": "trunk_disease_foliar_expression",
+          "statement": "Esca/GLSD, Eutypa and Botryosphaeria dieback can produce overlapping foliar symptoms; leaf appearance alone cannot identify the wood pathogen.",
+          "evidence_class": "syndrome_differential",
+          "confidence": "high_reference",
+          "differential": [
+            "nutrient_stress",
+            "water_stress",
+            "heat_injury",
+            "other_leaf_spots"
+          ],
+          "follow_up": [
+            "record recurrence on same vine",
+            "inspect trunk/cane and pruning history",
+            "laboratory confirmation for causal taxa"
+          ],
+          "limits": [
+            "do not map leaf syndrome to a single fungus"
+          ],
+          "sources": [
+            "D05",
+            "D12",
+            "D48"
+          ],
+          "retrieval_terms": [
+            "esca",
+            "GLSD",
+            "grapevine trunk disease",
+            "eutypa",
+            "botryosphaeria",
+            "اسكا",
+            "خطوط ورقية"
+          ]
+        },
+        {
+          "id": "GRAPE-BLACKROT-001",
+          "crop": "grapevine",
+          "topic": "black_rot",
+          "statement": "Guignardia bidwellii can produce leaf lesions with dark margins and pycnidia, plus lesions on petioles, tendrils, shoots and mummified berries.",
+          "evidence_class": "symptom_and_sign",
+          "confidence": "high_reference",
+          "differential": [
+            "phomopsis",
+            "anthracnose",
+            "downy_mildew",
+            "hail"
+          ],
+          "follow_up": [
+            "look for pycnidia and multi-organ pattern",
+            "record phenology"
+          ],
+          "limits": [
+            "single brown leaf spot is not species confirmation"
+          ],
+          "sources": [
+            "D49"
+          ],
+          "retrieval_terms": [
+            "black rot",
+            "Guignardia bidwellii",
+            "العفن الأسود للعنب",
+            "pycnidia"
+          ]
+        },
+        {
+          "id": "GRAPE-PHOMOPSIS-001",
+          "crop": "grapevine",
+          "topic": "excoriose",
+          "statement": "Diaporthe ampelina (historic Phomopsis viticola) is associated with basal young-shoot lesions after budbreak, pycnidia, leaf spots and bleached wood; young tissues are especially susceptible.",
+          "evidence_class": "symptom_sign_and_biology",
+          "confidence": "high_reference",
+          "differential": [
+            "anthracnose",
+            "black_rot",
+            "hail"
+          ],
+          "follow_up": [
+            "inspect basal internodes, buds and canes",
+            "check pycnidia"
+          ],
+          "limits": [
+            "preserve historic synonym as alias"
+          ],
+          "sources": [
+            "D49"
+          ],
+          "retrieval_terms": [
+            "excoriose",
+            "Phomopsis viticola",
+            "Diaporthe ampelina",
+            "فوموبسيس",
+            "تقرحات قاعدة الأفرع",
+            "basal internode lesions",
+            "bleached canes",
+            "basal shoots",
+            "cracked cane lesions"
+          ]
+        },
+        {
+          "id": "GRAPE-ANTHRACNOSE-001",
+          "crop": "grapevine",
+          "topic": "anthracnose",
+          "statement": "Elsinoe ampelina may cause vein-associated shot-hole leaf lesions, elongated young-shoot cankers and bird's-eye berry spots; hail and excoriose are important mimics.",
+          "evidence_class": "symptom",
+          "confidence": "high_reference",
+          "differential": [
+            "excoriose",
+            "hail",
+            "black_rot"
+          ],
+          "follow_up": [
+            "inspect leaves, shoots, tendrils and berries",
+            "seek lab confirmation if species-level attribution matters"
+          ],
+          "limits": [
+            "French reference not local prevalence evidence"
+          ],
+          "sources": [
+            "D53"
+          ],
+          "retrieval_terms": [
+            "anthracnose",
+            "Elsinoe ampelina",
+            "أنثراكنوز العنب",
+            "shot hole",
+            "bird's eye"
+          ]
+        },
+        {
+          "id": "GRAPE-BOTRYTIS-001",
+          "crop": "grapevine",
+          "topic": "botrytis",
+          "statement": "Botrytis cinerea can affect cool-wet leaves, senescent flower parts, rachis and berries; dense gray sporulation is a sign, and wounds/compact clusters can support spread.",
+          "evidence_class": "symptom_and_sign",
+          "confidence": "high_reference",
+          "differential": [
+            "sour_rot",
+            "other_bunch_rots",
+            "downy_mildew_brown_rot"
+          ],
+          "follow_up": [
+            "separate leaf, flower, rachis and berry symptoms",
+            "inspect gray sporulation and wound context"
+          ],
+          "limits": [
+            "not all grape rot or leaf necrosis is Botrytis"
+          ],
+          "sources": [
+            "D53"
+          ],
+          "retrieval_terms": [
+            "Botrytis cinerea",
+            "gray mold",
+            "العفن الرمادي",
+            "تعفن العناقيد"
+          ]
+        },
+        {
+          "id": "CITRUS-CANKER-001",
+          "crop": "citrus",
+          "topic": "citrus_canker",
+          "statement": "Xanthomonas citri subsp. citri can cause raised corky crater-like lesions on leaves, fruit and stems; young lesions may be water-soaked with yellow halos.",
+          "evidence_class": "symptom_and_official_diagnostic_boundary",
+          "confidence": "high_reference",
+          "differential": [
+            "scab",
+            "melanose",
+            "alternaria_brown_spot",
+            "mechanical_injury"
+          ],
+          "follow_up": [
+            "refer suspected regulated disease to official lab/plant-health protocol"
+          ],
+          "limits": [
+            "do not declare confirmed canker from a leaf image"
+          ],
+          "sources": [
+            "D45",
+            "D48",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "citrus canker",
+            "Xanthomonas citri",
+            "تقرح الحمضيات",
+            "تقرح أوراق الليمون",
+            "هالات صفراء"
+          ]
+        },
+        {
+          "id": "CITRUS-SCAB-001",
+          "crop": "citrus",
+          "topic": "scab",
+          "statement": "Elsinoe fawcettii-associated scab can produce raised corky wart-like lesions and distortion of young leaves; host and pathotype context matter.",
+          "evidence_class": "symptom",
+          "confidence": "moderate_reference",
+          "differential": [
+            "canker",
+            "mite_injury",
+            "mechanical_scarring"
+          ],
+          "follow_up": [
+            "inspect young leaves and fruit; confirm organism when required"
+          ],
+          "limits": [
+            "search-extract source in dossier 50; species assignment remains bounded"
+          ],
+          "sources": [
+            "D48",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "citrus scab",
+            "Elsinoe fawcettii",
+            "جرب الحمضيات",
+            "نتوءات فلينية"
+          ]
+        },
+        {
+          "id": "CITRUS-GREASY-001",
+          "crop": "citrus",
+          "topic": "greasy_spot",
+          "statement": "Zasmidium citri-griseum (historic Mycosphaerella citri) can cause lower-surface swelling/greasy lesions with corresponding upper-surface mottling; long latency can separate infection from visible symptoms.",
+          "evidence_class": "symptom_and_biology",
+          "confidence": "high_reference",
+          "differential": [
+            "nutrient_chlorosis",
+            "senescence",
+            "other_leaf_spots"
+          ],
+          "follow_up": [
+            "inspect both surfaces and leaf-litter/season context"
+          ],
+          "limits": [
+            "Florida seasonality not transferable"
+          ],
+          "sources": [
+            "D48",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "greasy spot",
+            "Zasmidium citri-griseum",
+            "التبقع الدهني",
+            "بقع زيتية"
+          ]
+        },
+        {
+          "id": "CITRUS-MELANOSE-001",
+          "crop": "citrus",
+          "topic": "melanose",
+          "statement": "Diaporthe citri is associated with dead-twig inoculum; rain-splash conidia can infect leaves, shoots and fruit during warm wet periods.",
+          "evidence_class": "biology_and_symptom",
+          "confidence": "high_reference",
+          "differential": [
+            "canker",
+            "scab",
+            "mite_or_chemical_injury"
+          ],
+          "follow_up": [
+            "inspect dead twigs and organ distribution",
+            "molecular testing for difficult Diaporthe species"
+          ],
+          "limits": [
+            "visual lesions do not establish species"
+          ],
+          "sources": [
+            "D16",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "melanose",
+            "Diaporthe citri",
+            "ميلانوز الحمضيات",
+            "تبقع بني خشن"
+          ]
+        },
+        {
+          "id": "CITRUS-ALTERNARIA-001",
+          "crop": "citrus",
+          "topic": "alternaria_brown_spot",
+          "statement": "Alternaria brown spot is strongly host/cultivar-dependent; airborne inoculum can arise from canopy lesions and infected leaf litter, and young flush is an important susceptible tissue.",
+          "evidence_class": "biology_and_pathogenicity_context",
+          "confidence": "high_reference",
+          "differential": [
+            "canker",
+            "scab",
+            "melanose",
+            "spray_injury"
+          ],
+          "follow_up": [
+            "record cultivar, flush age and wetness history"
+          ],
+          "limits": [
+            "Florida cultivar rankings and resistance status are not Syrian facts"
+          ],
+          "sources": [
+            "D16",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "Alternaria brown spot",
+            "Alternaria alternata",
+            "ألترناريا الحمضيات",
+            "تبقع ألترناريا"
+          ]
+        },
+        {
+          "id": "CITRUS-PHYTOPHTHORA-001",
+          "crop": "citrus",
+          "topic": "phytophthora_root_rot",
+          "statement": "Phytophthora nicotianae or P. palmivora can damage fibrous roots, crown or foot; foliage yellowing, poor growth, leaf drop and twig dieback are secondary whole-tree effects.",
+          "evidence_class": "root_pathology_and_secondary_symptoms",
+          "confidence": "high_reference",
+          "differential": [
+            "HLB",
+            "salinity",
+            "waterlogging",
+            "nutrient_deficiency"
+          ],
+          "follow_up": [
+            "inspect fine roots and collar bark",
+            "review drainage, irrigation and rootstock"
+          ],
+          "limits": [
+            "leaf-only diagnosis is not possible"
+          ],
+          "sources": [
+            "D53"
+          ],
+          "retrieval_terms": [
+            "Phytophthora root rot",
+            "foot rot",
+            "crown rot",
+            "تعفن جذور الحمضيات",
+            "تصمغ"
+          ]
+        },
+        {
+          "id": "WALNUT-ANTHRACNOSE-001",
+          "crop": "walnut",
+          "topic": "anthracnose",
+          "statement": "Ophiognomonia leptostyla (historic Gnomonia/Marssonina names) can cause multi-organ lesions and dark acervuli; infected fallen leaves support primary inoculum and wet spring conditions favor spread.",
+          "evidence_class": "symptom_sign_and_biology",
+          "confidence": "high_reference",
+          "differential": [
+            "Xaj",
+            "other_leaf_fungi",
+            "abiotic_necrosis"
+          ],
+          "follow_up": [
+            "inspect petioles, shoots and fruit",
+            "microscopy/molecular testing when species matters"
+          ],
+          "limits": [
+            "multiple fungi can cause walnut leaf necrosis"
+          ],
+          "sources": [
+            "D46",
+            "D49"
+          ],
+          "retrieval_terms": [
+            "walnut anthracnose",
+            "Ophiognomonia leptostyla",
+            "Gnomonia leptostyla",
+            "أنثراكنوز الجوز",
+            "بقع الجوز الفطرية"
+          ]
+        },
+        {
+          "id": "OLIVE-PEACOCK-001",
+          "crop": "olive",
+          "topic": "peacock_spot",
+          "statement": "Venturia oleaginea (historic Spilocaea oleagina) can cause circular dark upper-surface spots, sometimes with halos; latent infection and premature leaf drop can bias visual surveys.",
+          "evidence_class": "symptom_and_biology",
+          "confidence": "high_reference",
+          "differential": [
+            "Pseudocercospora_leaf_spot",
+            "sooty_mold",
+            "mite_injury",
+            "senescence"
+          ],
+          "follow_up": [
+            "inspect both surfaces, lower canopy and seasonal history"
+          ],
+          "limits": [
+            "California wetness thresholds are not local thresholds"
+          ],
+          "sources": [
+            "D24",
+            "D48",
+            "D51"
+          ],
+          "retrieval_terms": [
+            "peacock spot",
+            "Venturia oleaginea",
+            "Spilocaea oleagina",
+            "عين الطاووس",
+            "تبقع أوراق الزيتون"
+          ]
+        },
+        {
+          "id": "OLIVE-CERCOSPORA-001",
+          "crop": "olive",
+          "topic": "cercosporiosis",
+          "statement": "Pseudocercospora cladosporioides (older Mycocentrospora/Cercospora names) may produce upper chlorosis and underside dark conidial growth; species-level causal evidence varies by survey.",
+          "evidence_class": "symptom_and_sign",
+          "confidence": "moderate_reference",
+          "differential": [
+            "peacock_spot",
+            "other_leaf_fungi",
+            "natural_silvering"
+          ],
+          "follow_up": [
+            "inspect lower surface and use microscopy/molecular confirmation when needed"
+          ],
+          "limits": [
+            "do not merge with peacock spot"
+          ],
+          "sources": [
+            "D24",
+            "D48",
+            "D54"
+          ],
+          "retrieval_terms": [
+            "olive cercosporiosis",
+            "Pseudocercospora cladosporioides",
+            "Mycocentrospora cladosporioides",
+            "سركسبورا الزيتون",
+            "بقع الزيتون السفلية"
+          ]
+        },
+        {
+          "id": "OLIVE-ANTHRACNOSE-001",
+          "crop": "olive",
+          "topic": "anthracnose",
+          "statement": "Olive anthracnose is associated with multiple Colletotrichum species/complexes with variable virulence; morphology and colony colour alone do not support reliable species-level assignment.",
+          "evidence_class": "review_and_taxonomy",
+          "confidence": "high_reference",
+          "differential": [
+            "peacock_spot",
+            "cercosporiosis",
+            "other_fruit_rot"
+          ],
+          "follow_up": [
+            "fruit/twig context, multilocus identification and pathogenicity evidence"
+          ],
+          "limits": [
+            "no Syrian prevalence inference"
+          ],
+          "sources": [
+            "D49",
+            "D54"
+          ],
+          "retrieval_terms": [
+            "olive anthracnose",
+            "Colletotrichum",
+            "أنثراكنوز الزيتون",
+            "عفن ثمار الزيتون"
+          ]
+        },
+        {
+          "id": "OLIVE-VERTICILLIUM-001",
+          "crop": "olive",
+          "topic": "verticillium_wilt",
+          "statement": "Verticillium dahliae can cause early-season sudden wilt on one or more branches; obvious xylem darkening may be absent in olive.",
+          "evidence_class": "syndrome_and_diagnostic_caveat",
+          "confidence": "moderate_reference",
+          "differential": [
+            "Xylella",
+            "drought",
+            "salinity",
+            "root_damage"
+          ],
+          "follow_up": [
+            "inspect branch distribution, roots/soil and obtain laboratory testing"
+          ],
+          "limits": [
+            "UC IPM source extract only; do not diagnose from leaf scorch alone"
+          ],
+          "sources": [
+            "D51",
+            "D53"
+          ],
+          "retrieval_terms": [
+            "Verticillium wilt",
+            "Verticillium dahliae",
+            "ذبول الفرتيسيليوم",
+            "ذبول أغصان الزيتون"
+          ]
+        }
+      ],
+      "learning_protocol": "You are a specialist learner, not a diagnosis generator. The source records below are reference material, not observations from a patient case.\nSPECIALTY: Fungal and oomycete pathology\nSCOPE: Fungal and oomycete diseases, their signs, life-cycle clues, differentials and confirmation limits.\nLEARNING TASK — complete all passes in order:\n1. EXTRACT: rewrite each claim as compact concepts: host/crop, causal group, affected organs, symptoms, signs, epidemiology/context, evidence class, source and limits. Keep unknown fields unknown.\n2. RELATE: build explicit relations between concepts (causes, resembles, differs_from, requires_context, requires_test, occurs_on, may_coexist). Every relation must cite source claim IDs; do not infer unsupported causality.\n3. CONTRAST: compare each claim with its listed differentials. State the discriminating observation and what would weaken each candidate. If the source does not provide a discriminator, mark it unresolved rather than inventing one.\n4. APPLY: solve fresh synthetic cases using only observed case facts. Never convert a retrieved reference statement into a case observation. Show supporting, missing and contradictory evidence separately.\n5. SELF-TEST: create at least two counterfactual pairs where changing one observation changes or does not change the differential for a justified reason. Include an abstention case.\n6. CONSOLIDATE: produce a concise specialist memory with concepts, relationships, contrast rules, unresolved questions and source IDs. Deduplicate equivalent facts; preserve conflicting sources as conflicts, not averaged truths.\nOUTPUT RULES: return structured JSON matching specialist-learning-record.schema.json. No invented citations, tests, local prevalence, treatment advice or certainty. This is a proposed learned representation and must pass validation and held-out evaluation before reuse.\nSOURCE CLAIM IDS: GRAPE-DOWNY-001, GRAPE-POWDERY-001, GRAPE-ESCA-001, GRAPE-BLACKROT-001, GRAPE-PHOMOPSIS-001, GRAPE-ANTHRACNOSE-001, GRAPE-BOTRYTIS-001, CITRUS-CANKER-001, CITRUS-SCAB-001, CITRUS-GREASY-001, CITRUS-MELANOSE-001, CITRUS-ALTERNARIA-001, CITRUS-PHYTOPHTHORA-001, WALNUT-ANTHRACNOSE-001, OLIVE-PEACOCK-001, OLIVE-CERCOSPORA-001, OLIVE-ANTHRACNOSE-001, OLIVE-VERTICILLIUM-001"
+    },
+    "insects_mites": {
+      "specialist_id": "insects_mites",
+      "title": "Insects and mites",
+      "scope": "Insect and mite injury patterns, pest signs, host context and specimen-level identification boundaries.",
+      "claims": [
+        {
+          "id": "GRAPE-MITES-001",
+          "crop": "grapevine",
+          "topic": "eriophyid_mites",
+          "statement": "Colomerus vitis erineum injury can produce upper-surface blisters paired with lower-surface felt-like erineum; mite species identification requires magnification or microscopy.",
+          "evidence_class": "symptom_and_specimen_boundary",
+          "confidence": "high_reference",
+          "differential": [
+            "powdery_mildew",
+            "downy_mildew",
+            "other_eriophyids"
+          ],
+          "follow_up": [
+            "inspect both leaf surfaces",
+            "collect specimens for microscopy"
+          ],
+          "limits": [
+            "visual symptom does not establish mite strain/species"
+          ],
+          "sources": [
+            "D20",
+            "D47"
+          ],
+          "retrieval_terms": [
+            "Colomerus vitis",
+            "erineum mite",
+            "حلم إيرينيوم",
+            "انتفاخات الورقة",
+            "زغب لبادي"
+          ]
+        },
+        {
+          "id": "GRAPE-THRIPS-001",
+          "crop": "grapevine",
+          "topic": "thrips",
+          "statement": "Thrips feeding may cause silvering, scars, distorted young tissue and black fecal specks, but injury pattern alone is not species-specific.",
+          "evidence_class": "syndrome",
+          "confidence": "moderate_reference",
+          "differential": [
+            "mite_injury",
+            "abrasion",
+            "spray_injury"
+          ],
+          "follow_up": [
+            "tap shoots over white card",
+            "collect specimens and identify life stage"
+          ],
+          "limits": [
+            "local species occurrence needs specimen-backed records"
+          ],
+          "sources": [
+            "D43",
+            "D47"
+          ],
+          "retrieval_terms": [
+            "thrips",
+            "تربس",
+            "تريبس",
+            "silvering",
+            "ندبات فضية"
+          ]
+        },
+        {
+          "id": "CITRUS-LEAFMINER-001",
+          "crop": "citrus",
+          "topic": "leafminer",
+          "statement": "Phyllocnistis citrella larvae make serpentine mines in young expanding leaves; galleries can create wounds that increase citrus canker susceptibility, but the leafminer is not the canker bacterium vector.",
+          "evidence_class": "symptom_and_interaction",
+          "confidence": "high_reference",
+          "differential": [
+            "mechanical_scratch",
+            "leaf_distortion"
+          ],
+          "follow_up": [
+            "inspect mine and frass on young flush"
+          ],
+          "limits": [
+            "wound interaction is not pathogen transmission"
+          ],
+          "sources": [
+            "D47",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "citrus leafminer",
+            "Phyllocnistis citrella",
+            "حافرة أوراق الحمضيات",
+            "أنفاق متعرجة",
+            "صانعة الأنفاق",
+            "serpentine mines",
+            "winding leaf mines",
+            "frass line"
+          ]
+        },
+        {
+          "id": "WALNUT-APHID-001",
+          "crop": "walnut",
+          "topic": "aphids",
+          "statement": "Chromaphis juglandicola and Callaphis juglandis occupy different leaf surfaces/feeding sites; honeydew and natural enemies modify the canopy syndrome.",
+          "evidence_class": "pest_biology_and_damage",
+          "confidence": "high_reference",
+          "differential": [
+            "other_sap_feeders",
+            "sooty_mold",
+            "abiotic_yellowing"
+          ],
+          "follow_up": [
+            "inspect both surfaces and honeydew/natural enemies"
+          ],
+          "limits": [
+            "species requires specimen characters"
+          ],
+          "sources": [
+            "D47"
+          ],
+          "retrieval_terms": [
+            "walnut aphid",
+            "Chromaphis juglandicola",
+            "Callaphis juglandis",
+            "من الجوز",
+            "حشرات المن"
+          ]
+        },
+        {
+          "id": "OLIVE-MITE-001",
+          "crop": "olive",
+          "topic": "eriophyid_mites",
+          "statement": "Olive eriophyid mites are a multi-species guild; Oxycenus maxwelli may injure upper leaf surfaces, succulent shoots and buds, with sickle-shaped leaves and flower-bud effects.",
+          "evidence_class": "pest_biology_and_damage",
+          "confidence": "moderate_reference",
+          "differential": [
+            "natural_lower_leaf_silvering",
+            "other_mites",
+            "nutrient_stress"
+          ],
+          "follow_up": [
+            "inspect buds, shoots and leaf surfaces; collect specimens"
+          ],
+          "limits": [
+            "IOC species range is historical and not a current local checklist"
+          ],
+          "sources": [
+            "D47",
+            "D51"
+          ],
+          "retrieval_terms": [
+            "Oxycenus maxwelli",
+            "olive eriophyid mite",
+            "أكاروس الزيتون",
+            "حلم الزيتون",
+            "تجعد أوراق الزيتون"
+          ]
+        }
+      ],
+      "learning_protocol": "You are a specialist learner, not a diagnosis generator. The source records below are reference material, not observations from a patient case.\nSPECIALTY: Insects and mites\nSCOPE: Insect and mite injury patterns, pest signs, host context and specimen-level identification boundaries.\nLEARNING TASK — complete all passes in order:\n1. EXTRACT: rewrite each claim as compact concepts: host/crop, causal group, affected organs, symptoms, signs, epidemiology/context, evidence class, source and limits. Keep unknown fields unknown.\n2. RELATE: build explicit relations between concepts (causes, resembles, differs_from, requires_context, requires_test, occurs_on, may_coexist). Every relation must cite source claim IDs; do not infer unsupported causality.\n3. CONTRAST: compare each claim with its listed differentials. State the discriminating observation and what would weaken each candidate. If the source does not provide a discriminator, mark it unresolved rather than inventing one.\n4. APPLY: solve fresh synthetic cases using only observed case facts. Never convert a retrieved reference statement into a case observation. Show supporting, missing and contradictory evidence separately.\n5. SELF-TEST: create at least two counterfactual pairs where changing one observation changes or does not change the differential for a justified reason. Include an abstention case.\n6. CONSOLIDATE: produce a concise specialist memory with concepts, relationships, contrast rules, unresolved questions and source IDs. Deduplicate equivalent facts; preserve conflicting sources as conflicts, not averaged truths.\nOUTPUT RULES: return structured JSON matching specialist-learning-record.schema.json. No invented citations, tests, local prevalence, treatment advice or certainty. This is a proposed learned representation and must pass validation and held-out evaluation before reuse.\nSOURCE CLAIM IDS: GRAPE-MITES-001, GRAPE-THRIPS-001, CITRUS-LEAFMINER-001, WALNUT-APHID-001, OLIVE-MITE-001"
+    },
+    "bacterial_viral": {
+      "specialist_id": "bacterial_viral",
+      "title": "Bacterial and viral pathology",
+      "scope": "Bacterial and viral syndromes, differential boundaries and laboratory or official confirmation requirements.",
+      "claims": [
+        {
+          "id": "CITRUS-HLB-001",
+          "crop": "citrus",
+          "topic": "huanglongbing",
+          "statement": "HLB-associated blotchy mottle is often asymmetric across the midrib; psyllid presence, HLB-like symptoms and pathogen infection are three distinct propositions.",
+          "evidence_class": "symptom_and_confirmation_boundary",
+          "confidence": "high_reference",
+          "differential": [
+            "zinc_manganese_deficiency",
+            "root_stress",
+            "other_chlorosis"
+          ],
+          "follow_up": [
+            "whole-tree context and validated molecular testing"
+          ],
+          "limits": [
+            "Florida ACP/CLas evidence does not establish Syrian status"
+          ],
+          "sources": [
+            "D45",
+            "D47",
+            "D50"
+          ],
+          "retrieval_terms": [
+            "HLB",
+            "huanglongbing",
+            "citrus greening",
+            "التنين الأصفر",
+            "اصفرار غير متناظر",
+            "asymmetric blotchy mottle",
+            "across the midrib",
+            "psyllids",
+            "yellow shoots",
+            "تبقع مرقش غير متناظر",
+            "اصفرار غير متناظر على جانبي العرق الوسطي",
+            "وجود حشرات السيليد"
+          ]
+        },
+        {
+          "id": "WALNUT-XAJ-001",
+          "crop": "walnut",
+          "topic": "bacterial_blight",
+          "statement": "Xanthomonas arboricola pv. juglandis can affect green walnut tissues; bud/canker inoculum, rainfall, phenology and cultivar influence disease risk.",
+          "evidence_class": "biology_and_symptom",
+          "confidence": "high_reference",
+          "differential": [
+            "Ophiognomonia_anthracnose",
+            "other_leaf_fungi",
+            "frost",
+            "chemical_injury"
+          ],
+          "follow_up": [
+            "inspect flowers, nuts, shoots and leaves",
+            "use validated laboratory identification"
+          ],
+          "limits": [
+            "no dedicated EPPO PM7 identified in current catalogue check"
+          ],
+          "sources": [
+            "D42",
+            "D45",
+            "D48",
+            "D49"
+          ],
+          "retrieval_terms": [
+            "walnut blight",
+            "Xanthomonas arboricola pv. juglandis",
+            "Xaj",
+            "لفحة الجوز البكتيرية",
+            "تبقع الجوز البكتيري"
+          ]
+        },
+        {
+          "id": "OLIVE-XYLELLA-001",
+          "crop": "olive",
+          "topic": "xylella_decline",
+          "statement": "Xylella fastidiosa-associated scorch/decline cannot be confirmed by leaf-margin scorch; use official sampling and molecular diagnostic protocols.",
+          "evidence_class": "official_diagnostic_boundary",
+          "confidence": "high_reference",
+          "differential": [
+            "Verticillium",
+            "drought",
+            "salinity",
+            "root_damage"
+          ],
+          "follow_up": [
+            "follow EPPO PM 7/24 and IPPC DP25 sampling guidance"
+          ],
+          "limits": [
+            "no local status claim"
+          ],
+          "sources": [
+            "D45",
+            "D48",
+            "D54"
+          ],
+          "retrieval_terms": [
+            "Xylella fastidiosa",
+            "olive quick decline",
+            "OQDS",
+            "CoDiRO",
+            "زيليلا",
+            "احتراق أوراق الزيتون"
+          ]
+        }
+      ],
+      "learning_protocol": "You are a specialist learner, not a diagnosis generator. The source records below are reference material, not observations from a patient case.\nSPECIALTY: Bacterial and viral pathology\nSCOPE: Bacterial and viral syndromes, differential boundaries and laboratory or official confirmation requirements.\nLEARNING TASK — complete all passes in order:\n1. EXTRACT: rewrite each claim as compact concepts: host/crop, causal group, affected organs, symptoms, signs, epidemiology/context, evidence class, source and limits. Keep unknown fields unknown.\n2. RELATE: build explicit relations between concepts (causes, resembles, differs_from, requires_context, requires_test, occurs_on, may_coexist). Every relation must cite source claim IDs; do not infer unsupported causality.\n3. CONTRAST: compare each claim with its listed differentials. State the discriminating observation and what would weaken each candidate. If the source does not provide a discriminator, mark it unresolved rather than inventing one.\n4. APPLY: solve fresh synthetic cases using only observed case facts. Never convert a retrieved reference statement into a case observation. Show supporting, missing and contradictory evidence separately.\n5. SELF-TEST: create at least two counterfactual pairs where changing one observation changes or does not change the differential for a justified reason. Include an abstention case.\n6. CONSOLIDATE: produce a concise specialist memory with concepts, relationships, contrast rules, unresolved questions and source IDs. Deduplicate equivalent facts; preserve conflicting sources as conflicts, not averaged truths.\nOUTPUT RULES: return structured JSON matching specialist-learning-record.schema.json. No invented citations, tests, local prevalence, treatment advice or certainty. This is a proposed learned representation and must pass validation and held-out evaluation before reuse.\nSOURCE CLAIM IDS: CITRUS-HLB-001, WALNUT-XAJ-001, OLIVE-XYLELLA-001"
+    },
+    "nutrition_abiotic": {
+      "specialist_id": "nutrition_abiotic",
+      "title": "Nutrition and abiotic stress",
+      "scope": "Nutrient disorders, frost, heat, water, salinity, senescence and other non-infectious mimics.",
+      "claims": [
+        {
+          "id": "CITRUS-NUTRIENT-001",
+          "crop": "citrus",
+          "topic": "nutrient_and_abiotic",
+          "statement": "Citrus nutrient-like chlorosis can be caused or amplified by pH, salinity, flooding, root disease and herbicide injury; leaf age and tissue/soil tests are required before naming an element.",
+          "evidence_class": "physiological_differential",
+          "confidence": "high_reference",
+          "differential": [
+            "HLB",
+            "Phytophthora",
+            "herbicide_injury",
+            "water_stress"
+          ],
+          "follow_up": [
+            "record leaf age, root condition, soil pH/EC and tissue analysis"
+          ],
+          "limits": [
+            "color alone cannot diagnose N, Fe, Mn, Zn or Mg"
+          ],
+          "sources": [
+            "D50",
+            "D53"
+          ],
+          "retrieval_terms": [
+            "nutrient deficiency",
+            "chlorosis",
+            "نقص العناصر",
+            "كلوروز",
+            "اصفرار الأوراق"
+          ]
+        },
+        {
+          "id": "WALNUT-ABIOTIC-001",
+          "crop": "walnut",
+          "topic": "frost_senescence_nutrition",
+          "statement": "Walnut frost can blacken leaves, flowers and shoots; nutrient patterns depend on leaf age, and some deficiencies such as phosphorus are not visually distinctive in walnut.",
+          "evidence_class": "physiological_differential",
+          "confidence": "moderate_reference",
+          "differential": [
+            "Xaj",
+            "Ophiognomonia",
+            "drought",
+            "chemical_injury",
+            "normal_senescence"
+          ],
+          "follow_up": [
+            "record weather, phenology, canopy exposure and leaf/tissue analysis"
+          ],
+          "limits": [
+            "generic woody-plant scorch patterns are not walnut-specific diagnosis"
+          ],
+          "sources": [
+            "D48",
+            "D53"
+          ],
+          "retrieval_terms": [
+            "walnut frost injury",
+            "leaf scorch",
+            "senescence",
+            "احتراق أوراق الجوز",
+            "تساقط أوراق الجوز",
+            "الصقيع"
+          ]
+        }
+      ],
+      "learning_protocol": "You are a specialist learner, not a diagnosis generator. The source records below are reference material, not observations from a patient case.\nSPECIALTY: Nutrition and abiotic stress\nSCOPE: Nutrient disorders, frost, heat, water, salinity, senescence and other non-infectious mimics.\nLEARNING TASK — complete all passes in order:\n1. EXTRACT: rewrite each claim as compact concepts: host/crop, causal group, affected organs, symptoms, signs, epidemiology/context, evidence class, source and limits. Keep unknown fields unknown.\n2. RELATE: build explicit relations between concepts (causes, resembles, differs_from, requires_context, requires_test, occurs_on, may_coexist). Every relation must cite source claim IDs; do not infer unsupported causality.\n3. CONTRAST: compare each claim with its listed differentials. State the discriminating observation and what would weaken each candidate. If the source does not provide a discriminator, mark it unresolved rather than inventing one.\n4. APPLY: solve fresh synthetic cases using only observed case facts. Never convert a retrieved reference statement into a case observation. Show supporting, missing and contradictory evidence separately.\n5. SELF-TEST: create at least two counterfactual pairs where changing one observation changes or does not change the differential for a justified reason. Include an abstention case.\n6. CONSOLIDATE: produce a concise specialist memory with concepts, relationships, contrast rules, unresolved questions and source IDs. Deduplicate equivalent facts; preserve conflicting sources as conflicts, not averaged truths.\nOUTPUT RULES: return structured JSON matching specialist-learning-record.schema.json. No invented citations, tests, local prevalence, treatment advice or certainty. This is a proposed learned representation and must pass validation and held-out evaluation before reuse.\nSOURCE CLAIM IDS: CITRUS-NUTRIENT-001, WALNUT-ABIOTIC-001"
+    },
+    "diagnostic_safety": {
+      "specialist_id": "diagnostic_safety",
+      "title": "Diagnostic safety and evidence standards",
+      "scope": "Open-set recognition, mixed causes, evidence classes, uncertainty, abstention and confirmation boundaries.",
+      "claims": [
+        {
+          "id": "CROSS-OPENSET-001",
+          "crop": "cross_crop",
+          "topic": "abstention",
+          "statement": "When signs, tissue context or evidence do not distinguish plausible causes, return unresolved or a ranked differential and request targeted follow-up rather than forcing a closed-set label.",
+          "evidence_class": "diagnostic_rule",
+          "confidence": "high",
+          "differential": [
+            "mixed_cause",
+            "unknown_disease",
+            "abiotic_mimic"
+          ],
+          "follow_up": [
+            "ask one targeted context question",
+            "recommend microscopy/lab confirmation when needed"
+          ],
+          "limits": [
+            "this is a reasoning rule, not a disease claim"
+          ],
+          "sources": [
+            "D01",
+            "D03",
+            "D25",
+            "D54"
+          ],
+          "retrieval_terms": [
+            "unknown",
+            "mixed cause",
+            "unresolved",
+            "سبب غير معروف",
+            "إصابة مختلطة",
+            "امتناع عن التشخيص",
+            "mixed causes",
+            "multiple simultaneous causes",
+            "unresolved diagnosis",
+            "unknown syndrome"
+          ]
+        }
+      ],
+      "learning_protocol": "You are a specialist learner, not a diagnosis generator. The source records below are reference material, not observations from a patient case.\nSPECIALTY: Diagnostic safety and evidence standards\nSCOPE: Open-set recognition, mixed causes, evidence classes, uncertainty, abstention and confirmation boundaries.\nLEARNING TASK — complete all passes in order:\n1. EXTRACT: rewrite each claim as compact concepts: host/crop, causal group, affected organs, symptoms, signs, epidemiology/context, evidence class, source and limits. Keep unknown fields unknown.\n2. RELATE: build explicit relations between concepts (causes, resembles, differs_from, requires_context, requires_test, occurs_on, may_coexist). Every relation must cite source claim IDs; do not infer unsupported causality.\n3. CONTRAST: compare each claim with its listed differentials. State the discriminating observation and what would weaken each candidate. If the source does not provide a discriminator, mark it unresolved rather than inventing one.\n4. APPLY: solve fresh synthetic cases using only observed case facts. Never convert a retrieved reference statement into a case observation. Show supporting, missing and contradictory evidence separately.\n5. SELF-TEST: create at least two counterfactual pairs where changing one observation changes or does not change the differential for a justified reason. Include an abstention case.\n6. CONSOLIDATE: produce a concise specialist memory with concepts, relationships, contrast rules, unresolved questions and source IDs. Deduplicate equivalent facts; preserve conflicting sources as conflicts, not averaged truths.\nOUTPUT RULES: return structured JSON matching specialist-learning-record.schema.json. No invented citations, tests, local prevalence, treatment advice or certainty. This is a proposed learned representation and must pass validation and held-out evaluation before reuse.\nSOURCE CLAIM IDS: CROSS-OPENSET-001"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research-only specialist learned representation",
+  "type": "object",
+  "required": ["specialist_id", "source_claim_ids", "concepts", "relations", "contrast_rules", "unresolved_questions"],
+  "properties": {
+    "specialist_id": {"type": "string"},
+    "source_claim_ids": {"type": "array", "items": {"type": "string"}},
+    "concepts": {"type": "array", "items": {"type": "object", "required": ["name", "summary", "source_claim_ids"], "properties": {"name": {"type": "string"}, "summary": {"type": "string"}, "source_claim_ids": {"type": "array", "items": {"type": "string"}}}}},
+    "relations": {"type": "array", "items": {"type": "object", "required": ["from", "type", "to", "source_claim_ids"], "properties": {"from": {"type": "string"}, "type": {"enum": ["causes", "resembles", "differs_from", "requires_context", "requires_test", "occurs_on", "may_coexist"]}, "to": {"type": "string"}, "source_claim_ids": {"type": "array", "items": {"type": "string"}}}}},
+    "contrast_rules": {"type": "array", "items": {"type": "object", "required": ["candidate_a", "candidate_b", "discriminator", "source_claim_ids"], "properties": {"candidate_a": {"type": "string"}, "candidate_b": {"type": "string"}, "discriminator": {"type": "string"}, "source_claim_ids": {"type": "array", "items": {"type": "string"}}}}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "counterfactual_tests": {"type": "array", "items": {"type": "object"}},
+    "consolidated_memory": {"type": "string"}
+  },
+  "additionalProperties": false
+}
