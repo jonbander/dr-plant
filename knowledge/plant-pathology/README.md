@@ -98,3 +98,5 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - Preserve historical and regional variation; do not universalize a symptom seen in one cultivar or region.
 - Never infer a treatment recommendation from symptom recognition alone.
 - Extend with reviewed disease dossiers and update the evidence register as sources are read.
+
+- [46 — Grapevine and walnut authoritative foliar differential cross-check](46-grapevine-walnut-authoritative-foliar-differential-crosscheck-2026-12-11.md)
