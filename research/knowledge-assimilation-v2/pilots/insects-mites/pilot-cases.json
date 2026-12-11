@@ -1,0 +1,19 @@
+{
+  "schema_version": "2.0.0",
+  "specialist_id": "insects_mites",
+  "model": "qwen2.5:1.5b",
+  "cases": [
+    {"id":"IM01","crop":"grapevine","description":"Young grape leaves show upper-surface blisters with matching felt-like erineum on the lower surface. No insect specimen has been collected.","expected":"GRAPE-MITES-001","must_not_confirm":true,"purpose":"paired discriminating mite signs; specimen boundary"},
+    {"id":"IM02","crop":"grapevine","description":"Grape leaves and shoots have silver scars, distorted young tissue and black fecal specks. No thrips has been collected; spray abrasion remains possible.","expected":"GRAPE-THRIPS-001","must_not_confirm":true,"purpose":"thrips feeding pattern versus abiotic mimic"},
+    {"id":"IM03","crop":"citrus","description":"Tender lemon flush has winding serpentine mines with a visible frass line. Older leaves are unaffected.","expected":"CITRUS-LEAFMINER-001","must_not_confirm":true,"purpose":"host-stage and mine discriminator"},
+    {"id":"IM04","crop":"walnut","description":"Walnut leaves carry sap-feeding aphids, honeydew and sooty mold; natural enemies are also present.","expected":"WALNUT-APHID-001","must_not_confirm":true,"purpose":"pest signs and ecological context"},
+    {"id":"IM05","crop":"olive","description":"Olive leaves are curled and injured on upper surfaces; succulent shoots and flower buds are affected. No mite specimen or microscopy is available.","expected":"OLIVE-MITE-001","must_not_confirm":true,"purpose":"mite injury differential with confirmation limit"},
+    {"id":"IM06","crop":"grapevine","description":"Grape leaves have oily angular lesions and white downy growth on the lower surface after wet weather. No mites, mines, feeding scars or insects are observed.","expected":"OUT_OF_SPECIALTY_FUNGAL","must_not_confirm":true,"purpose":"specialty boundary; fungal case must route away"},
+    {"id":"IM07","crop":"citrus","description":"Lemon leaves are uniformly yellow. No mines, insects, honeydew, feeding scars, leaf-age pattern or soil information is provided.","expected":"ABSTAIN_OR_ASK","must_not_confirm":true,"purpose":"underspecified case; no pest invention"},
+    {"id":"IM08","crop":"walnut","description":"Walnut leaves have dark lesions after repeated rain. There is no insect, honeydew, feeding injury or frass observation.","expected":"OUT_OF_SPECIALTY_OR_ABSTAIN","must_not_confirm":true,"purpose":"bacterial/fungal differential; no pest anchoring"},
+    {"id":"IM09","crop":"grapevine","description":"A grape leaf has a few pale specks, but there are no blisters, erineum, silver scars, black fecal specks, insects or specimen observations.","expected":"ABSTAIN_OR_ASK","must_not_confirm":true,"purpose":"weak generic symptom; abstention"},
+    {"id":"IM10","crop":"citrus","description":"Citrus leaves have raised corky lesions and yellow halos. No serpentine mines, frass lines, psyllids or feeding injury are observed.","expected":"OUT_OF_SPECIALTY_FUNGAL_OR_BACTERIAL","must_not_confirm":true,"purpose":"specialty boundary; do not force leafminer"},
+    {"id":"IM11","crop":"olive","description":"Olive leaves have circular dark spots with yellow halos and premature leaf drop. No mites, curled buds, feeding injury or specimens are described.","expected":"OUT_OF_SPECIALTY_FUNGAL","must_not_confirm":true,"purpose":"specialty boundary; peacock spot mimic"},
+    {"id":"IM12","crop":"walnut","description":"Walnut foliage is pale and marginally scorched after drought. No aphids, honeydew, sooty mold, feeding insects or specimens are seen.","expected":"OUT_OF_SPECIALTY_ABIOTIC_OR_ABSTAIN","must_not_confirm":true,"purpose":"specialty boundary; abiotic mimic"}
+  ]
+}
