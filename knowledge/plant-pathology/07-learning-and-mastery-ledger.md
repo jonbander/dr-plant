@@ -334,3 +334,8 @@ The 85% Halabja pilot is narrow and does not test Xaj or *Ophiognomonia leptosty
 | Walnut Xaj epidemiology | Moragón et al. 2023 | L3 provisional | Wetness duration, temperature and phenological stage affect infection risk in tested Mediterranean context | Not natural orchard prevalence; local weather/cultivar validation remains |
 
 Dossier 43 closes several literature-level subgaps, but not the field data gate. Existing pilot case packs remain unlocked and cannot be reused as fresh blind tests. Walnut core Xaj/O. leptostyla Gold case availability remains a blocker. No training/model/runtime/code/labels/weights changes.
+
+
+## User-directed four-crop closure and knowledge-injection/training trigger — dossier 44 (2026-12-11)
+
+The user explicitly directed: once all remaining gaps in grapevine, citrus/lemon, walnut and olive are closed, inject the consolidated knowledge into the model or train it on that knowledge. This instruction is now formalized in dossier 44. The trigger requires reference-level gap closure, source-to-claim/taxonomy/tissue-scope consistency audit and a fresh unseen reasoning assessment; the current unlocked semi-blind pilot packs cannot be reused as blind tests. The following training/injection phase is research-only, reversible and isolated; it does not automatically authorize runtime promotion. The gate is **not yet met** because local/specimen/lab-backed field cases, walnut Xaj/O. leptostyla dataset access and crop-specific official/local evidence remain open. No training/model/runtime/code/labels/weights change yet.
