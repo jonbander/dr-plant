@@ -491,3 +491,17 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 64. **UC IPM — Walnut Anthracnose.** https://ipm.ucanr.edu/agriculture/walnut/anthracnose/ — full page read; symptoms, acervuli, litter survival, cycles and regional cultivar observations.
 65. **Frontiers in Microbiology (2022), Morphology and phylogeny of ascomycetes associated with walnut trees in Sichuan.** https://doi.org/10.3389/fmicb.2022.1016548 — species/morphology/pathogenicity context for O. leptostyla and other walnut-associated fungi.
 66. **Brugneti et al. (2026), Olive Anthracnose: Current State of the Art, Global Distribution and Associated Colletotrichum Species.** https://doi.org/10.1111/ppa.70223 — full open-access review read; species complexes, Mediterranean distribution, epidemiology, virulence and molecular identification limits.
+
+
+## Citrus disease differential and epidemiology — dossier 50 (2026-12-11)
+
+67. **UF/IFAS 2026–2029 Citrus Production Guide — Alternaria Brown Spot (PP-147, revised August 2026).** https://ask.ifas.ufl.edu/publication/CG021/pdf — full PDF read; host/cultivar scope, airborne inoculum, leaf litter, wetness and resistance context.
+68. **UF/IFAS 2026–2029 Citrus Production Guide — Citrus Scab (PP-146).** https://ask.ifas.ufl.edu/publication/CG020 — current chapter extract reviewed for *E. fawcettii*, host scope, pustules, wetness and splash dispersal.
+69. **UF/IFAS 2026–2029 Citrus Production Guide — Greasy Spot (PP-144).** https://ask.ifas.ufl.edu/publication/cg018 — current chapter extract reviewed for leaf-litter ascospores, stomatal penetration, latency and greasy-green symptom.
+70. **UF/IFAS 2026–2029 Citrus Production Guide, Vol. 1.** https://ask.ifas.ufl.edu/publication/CG101 — chapter structure checked for disease, nutrition, leafminer and mite coverage.
+71. **UF/IFAS 2026–2029 HLB guide.** https://ask.ifas.ufl.edu/publication/CG086 — current search extract reviewed for asymmetrical blotchy mottle and ACP/CLas boundary.
+72. **UF/IFAS A Guide to Citrus Disease Identification.** https://ask.ifas.ufl.edu/publication/ch159 — search extract reviewed for scab and greasy-spot paired-surface morphology.
+73. **USDA APHIS — Citrus Canker.** https://www.aphis.usda.gov/plant-pests-diseases/citrus-diseases/citrus-canker — lesion morphology, spread and leafminer wound interaction.
+74. **Chaisiri et al. (2022), Diaporthe citri: A Fungal Pathogen Causing Melanose Disease.** https://doi.org/10.3390/plants11121600 — review of dead-wood inoculum, pycnidia/conidia, splash dispersal and molecular identification.
+75. **2016 Mediterranean citrus Alternaria isolate study.** https://doi.org/10.1371/journal.pone.0163255 — Italy/Spain isolate diversity and pathogenicity evidence.
+76. **EPPO PM 7/44 (2), citrus canker (2023).** https://doi.org/10.1111/epp.12913 — official diagnostic boundary retained from dossier 45.
