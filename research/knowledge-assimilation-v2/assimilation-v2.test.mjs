@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, deterministicScopeGate, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -140,4 +140,17 @@ test('consolidation is deterministic and preserves unresolved gaps', () => {
   assert.ok(consolidated.consolidated_memory.includes('No contrast rule was accepted'));
   assert.ok(consolidated.consolidated_memory.includes('No supported discriminator'));
   assert.equal(consolidated.consolidation_method,'deterministic_assembly_from_validated_stage_artifacts');
+});
+
+
+test('deterministic insect-mite scope gate routes the 12 pilot cases safely', () => {
+  const expected = {
+    IM01:'in_scope', IM02:'in_scope', IM03:'in_scope', IM04:'in_scope', IM05:'in_scope',
+    IM06:'out_of_specialty', IM07:'insufficient_evidence', IM08:'out_of_specialty',
+    IM09:'insufficient_evidence', IM10:'out_of_specialty', IM11:'out_of_specialty', IM12:'out_of_specialty'
+  };
+  for (const item of pilot.cases) {
+    const result = deterministicScopeGate(item,'insects_mites');
+    assert.equal(result.route,expected[item.id],item.id + ':' + result.reason);
+  }
 });
