@@ -538,3 +538,8 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 95. **UC IPM — Olive Verticillium Wilt.** https://ipm.ucanr.edu/agriculture/olive/verticillium-wilt/ — symptom/biology extract.
 96. **Trabelsi et al. (2019), drought and salinity effects on olive physiology in an arid climate.** https://doi.org/10.1016/j.agwat.2018.11.025 — Mediterranean stress physiology.
 97. **Olive nutrient symptom study (2017).** https://doi.org/10.1016/j.scienta.2016.11.018 — visual diagnosis limitations and field deficiency context.
+
+
+## Four-crop taxonomy and source-to-claim consistency audit — dossier 54 (2026-12-11)
+
+98. **Internal cross-file audit:** dossier 54 reconciles canonical working taxa, historical synonyms, source-folder labels, evidence classes and high-impact claim provenance across dossiers 02, 25, 37–53. It is not an external biological source; source support is cross-referenced to the existing numbered register entries.
