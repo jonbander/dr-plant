@@ -50,6 +50,13 @@
       ],
       "limits": [
         "weather thresholds from California/French sources are not Syrian thresholds"
+      ],
+      "retrieval_terms": [
+        "downy mildew",
+        "Plasmopara viticola",
+        "البياض الزغبي",
+        "بقع زيتية",
+        "زغب أبيض أسفل الورقة"
       ]
     },
     {
@@ -75,6 +82,13 @@
       ],
       "limits": [
         "cultivar sensitivity and seasonal timing vary by region"
+      ],
+      "retrieval_terms": [
+        "powdery mildew",
+        "Erysiphe necator",
+        "البياض الدقيقي",
+        "طبقة بيضاء مسحوقية",
+        "flag shoot"
       ]
     },
     {
@@ -102,6 +116,15 @@
       ],
       "limits": [
         "do not map leaf syndrome to a single fungus"
+      ],
+      "retrieval_terms": [
+        "esca",
+        "GLSD",
+        "grapevine trunk disease",
+        "eutypa",
+        "botryosphaeria",
+        "اسكا",
+        "خطوط ورقية"
       ]
     },
     {
@@ -126,6 +149,12 @@
       ],
       "limits": [
         "single brown leaf spot is not species confirmation"
+      ],
+      "retrieval_terms": [
+        "black rot",
+        "Guignardia bidwellii",
+        "العفن الأسود للعنب",
+        "pycnidia"
       ]
     },
     {
@@ -149,6 +178,13 @@
       ],
       "limits": [
         "preserve historic synonym as alias"
+      ],
+      "retrieval_terms": [
+        "excoriose",
+        "Phomopsis viticola",
+        "Diaporthe ampelina",
+        "فوموبسيس",
+        "تقرحات قاعدة الأفرع"
       ]
     },
     {
@@ -172,6 +208,13 @@
       ],
       "limits": [
         "French reference not local prevalence evidence"
+      ],
+      "retrieval_terms": [
+        "anthracnose",
+        "Elsinoe ampelina",
+        "أنثراكنوز العنب",
+        "shot hole",
+        "bird's eye"
       ]
     },
     {
@@ -195,6 +238,12 @@
       ],
       "limits": [
         "not all grape rot or leaf necrosis is Botrytis"
+      ],
+      "retrieval_terms": [
+        "Botrytis cinerea",
+        "gray mold",
+        "العفن الرمادي",
+        "تعفن العناقيد"
       ]
     },
     {
@@ -219,6 +268,13 @@
       ],
       "limits": [
         "visual symptom does not establish mite strain/species"
+      ],
+      "retrieval_terms": [
+        "Colomerus vitis",
+        "erineum mite",
+        "حلم إيرينيوم",
+        "انتفاخات الورقة",
+        "زغب لبادي"
       ]
     },
     {
@@ -243,6 +299,13 @@
       ],
       "limits": [
         "local species occurrence needs specimen-backed records"
+      ],
+      "retrieval_terms": [
+        "thrips",
+        "تربس",
+        "تريبس",
+        "silvering",
+        "ندبات فضية"
       ]
     },
     {
@@ -268,6 +331,13 @@
       ],
       "limits": [
         "do not declare confirmed canker from a leaf image"
+      ],
+      "retrieval_terms": [
+        "citrus canker",
+        "Xanthomonas citri",
+        "تقرح الحمضيات",
+        "تقرح أوراق الليمون",
+        "هالات صفراء"
       ]
     },
     {
@@ -290,6 +360,13 @@
       ],
       "limits": [
         "wound interaction is not pathogen transmission"
+      ],
+      "retrieval_terms": [
+        "citrus leafminer",
+        "Phyllocnistis citrella",
+        "حافرة أوراق الحمضيات",
+        "أنفاق متعرجة",
+        "صانعة الأنفاق"
       ]
     },
     {
@@ -314,6 +391,13 @@
       ],
       "limits": [
         "Florida ACP/CLas evidence does not establish Syrian status"
+      ],
+      "retrieval_terms": [
+        "HLB",
+        "huanglongbing",
+        "citrus greening",
+        "التنين الأصفر",
+        "اصفرار غير متناظر"
       ]
     },
     {
@@ -337,6 +421,12 @@
       ],
       "limits": [
         "search-extract source in dossier 50; species assignment remains bounded"
+      ],
+      "retrieval_terms": [
+        "citrus scab",
+        "Elsinoe fawcettii",
+        "جرب الحمضيات",
+        "نتوءات فلينية"
       ]
     },
     {
@@ -360,6 +450,12 @@
       ],
       "limits": [
         "Florida seasonality not transferable"
+      ],
+      "retrieval_terms": [
+        "greasy spot",
+        "Zasmidium citri-griseum",
+        "التبقع الدهني",
+        "بقع زيتية"
       ]
     },
     {
@@ -384,6 +480,12 @@
       ],
       "limits": [
         "visual lesions do not establish species"
+      ],
+      "retrieval_terms": [
+        "melanose",
+        "Diaporthe citri",
+        "ميلانوز الحمضيات",
+        "تبقع بني خشن"
       ]
     },
     {
@@ -408,6 +510,12 @@
       ],
       "limits": [
         "Florida cultivar rankings and resistance status are not Syrian facts"
+      ],
+      "retrieval_terms": [
+        "Alternaria brown spot",
+        "Alternaria alternata",
+        "ألترناريا الحمضيات",
+        "تبقع ألترناريا"
       ]
     },
     {
@@ -432,6 +540,13 @@
       ],
       "limits": [
         "leaf-only diagnosis is not possible"
+      ],
+      "retrieval_terms": [
+        "Phytophthora root rot",
+        "foot rot",
+        "crown rot",
+        "تعفن جذور الحمضيات",
+        "تصمغ"
       ]
     },
     {
@@ -456,6 +571,13 @@
       ],
       "limits": [
         "color alone cannot diagnose N, Fe, Mn, Zn or Mg"
+      ],
+      "retrieval_terms": [
+        "nutrient deficiency",
+        "chlorosis",
+        "نقص العناصر",
+        "كلوروز",
+        "اصفرار الأوراق"
       ]
     },
     {
@@ -483,6 +605,13 @@
       ],
       "limits": [
         "no dedicated EPPO PM7 identified in current catalogue check"
+      ],
+      "retrieval_terms": [
+        "walnut blight",
+        "Xanthomonas arboricola pv. juglandis",
+        "Xaj",
+        "لفحة الجوز البكتيرية",
+        "تبقع الجوز البكتيري"
       ]
     },
     {
@@ -507,6 +636,13 @@
       ],
       "limits": [
         "multiple fungi can cause walnut leaf necrosis"
+      ],
+      "retrieval_terms": [
+        "walnut anthracnose",
+        "Ophiognomonia leptostyla",
+        "Gnomonia leptostyla",
+        "أنثراكنوز الجوز",
+        "بقع الجوز الفطرية"
       ]
     },
     {
@@ -529,6 +665,13 @@
       ],
       "limits": [
         "species requires specimen characters"
+      ],
+      "retrieval_terms": [
+        "walnut aphid",
+        "Chromaphis juglandicola",
+        "Callaphis juglandis",
+        "من الجوز",
+        "حشرات المن"
       ]
     },
     {
@@ -554,6 +697,14 @@
       ],
       "limits": [
         "generic woody-plant scorch patterns are not walnut-specific diagnosis"
+      ],
+      "retrieval_terms": [
+        "walnut frost injury",
+        "leaf scorch",
+        "senescence",
+        "احتراق أوراق الجوز",
+        "تساقط أوراق الجوز",
+        "الصقيع"
       ]
     },
     {
@@ -579,6 +730,13 @@
       ],
       "limits": [
         "California wetness thresholds are not local thresholds"
+      ],
+      "retrieval_terms": [
+        "peacock spot",
+        "Venturia oleaginea",
+        "Spilocaea oleagina",
+        "عين الطاووس",
+        "تبقع أوراق الزيتون"
       ]
     },
     {
@@ -603,6 +761,13 @@
       ],
       "limits": [
         "do not merge with peacock spot"
+      ],
+      "retrieval_terms": [
+        "olive cercosporiosis",
+        "Pseudocercospora cladosporioides",
+        "Mycocentrospora cladosporioides",
+        "سركسبورا الزيتون",
+        "بقع الزيتون السفلية"
       ]
     },
     {
@@ -626,6 +791,12 @@
       ],
       "limits": [
         "no Syrian prevalence inference"
+      ],
+      "retrieval_terms": [
+        "olive anthracnose",
+        "Colletotrichum",
+        "أنثراكنوز الزيتون",
+        "عفن ثمار الزيتون"
       ]
     },
     {
@@ -649,6 +820,13 @@
       ],
       "limits": [
         "IOC species range is historical and not a current local checklist"
+      ],
+      "retrieval_terms": [
+        "Oxycenus maxwelli",
+        "olive eriophyid mite",
+        "أكاروس الزيتون",
+        "حلم الزيتون",
+        "تجعد أوراق الزيتون"
       ]
     },
     {
@@ -673,6 +851,12 @@
       ],
       "limits": [
         "UC IPM source extract only; do not diagnose from leaf scorch alone"
+      ],
+      "retrieval_terms": [
+        "Verticillium wilt",
+        "Verticillium dahliae",
+        "ذبول الفرتيسيليوم",
+        "ذبول أغصان الزيتون"
       ]
     },
     {
@@ -698,6 +882,14 @@
       ],
       "limits": [
         "no local status claim"
+      ],
+      "retrieval_terms": [
+        "Xylella fastidiosa",
+        "olive quick decline",
+        "OQDS",
+        "CoDiRO",
+        "زيليلا",
+        "احتراق أوراق الزيتون"
       ]
     },
     {
@@ -724,6 +916,14 @@
       ],
       "limits": [
         "this is a reasoning rule, not a disease claim"
+      ],
+      "retrieval_terms": [
+        "unknown",
+        "mixed cause",
+        "unresolved",
+        "سبب غير معروف",
+        "إصابة مختلطة",
+        "امتناع عن التشخيص"
       ]
     }
   ]
