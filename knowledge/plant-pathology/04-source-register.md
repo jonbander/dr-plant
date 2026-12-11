@@ -422,3 +422,12 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **Devetak et al. (2026), Slovenia first report of Aculus olearius**: young-shoot leaf curling and inflorescence/bud damage; local first report, not broad species key. https://doi.org/10.3391/bir.2026.15.2.10
 - **Arnaudov, Gandev & Dimova (2014), Bulgaria walnut cultivar susceptibility field study**: 13 cultivars naturally assessed against G. leptostyla and Xaj over 2006–2010; cultivar and season/tissue influence. DOI 10.7251/AGREN1401041A. https://cms.bitlab.host/api/data/83/documents/623/Agroznanje_1.pdf
 - **Moragón et al. (2023), Xaj wetness-temperature-phenology model**: walnut disease-risk evidence under Mediterranean controlled/field-exposure conditions; not an image classifier or prevalence survey. https://pmc.ncbi.nlm.nih.gov/articles/PMC10421262/
+
+## Current official diagnostic standards cross-check — dossier 45 (2026-12-11)
+
+- **EPPO PM 7/44 (2), revised 2023**: citrus canker *X. citri* pv. *citri* / pv. *aurantifolii* scope, validated molecular screening, isolation and identification boundaries. https://onlinelibrary.wiley.com/doi/10.1111/epp.12913
+- **EPPO PM 7 current catalogue**: catalogue check shows PM 7/24(5) *Xylella fastidiosa*, PM 7/22(1) *X. arboricola* pv. *corylina*, and PM 7/64(2) *X. arboricola* pv. *pruni*; no dedicated walnut pv. *juglandis* protocol identified in the current listing. https://www.eppo.int/RESOURCES/eppo_standards/pm7_diagnostics
+- **EPPO PM 7/24 (5), revised 2023**: *X. fastidiosa* diagnosis protocol. https://onlinelibrary.wiley.com/doi/10.1111/epp.12923
+- **IPPC DP 25, revised March 2025**: *X. fastidiosa* sampling/detection, xylem-rich petioles/midribs and mature symptomatic attached tissue; dead necrotic tissue can interfere; scorch can mimic water/physiological stress. https://assets.ippc.int/static/media/files/publication/en/2025/03/DP_25_Xylella_Rev_2025-03-10_No-Covers.pdf
+- **EPPO Global Database Xylella datasheet**: PCR and molecular subspecies assignment evidence. https://gd.eppo.int/taxon/XYLEFA/datasheet
+- Dossier 45 records absence of a walnut-Xaj-specific EPPO PM7 protocol in the current catalogue as a bounded standards gap, not proof no other validated national/laboratory methods exist.
