@@ -129,3 +129,24 @@ export const CASE_DIAGNOSIS_SYSTEM = [
   'Return JSON only with keys scope_status, ranked_differential, evidence_for, evidence_against, missing_discriminator, confirmation_limit, confidence_rationale, source_claim_ids.',
   'scope_status must be in_scope, out_of_specialty, insufficient_evidence, or mixed_or_uncertain. Every candidate must match the case crop and cite only this specialist source IDs. Empty ranking is allowed.'
 ].join(' ');
+
+
+export function validateDiagnosisOutput(output, caseCrop, allowedClaimIds) {
+  const errors = [];
+  const allowed = new Set(allowedClaimIds);
+  if (!output || typeof output !== 'object' || Array.isArray(output)) return { valid:false, errors:['diagnosis_not_object'] };
+  if (!ROUTES.has(output.scope_status)) errors.push('invalid_diagnosis_scope_status');
+  if (!Array.isArray(output.ranked_differential)) errors.push('ranked_differential_not_array');
+  for (let i=0; i<(output.ranked_differential ?? []).length; i++) {
+    const candidate = output.ranked_differential[i];
+    if (candidate.crop !== caseCrop) errors.push('candidate_crop_mismatch:' + i);
+    const refs = candidate.source_claim_ids;
+    if (!Array.isArray(refs) || refs.length === 0) errors.push('candidate_missing_source_claim_ids:' + i);
+    for (const id of refs ?? []) if (!allowed.has(id)) errors.push('candidate_out_of_scope_source:' + id);
+  }
+  for (const key of ['evidence_for','evidence_against']) if (!Array.isArray(output[key])) errors.push(key + '_not_array');
+  if (!Array.isArray(output.source_claim_ids)) errors.push('diagnosis_source_claim_ids_not_array');
+  for (const id of output.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('diagnosis_out_of_scope_source:' + id);
+  if (typeof output.confirmation_limit !== 'string') errors.push('confirmation_limit_missing');
+  return { valid:errors.length===0, errors };
+}
