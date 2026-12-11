@@ -192,7 +192,7 @@ The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4
 | Grapevine candidate field source | Identified; not ingested or case-audited | Mendeley expertized FD/confounder field database; candidate silver-to-gold qualification |
 | Citrus candidate field sources | Identified; not ingested or case-audited | Bangladesh lemon dataset and Morocco citrus catalog entry; regional transfer and label semantics need scrutiny |
 | Olive candidate image source | Identified; not ingested or case-audited | 2022 paper dataset; field setting, image rights and independent case units remain unresolved |
-| Walnut qualifying field image source | Not found in this search pass | Need documented field provenance, expert adjudication, license and independent cases; no quota-filling with weak images |
+| Walnut field image source leads | Identified, not ingested/case-audited | Halabja–Hawraman Mendeley dataset v3 (3,771 images, expert visual labels, CC BY 4.0) is Silver candidate for mite/charcoal-rot/bug classes only; Wei et al. 2025 brown-spot severity paper is reference-only pending raw-data access/license and split verification. Neither covers the complete Xaj/O. leptostyla differential |
 | L4 self-test | Not yet achieved | No sealed unseen, independently labelled case batch has been run |
 | L5 field validation | Not achieved | No Syrian-coast or comparable regional expert-confirmed field series |
 
