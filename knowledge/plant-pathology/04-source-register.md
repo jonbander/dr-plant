@@ -480,3 +480,14 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 57. **UC IPM — Olive Mycocentrospora / Cercospora leaf spot.** https://ipm.ucanr.edu/agriculture/olive/mycocentrospora/ — full page inspected for surface-specific symptoms, humid coastal ecology and seasonal cycle.
 58. **UC IPM — Olive Knot (*Pseudomonas savastanoi*).** https://ipm.ucanr.edu/agriculture/olive/olive-knot/ — gall morphology, wound and rainfall association; search extract inspected.
 59. **EPPO PM 7/24 (5) and IPPC DP 25** (dossier 45) — retained for Xylella diagnostic and sampling boundaries.
+
+
+## Mediterranean grape, walnut and olive disease deep reading — dossier 49 (2026-12-11)
+
+60. **INRAE Ephytia — Grapevine Black Rot (*Guignardia bidwellii*), main symptoms.** https://ephytia.inrae.fr/en/C/6970/Grapevine-Main-symptoms — full page read; lesion progression, pycnidia and multi-organ signs.
+61. **INRAE Ephytia — Grapevine Excoriose (*Phomopsis viticola*), main symptoms.** https://ephytia.inrae.fr/en/C/6978/Grapevine-Main-symptoms — full page read; basal shoot, leaf, berry and pycnidia symptoms.
+62. **INRAE Ephytia — Excoriose biology and epidemiology.** https://ephytia.inrae.fr/en/Contents/view/6984/Grapevine-Biology-epidemiology — full page read; survival, infection, splash dispersal, tissue and cultivar context.
+63. **INRAE Ephytia — Grapevine disease and pest index.** https://ephytia.inrae.fr/en/C/6045/Grapevine-Grapevine-Index-of-diseases-and-pests — crop index checked.
+64. **UC IPM — Walnut Anthracnose.** https://ipm.ucanr.edu/agriculture/walnut/anthracnose/ — full page read; symptoms, acervuli, litter survival, cycles and regional cultivar observations.
+65. **Frontiers in Microbiology (2022), Morphology and phylogeny of ascomycetes associated with walnut trees in Sichuan.** https://doi.org/10.3389/fmicb.2022.1016548 — species/morphology/pathogenicity context for O. leptostyla and other walnut-associated fungi.
+66. **Brugneti et al. (2026), Olive Anthracnose: Current State of the Art, Global Distribution and Associated Colletotrichum Species.** https://doi.org/10.1111/ppa.70223 — full open-access review read; species complexes, Mediterranean distribution, epidemiology, virulence and molecular identification limits.
