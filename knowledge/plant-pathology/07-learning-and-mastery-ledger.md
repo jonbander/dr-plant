@@ -424,3 +424,8 @@ Dossier 50 consolidates the written citrus disease differential. It explicitly s
 | Olive Verticillium wilt | UC IPM extract | L2 | Early branch wilt, possible absence of obvious xylem darkening in olive, strain/cultivar/inoculum effects | Full source read, lab differential and local evidence |
 
 Dossier 51 closes a full-text reading gap for grape powdery mildew and deepens the olive mite/vascular differential. No local prevalence is inferred. No image acquisition or model/training/runtime change.
+
+
+## Four-crop theoretical scope inventory and gap register — dossier 52 (2026-12-11)
+
+Dossier 52 reconciles the prior broad “reference foundation adequate” wording with the user's requirement for a complete written theoretical reference. It defines the practical leaf-first scope and separates theory from empirical/local validation. Current Track A remains in progress with focused written tasks: grape anthracnose/Botrytis and abiotic matrix; citrus root/Phytophthora and abiotic matrix plus full scab source; walnut abiotic/senescence matrix and secondary leaf fungi; olive Verticillium and abiotic matrix; then accepted-name/synonym normalization, source-to-claim/contradiction audit and written-only adversarial reasoning. Local images, field cases, specimen identity and Gold evaluation are Track B and do not block Track A. No model, weights, runtime, labels or training changed.
