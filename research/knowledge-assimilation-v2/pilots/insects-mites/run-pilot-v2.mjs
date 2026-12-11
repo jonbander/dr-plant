@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
 import {
-  STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput,
+  STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput, normalizeContrastOutput,
   validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
   CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
 } from '../../knowledge-assimilation-v2.mjs';
@@ -91,9 +91,10 @@ async function main() {
     const raw = await chat(messages, stageTokenBudget, 'json');
     writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
     assertNotTruncated(raw, stageTokenBudget, stage);
-    const parsed = parseModelJson(raw.text);
+    const modelParsed = parseModelJson(raw.text);
+    const parsed = stage === 'contrast' ? normalizeContrastOutput(modelParsed) : modelParsed;
     const validation = validateStageOutput(stage, parsed, allowedIds);
-    stageRaw[stage] = { ...raw, parsed, validation };
+    stageRaw[stage] = { ...raw, model_parsed:modelParsed, parsed, validation };
     if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
     stageOutputs[stage] = parsed;
     prior = { ...prior, [stage]:parsed };
