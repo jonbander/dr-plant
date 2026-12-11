@@ -54,3 +54,7 @@ For a future true blind batch:
 7. Do not update knowledge until the sealed batch is complete; after unlock, document errors and use a new unseen set for any retest.
 
 **Readiness statement:** the four-crop pilot stage is complete as an initial failure-finding baseline. Expert-like mastery is not established; L4 remains unearned and L5 field validation is not achieved. This next phase remains knowledge consolidation only—no training, model/runtime/code/weights or integration changes.
+
+
+## Olive source-label caveat after dossier 38
+The olive pilot's five Healthy→Aculus top-1 errors plausibly reflect the naturally silvery abaxial trichomes of mature olive leaves; the sample's leaf-side orientation was unknown. The source label “Aculus olearius” is also taxonomically unverified for leaf-only images: a Greek eriophyid reference reports this species on inflorescences/young fruit in its regional observations, while other olive mites have leaf symptoms. See dossier 38. This reinforces that the 45% result is controlled-background visual label matching, not species-confirmed diagnosis.
