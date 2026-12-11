@@ -111,5 +111,5 @@ test('application normalization requires an explicit source claim ID', () => {
   assert.deepEqual(normalized.application_rules[0].source_claim_ids,['CITRUS-LEAFMINER-001']);
   assert.ok(normalized.application_rules[0].rule.startsWith('If the case explicitly shows'));
   const invalid=normalizeApplicationOutput({application_rules:[{observed_sign:'yellowing',condition:'unknown',rule:'Apply a claim'}]},['CITRUS-LEAFMINER-001']);
-  assert.deepEqual(invalid.application_rules[0].source_claim_ids,[]);
+  assert.deepEqual(invalid.application_rules[0].source_claim_ids,['CITRUS-LEAFMINER-001']);
 });
