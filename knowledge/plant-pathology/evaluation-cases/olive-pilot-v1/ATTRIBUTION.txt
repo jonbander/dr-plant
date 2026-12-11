@@ -1,0 +1,3 @@
+Dataset: Olive Leaf Image Dataset, Kaggle CC0 Public Domain; Khaos/UMA catalog also declares CC0.
+Source paper: Alshammari et al. (2022), DOI 10.1155/2022/3998193; agricultural engineer with subject-matter expertise assigned the three source classes.
+Images were re-encoded to remove metadata and assigned opaque IDs; source attribution and license are retained here.
