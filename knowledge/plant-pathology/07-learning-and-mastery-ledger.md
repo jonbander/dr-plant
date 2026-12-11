@@ -470,3 +470,8 @@ A dependency-free lexical retriever and Node test file were added under `researc
 ## Retrieval injection V1 — executed validation (2026-12-11)
 
 Added `build-context.mjs` to format retrieved claims into a constrained context preserving evidence class, differential, follow-up, limits and source dossier pointers. Added a regression test for Arabic HLB-like asymmetric midrib mottle. Executed in Box Node v24.21.0: **11 tests passed, 0 failed**. The 14 synthetic scenarios now retrieve the expected leading claim at top-1; expected alternatives are preserved in top-5. CLI sample correctly ranked HLB first and nutrient deficiency second, with molecular-confirmation and no-local-status caveats. This remains a lexical retrieval experiment; no app CI, production integration, model training or runtime change.
+
+
+## Repository verification after theory closure — dossier 57 (2026-12-11)
+
+Executed in Box on the research branch: knowledge injection tests 11/11; application unit tests 60/60; knowledge catalog validation passed (15 disease records, 27 datasets); TypeScript static check passed; Vite production build passed; Python script tests 28/28. Vite reported a non-blocking native config-loader warning about `__dirname` in `vite.config.ts`. These are engineering checks only, not diagnostic accuracy or model improvement evidence. No model weights, production runtime, manifest, labels or app code changed. Local temporary npm lockfile was removed; checks were not run in GitHub Actions.
