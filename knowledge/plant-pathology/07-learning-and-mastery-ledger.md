@@ -264,3 +264,23 @@ The lemon pilot was semi-blind: source identity/class list was known in-session;
 - **L4 remains unearned**: tests were semi-blind in the same conversation, references are visual dataset labels, the sample sizes are small, and there is no four-crop Gold batch or independent custodian.
 - CitrusUAT is a promising HLB Gold-reference lead conditional on raw image/qPCR linkage; sweet orange field dataset is a Silver lead but 5.03 GB archive was not directly audited. Morocco source remains split/tree-leaky. Walnut and olive case packs still need qualification and assembly.
 - No training, runtime, model, code, weights or integration changes.
+
+
+## Olive pilot semi-blind result and four-crop pilot baseline — dossier 35 (2026-12-11)
+
+| Crop pilot | Cases | Top-1 reference-label match | Macro F1 | Key limitation |
+|---|---:|---:|---:|---|
+| Grapevine (GVLiD) | 20 | 55% | ≈0.50 | Semi-blind; source labels and identity known in-session; expert field labels not universal lab confirmations |
+| Citrus/lemon | 20 | 40% | 0.399 | Semi-blind; expert-assisted visual labels; duplicate cross-class source conflict; no tree IDs |
+| Walnut (Halabja–Hawraman) | 20 | 85% | 0.845 | Semi-blind; only four dataset categories (mite, bug, healthy, necrosis); does not test Xaj or O. leptostyla main differential |
+| Olive | 20 | 45% | 0.422 | Semi-blind; detached leaves on controlled light background; only Healthy, Aculus and Peacock Spot; nominal top-3 uninformative |
+
+The four pilots total 80 cases and 45/80 top-1 matches (56.25%) as a **descriptive aggregate only**. This is not a valid overall expert-accuracy estimate: source datasets, class scope, capture setting and label evidence differ. All four runs were semi-blind in the same conversation; no independent custodian or Gold case set was used. Packs are unlocked development/reference material.
+
+### Error-driven knowledge priorities
+- **Grapevine:** investigate Leaf Blight vs Healthy and symptom/source-label ambiguity.
+- **Citrus:** improve differential separation among Canker, Anthracnose, Bacterial Blight, Deficiency Leaf and Spider Mites; revisit Healthy/Deficiency confusion and open-set leafminer-like signs.
+- **Walnut:** pilot recognition was strong on its limited four classes, but build a separate qualified set for Xaj bacterial blight and O. leptostyla brown spot.
+- **Olive:** reduce Healthy vs Aculus olearius confusion; sharpen mite bronzing/stippling versus peacock-spot lesion criteria and account for detached-leaf capture.
+- **L4 remains unearned**: small semi-blind sets, source class list known, visual labels rather than case-specific lab references, and no independent blind Gold batch. L5 regional field validation is not achieved.
+- No training, runtime, model, code, weights or integration changes.
