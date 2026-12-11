@@ -103,3 +103,4 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 
 - [47 — Four-crop theoretical pest and foliar pathology closure expansion](47-four-crop-theoretical-pest-and-foliar-pathology-closure-expansion-2026-12-11.md)
 - [48 — Four-crop foliar disease mechanisms and differential deep reading](48-four-crop-foliar-disease-mechanisms-and-differential-deep-reading-2026-12-11.md)
+- [49 — Mediterranean grape, walnut and olive disease deep reading](49-mediterranean-grape-walnut-olive-disease-deep-reading-2026-12-11.md)
