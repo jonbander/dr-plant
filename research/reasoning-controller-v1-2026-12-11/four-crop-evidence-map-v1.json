@@ -840,6 +840,18 @@
         "D24",
         "D54"
       ]
+    },
+    {
+      "id": "O_SCORCH",
+      "crop": "olive",
+      "kind": "symptom",
+      "specificity": "low",
+      "description": "Leaf scorch or marginal necrosis recorded as a nonspecific symptom only.",
+      "sources": [
+        "D45",
+        "D48",
+        "D54"
+      ]
     }
   ],
   "claims": [
@@ -1192,7 +1204,7 @@
     {
       "id": "CITRUS-ALTERNARIA-001",
       "crop": "citrus",
-      "topic": "alternaria_brown_spot",
+      "topic": "alternaria_brown_spot_reference_only",
       "supports": [
         "C_DARK_SPECKS",
         "C_WET_FLUSH"
@@ -1208,8 +1220,9 @@
       ],
       "evidence_class": "curated_differential_features",
       "limits": "Cultivar/host and flush context matter; do not transfer Florida cultivar rankings to Syria.",
-      "review_status": "research_curated_needs_pathologist_review",
-      "minimum_support_hits": 2
+      "review_status": "reference_only_not_rankable_pending_specific_cultivar_and_lesion_phenotype",
+      "minimum_support_hits": 2,
+      "enabled_for_ranking": false
     },
     {
       "id": "CITRUS-PHYTOPHTHORA-001",
@@ -1483,7 +1496,7 @@
       "topic": "xylella_decline_suspected",
       "supports": [
         "O_VASCULAR_DECLINE",
-        "O_XYLELLA_TEST"
+        "O_SCORCH"
       ],
       "required_signs": [
         "O_VASCULAR_DECLINE"
