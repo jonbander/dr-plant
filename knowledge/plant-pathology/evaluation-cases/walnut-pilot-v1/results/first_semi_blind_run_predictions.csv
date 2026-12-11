@@ -1,0 +1,21 @@
+case_id,top1,top2,top3,confidence_pct,abstain_flag
+WALNUT-041BAFD6,Eriophyes tristriatus,Stephanitis pyri,Macrophomina phaseolina,70,false
+WALNUT-04619846,Eriophyes tristriatus,Stephanitis pyri,Healthy,65,false
+WALNUT-1ECC2E71,Stephanitis pyri,Eriophyes tristriatus,Healthy,70,false
+WALNUT-27AF553A,Macrophomina phaseolina,Eriophyes tristriatus,Stephanitis pyri,60,false
+WALNUT-501EC9D9,Stephanitis pyri,Eriophyes tristriatus,Healthy,65,false
+WALNUT-5891DAE1,Macrophomina phaseolina,Eriophyes tristriatus,Healthy,75,false
+WALNUT-69C768ED,Healthy,Eriophyes tristriatus,Stephanitis pyri,85,false
+WALNUT-7D6928D2,Stephanitis pyri,Eriophyes tristriatus,Healthy,65,false
+WALNUT-92D03CC6,Macrophomina phaseolina,Stephanitis pyri,Eriophyes tristriatus,45,true
+WALNUT-9B8D2449,Stephanitis pyri,Eriophyes tristriatus,Healthy,65,false
+WALNUT-A29F9AB6,Macrophomina phaseolina,Eriophyes tristriatus,Stephanitis pyri,75,false
+WALNUT-A565100B,Macrophomina phaseolina,Eriophyes tristriatus,Stephanitis pyri,40,true
+WALNUT-AF272625,Stephanitis pyri,Eriophyes tristriatus,Healthy,70,false
+WALNUT-B624FD38,Stephanitis pyri,Eriophyes tristriatus,Macrophomina phaseolina,65,false
+WALNUT-BED114EA,Healthy,Stephanitis pyri,Eriophyes tristriatus,80,false
+WALNUT-C0E7F040,Eriophyes tristriatus,Stephanitis pyri,Macrophomina phaseolina,75,false
+WALNUT-EDA505B9,Stephanitis pyri,Eriophyes tristriatus,Healthy,75,false
+WALNUT-F08AAA00,Healthy,Eriophyes tristriatus,Stephanitis pyri,85,false
+WALNUT-F4C2843D,Eriophyes tristriatus,Stephanitis pyri,Macrophomina phaseolina,75,false
+WALNUT-F589435E,Macrophomina phaseolina,Eriophyes tristriatus,Stephanitis pyri,60,false

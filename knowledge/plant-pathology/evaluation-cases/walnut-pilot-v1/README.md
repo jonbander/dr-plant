@@ -8,11 +8,13 @@
 - `sheets/`: four contact sheets, five cases each, with case IDs only.
 - `public_manifest.json`: non-answer-revealing host/region/period context; no class labels, source filenames or class directories.
 - `blind_run_prompt.md`: standardized open differential prompt.
-- The answer key is kept separately until the diagnostic batch is submitted; it is not in this public branch.
+- `results/answer_key_public.csv`: reference labels published after the first prediction batch. This pack is now unlocked and must not be reused as a fresh blind test.
+- `results/first_semi_blind_run_predictions.csv`: submitted guesses and confidence before key opening.
+- `results/confusion_matrix.csv` and `results/scorecard.md`: metrics and error analysis.
 
 ## Blind run
 
-Use a fresh ChatGPT conversation and upload only the four contact sheets (or individual images) and the prompt in `blind_run_prompt.md`. Do not provide this README, manifest, source dataset name, source class list, original filenames or answer key. Do not search the web or dataset pages during the batch. Complete all case responses before opening the key.
+The first semi-blind run is complete. Since the key is now public, this v1 pack is development/reference material. A future fair run needs a new pack and fresh conversation with no dataset identity or answer key available.
 
 ## Source and attribution
 
