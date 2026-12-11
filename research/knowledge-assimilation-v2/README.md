@@ -7,14 +7,14 @@ V2 is a controlled redesign after the V1 insects/mites pilot showed that a singl
 - No weight updates, fine-tuning, production runtime changes, or edits to the canonical knowledge pack.
 - V1 outputs remain immutable and are the historical comparator.
 - A V2 run fails closed if any learning stage is truncated, invalid JSON, missing required fields, or cites a claim outside the specialist curriculum.
-- The six learning stages are six separate model calls: EXTRACT, RELATE, CONTRAST, APPLY, SELF-TEST, CONSOLIDATE.
+- The six learning stages are EXTRACT, RELATE, CONTRAST, APPLY, SELF-TEST and CONSOLIDATE. The first five are model calls; final consolidation is deterministic code over validated artifacts, so the model cannot rewrite the final memory.
 - The case phase receives only the validated consolidated learning record. It does not receive the original teaching prompt, full source claim dump, or hidden test cases.
 - Each case is routed before diagnosis. The runner must not call specialist diagnosis unless the router returns a valid in_scope decision with explicit observed support.
 - A route decision is a safety gate, not proof of semantic correctness. Human review remains required.
 
 ## Stage protocol
 
-Each stage is an isolated JSON-only request. Only validated artifacts from prior stages are passed forward. Source claim IDs are allow-listed from the specialist curriculum. Invalid references, missing citations, invalid relation types, and malformed JSON abort the run before case evaluation.
+Each model stage is an isolated JSON-only request. EXTRACT and APPLY run one source claim at a time to reduce crop/pest blending. Only validated artifacts from prior stages are passed forward. CONSOLIDATE is a deterministic compiler step, not another model generation. Source claim IDs are allow-listed from the specialist curriculum. Invalid references, missing citations, invalid relation types, and malformed JSON abort the run before case evaluation.
 
 Stage output is preserved separately. The consolidated record is assembled from validated artifacts in code; the model cannot silently replace earlier stages.
 
