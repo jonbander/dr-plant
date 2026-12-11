@@ -69,3 +69,24 @@ test("14 written assessment cases retrieve the expected leading claim", () => {
     assert.equal(result.results[0]?.id, expected, query);
   }
 });
+
+
+import { buildKnowledgeContext } from "./build-context.mjs";
+
+test("context builder preserves evidence limits and source references", () => {
+  const result = buildKnowledgeContext({
+    crop: "citrus",
+    query: "asymmetric blotchy mottle across midrib with psyllids"
+  });
+  assert.equal(result.status, "context_built");
+  assert.ok(result.claimIds.includes("CITRUS-HLB-001"));
+  assert.match(result.context, /NOT A DIAGNOSIS/);
+  assert.match(result.context, /Limits:/);
+  assert.match(result.context, /Source dossier refs:/);
+});
+
+test("context builder abstains without a supported crop/query", () => {
+  const result = buildKnowledgeContext({ crop: "unknown", query: "random leaf" });
+  assert.equal(result.status, "abstain");
+  assert.deepEqual(result.claimIds, []);
+});
