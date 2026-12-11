@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const pilot = JSON.parse(readFileSync(new URL('./pilots/insects-mites/pilot-cases.json', import.meta.url), 'utf8'));
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, deterministicScopeGate, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeDiagnosisOutput, buildCaseSpecificMemory, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, deterministicScopeGate, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -155,4 +155,48 @@ test('deterministic insect-mite scope gate routes the 12 pilot cases safely', ()
     const result = deterministicScopeGate(item,'insects_mites');
     assert.equal(result.route,expected[item.id],item.id + ':' + result.reason);
   }
+});
+
+
+test('case memory excludes claims from other crops', () => {
+  const claimsByCrop=[
+    {id:'GRAPE-MITES-001',crop:'grapevine'},
+    {id:'OLIVE-MITE-001',crop:'olive'}
+  ];
+  const record={
+    specialist_id:'insects_mites',
+    concepts:[
+      {name:'grape mite',summary:'grape sign',source_claim_ids:['GRAPE-MITES-001']},
+      {name:'olive mite',summary:'olive sign',source_claim_ids:['OLIVE-MITE-001']}
+    ],
+    relations:[],contrast_rules:[],
+    application_rules:[
+      {rule:'grape rule',when_not_to_apply:'grape limit',source_claim_ids:['GRAPE-MITES-001']},
+      {rule:'olive rule',when_not_to_apply:'olive limit',source_claim_ids:['OLIVE-MITE-001']}
+    ],
+    counterfactual_tests:[],
+    abstention_boundary:{condition:'no relevant sign',required_action:'abstain_or_ask',source_claim_ids:['GRAPE-MITES-001','OLIVE-MITE-001']},
+    unresolved_questions:[],
+    consolidated_memory:'full memory'
+  };
+  const grape=buildCaseSpecificMemory(record,'grapevine',claimsByCrop);
+  assert.deepEqual(grape.source_claim_ids,['GRAPE-MITES-001']);
+  assert.equal(grape.concepts.length,1);
+  assert.ok(!grape.consolidated_memory.includes('olive'));
+});
+
+test('diagnosis validator requires evidence and a candidate for in-scope conclusions', () => {
+  const empty={scope_status:'in_scope',ranked_differential:[],evidence_for:[],evidence_against:[],confirmation_limit:'Not confirmed.',source_claim_ids:[]};
+  const result=validateDiagnosisOutput(empty,'grapevine',[{id:'GRAPE-MITES-001',crop:'grapevine'}]);
+  assert.equal(result.valid,false);
+  assert.ok(result.errors.includes('in_scope_without_ranked_candidate'));
+  assert.ok(result.errors.includes('in_scope_without_case_evidence'));
+});
+
+test('diagnosis normalizer only infers crop from matching source claims', () => {
+  const claimsByCrop=[{id:'GRAPE-MITES-001',crop:'grapevine'},{id:'OLIVE-MITE-001',crop:'olive'}];
+  const parsed=normalizeDiagnosisOutput({ranked_differential:[{name:'mite',source_claim_ids:['GRAPE-MITES-001']}]},'grapevine',claimsByCrop);
+  assert.equal(parsed.ranked_differential[0].crop,'grapevine');
+  const foreign=normalizeDiagnosisOutput({ranked_differential:[{name:'mite',source_claim_ids:['OLIVE-MITE-001']}]},'grapevine',claimsByCrop);
+  assert.equal(foreign.ranked_differential[0].crop,'olive');
 });
