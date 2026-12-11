@@ -388,3 +388,15 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **Mohammed et al., A Labeled Walnut Leaf Disease Original Image Dataset**, Mendeley Data v3, DOI 10.17632/b67kf865yr.3, dataset record CC BY 4.0. Mendeley description reports 3,771 natural outdoor orchard foliar images from Hawraman–Halabja, Iraqi Kurdistan, summer 2025; class labels were verified through expert visual inspection with certified agricultural extension specialists. https://data.mendeley.com/datasets/b67kf865yr
 - Direct file-metadata SHA-256 audit found 51 exact duplicate groups (50 pairs and one triplet), all cross-class conflicts; all duplicate-group members were excluded from the 20-case pack. Selected images were independently hash-verified and pHash-screened.
 - Dossiers 39–40 record the pack preparation and 85% top-1 semi-blind pilot result. The source categories do not include the core Xaj/O. leptostyla walnut differential; no case-specific lab confirmation is stated.
+
+
+## Grapevine pilot error-driven sources — dossier 41 (2026-12-11)
+
+- **Gayakwad et al. (2026), GVLiD Scientific Data descriptor**, DOI 10.1038/s41597-026-07431-9; 3,477 images, expert visual labels, four classes, India vineyard acquisition, in-situ/ex-situ. The described annotation procedure does not provide a pathogen-specific definition for the Leaf Blight folder. https://www.nature.com/articles/s41597-026-07431-9
+- **GVLiD Mendeley Data v5**, DOI 10.17632/wkymf8bhcg.5, CC BY 4.0: https://data.mendeley.com/datasets/wkymf8bhcg/5
+- **Project AgML/Hugging Face GVLiD mirror**: class counts and metadata discrepancy note; one metadata disease field differs from the folder label and metadata fields look templated. https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease
+- **Virginia Tech Online Guide to Grapevine Diseases — Black Rot**: tan circular leaf lesions and black pycnidia; young leaves susceptible shortly after unfolding. https://www.arec.vaes.vt.edu/content/dam/arec_vaes_vt_edu/alson-h-smith/grapes/pathology/extension/factsheets/black-rot.pdf
+- **Penn State Extension — Grape Disease: Black Rot**: lesion progression and pycnidia morphology, updated April 2026. https://extension.psu.edu/grape-disease-black-rot
+- **INRAE Ephytia — Esca main symptoms**: cultivar-dependent tiger-stripe/interveinal necrosis and apoplectic drying. https://ephytia.inrae.fr/en/C/6969/Grapevine-Main-symptoms
+- **Plant Disease (2018) grapevine trunk disease review**: Esca foliar pattern variability and trunk-disease context. https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-04-17-0512-FE
+- **Michigan State University Grape IPM scouting guide (2020)**: Leaf blight/Isariopsis leaf spot caused by *Pseudocercospora vitis*, lesion morphology and late-season/defoliation context. This is a known disease differential, but dossier 41 does not equate it with GVLiD's unspecified Leaf Blight label. https://www.canr.msu.edu/grapes/uploads/files/GrapeGuide-PDF-final2020.pdf
