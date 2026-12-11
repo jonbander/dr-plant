@@ -450,3 +450,8 @@ Dossier 53 closes the specific written gaps identified in dossier 52 at referenc
 ## Four-crop taxonomy and source-to-claim consistency audit — dossier 54 (2026-12-11)
 
 Dossier 54 manually reconciles accepted-name candidates, historical synonyms, syndrome labels, folder-label cautions, evidence classes and source-to-claim support. It rejects several overclaims: flag shoot as genotype proof; Leaf Blight as *Pseudocercospora*; generic citrus bacterial labels as confirmed canker; leafminer as canker vector; walnut brown spots as species-specific; olive peacock spot and Cercospora as one disease; olive anthracnose as a single *Colletotrichum* species; olive leaf-only mite species claims; scorch as Xylella/Verticillium proof. Remaining Track A: machine-readable packaging, duplicate/contradiction lint and written-only adversarial reasoning. No model/training/runtime/weights/labels changed.
+
+
+## Structured four-crop knowledge pack V1 — 2026-12-11
+
+Created `knowledge-pack-v1.json` with 29 source-linked claims (grapevine 9, citrus 8, walnut 4, olive 6, cross-crop rule 1; total 28? Actual manifest count: 29). The pack records evidence class, confidence, differentials, follow-up observations and regional/diagnostic limits. Schema validation found 29 unique IDs, zero duplicate IDs and zero records missing required fields. This is a retrieval/injection candidate only; no model was trained and no runtime was changed.
