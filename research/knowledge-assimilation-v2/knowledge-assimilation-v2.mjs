@@ -87,6 +87,8 @@ export function validateLearningRecordV2(record, specialist, allowedClaimIds) {
   validateCitedItems(record?.relations, allowed, 'relations', errors);
   validateCitedItems(record?.contrast_rules, allowed, 'contrast_rules', errors);
   validateCitedItems(record?.counterfactual_tests, allowed, 'counterfactual_tests', errors);
+  if (!record?.abstention_boundary || record.abstention_boundary.required_action !== 'abstain_or_ask') errors.push('missing_record_abstention_boundary');
+  else validateCitedItems([record.abstention_boundary], allowed, 'record_abstention_boundary', errors);
   for (const relation of record?.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
   if (typeof record?.consolidated_memory !== 'string' || !record.consolidated_memory.trim()) errors.push('missing_consolidated_memory');
   return { valid: errors.length === 0, errors };
@@ -117,7 +119,7 @@ export function assembleLearningRecord(specialistId, stageOutputs) {
     ...counterfactualTests.flatMap(x => x.source_claim_ids ?? []),
     ...(stageOutputs.consolidate.source_claim_ids ?? [])
   ])];
-  return { specialist_id: specialistId, source_claim_ids: sourceIds, concepts, relations, contrast_rules: contrastRules, unresolved_questions: unresolved, counterfactual_tests: counterfactualTests, consolidated_memory: stageOutputs.consolidate.consolidated_memory };
+  return { specialist_id: specialistId, source_claim_ids: sourceIds, concepts, relations, contrast_rules: contrastRules, unresolved_questions: unresolved, counterfactual_tests: counterfactualTests, abstention_boundary: stageOutputs.self_test.abstention_boundary, consolidated_memory: stageOutputs.consolidate.consolidated_memory };
 }
 
 export const CASE_ROUTER_SYSTEM = [
