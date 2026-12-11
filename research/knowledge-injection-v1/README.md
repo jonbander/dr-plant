@@ -4,6 +4,7 @@ This folder contains a reversible lexical retrieval baseline for the four-crop t
 
 - Corpus: `knowledge/plant-pathology/knowledge-pack-v1.json` (29 source-linked claims).
 - Retriever: `retrieve.mjs`.
+- Prompt-context formatter: `build-context.mjs` (returns only retrieved claims with uncertainty and source boundaries).
 - Tests: `retrieve.test.mjs`.
 - No production application import, model runtime, weights, labels or manifest is changed.
 - The retriever returns source-linked claims with differential alternatives, follow-up observations and explicit limits. It must not emit a diagnosis by itself.
