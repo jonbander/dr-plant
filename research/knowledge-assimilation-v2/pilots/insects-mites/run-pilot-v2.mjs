@@ -86,18 +86,57 @@ async function main() {
   writeFileSync(resolve(outputDir, 'stage-extract.json'), JSON.stringify(stageOutputs.extract, null, 2) + '\n');
 
   let prior = { extract:stageOutputs.extract };
-  for (const stage of STAGES.filter(x => x !== 'extract')) {
+  for (const stage of ['relate','contrast']) {
     const messages = buildStageMessages({ stage, specialist:curriculum, claims:curriculum.claims, prior });
     const raw = await chat(messages, stageTokenBudget, 'json');
     writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
     assertNotTruncated(raw, stageTokenBudget, stage);
     const modelParsed = parseModelJson(raw.text);
-    const parsed = stage === 'contrast' ? normalizeContrastOutput(modelParsed) : stage === 'apply' ? normalizeApplicationOutput(modelParsed, allowedIds) : modelParsed;
+    const parsed = stage === 'contrast' ? normalizeContrastOutput(modelParsed) : modelParsed;
     const validation = validateStageOutput(stage, parsed, allowedIds);
     stageRaw[stage] = { ...raw, model_parsed:modelParsed, parsed, validation };
     if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
     stageOutputs[stage] = parsed;
     prior = { ...prior, [stage]:parsed };
+    writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
+    console.log('validated stage ' + stage);
+  }
+
+  // Run APPLY per claim to prevent cross-crop blending and recover exact provenance.
+  const applicationRules = [];
+  stageRaw.apply = [];
+  for (const claim of curriculum.claims) {
+    const claimConcepts = stageOutputs.extract.concepts.filter(x => x.source_claim_ids.includes(claim.id));
+    const claimPrior = { extract:{concepts:claimConcepts}, relate:stageOutputs.relate, contrast:stageOutputs.contrast };
+    const messages = buildStageMessages({ stage:'apply', specialist:curriculum, claims:[claim], prior:claimPrior });
+    const raw = await chat(messages, stageTokenBudget, 'json');
+    writeFileSync(resolve(outputDir, 'stage-apply-' + claim.id + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
+    assertNotTruncated(raw, stageTokenBudget, 'apply-' + claim.id);
+    const modelParsed = parseModelJson(raw.text);
+    const parsed = normalizeApplicationOutput(modelParsed, [claim.id]);
+    const validation = validateStageOutput('apply', parsed, [claim.id]);
+    const item = { claim_id:claim.id, ...raw, model_parsed:modelParsed, parsed, validation };
+    stageRaw.apply.push(item);
+    if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:apply:' + claim.id + ':' + validation.errors.join(','));
+    applicationRules.push(...parsed.application_rules);
+    writeFileSync(resolve(outputDir, 'stage-apply-' + claim.id + '.json'), JSON.stringify(item, null, 2) + '\n');
+    console.log('validated apply for ' + claim.id);
+  }
+  stageOutputs.apply = { application_rules:applicationRules };
+  writeFileSync(resolve(outputDir, 'stage-apply.json'), JSON.stringify(stageOutputs.apply, null, 2) + '\n');
+  prior = { ...prior, apply:stageOutputs.apply };
+
+  for (const stage of ['self_test','consolidate']) {
+    const messages = buildStageMessages({ stage, specialist:curriculum, claims:curriculum.claims, prior });
+    const raw = await chat(messages, stageTokenBudget, 'json');
+    writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
+    assertNotTruncated(raw, stageTokenBudget, stage);
+    const modelParsed = parseModelJson(raw.text);
+    const validation = validateStageOutput(stage, modelParsed, allowedIds);
+    stageRaw[stage] = { ...raw, parsed:modelParsed, validation };
+    if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
+    stageOutputs[stage] = modelParsed;
+    prior = { ...prior, [stage]:modelParsed };
     writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
     console.log('validated stage ' + stage);
   }
