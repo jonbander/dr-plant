@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonbander/dr-plant/blob/research/reasoning-controller-v1-2026-12-11/research/reasoning-controller-v1-2026-12-11/reasoning-contract.schema.json",
+  "title": "DrPlant normalized evidence and differential claim contract",
+  "type": "object",
+  "oneOf": [
+    {
+      "required": [
+        "case_record"
+      ],
+      "properties": {
+        "case_record": {
+          "$ref": "#/$defs/caseRecord"
+        }
+      }
+    },
+    {
+      "required": [
+        "claim"
+      ],
+      "properties": {
+        "claim": {
+          "$ref": "#/$defs/claim"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "required": [
+        "present",
+        "kind"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "symptom",
+            "sign",
+            "context",
+            "test",
+            "negative_finding"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "caseRecord": {
+      "type": "object",
+      "required": [
+        "crop",
+        "observations"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "crop": {
+          "enum": [
+            "grapevine",
+            "citrus",
+            "olive",
+            "walnut",
+            "cross_crop"
+          ]
+        },
+        "organ": {
+          "type": "string"
+        },
+        "phenology": {
+          "type": "string"
+        },
+        "observations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/observation"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "crop",
+        "topic",
+        "supports"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "crop": {
+          "enum": [
+            "grapevine",
+            "citrus",
+            "olive",
+            "walnut",
+            "cross_crop"
+          ]
+        },
+        "topic": {
+          "type": "string"
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "required_signs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "contradicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "confirmation_level": {
+          "enum": [
+            "visual_pattern",
+            "specimen",
+            "laboratory",
+            "official"
+          ]
+        },
+        "confirmation_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "evidence_class": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
