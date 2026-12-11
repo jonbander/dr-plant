@@ -52,3 +52,8 @@ Case-pack artifacts:
 - Scorecard: https://github.com/jonbander/dr-plant/blob/knowledge/blind-cases-walnut-pilot-v1-2026-12-11/knowledge/plant-pathology/evaluation-cases/walnut-pilot-v1/results/scorecard.md
 
 No model/runtime/code/weights/training or integration changes were made.
+
+
+## Core walnut differential addendum — subsequent source review (dossier 42)
+
+The 85% result is limited to four source visual categories. The next high-priority walnut differential is Xaj bacterial blight versus *Ophiognomonia leptostyla* brown leaf spot and other fungi; dossier 42 documents why visual necrosis alone is not causal confirmation and why no qualified open case-level field image set is currently admitted for these diseases. No retest was run.
