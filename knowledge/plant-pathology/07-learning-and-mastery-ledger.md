@@ -339,3 +339,14 @@ Dossier 43 closes several literature-level subgaps, but not the field data gate.
 ## User-directed four-crop closure and knowledge-injection/training trigger — dossier 44 (2026-12-11)
 
 The user explicitly directed: once all remaining gaps in grapevine, citrus/lemon, walnut and olive are closed, inject the consolidated knowledge into the model or train it on that knowledge. This instruction is now formalized in dossier 44. The trigger requires reference-level gap closure, source-to-claim/taxonomy/tissue-scope consistency audit and a fresh unseen reasoning assessment; the current unlocked semi-blind pilot packs cannot be reused as blind tests. The following training/injection phase is research-only, reversible and isolated; it does not automatically authorize runtime promotion. The gate is **not yet met** because local/specimen/lab-backed field cases, walnut Xaj/O. leptostyla dataset access and crop-specific official/local evidence remain open. No training/model/runtime/code/labels/weights change yet.
+
+## Current official diagnostic standards cross-check — dossier 45 (2026-12-11)
+
+| Topic | Current official source | Updated conclusion | Remaining gap |
+|---|---|---|---|
+| Citrus canker | EPPO PM 7/44 (2), revised 2023 | Molecular screening specificity, lesion sampling/isolation, multiple identification tests and *X. citri* pv. *aurantifolii* detection boundary documented | Local confirmed case collection and current country-level phytosanitary status |
+| Olive Xylella | EPPO PM 7/24 (5), revised 2023; IPPC DP 25 revised 2025 | Xylem-rich petiole/midrib and mature symptomatic attached tissue preferred; scorch may mimic abiotic stress; laboratory detection required | Syrian/local status and specimen-linked field cases |
+| Walnut Xaj | EPPO catalogue cross-check | Dedicated EPPO PM7 for pv. *juglandis* not identified; don't cite the hazelnut corylina or stone-fruit pruni protocols as equivalent | Find validated national/reference-lab assay protocol and establish specificity/controls |
+| Grapevine | EPPO current PM7 catalogue | Current catalogue does not replace disease-specific foliar differential references for the crop's common fungi/pests | Continue primary/official disease-specific lab and field sources |
+
+Dossier 45 closes the current-standard check for citrus canker and olive Xylella but leaves walnut-Xaj official-standard qualification open. This standards gap should remain explicit in any later knowledge injection/training; it cannot be erased by image labels.
