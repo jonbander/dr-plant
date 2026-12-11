@@ -68,3 +68,7 @@ Local Syrian prevalence, specimen-linked mite identification, cultivar response,
 ## 6. Authorized next step
 
 The user's instruction now triggers an **isolated, reversible research-only knowledge-injection experiment**. First compare retrieval-based injection (the structured 29-claim pack plus source-linked dossiers) with direct prompt/context injection. Preserve all existing model weights, production runtime, labels and manifests. No model training or production activation is implied by this closure report.
+
+
+### Follow-on research experiment status — dossier 56
+The isolated lexical retrieval baseline is now implemented under `research/knowledge-injection-v1/`. It is not connected to production. First behavioral checks are recorded in dossier 56; full repository CI was not run.
