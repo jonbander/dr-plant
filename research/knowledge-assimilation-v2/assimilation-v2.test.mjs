@@ -47,7 +47,7 @@ test('assembled record includes only stage artifacts and passes source validatio
     relate:{relations:[{from:'mite injury',type:'occurs_on',to:'grape leaf',source_claim_ids:[id]}]},
     contrast:{contrast_rules:[{candidate_a:'mite injury',candidate_b:'other injury',discriminator:'erineum',source_claim_ids:[id]}]},
     apply:{application_rules:[{rule:'require observed sign',when_not_to_apply:'generic yellowing',source_claim_ids:[id]}]},
-    self_test:{counterfactual_tests:[{changed_observation:'remove erineum',expected_reasoning_change:'lower support',rationale:'source says it is associated',source_claim_ids:[id]}],unresolved_questions:['species identity']},
+    self_test:{counterfactual_tests:[{changed_observation:'remove erineum',expected_reasoning_change:'lower support',rationale:'source says it is associated',source_claim_ids:[id]},{changed_observation:'retain paired blisters and erineum',expected_reasoning_change:'retain mite candidate',rationale:'paired signs are source-linked',source_claim_ids:[id]}],abstention_boundary:{condition:'generic leaf yellowing without pest signs',required_action:'abstain_or_ask',source_claim_ids:[id]},unresolved_questions:['species identity']},
     consolidate:{consolidated_memory:'Use observed signs; do not infer specimen identity.',source_claim_ids:[id],unresolved_questions:['local prevalence']}
   };
   const record=assembleLearningRecord('insects_mites',outputs);
