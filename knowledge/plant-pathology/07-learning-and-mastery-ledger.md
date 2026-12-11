@@ -180,3 +180,21 @@ The major leaf-spot differential is now documented at a useful reference level. 
 | Olive | 09, 13, 24 | Reference foundation adequate | L2–L3 | Molecular/pathogenicity confirmation for some Pseudocercospora cases; local Xylella/abiotic differential cases |
 
 The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4 requires independent unseen cases with reliable expert labels. No training, model/runtime, code or weights changed. New crop species remain deferred.
+
+
+## Independent case evaluation readiness — dossier 26 (2026-12-11)
+
+| Component | Status | Evidence / boundary |
+|---|---|---|
+| Four-crop literature consolidation | Complete at reference level | Audit 25; L2–L3 ceiling, not case mastery |
+| Evaluation case schema and evidence grades | Defined | Dossier 26; includes provenance, tissue, context, expert/lab reference, duplicate and split grouping |
+| Blind evaluation protocol | Defined, not executed | Sealed answer key, frozen knowledge snapshot, standardized prompts, no feedback during batch |
+| Grapevine candidate field source | Identified; not ingested or case-audited | Mendeley expertized FD/confounder field database; candidate silver-to-gold qualification |
+| Citrus candidate field sources | Identified; not ingested or case-audited | Bangladesh lemon dataset and Morocco citrus catalog entry; regional transfer and label semantics need scrutiny |
+| Olive candidate image source | Identified; not ingested or case-audited | 2022 paper dataset; field setting, image rights and independent case units remain unresolved |
+| Walnut qualifying field image source | Not found in this search pass | Need documented field provenance, expert adjudication, license and independent cases; no quota-filling with weak images |
+| L4 self-test | Not yet achieved | No sealed unseen, independently labelled case batch has been run |
+| L5 field validation | Not achieved | No Syrian-coast or comparable regional expert-confirmed field series |
+
+### Next practical phase
+Qualify the actual source files and case units before any diagnostic run. First pilot target is at least 20 independent cases per crop (80 total), with labels sealed from the assistant. This pilot assesses protocol and failure modes only; it is not a statistically robust mastery claim. Gold cases, class definitions and a pass threshold must be pre-registered before the answer key is opened. No training, runtime, model, labels or weights changes.
