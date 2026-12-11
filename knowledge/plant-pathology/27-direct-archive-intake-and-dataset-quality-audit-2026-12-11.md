@@ -51,3 +51,20 @@ The following SHA-256 values identify the exact downloaded ZIP archives audited 
 - Wei, Zeng & Zheng (2025), walnut brown spot severity dataset paper and data availability: https://doi.org/10.3389/fpls.2025.1641677
 - Alshammari et al. (2022), 3,400 olive leaves / engineer-assisted classes: https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/
 - Kaggle mirror describing Denizli origin and class distribution (used for source cross-identification, not as license authority): https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset
+
+
+## Additional grapevine source qualification — GVLiD v5 and HF row-metadata audit (2026-12-11)
+
+**Source:** Gayakwad et al., *Scientific Data* 13, 1203 (2026), DOI 10.1038/s41597-026-07431-9; Mendeley Data v5, DOI 10.17632/wkymf8bhcg.5; CC BY 4.0. Mendeley record describes one RAR containing 3,477 1080×1080 JPGs (about 902 MB). A public Hugging Face mirror exposes the rows and image assets; the mirror commit inspected was `3383907d99ac7d5d9d3d1ce37cd9c40e8066c1f1`.
+
+- Paper describes acquisition from 34 vineyards in Tasgaon, Sangli district, Maharashtra, India, July–November 2023; field/in-situ and neutral-grey ex-situ capture; one viticulture expert with 18+ years verified each leaf category. A random 200-image subset was reannotated by a second expert and the same expert after four weeks; reported Cohen κ: inter-rater 0.86 (95% CI 0.82–0.90), intra-rater 0.92 (95% CI 0.89–0.95); disagreements were adjudicated by consensus. The paper does not report pathogen laboratory confirmation for each image.
+- Dataset-server audit retrieved all 3,477 rows. The mirror lists 28 vineyard identifiers, not the paper's 34 vineyard sites; each of the four classes appears in all 28 identifiers. This allows a vineyard-grouped sample design, though the leaf/tree unit is not explicitly identified.
+- **Metadata inconsistency:** all 3,477 mirror rows carry the same capture date (2023-06-15), while the paper describes acquisition July–November 2023. Weather and lighting values each appear in near-even thirds across three categories. Treat exact per-image capture time/weather/lighting as unverified metadata, not reliable case evidence.
+- **Class-count inconsistency:** mirror rows counted Black Rot 809, Esca 888, Healthy 1,109, Leaf Blight 671 (3,477 total). The article's class-count prose lists 809, 888, 1,109 and 672 (sum 3,478); the HF card overview also reports a different split of Black Rot/Leaf Blight counts. The case pack must bind labels to the exact row/image snapshot and key, not to the summary counts in the paper.
+- Paper describes removal of 100 near-duplicates by perceptual hashing before release; exact image-level duplicate audit of the mirror was not performed across all 3,477 images in this pass. Both leaf sides are photographed, so potential same-leaf paired views remain a case-unit issue absent leaf IDs.
+- **Decision: strong Silver candidate for a vineyard-grouped exploratory blind grape leaf test.** It is materially stronger for natural leaf scenes and expert-label reliability than the older whole-vine FD dataset, but class-count/metadata contradictions, ex-situ images, lack of leaf/tree identifiers and absence of case-level lab confirmation keep it out of Gold.
+
+Source URLs:
+- Mendeley Data v5: https://data.mendeley.com/datasets/wkymf8bhcg/5
+- Dataset paper: https://www.nature.com/articles/s41597-026-07431-9
+- HF mirror metadata and rows: https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease
