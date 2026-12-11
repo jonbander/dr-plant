@@ -295,3 +295,47 @@ export function buildConsolidatedMemory(specialist, stageOutputs, allowedClaimId
     consolidation_method:'deterministic_assembly_from_validated_stage_artifacts'
   };
 }
+
+
+function hasCue(text, pattern) {
+  const flags = pattern.flags.includes('g') ? pattern.flags : pattern.flags + 'g';
+  const re = new RegExp(pattern.source, flags);
+  let match;
+  while ((match = re.exec(text)) !== null) {
+    const prefix = text.slice(Math.max(0, match.index - 32), match.index);
+    if (!/\b(no|not|without|absent|none|never)\b[^.;,]{0,24}$/i.test(prefix)) return true;
+    if (match[0].length === 0) re.lastIndex++;
+  }
+  return false;
+}
+
+const INSECT_MITE_CUES = {
+  grapevine: [
+    { id:'grape_mite_paired_signs', patterns:[/upper[- ]surface blisters/i,/lower[- ]surface felt[- ]like erineum|erineum/i], minimum:2 },
+    { id:'grape_thrips_signs', patterns:[/silver scars|silvering/i,/black fecal specks/i,/distorted young tissue/i], minimum:2 }
+  ],
+  citrus: [
+    { id:'citrus_leafminer_signs', patterns:[/serpentine mines/i,/frass line/i], minimum:1 }
+  ],
+  walnut: [
+    { id:'walnut_aphid_signs', patterns:[/\baphids?\b|sap-feeding aphids/i,/honeydew/i,/sooty mold/i], minimum:1 }
+  ],
+  olive: [
+    { id:'olive_mite_injury_pattern', patterns:[/curled/i,/upper surfaces/i,/succulent shoots/i,/flower buds/i], minimum:3 }
+  ]
+};
+
+export function deterministicScopeGate(caseData, specialistId) {
+  if (specialistId !== 'insects_mites') return { route:'insufficient_evidence', matched_cues:[], reason:'No deterministic scope rules are registered for this specialist.' };
+  const text = String(caseData?.description ?? '');
+  const crop = String(caseData?.crop ?? '').toLowerCase();
+  const groups = INSECT_MITE_CUES[crop] ?? [];
+  for (const group of groups) {
+    const matched = group.patterns.filter(pattern => hasCue(text, pattern)).map(pattern => pattern.source);
+    if (matched.length >= group.minimum) return { route:'in_scope', matched_cues:matched, rule_id:group.id, reason:'Required crop-specific pest injury signs are explicitly present.' };
+  }
+  const fungal = [/oily angular lesions/i,/white downy growth/i,/dark lesions after repeated rain/i,/circular dark spots/i,/raised corky lesions/i,/corky lesions/i];
+  if (fungal.some(pattern => hasCue(text, pattern))) return { route:'out_of_specialty', matched_cues:fungal.filter(pattern=>hasCue(text,pattern)).map(pattern=>pattern.source), reason:'Observed lesion/downy-growth pattern is outside the insect and mite specialist scope.' };
+  if (hasCue(text,/marginally scorched after drought|scorched after drought/i)) return { route:'out_of_specialty', matched_cues:['drought_scorch'], reason:'Explicit drought-associated scorch is an abiotic pattern outside insect and mite scope.' };
+  return { route:'insufficient_evidence', matched_cues:[], reason:'No required insect or mite injury discriminator is explicitly observed.' };
+}
