@@ -7,7 +7,7 @@ const STAGE_INSTRUCTIONS = {
   extract: { key: 'concepts', instruction: 'For EACH supplied source claim, create at least one DISTINCT concept. Preserve that claim’s specific crop, causal group, affected organ, key signs, evidence class and limits. Never merge different crops or claims into one generic umbrella concept. Do not invent fields absent from the claim. Do not copy this instruction into the answer.' },
   relate: { key: 'relations', instruction: 'Create only explicit source-grounded links between a causal group, host, plant organ, sign, context or required test. Use one JSON array named relations. Never duplicate keys. Do not invent causality; an empty array is preferable to an unsupported link. Do not copy the instruction.' },
   contrast: { key: 'contrast_rules', instruction: 'Compare each source claim only with its listed differential candidates. Add a contrast rule only when the source text explicitly supports a real discriminating observation. If the source only names a differential but does not describe its signs, leave contrast_rules empty for that comparison and record it in unresolved_questions. Return both contrast_rules and unresolved_questions. Never use a generic phrase such as the specialty name as a discriminator. Do not copy this instruction.' },
-  apply: { key: 'application_rules', instruction: 'Write practical IF/THEN rules for how a specialist should use each source claim on a future case. Each rule must name the required observed sign and state at least one condition where the claim must NOT be applied. Keep reference knowledge separate from current case observations. Return an application_rules array. Do not repeat or paraphrase this instruction.' },
+  apply: { key: 'application_rules', instruction: 'For this ONE source claim, write exactly ONE concise application rule. Name one observed sign that supports considering the claim, then one condition where it must NOT be applied. Do not list multiple signs or repeat the same rule. Keep reference knowledge separate from current case observations. Return one application_rules array containing exactly one object with observed_sign and condition. Do not repeat this instruction.' },
   self_test: { key: 'counterfactual_tests', instruction: 'Construct at least TWO concrete counterfactual tests from the supplied claim statements. Each test changes exactly one observed sign or context fact and explains how that changes support for the claim, without claiming a confirmed species. Also define one generic-symptom abstention boundary. Return counterfactual_tests, abstention_boundary and unresolved_questions. Every test and boundary must cite the relevant claim ID. Do not copy this instruction.' },
   consolidate: { key: 'consolidated_memory', instruction: 'Write a concise reusable specialist memory using only the supplied source claims and validated stage artifacts. Include crop-specific concepts, supported relations, true discriminators, unresolved gaps, evidence limits and explicit abstention boundaries. Do not add facts or repeat prompt instructions.' }
 };
@@ -60,6 +60,7 @@ export function validateStageOutput(stage, output, allowedClaimIds) {
   if (stage === 'relate') for (const relation of output.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
   if (stage === 'contrast' && !Array.isArray(output.unresolved_questions)) errors.push('contrast_unresolved_questions_not_array');
   if (stage === 'apply') {
+    if ((output.application_rules?.length ?? 0) !== 1) errors.push('apply_requires_exactly_one_rule');
     const covered = new Set();
     for (const rule of output.application_rules ?? []) {
       for (const id of rule.source_claim_ids ?? []) covered.add(id);
@@ -205,9 +206,10 @@ export function normalizeContrastOutput(output) {
 
 
 export function normalizeApplicationOutput(output, allowedClaimIds) {
-  if (!Array.isArray(output?.application_rules)) throw new Error('APPLICATION_RULES_MISSING');
+  const sourceRules = Array.isArray(output?.application_rules) ? output.application_rules : output?.application_rule ? [output.application_rule] : [];
+  if (!sourceRules.length) throw new Error('APPLICATION_RULES_MISSING');
   const allowed = new Set(allowedClaimIds);
-  const application_rules = output.application_rules.map(item => {
+  const application_rules = sourceRules.map(item => {
     const sourceIds = [...allowed].filter(id => String(item.rule ?? '').includes(id) || String(item.observed_sign ?? '').includes(id));
     if (sourceIds.length === 0 && allowed.size === 1) sourceIds.push([...allowed][0]);
     if (sourceIds.length !== 1) return { ...item, source_claim_ids:[] };
