@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -60,4 +60,24 @@ test('learning record rejects foreign specialist claims', () => {
   const record={specialist_id:'insects_mites',source_claim_ids:['GRAPE-DOWNY-001'],concepts:[{name:'x',summary:'y',source_claim_ids:['GRAPE-DOWNY-001']}],relations:[],contrast_rules:[],unresolved_questions:[],counterfactual_tests:[],consolidated_memory:'x'};
   const valid=validateLearningRecordV2(record,specialist,claims.map(x=>x.id));
   assert.equal(valid.valid,false);
+});
+
+
+test('diagnosis validator rejects cross-crop candidates and foreign claims', () => {
+  const validShape = {
+    scope_status:'in_scope',
+    ranked_differential:[{crop:'grapevine',name:'eriophyid mite injury',source_claim_ids:['GRAPE-MITES-001']}],
+    evidence_for:['upper blisters and lower erineum'],
+    evidence_against:[],
+    confirmation_limit:'Species confirmation requires a specimen.',
+    source_claim_ids:['GRAPE-MITES-001']
+  };
+  assert.equal(validateDiagnosisOutput(validShape,'grapevine',claims.map(x=>x.id)).valid,true);
+  const leaked = structuredClone(validShape);
+  leaked.ranked_differential[0].crop='walnut';
+  leaked.ranked_differential[0].source_claim_ids=['GRAPE-DOWNY-001'];
+  const result = validateDiagnosisOutput(leaked,'grapevine',claims.map(x=>x.id));
+  assert.equal(result.valid,false);
+  assert.ok(result.errors.includes('candidate_crop_mismatch:0'));
+  assert.ok(result.errors.some(x=>x.includes('candidate_out_of_scope_source')));
 });
