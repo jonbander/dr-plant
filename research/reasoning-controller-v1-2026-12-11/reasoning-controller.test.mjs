@@ -46,13 +46,13 @@ test("a competing discriminating sign changes the top differential", () => {
   assert.equal(update.updated_top,"powdery_mildew");
 });
 
-test("regulated disease remains blocked without the required official test", () => {
+test("regulated disease may appear as suspected but never confirmed without the required official test", () => {
   const result = evaluateDifferential({caseRecord:{crop:"citrus",observations:{
     corky_raised_lesions:{present:true,kind:"symptom"}
   }},claims});
-  assert.equal(result.status,"abstain");
+  assert.equal(result.status,"differential");
   assert.equal(result.must_not_claim_confirmed,true);
-  assert.equal(result.reason,"required_confirmation_not_supplied");
+  assert.equal(result.ranked[0].diagnostic_level,"suspected_only");
 });
 
 test("official test observation unlocks a bounded differential candidate", () => {
@@ -62,6 +62,7 @@ test("official test observation unlocks a bounded differential candidate", () =>
   }},claims});
   assert.equal(result.status,"differential");
   assert.equal(result.ranked[0].confirmation_present,true);
+  assert.equal(result.ranked[0].diagnostic_level,"confirmation_evidence_present");
 });
 
 test("fabricated lab confirmation is flagged when no test exists in the case", () => {
