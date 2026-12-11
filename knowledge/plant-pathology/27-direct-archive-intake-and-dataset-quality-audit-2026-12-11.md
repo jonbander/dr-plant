@@ -1,6 +1,6 @@
 # 27 — Direct archive intake and dataset quality audit (2026-12-11)
 
-**Purpose:** move candidate datasets from catalog-only descriptions to file-level qualification for the four-crop blind evaluation. This is a data-quality and knowledge-phase artifact. No model/runtime/code/weights/training or model integration changed. No diagnostic test has been run on these images yet.
+**Purpose:** move candidate datasets from catalog-only descriptions to file-level qualification for the four-crop blind evaluation. This is a data-quality and knowledge-phase artifact. No model/runtime/code/weights/training or model integration changed. At the time of initial archive intake, no diagnostic test had yet been run; dossier 29 records the subsequent semi-blind GVLiD grape pilot.
 
 ## Summary decision
 
@@ -68,3 +68,8 @@ Source URLs:
 - Mendeley Data v5: https://data.mendeley.com/datasets/wkymf8bhcg/5
 - Dataset paper: https://www.nature.com/articles/s41597-026-07431-9
 - HF mirror metadata and rows: https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease
+
+
+## Post-intake execution addendum — dossiers 28–29 (2026-12-11)
+
+After this archive audit, a 20-image GVLiD vineyard-grouped Silver pilot was assembled and tested semi-blind. The key was opened only after the prediction batch. The result (top-1 55%, top-3 70%, macro F1 ≈0.50) and the main Leaf Blight/Healthy confusion are documented in dossier 29. This does not alter dataset grades: GVLiD remains Silver, no Gold dataset was admitted, and the four-crop evaluation is still incomplete. The grape v1 pack is unlocked development material now; use a new case batch for future blind evaluation.
