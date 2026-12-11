@@ -188,8 +188,8 @@ The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4
 |---|---|---|
 | Four-crop literature consolidation | Complete at reference level | Audit 25; L2–L3 ceiling, not case mastery |
 | Evaluation case schema and evidence grades | Defined | Dossier 26; includes provenance, tissue, context, expert/lab reference, duplicate and split grouping |
-| Blind evaluation protocol | Defined, not executed | Sealed answer key, frozen knowledge snapshot, standardized prompts, no feedback during batch |
-| Grapevine candidate field source | Identified; not ingested or case-audited | Mendeley expertized FD/confounder field database; candidate silver-to-gold qualification |
+| Blind evaluation protocol | Defined; one grape Silver pilot executed semi-blind | Protocol dossiers 26–29; key withheld until batch end, but dataset/category context was known in-session; not Gold or fully blind |
+| Grapevine case source | GVLiD v5 pack prepared and tested semi-blind | 20 cases / 20 vineyard identifiers; 11/20 top-1 (55%), 14/20 top-3 (70%), macro F1≈0.50; Leaf Blight top-1 recall 0/5; source visual labels, no case-specific lab confirmation |
 | Citrus candidate field sources | Identified; not ingested or case-audited | Bangladesh lemon dataset and Morocco citrus catalog entry; regional transfer and label semantics need scrutiny |
 | Olive candidate image source | Identified; not ingested or case-audited | 2022 paper dataset; field setting, image rights and independent case units remain unresolved |
 | Walnut field image source leads | Identified, not ingested/case-audited | Halabja–Hawraman Mendeley dataset v3 (3,771 images, expert visual labels, CC BY 4.0) is Silver candidate for mite/charcoal-rot/bug classes only; Wei et al. 2025 brown-spot severity paper is reference-only pending raw-data access/license and split verification. Neither covers the complete Xaj/O. leptostyla differential |
@@ -197,7 +197,7 @@ The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4
 | L5 field validation | Not achieved | No Syrian-coast or comparable regional expert-confirmed field series |
 
 ### Next practical phase
-Qualify the actual source files and case units before any diagnostic run. First pilot target is at least 20 independent cases per crop (80 total), with labels sealed from the assistant. This pilot assesses protocol and failure modes only; it is not a statistically robust mastery claim. Gold cases, class definitions and a pass threshold must be pre-registered before the answer key is opened. No training, runtime, model, labels or weights changes.
+Continue qualifying and assembling Silver/Gold case packs for citrus, olive and walnut; the 20/crop (80 total) target remains incomplete. The grape v1 pack is now unlocked development material and cannot serve as a fresh blind test. L4 remains unearned because this run was semi-blind, source/category context was known in-session, references were visual dataset labels rather than case-specific lab confirmation, and only one crop/source was tested. A future fresh unseen batch needs an independent custodian, a frozen knowledge snapshot, pre-registered thresholds and defensible Gold references. No training, runtime, model, labels or weights changes.
 
 
 ## Direct archive qualification status — dossier 27 (2026-12-11)
@@ -214,9 +214,27 @@ Qualify the actual source files and case units before any diagnostic run. First 
 ### Revised evaluation readiness
 The protocol is defined, and actual archive checks are now complete for the cited downloadable sources. **The 80-case (20/crop) pilot is a target, not a claim that 80 independent qualified cases are already available.** At present, no source is admitted as Gold; the pilot, if assembled from available Silver/reference sources, must be explicitly labelled exploratory and report dataset-specific leakage/label limitations. Walnut's core differential (Xaj and *O. leptostyla*) remains underrepresented, so a balanced four-crop diagnostic blind batch cannot yet be responsibly claimed.
 
-No blind diagnosis run has been performed. No training, code/runtime, model, labels, weights or integration changed.
+At the time of dossier 27 intake, no diagnosis run had been performed; dossier 29 records the subsequent semi-blind grape pilot. No training, code/runtime, model, labels, weights or integration changed.
 
 
 ### GVLiD field grape leaf case-source readiness — dossier 27 update (2026-12-11)
 
 GVLiD v5 is the current leading grapevine leaf pilot source: 3,477 high-resolution images, expert verification by a viticulture expert and reported inter-/intra-rater Cohen κ 0.86/0.92. A row-level audit found 28 vineyard IDs across four classes, enabling a vineyard-grouped selection plan. Boundaries: the article reports 34 vineyards; mirror metadata shows 28 identifiers; all mirror rows have one identical capture date despite the paper's stated July–November 2023 collection period; class counts conflict across the paper/card/row mirror; no leaf/tree IDs or case-specific lab confirmations. The set includes both in-situ and ex-situ imagery. **Status: strong Silver candidate, not Gold.** A vineyard-grouped exploratory pilot is possible if answer keys remain sealed, image files are anonymized, and unreliable environmental metadata is not passed to the diagnostic prompt. This does not establish Mediterranean/Syrian transfer.
+
+
+## GVLiD grape pilot result and current evaluation level — dossier 29 (2026-12-11)
+
+| Measure | Outcome |
+|---|---:|
+| Cases | 20; balanced 5 per dataset reference class |
+| Top-1 | 11/20 (55%) |
+| Top-3 | 14/20 (70%) |
+| Macro recall | 0.55 |
+| Macro F1 | 0.497 |
+| Explicit abstentions | 2 |
+| Leaf Blight top-1 recall | 0/5; top-3 1/5 |
+| Black Rot top-1 recall | 4/5 |
+| Esca top-1 recall | 4/5 |
+| Healthy top-1 recall | 3/5 |
+
+**Interpretation:** this semi-blind Silver run is a useful failure-finding pilot, not expert mastery. It exposes a major Leaf Blight–Healthy confusion. The key and predictions are published after the run in the case-pack branch; v1 is now development/reference material. L4 remains not achieved, and L5 field validation is not achieved. Four-crop case preparation remains in progress.
