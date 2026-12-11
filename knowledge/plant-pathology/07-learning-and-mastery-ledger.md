@@ -321,3 +321,16 @@ Dossier 41 adds symptom references for Black Rot, Esca and the known *Pseudocerc
 ## Walnut core-disease blind-test readiness — dossier 42 (2026-12-11)
 
 The 85% Halabja pilot is narrow and does not test Xaj or *Ophiognomonia leptostyla*. Dossier 42 consolidates the field symptom patterns and confirmation boundaries for Xaj and O. leptostyla, documents that multiple fungi can produce similar walnut leaf necrosis, and audits candidate data sources. The 2025 Xinjiang severity dataset and 2026 Kashmir field dataset are author-request leads only; raw access, license and label semantics remain unresolved. No qualifying public licensed case-level Xaj field image dataset was found in this search pass. A full-differential walnut blind Gold test is therefore not ready; do not use synthetic/web-photo quota filling.
+
+## Four-crop remaining pest differential deep reading — dossier 43 (2026-12-11)
+
+| Topic | New sources | Level | What is now supported | Remaining boundary |
+|---|---|---:|---|---|
+| Grapevine thrips injury | UC IPM; Malta official table-grape IPM; 2026 European vineyard review | L2–L3 | Species/phenology, spring shoot stunting/cupping, berry scarring, injury pattern and alternate-host context | Injury phenotype is nonspecific; specimen needed for species ID; no Syrian specimen-linked field cohort |
+| Citrus *Eutetranychus orientalis* | EPPO PM 3/95 (1), 2023 | L2–L3 | Upper-surface midrib/vein feeding, pale-yellow streaks, low webbing; female specimen microscopy for species | Current local distribution and case-level Mediterranean/Syrian field evidence |
+| Citrus mite guild differential | UF/IFAS 2026–2029 guide | L2 | Rust mites, tetranychid spider mites, broad mites and false spider mites are distinct groups | Florida guide is not Mediterranean prevalence/threshold evidence; specimen-linked regional cases |
+| Olive eriophyids | IOC olive production guide; 2026 Slovenia A. olearius first report | L2–L3 | Paired surface deformation and multiple species/organs; taxonomy/geography varies | Leaf-only A. olearius source labels need specimen/microscopy confirmation; local coastal case data |
+| Walnut cultivar susceptibility | Arnaudov et al. 2014 Bulgaria natural field orchard study | L2–L3 | Cultivar and season/tissue affect susceptibility to G. leptostyla/O. leptostyla and Xaj | Rankings not transferable to Syrian coast; no case-level image dataset |
+| Walnut Xaj epidemiology | Moragón et al. 2023 | L3 provisional | Wetness duration, temperature and phenological stage affect infection risk in tested Mediterranean context | Not natural orchard prevalence; local weather/cultivar validation remains |
+
+Dossier 43 closes several literature-level subgaps, but not the field data gate. Existing pilot case packs remain unlocked and cannot be reused as fresh blind tests. Walnut core Xaj/O. leptostyla Gold case availability remains a blocker. No training/model/runtime/code/labels/weights changes.
