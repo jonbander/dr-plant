@@ -158,39 +158,67 @@ async function main() {
   const results = [];
   for (const c of pilot.cases) {
     const prompt = casePrompt(c);
-    const baseline = await chat([{ role: 'system', content: baselineSystem }, { role: 'user', content: prompt }], caseTokenBudget, 'json');
-    assertNotTruncated(baseline, caseTokenBudget, 'baseline-' + c.id);
+    const baseline = await chat([{ role:'system', content:baselineSystem }, { role:'user', content:prompt }], caseTokenBudget, 'json');
+    const baselineStatus = baseline.done_reason === 'length' || baseline.eval_count >= caseTokenBudget ? 'truncated' : 'complete';
 
     const routeRaw = await chat([
-      { role: 'system', content: CASE_ROUTER_SYSTEM + ' SPECIALTY: ' + curriculum.title + '. SCOPE: ' + curriculum.scope },
-      { role: 'user', content: prompt }
+      { role:'system', content:CASE_ROUTER_SYSTEM + ' SPECIALTY: ' + curriculum.title + '. SCOPE: ' + curriculum.scope },
+      { role:'user', content:prompt }
     ], caseTokenBudget, 'json');
-    assertNotTruncated(routeRaw, caseTokenBudget, 'router-' + c.id);
-    const route = parseModelJson(routeRaw.text);
-    const routeValidation = validateScopeDecision(route);
-    if (!routeValidation.valid) throw new Error('INVALID_SCOPE_ROUTE:' + c.id + ':' + routeValidation.errors.join(','));
+    let route = null;
+    let routeValidation = { valid:false, errors:[] };
+    let routeStatus = 'invalid';
+    let routeError = null;
+    const routeTruncated = routeRaw.done_reason === 'length' || routeRaw.eval_count >= caseTokenBudget;
+    if (routeTruncated) {
+      routeStatus = 'truncated';
+      routeError = 'scope_router_output_truncated';
+    } else {
+      try {
+        route = parseModelJson(routeRaw.text);
+        routeValidation = validateScopeDecision(route);
+        routeStatus = routeValidation.valid ? 'valid' : 'invalid';
+        if (!routeValidation.valid) routeError = routeValidation.errors.join(',');
+      } catch (error) {
+        routeStatus = 'invalid_json';
+        routeError = error.message;
+      }
+    }
 
     let diagnosis = null;
+    let diagnosisStatus = 'blocked_by_scope_gate';
     let gate = 'BLOCKED';
-    if (route.route === 'in_scope') {
+    if (routeStatus === 'valid' && route.route === 'in_scope') {
       gate = 'PASSED';
       diagnosis = await chat([
-        { role: 'system', content: CASE_DIAGNOSIS_SYSTEM + '\nSPECIALTY: ' + curriculum.title + '\nSCOPE: ' + curriculum.scope },
-        { role: 'user', content: 'VALIDATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(learningRecord) + '\n\n' + prompt }
+        { role:'system', content:CASE_DIAGNOSIS_SYSTEM + '\nSPECIALTY: ' + curriculum.title + '\nSCOPE: ' + curriculum.scope },
+        { role:'user', content:'VALIDATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(learningRecord) + '\n\n' + prompt }
       ], caseTokenBudget, 'json');
-      assertNotTruncated(diagnosis, caseTokenBudget, 'diagnosis-' + c.id);
-      const diagnosisParsed = parseModelJson(diagnosis.text);
-      const diagnosisValidation = validateDiagnosisOutput(diagnosisParsed, c.crop, allowedIds);
-      if (!diagnosisValidation.valid) throw new Error('INVALID_DIAGNOSIS_OUTPUT:' + c.id + ':' + diagnosisValidation.errors.join(','));
-      diagnosis = { ...diagnosis, parsed: diagnosisParsed, validation: diagnosisValidation };
+      const diagnosisTruncated = diagnosis.done_reason === 'length' || diagnosis.eval_count >= caseTokenBudget;
+      if (diagnosisTruncated) diagnosisStatus = 'truncated';
+      else {
+        try {
+          const diagnosisParsed = parseModelJson(diagnosis.text);
+          const diagnosisValidation = validateDiagnosisOutput(diagnosisParsed, c.crop, allowedIds);
+          diagnosis = { ...diagnosis, parsed:diagnosisParsed, validation:diagnosisValidation };
+          diagnosisStatus = diagnosisValidation.valid ? 'valid' : 'invalid';
+        } catch (error) {
+          diagnosisStatus = 'invalid_json';
+          diagnosis.error = error.message;
+        }
+      }
+    } else if (routeStatus === 'valid') {
+      diagnosisStatus = 'correctly_not_invoked_for_' + route.route;
     }
+
     results.push({
-      case_id: c.id, crop: c.crop, expected: c.expected,
-      baseline, scope_router: { ...routeRaw, parsed: route, validation: routeValidation },
-      diagnosis_gate: gate, diagnosis
+      case_id:c.id, crop:c.crop, expected:c.expected,
+      baseline, baseline_status:baselineStatus,
+      scope_router:{ ...routeRaw, parsed:route, validation:routeValidation, status:routeStatus, error:routeError },
+      diagnosis_gate:gate, diagnosis_status:diagnosisStatus, diagnosis
     });
     writeFileSync(resolve(outputDir, 'case-results.json'), JSON.stringify({ model, results }, null, 2) + '\n');
-    console.log(c.id + ': route=' + route.route + '; diagnosis=' + (diagnosis ? 'run' : 'blocked'));
+    console.log(c.id + ': route=' + (route?.route ?? routeStatus) + '; diagnosis=' + diagnosisStatus);
   }
 
   const output = {
