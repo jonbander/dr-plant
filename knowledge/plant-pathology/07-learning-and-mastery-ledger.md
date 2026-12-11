@@ -198,3 +198,20 @@ The ten-case check in dossier 25 is synthetic and not L4 case-tested mastery. L4
 
 ### Next practical phase
 Qualify the actual source files and case units before any diagnostic run. First pilot target is at least 20 independent cases per crop (80 total), with labels sealed from the assistant. This pilot assesses protocol and failure modes only; it is not a statistically robust mastery claim. Gold cases, class definitions and a pass threshold must be pre-registered before the answer key is opened. No training, runtime, model, labels or weights changes.
+
+
+## Direct archive qualification status — dossier 27 (2026-12-11)
+
+| Crop | Dataset intake result | Test-grade decision | Consequence |
+|---|---|---|---|
+| Grapevine | Mendeley v2: 1,483 field proximal JPGs; vine-scale expert scouting labels, 744 JSON and 128 masks; 36 duplicate excess JPGs; grouping by orchard/tree remains unverified | Silver candidate | Filter exact duplicates and confirm case-group scope before sealed prompt; not a broad all-disease grape test |
+| Citrus/Morocco | Mendeley v4: 610 image files; 22/610 CSV paths unresolved; CSV split counts differ from archive counts; five of 14 tree IDs and 14 leaf IDs cross existing splits | Exploratory Silver only, not tree-independent Gold | Resolve metadata mismatch; supplied split is not suitable for independent evaluation |
+| Citrus/Bangladesh lemon | Mendeley v3: 17,586 expert-reviewed image-level labels, 18 classes; leaves photographed on plain white background; independent tree grouping not established | Reference-only for in-situ field; Silver for detached-leaf visual classification | Useful for symptom-shape checks but not natural orchard-scene validation |
+| Walnut/Halabja | 3,771 field JPGs; 51 exact duplicate groups (52 extra), all cross-class label conflict; no tree IDs; classes do not cover Xaj/O. leptostyla | Not Gold; limited exploratory reference at best | Walnut core pathogen blind coverage remains blocked |
+| Olive/Khaos | 3,400 JPGs, CCZero declared; 84 duplicate groups (94 extra), including 24 train/test duplicate groups; no tree metadata | Silver only after dedup; supplied test split contaminated | Cannot call the source's built-in test split independent |
+| Walnut brown spot/Tarim | 2025 paper describes 5,120 field images and two expert annotators; raw data only available from authors by request | Promising Gold lead, not in hand | Dataset access/metadata is a blocking dependency |
+
+### Revised evaluation readiness
+The protocol is defined, and actual archive checks are now complete for the cited downloadable sources. **The 80-case (20/crop) pilot is a target, not a claim that 80 independent qualified cases are already available.** At present, no source is admitted as Gold; the pilot, if assembled from available Silver/reference sources, must be explicitly labelled exploratory and report dataset-specific leakage/label limitations. Walnut's core differential (Xaj and *O. leptostyla*) remains underrepresented, so a balanced four-crop diagnostic blind batch cannot yet be responsibly claimed.
+
+No blind diagnosis run has been performed. No training, code/runtime, model, labels, weights or integration changed.
