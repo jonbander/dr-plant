@@ -381,3 +381,10 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **UC IPM Mycocentrospora/Cercosporiosis** and **Al-Nazer & Sghaier-Hammami (2026)** review, DOI 10.15835/nbha54415504: diffuse upper blotches versus lead-grey lower sporulation; microscopy boundary. https://ipm.ucanr.edu/agriculture/olive/mycocentrospora/ ; https://notulaebotanicae.ro/index.php/nbha/article/download/15504/10283/80723
 - **Fernández et al. (2024)**, Chemical and structural heterogeneity of olive leaves and their trichomes, Communications Biology 7:352, DOI 10.1038/s42003-024-06053-4: https://pmc.ncbi.nlm.nih.gov/articles/PMC10960044/
 - **2026 Frontiers olive leaf anatomy study**, DOI 10.3389/fpls.2026.1783046: https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1783046/full
+
+
+## Walnut pilot dataset and case-pack source — dossiers 39–40 (2026-12-11)
+
+- **Mohammed et al., A Labeled Walnut Leaf Disease Original Image Dataset**, Mendeley Data v3, DOI 10.17632/b67kf865yr.3, dataset record CC BY 4.0. Mendeley description reports 3,771 natural outdoor orchard foliar images from Hawraman–Halabja, Iraqi Kurdistan, summer 2025; class labels were verified through expert visual inspection with certified agricultural extension specialists. https://data.mendeley.com/datasets/b67kf865yr
+- Direct file-metadata SHA-256 audit found 51 exact duplicate groups (50 pairs and one triplet), all cross-class conflicts; all duplicate-group members were excluded from the 20-case pack. Selected images were independently hash-verified and pHash-screened.
+- Dossiers 39–40 record the pack preparation and 85% top-1 semi-blind pilot result. The source categories do not include the core Xaj/O. leptostyla walnut differential; no case-specific lab confirmation is stated.
