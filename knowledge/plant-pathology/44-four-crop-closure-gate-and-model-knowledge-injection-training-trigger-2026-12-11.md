@@ -115,3 +115,7 @@ The focused written gaps in grape anthracnose/Botrytis, citrus Phytophthora/root
 
 ### Dossier 56 — research injection started
 The authorized research-only injection experiment has started. A lexical Arabic/English retriever over the 29-claim pack is implemented and behaviorally checked; it is detached from application runtime. The first check returned relevant claims in the top 3 for 6/6 positive queries, abstained for empty/unknown inputs, and prevented cross-crop leakage. One olive vascular query returned both Verticillium and Xylella as a differential rather than forcing a single diagnosis. Full repository CI was not run. No production weights/runtime/labels/manifests changed.
+
+
+### Executed V1 retrieval tests
+The research-only retriever and context formatter were run in the connected Box Node v24.21.0 environment. `node --test research/knowledge-injection-v1/retrieve.test.mjs`: 11 passed, 0 failed. The 14-case regression passed top-1 expected-claim checks after adding stronger basal-internode, serpentine-mine, mixed-cause and HLB midrib/psyllid cues. The CLI context formatter produced source-linked Arabic HLB context with nutrient differential and molecular-confirmation boundary. No production code, runtime, model weights, labels or manifest changed.
