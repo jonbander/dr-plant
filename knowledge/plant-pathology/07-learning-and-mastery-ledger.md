@@ -288,3 +288,10 @@ The four pilots total 80 cases and 45/80 top-1 matches (56.25%) as a **descripti
 
 ### Canonical four-crop pilot summary pointer
 Dossier 36 is the canonical cross-crop summary and next-step gate: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/36-four-crop-pilot-summary-and-error-driven-knowledge-closure-priorities-2026-12-11.md
+
+
+## Citrus error-driven knowledge closure — dossier 37 (2026-12-11)
+
+The low lemon pilot score is now interpreted against a source-label ontology audit. The dataset paper explicitly states that Citrus Canker and Bacterial Blight look similar and labeling was difficult; the two labels use broad Xanthomonas nomenclature without pathovar/case-specific lab evidence. “Curl Virus,” “Deficiency Leaf,” “Dry Leaf,” and “Spider Mites” are also broad syndrome/folder labels, not uniformly causal diagnoses.
+
+Dossier 37 adds authoritative symptom patterns for canker, anthracnose, nutrient deficiency, citrus mites, sooty mould, leafminer and HLB-versus-deficiency. It emphasizes leaf age, vein-pattern symmetry, both-surface inspection, signs versus symptoms and appropriate lab/microscopy confirmation. This is a reference update only; the unlocked lemon pack has not been retested and remains development material.
