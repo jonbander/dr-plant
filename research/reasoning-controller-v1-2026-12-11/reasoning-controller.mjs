@@ -38,7 +38,7 @@ function validateClaim(claim) {
  * @param {Array<{id:string,crop:string,topic:string,supports?:string[],required_signs?:string[],contradicts?:string[],confirmation_level?:string,confirmation_tests?:string[]}>} input.claims
  * @param {number} [input.minimumEvidenceScore=2]
  */
-export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore = 2 }) {
+export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore = 2, minimumSupportHits = 1 }) {
   validateCase(caseRecord);
   if (!Array.isArray(claims)) throw new TypeError("claims must be an array");
   for (const claim of claims) validateClaim(claim);
@@ -50,7 +50,7 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
     .filter(([,v]) => v.present && v.kind === "test").map(([k]) => k));
 
   const evaluated = claims
-    .filter(claim => claim.crop === caseRecord.crop || claim.crop === "cross_crop")
+    .filter(claim => claim.enabled_for_ranking !== false && (claim.crop === caseRecord.crop || claim.crop === "cross_crop"))
     .map(claim => {
       const supports = cleanSet(claim.supports);
       const required = cleanSet(claim.required_signs);
@@ -66,7 +66,7 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
         - (missingRequired.length - explicitlyAbsentRequired.length) * 1
         - contradictions.length * 3;
       const hasDirectEvidence = supportHits.length > 0;
-      const requiredConfirmation = claim.confirmation_level === "laboratory" || claim.confirmation_level === "official";
+      const requiredConfirmation = ["specimen", "laboratory", "official"].includes(claim.confirmation_level);
       const confirmationPresent = (claim.confirmation_tests ?? []).some(id => explicitTests.has(id));
       const confirmationBlocked = requiredConfirmation && !confirmationPresent;
 
@@ -82,7 +82,8 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
         confirmation_required: requiredConfirmation,
         confirmation_present: confirmationPresent,
         confirmation_blocked: confirmationBlocked,
-        eligible_for_visual_differential: hasDirectEvidence && score >= minimumEvidenceScore && !confirmationBlocked
+        eligible_for_visual_differential: hasDirectEvidence && supportHits.length >= (claim.minimum_support_hits ?? minimumSupportHits) && score >= minimumEvidenceScore,
+        diagnostic_level: confirmationBlocked ? "suspected_only" : requiredConfirmation ? "confirmation_evidence_present" : "visual_differential"
       };
     })
     .sort((a,b) => b.score-a.score || a.claim_id.localeCompare(b.claim_id));
@@ -103,6 +104,7 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
     ranked: evaluated,
     selected_topics: eligible.slice(0,3).map(item => item.topic),
     must_not_claim_confirmed: evaluated.some(item => item.confirmation_blocked),
+    confirmation_gaps: evaluated.filter(item => item.confirmation_blocked).map(item => ({ claim_id: item.claim_id, required_level: claims.find(claim => claim.id === item.claim_id)?.confirmation_level ?? "unspecified", required_tests: claims.find(claim => claim.id === item.claim_id)?.confirmation_tests ?? [] })),
     next_step: status === "abstain"
       ? "request_the_single_most_discriminating_missing_observation_or_appropriate_test"
       : "compare_top_differentials_and_check_missing_or_contradictory_signs"
