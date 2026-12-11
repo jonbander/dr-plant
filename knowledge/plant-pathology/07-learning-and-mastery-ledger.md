@@ -316,3 +316,8 @@ This is a strong **narrow source-category pilot**, not a full walnut diagnosis s
 The GVLiD pilot's Leaf Blight category matched top-1 in 0/5 cases and top-3 in 1/5; four references were called Healthy and one Esca. Black Rot and Esca each matched 4/5; Healthy matched 3/5. Dossier 41 audits the source ontology: the GVLiD paper's annotation method is expert visual and lesion-based, but does not specify a pathogen-specific cause for the Leaf Blight folder. Several selected field-scene images lacked obvious lesions at the displayed scale; this is observation, not proof of wrong labels.
 
 Dossier 41 adds symptom references for Black Rot, Esca and the known *Pseudocercospora vitis* Isariopsis leaf-spot differential while explicitly not equating that organism to the GVLiD folder label. The unlocked pack is not retested after this knowledge review.
+
+
+## Walnut core-disease blind-test readiness — dossier 42 (2026-12-11)
+
+The 85% Halabja pilot is narrow and does not test Xaj or *Ophiognomonia leptostyla*. Dossier 42 consolidates the field symptom patterns and confirmation boundaries for Xaj and O. leptostyla, documents that multiple fungi can produce similar walnut leaf necrosis, and audits candidate data sources. The 2025 Xinjiang severity dataset and 2026 Kashmir field dataset are author-request leads only; raw access, license and label semantics remain unresolved. No qualifying public licensed case-level Xaj field image dataset was found in this search pass. A full-differential walnut blind Gold test is therefore not ready; do not use synthetic/web-photo quota filling.
