@@ -553,3 +553,8 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 ## Knowledge pack validation and written assessment — dossier 55 (2026-12-11)
 
 100. **Internal validation report:** dossier 55 records JSON schema/duplicate validation of the 29-claim knowledge pack and a 14-case written-only adversarial coverage assessment. It is not independent expert or field validation.
+
+
+## Research-only retrieval injection experiment V1 — dossier 56 (2026-12-11)
+
+101. **Internal experiment:** lexical retrieval baseline in `research/knowledge-injection-v1/` retrieves source-linked claims from the 29-record pack, with Arabic/English terms, crop filtering, differentials, follow-up and limits. Behavioral checks: 6/6 relevant claims in top 3, 5/6 exact top-1; ambiguous olive vascular query returned both Verticillium and Xylella. Unknown/empty queries abstained and cross-crop filtering passed. Full repository CI was not run.
