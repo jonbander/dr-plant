@@ -47,3 +47,10 @@ Case-pack artifacts:
 - Scorecard: https://github.com/jonbander/dr-plant/blob/knowledge/blind-cases-olive-pilot-v1-2026-12-11/knowledge/plant-pathology/evaluation-cases/olive-pilot-v1/results/scorecard.md
 
 No model/runtime/code/weights/training or integration changes were made.
+
+
+## Reference-label taxonomy and leaf-surface addendum — subsequent review (dossier 38)
+
+Five of seven Healthy references were top-1 called the source “Aculus olearius” class. Direct image review suggests several show the naturally silvery lower surface of mature olive leaves, which is covered by peltate trichomes. This is a plausible visual confounder, not a confirmed explanation for every case.
+
+The Benaki Phytopathological Institute's Greek eriophyid review reports *Aculus olearius* on inflorescences/young fruit in its regional observations, while other olive eriophyids have documented leaf symptoms. Therefore the Turkish dataset's species-specific label is not independently verified by specimen/microscopy. The result remains 45% top-1 agreement with the source visual labels; it is not a validated species-diagnosis score and has not been retested after knowledge review. Dossier 38 documents the morphology and evidence boundaries.
