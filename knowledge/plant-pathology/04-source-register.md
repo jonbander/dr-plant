@@ -543,3 +543,8 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 ## Four-crop taxonomy and source-to-claim consistency audit — dossier 54 (2026-12-11)
 
 98. **Internal cross-file audit:** dossier 54 reconciles canonical working taxa, historical synonyms, source-folder labels, evidence classes and high-impact claim provenance across dossiers 02, 25, 37–53. It is not an external biological source; source support is cross-referenced to the existing numbered register entries.
+
+
+## Structured knowledge pack V1 — 2026-12-11
+
+99. **Internal normalized knowledge pack:** `knowledge-pack-v1.json` contains 29 structured claims across grapevine, citrus, walnut and olive, each with stable ID, crop/topic, statement, evidence class, confidence, differential, follow-up and dossier source pointers. It is a research-only retrieval corpus, not training labels and not runtime enabled.
