@@ -284,3 +284,7 @@ The four pilots total 80 cases and 45/80 top-1 matches (56.25%) as a **descripti
 - **Olive:** reduce Healthy vs Aculus olearius confusion; sharpen mite bronzing/stippling versus peacock-spot lesion criteria and account for detached-leaf capture.
 - **L4 remains unearned**: small semi-blind sets, source class list known, visual labels rather than case-specific lab references, and no independent blind Gold batch. L5 regional field validation is not achieved.
 - No training, runtime, model, code, weights or integration changes.
+
+
+### Canonical four-crop pilot summary pointer
+Dossier 36 is the canonical cross-crop summary and next-step gate: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/36-four-crop-pilot-summary-and-error-driven-knowledge-closure-priorities-2026-12-11.md
