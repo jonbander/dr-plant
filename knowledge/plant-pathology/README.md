@@ -113,3 +113,5 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - [55 — Knowledge pack validation and written assessment closure](55-knowledge-pack-validation-and-written-assessment-closure-2026-12-11.md)
 
 - Research-only injection experiment V1: [report](../../research/knowledge-injection-v1/EXPERIMENT_REPORT.md), [retriever](../../research/knowledge-injection-v1/retrieve.mjs), [tests](../../research/knowledge-injection-v1/retrieve.test.mjs).
+
+- [57 — Repository verification after theoretical closure and injection baseline](57-repository-verification-after-theoretical-closure-and-injection-baseline-2026-12-11.md)
