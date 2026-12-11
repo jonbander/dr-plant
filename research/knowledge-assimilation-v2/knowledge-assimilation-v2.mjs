@@ -59,7 +59,14 @@ export function validateStageOutput(stage, output, allowedClaimIds) {
   if (stage === 'extract' && (output.concepts?.length ?? 0) < allowed.size) errors.push('extract_requires_distinct_concept_per_claim');
   if (stage === 'relate') for (const relation of output.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
   if (stage === 'contrast' && !Array.isArray(output.unresolved_questions)) errors.push('contrast_unresolved_questions_not_array');
-  if (stage === 'apply') for (const rule of output.application_rules ?? []) if (/return\s*\{|apply the knowledge|source_claim_ids/i.test(rule.rule ?? '')) errors.push('application_rule_echoes_prompt');
+  if (stage === 'apply') {
+    const covered = new Set();
+    for (const rule of output.application_rules ?? []) {
+      for (const id of rule.source_claim_ids ?? []) covered.add(id);
+      if (/return\s*\{|apply the knowledge|source_claim_ids/i.test(rule.rule ?? '')) errors.push('application_rule_echoes_prompt');
+    }
+    for (const id of allowed) if (!covered.has(id)) errors.push('application_rule_missing_claim:' + id);
+  }
   if (stage === 'self_test') {
     if (!Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
     if (!Array.isArray(output.counterfactual_tests) || output.counterfactual_tests.length < 2) errors.push('self_test_requires_two_counterfactuals');
@@ -194,4 +201,23 @@ export function normalizeContrastOutput(output) {
     return { contrast_rules:[], unresolved_questions:[...new Set(unresolved)] };
   }
   return { contrast_rules:[], unresolved_questions:Array.isArray(output?.unresolved_questions) ? output.unresolved_questions : ['Model did not produce a structured contrast; human review required.'] };
+}
+
+
+export function normalizeApplicationOutput(output, allowedClaimIds) {
+  if (!Array.isArray(output?.application_rules)) throw new Error('APPLICATION_RULES_MISSING');
+  const allowed = new Set(allowedClaimIds);
+  const application_rules = output.application_rules.map(item => {
+    const sourceIds = [...allowed].filter(id => String(item.rule ?? '').includes(id) || String(item.observed_sign ?? '').includes(id));
+    if (sourceIds.length !== 1) return { ...item, source_claim_ids:[] };
+    const sign = item.observed_sign || 'the claim-specific observed sign';
+    const limit = item.condition || 'the source claim confirmation limit is not met';
+    return {
+      ...item,
+      rule:'If the case explicitly shows ' + sign + ', consider the linked specialist claim as a differential only; do not treat it as species confirmation.',
+      when_not_to_apply:limit,
+      source_claim_ids:sourceIds
+    };
+  });
+  return { application_rules };
 }
