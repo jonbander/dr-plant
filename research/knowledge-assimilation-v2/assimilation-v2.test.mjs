@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -87,4 +87,13 @@ test('extract stage requires one distinct concept per supplied claim', () => {
   const result = validateStageOutput('extract', {concepts:[{name:'generic pest knowledge',summary:'all pests',source_claim_ids:['GRAPE-MITES-001','GRAPE-THRIPS-001']}]}, ['GRAPE-MITES-001','GRAPE-THRIPS-001']);
   assert.equal(result.valid,false);
   assert.ok(result.errors.includes('extract_requires_distinct_concept_per_claim'));
+});
+
+
+test('single-claim extraction normalizer assigns deterministic provenance and required fields', () => {
+  const claim={id:'GRAPE-MITES-001',crop:'grapevine',topic:'eriophyid_mites',evidence_class:'symptom_and_specimen_boundary'};
+  const normalized=normalizeExtractOutput({concepts:[{causal_group:'eriophyid mites',affected_organ:'upper leaf',key_signs:'paired blisters and erineum',limits:['species not confirmed']}]},claim);
+  assert.equal(normalized.concepts[0].name,'eriophyid mites');
+  assert.ok(normalized.concepts[0].summary.includes('paired blisters'));
+  assert.deepEqual(normalized.concepts[0].source_claim_ids,['GRAPE-MITES-001']);
 });
