@@ -90,3 +90,13 @@ test("context builder abstains without a supported crop/query", () => {
   assert.equal(result.status, "abstain");
   assert.deepEqual(result.claimIds, []);
 });
+
+
+test("Arabic asymmetric citrus mottle with psyllids ranks HLB as the leading differential", () => {
+  const result = retrievePlantKnowledge({
+    crop: "citrus",
+    query: "اصفرار غير متناظر على جانبي العرق الوسطي مع وجود حشرات السيليد"
+  });
+  assert.equal(result.status, "retrieved");
+  assert.equal(result.results[0]?.id, "CITRUS-HLB-001");
+});
