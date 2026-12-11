@@ -1,0 +1,211 @@
+{
+  "pack_id": "grape_pilot_v1",
+  "case_count": 20,
+  "qualification": "Silver exploratory blind reasoning only; not Gold or regional field validation",
+  "source": "GVLiD Mendeley Data v5, DOI 10.17632/wkymf8bhcg.5, CC BY 4.0; dataset paper DOI 10.1038/s41597-026-07431-9",
+  "sampling": "20 images, balanced across the four source categories, one image from each of 20 distinct vineyard identifiers in the public mirror; labels are sealed separately",
+  "context_boundary": "Dataset-wide region only. No per-case GPS, source filename, vineyard ID, class label, capture time, weather or lighting passed through the public manifest. Metadata date/weather/lighting were flagged unreliable.",
+  "case_unit_limit": "Image/leaf unit; no verified tree/leaf IDs and no case-specific lab confirmation. Dataset includes both in-situ and ex-situ imagery; background type not supplied per case.",
+  "cases": [
+    {
+      "case_id": "GVLID-A30F5E4E",
+      "image_file": "images/GVLID-A30F5E4E.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-812B6485",
+      "image_file": "images/GVLID-812B6485.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-F49C9F91",
+      "image_file": "images/GVLID-F49C9F91.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-D47F977E",
+      "image_file": "images/GVLID-D47F977E.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-AA2E2E92",
+      "image_file": "images/GVLID-AA2E2E92.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-F5EF55EF",
+      "image_file": "images/GVLID-F5EF55EF.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-575B383E",
+      "image_file": "images/GVLID-575B383E.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-A88C1E98",
+      "image_file": "images/GVLID-A88C1E98.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-94A647E2",
+      "image_file": "images/GVLID-94A647E2.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-0BAC5BD4",
+      "image_file": "images/GVLID-0BAC5BD4.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-AB806D7E",
+      "image_file": "images/GVLID-AB806D7E.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-4F197179",
+      "image_file": "images/GVLID-4F197179.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-18DC1C47",
+      "image_file": "images/GVLID-18DC1C47.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-D6ACF719",
+      "image_file": "images/GVLID-D6ACF719.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-F5A4D6B1",
+      "image_file": "images/GVLID-F5A4D6B1.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-D8DC8615",
+      "image_file": "images/GVLID-D8DC8615.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-B711A8B4",
+      "image_file": "images/GVLID-B711A8B4.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-F8BA7324",
+      "image_file": "images/GVLID-F8BA7324.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-46D02088",
+      "image_file": "images/GVLID-46D02088.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    },
+    {
+      "case_id": "GVLID-F12B9868",
+      "image_file": "images/GVLID-F12B9868.jpg",
+      "crop": "grapevine",
+      "host": "Vitis vinifera",
+      "region_context": "Tasgaon/Sangli, Maharashtra, India (dataset-wide; not a case-specific diagnostic clue)",
+      "cultivar": "not provided in the case prompt",
+      "leaf_side": "not provided in the case prompt",
+      "case_specific_weather": "not provided; source metadata flagged unreliable"
+    }
+  ]
+}
