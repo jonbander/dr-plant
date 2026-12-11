@@ -332,3 +332,6 @@ These records were read at current versions and, for walnut KRI, Morocco citrus 
 - **Olive dataset source cross-identification**: Alshammari et al. (2022) paper describes 3,400 images and engineer-assisted class labels; Kaggle mirror states Denizli, Turkey spring/summer origin and class distribution. These are source-identification context only, not independent license authority: https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/ ; https://www.kaggle.com/datasets/habibulbasher01644/olive-leaf-image-dataset
 
 Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate group statistics, cross-split leakage and metadata inconsistencies. No image archive itself was committed to GitHub.
+
+
+- **GVLiD: GrapeVine Leaf identification of the Diseases**, Mendeley Data v5, DOI 10.17632/wkymf8bhcg.5, CC BY 4.0. Dataset paper: Gayakwad et al., *Scientific Data* 13, 1203 (2026), DOI 10.1038/s41597-026-07431-9. Paper reports expert verification and inter-/intra-rater κ; the HF mirror row audit found vineyard ID and class-count/date metadata discrepancies. Dossier 27 gives the qualification boundary. https://data.mendeley.com/datasets/wkymf8bhcg/5 ; https://www.nature.com/articles/s41597-026-07431-9 ; https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease
