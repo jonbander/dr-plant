@@ -4,6 +4,8 @@
 
 ## Directly audited datasets
 
+> **Correction note (2026-12-11):** The first draft of this dossier contained a misparsed class-count summary. This revision uses the exact archive folder counts and matches the source paper's Table 2. The selected 20-case key and pilot metrics were based on the actual source folder labels and are unchanged.
+
 ### A. Citrus Fruits and Leaves dataset — Rauf et al. / Mendeley Data v2
 - Dataset DOI: 10.17632/3f83gxmv57.2; record license **CC BY 4.0**.
 - Direct archive inspection: 759 image files, 609 leaves and 150 fruits. Leaf class counts: Black spot 171, Canker 163, Greening 204, Melanose 13, Healthy 58. Fruit class counts are separate and are not used in the leaf pilot.
@@ -17,7 +19,7 @@ Archive digests:
 
 ### B. Comprehensive Lemon Leaf Disease Dataset — Mendeley Data v1 original images
 - Dataset DOI: 10.17632/44nrn4593f.1; data record license **CC BY 4.0**. Dataset article: Siam et al., *Data in Brief* 58 (2024), 111244, DOI 10.1016/j.dib.2024.111244.
-- Original archive direct audit: 1,354 JPG images, all 1000×1000. Source class counts: Anthracnose 150, Bacterial Blight 153, Citrus Canker 151, Curl Virus 150, Deficiency Leaf 151, Dry Leaf 186, Healthy Leaf 210, Sooty Mould 153, Spider Mites 150.
+- Original archive direct audit: 1,354 JPG images, all 1000×1000. Correct source class counts (direct directory count, matching the data paper's Table 2): Anthracnose 100, Bacterial Blight 105, Citrus Canker 178, Curl Virus 115, Deficiency Leaf 193, Dry Leaf 186, Healthy Leaf 210, Sooty Mould 153, Spider Mites 114.
 - Data description reports orchard collection in Charpolisha, Jamalpur, Bangladesh, July–September 2024, under agricultural expert guidance. Case-specific background, leaf/tree ID and lab confirmation are not specified. The augmented 9,000-image package was excluded from all evaluation use.
 - Full original archive exact SHA-256: `d6774d1588a2a0fe6c6c7b65cb93e581dc1b262260f9eaa945727873a237f8fa` (matches Mendeley API).
 - Exact duplicate audit: **2 groups, 2 excess files**. One duplicate group is within Dry Leaf; the other is an exact cross-class conflict between Healthy Leaf and Sooty Mould. All members of both groups were excluded from the pilot sample.
