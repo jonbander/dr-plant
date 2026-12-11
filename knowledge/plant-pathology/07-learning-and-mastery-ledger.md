@@ -397,3 +397,18 @@ No model, weights, runtime, labels or training changed in dossier 48.
 | Olive anthracnose | Brugneti et al. 2026 full review | L3 | 19 associated Colletotrichum species in global records; species complexes, coexistence, variable virulence and molecular identification need | Species-level local evidence and leaf-vs-fruit attribution remain open |
 
 The 2026 olive review materially updates older single-species olive anthracnose labels: preserve the *Colletotrichum* complex and species-level uncertainty. Morphology/colony colour alone is not reliable for species assignment. Dossier 49 does not claim Syrian occurrence. No image acquisition or model/training/runtime change.
+
+
+## Citrus disease differential and epidemiology deep reading — dossier 50 (2026-12-11)
+
+| Topic | Sources read | Current theoretical level | Key additions | Remaining boundary |
+|---|---|---:|---|---|
+| Alternaria brown spot | UF/IFAS 2026–2029 full PDF; 2016 Mediterranean isolate study from dossier 16 | L3 | Susceptible host groups, airborne spores, leaf litter, flush/wetness, block-level resistance risk and isolate diversity | Florida host rankings and resistance status not transferable; Mediterranean cultivar/field confirmation |
+| Citrus scab | UF/IFAS 2026–2029 chapter extract | L2–L3 | *E. fawcettii*, host-specific scab, pustules, wetness/splash and coexistence with Alternaria | Full-text read and local cultivar context |
+| Greasy spot | UF/IFAS 2026–2029 chapter extract | L2–L3 | Leaf-litter ascospores, stomatal penetration, long latency, paired-surface leaf signs and greasy-green fruit symptom | Mediterranean relevance and local causal evidence |
+| Melanose | Chaisiri et al. 2022 review | L3 | Dead-twig inoculum, pycnidia, rain-splash conidia, warm/wet epidemiology and molecular species limits | Local incidence and field symptom validation |
+| Canker | USDA APHIS and EPPO PM7/44 | L3 | Multi-organ cratered lesions, wind/rain spread, leafminer wound interaction and regulated confirmation | Current Syrian phytosanitary status |
+| HLB | UF/IFAS current guide extract | L2–L3 | Asymmetric blotchy mottle and strict separation of psyllid presence, symptom suspicion and pathogen confirmation | Regional status and local protocol |
+| Citrus abiotic/nutrient mimics | Existing dossier 17/22 plus physiological framework | L2 | Leaf age, nutrient mobility, root-zone and soil/tissue context | Crop/cultivar-specific diagnostic standards |
+
+Dossier 50 consolidates the written citrus disease differential. It explicitly separates visual suspicion from laboratory/official confirmation and prevents Florida thresholds, cultivar susceptibility or resistance reports from being transferred to Syria. No image acquisition or model/training/runtime change.
