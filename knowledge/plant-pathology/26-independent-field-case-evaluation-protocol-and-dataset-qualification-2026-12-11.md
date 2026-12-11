@@ -159,3 +159,10 @@ Dossier 27 supersedes catalog-only qualification assumptions above where the exa
 - Bangladesh lemon Mendeley v3: expert-reviewed 17,586 image-level categories, but detached leaves are photographed against plain white backgrounds; reference-only for natural field scenes and Silver only for controlled visual symptom recognition.
 
 No blind diagnosis has yet been run. Current pilot designation is Silver/reference-source exploratory only; no dataset is admitted to Gold. See [27 — Direct archive intake and dataset quality audit](27-direct-archive-intake-and-dataset-quality-audit-2026-12-11.md) for counts, archive SHA-256 digests and source boundaries.
+
+
+### GVLiD vineyard field leaf source added — dossier 27 update
+
+A stronger grapevine leaf-image candidate is now documented: GVLiD v5 (Mendeley Data DOI 10.17632/wkymf8bhcg.5; CC BY 4.0), with 3,477 high-resolution images, expert category verification and reported inter-/intra-rater κ 0.86/0.92. It includes vineyard in-situ and neutral-grey ex-situ photos and reports 34 vineyard collection sites.
+
+Direct HF row-metadata audit found 28 vineyard IDs in the mirror, one capture date on all 3,477 rows that conflicts with the paper's July–November 2023 collection period, near-even lighting/weather category distributions, and conflicting class counts between article prose, HF card and mirror rows. Leaf/tree case identifiers and per-image lab confirmation are not documented. This makes GVLiD a **strong Silver candidate for vineyard-grouped exploratory blind leaf reasoning**, not Gold. If a pilot case pack is assembled, case labels must be tied to the exact image-row snapshot and the suspicious environmental metadata must be omitted from case prompts. See dossier 27.
