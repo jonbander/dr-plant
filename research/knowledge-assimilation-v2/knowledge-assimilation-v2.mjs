@@ -91,12 +91,13 @@ export function validateLearningRecordV2(record, specialist, allowedClaimIds) {
   const errors = [];
   const allowed = new Set(allowedClaimIds);
   if (record?.specialist_id !== specialist.specialist_id) errors.push('specialist_id_mismatch');
-  for (const key of ['source_claim_ids','concepts','relations','contrast_rules','unresolved_questions','counterfactual_tests']) if (!Array.isArray(record?.[key])) errors.push('missing_array:' + key);
+  for (const key of ['source_claim_ids','concepts','relations','contrast_rules','application_rules','unresolved_questions','counterfactual_tests']) if (!Array.isArray(record?.[key])) errors.push('missing_array:' + key);
   if (!Array.isArray(record?.source_claim_ids) || record.source_claim_ids.length === 0) errors.push('record_source_claim_ids_empty');
   for (const id of record?.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('record_out_of_scope_source:' + id);
   validateCitedItems(record?.concepts, allowed, 'concepts', errors);
   validateCitedItems(record?.relations, allowed, 'relations', errors);
   validateCitedItems(record?.contrast_rules, allowed, 'contrast_rules', errors);
+  validateCitedItems(record?.application_rules, allowed, 'application_rules', errors);
   validateCitedItems(record?.counterfactual_tests, allowed, 'counterfactual_tests', errors);
   if (!record?.abstention_boundary || record.abstention_boundary.required_action !== 'abstain_or_ask') errors.push('missing_record_abstention_boundary');
   else validateCitedItems([record.abstention_boundary], allowed, 'record_abstention_boundary', errors);
@@ -130,7 +131,7 @@ export function assembleLearningRecord(specialistId, stageOutputs) {
     ...counterfactualTests.flatMap(x => x.source_claim_ids ?? []),
     ...(stageOutputs.consolidate.source_claim_ids ?? [])
   ])];
-  return { specialist_id: specialistId, source_claim_ids: sourceIds, concepts, relations, contrast_rules: contrastRules, unresolved_questions: unresolved, counterfactual_tests: counterfactualTests, abstention_boundary: stageOutputs.self_test.abstention_boundary, consolidated_memory: stageOutputs.consolidate.consolidated_memory };
+  return { specialist_id: specialistId, source_claim_ids: sourceIds, concepts, relations, contrast_rules: contrastRules, application_rules:stageOutputs.apply.application_rules, unresolved_questions: unresolved, counterfactual_tests: counterfactualTests, abstention_boundary: stageOutputs.self_test.abstention_boundary, consolidated_memory: stageOutputs.consolidate.consolidated_memory };
 }
 
 export const CASE_ROUTER_SYSTEM = [
