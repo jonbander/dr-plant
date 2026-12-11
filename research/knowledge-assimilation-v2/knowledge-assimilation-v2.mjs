@@ -364,3 +364,30 @@ export function deterministicScopeGate(caseData, specialistId) {
   if (hasCue(text,/marginally scorched after drought|scorched after drought/i)) return { route:'out_of_specialty', matched_cues:['drought_scorch'], reason:'Explicit drought-associated scorch is an abiotic pattern outside insect and mite scope.' };
   return { route:'insufficient_evidence', matched_cues:[], reason:'No required insect or mite injury discriminator is explicitly observed.' };
 }
+
+
+export function buildCaseSpecificMemory(record, crop, claims) {
+  const cropIds = new Set(claims.filter(claim => claim.crop === crop).map(claim => claim.id));
+  const keep = item => Array.isArray(item?.source_claim_ids) && item.source_claim_ids.length > 0 && item.source_claim_ids.every(id => cropIds.has(id));
+  const filtered = {
+    specialist_id:record.specialist_id,
+    crop,
+    source_claim_ids:[...cropIds],
+    concepts:(record.concepts ?? []).filter(keep),
+    relations:(record.relations ?? []).filter(keep),
+    contrast_rules:(record.contrast_rules ?? []).filter(keep),
+    application_rules:(record.application_rules ?? []).filter(keep),
+    counterfactual_tests:(record.counterfactual_tests ?? []).filter(keep),
+    abstention_boundary:{
+      ...record.abstention_boundary,
+      source_claim_ids:[...cropIds]
+    },
+    unresolved_questions:(record.unresolved_questions ?? []).filter(question => !claims.some(claim => claim.crop !== crop && question.includes(claim.id)))
+  };
+  const lines = ['SPECIALIST: ' + filtered.specialist_id, 'CROP: ' + crop, 'Only use the crop-specific claims below.'];
+  for (const concept of filtered.concepts) lines.push('- [' + concept.source_claim_ids.join(', ') + '] ' + concept.name + ': ' + concept.summary);
+  for (const rule of filtered.application_rules) lines.push('- APPLICATION: ' + rule.rule + ' Not applicable when: ' + rule.when_not_to_apply);
+  lines.push('ABSTENTION: ' + filtered.abstention_boundary.condition + ' Action: abstain or ask if no crop-specific discriminator is observed.');
+  filtered.consolidated_memory = lines.join('\n');
+  return filtered;
+}
