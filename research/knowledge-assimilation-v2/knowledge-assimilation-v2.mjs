@@ -57,7 +57,13 @@ export function validateStageOutput(stage, output, allowedClaimIds) {
     if (!Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
   } else validateCitedItems(output[key], allowed, key, errors);
   if (stage === 'relate') for (const relation of output.relations ?? []) if (!RELATION_TYPES.has(relation.type)) errors.push('invalid_relation_type:' + relation.type);
-  if (stage === 'self_test' && !Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
+  if (stage === 'self_test') {
+    if (!Array.isArray(output.unresolved_questions)) errors.push('unresolved_questions_not_array');
+    if (!Array.isArray(output.counterfactual_tests) || output.counterfactual_tests.length < 2) errors.push('self_test_requires_two_counterfactuals');
+    const boundary = output.abstention_boundary;
+    if (!boundary || boundary.required_action !== 'abstain_or_ask') errors.push('missing_explicit_abstention_boundary');
+    else validateCitedItems([boundary], allowed, 'abstention_boundary', errors);
+  }
   return { valid: errors.length === 0, errors };
 }
 
@@ -75,6 +81,7 @@ export function validateLearningRecordV2(record, specialist, allowedClaimIds) {
   const allowed = new Set(allowedClaimIds);
   if (record?.specialist_id !== specialist.specialist_id) errors.push('specialist_id_mismatch');
   for (const key of ['source_claim_ids','concepts','relations','contrast_rules','unresolved_questions','counterfactual_tests']) if (!Array.isArray(record?.[key])) errors.push('missing_array:' + key);
+  if (!Array.isArray(record?.source_claim_ids) || record.source_claim_ids.length === 0) errors.push('record_source_claim_ids_empty');
   for (const id of record?.source_claim_ids ?? []) if (!allowed.has(id)) errors.push('record_out_of_scope_source:' + id);
   validateCitedItems(record?.concepts, allowed, 'concepts', errors);
   validateCitedItems(record?.relations, allowed, 'relations', errors);
