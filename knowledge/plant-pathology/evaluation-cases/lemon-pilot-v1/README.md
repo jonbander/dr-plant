@@ -25,3 +25,7 @@ The source describes 1,354 original 1000×1000 JPG images collected from orchard
 ## Case-unit and interpretation limits
 
 The selected cases are image/leaf units; no tree/orchard IDs are present. Labels were prepared with agricultural expert assistance, but case-specific laboratory confirmation is not stated. The source paper does not specify exact per-image capture backgrounds. Scores must be reported as agreement with the dataset's visual reference labels, not proven pathogen identification or Syrian/Mediterranean validation.
+
+## Label ontology caveat
+
+The source data paper itself notes that Citrus Canker and Bacterial Blight look very similar and that labels were difficult; some source classes are broad visual syndromes rather than case-specific lab diagnoses. The post-test knowledge review is documented here: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/37-citrus-pilot-error-driven-diagnostic-ontology-and-differential-closure-2026-12-11.md

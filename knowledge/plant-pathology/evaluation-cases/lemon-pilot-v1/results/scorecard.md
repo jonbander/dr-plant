@@ -56,6 +56,12 @@ Rows = reference label; columns = top-1 prediction. Full CSV is included as `con
 - LEMON-67337265 was called “Citrus Leafminer” (outside the source classes); its reference was Curl Virus, which was present at top-2. This may be an out-of-set visual feature or label ambiguity; it does not by itself prove the reference label wrong.
 - Four cases were flagged for abstention; one had a correct top-1 reference guess, three did not.
 
+## Reference-label ontology caveat from subsequent review (dossier 37)
+
+The dataset paper explicitly states that Citrus Canker and Bacterial Blight look very similar and that labeling was difficult. Its Bacterial Blight class uses broad *Xanthomonas axonopodis* nomenclature while Citrus Canker is described as *Xanthomonas*; pathovar-specific or case-level lab evidence is not given. The paper also defines Curl Virus broadly to include nonviral curling causes, Deficiency Leaf as a multi-nutrient umbrella, Dry Leaf with a generic dried-leaf/culinary description, and Spider Mites without species identification. These are expert-assisted visual folder labels, not uniformly causal diagnoses. This weakens label reliability; it does not erase the pilot's 40% top-1 result and the pack has not been retested after knowledge updates.
+
+Detailed differential and confirmation boundaries: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/37-citrus-pilot-error-driven-diagnostic-ontology-and-differential-closure-2026-12-11.md
+
 ## Interpretation and limits
 
 This is a 20-case **semi-blind image-label match**, not a fully independent Gold diagnostic test. Dataset identity and category set were known in-session before the prediction batch; only case-to-label mapping remained sealed. The labels are expert-assisted visual categories, not case-specific laboratory-confirmed causes. The sample is small, from one source/region, and lacks tree/orchard grouping. The original source archive also contained two exact duplicate groups, one cross-class label conflict; these were excluded from the selected case pool.
