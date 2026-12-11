@@ -82,7 +82,7 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
         confirmation_required: requiredConfirmation,
         confirmation_present: confirmationPresent,
         confirmation_blocked: confirmationBlocked,
-        eligible_for_visual_differential: hasDirectEvidence && supportHits.length >= (claim.minimum_support_hits ?? minimumSupportHits) && score >= minimumEvidenceScore,
+        eligible_for_visual_differential: hasDirectEvidence && contradictions.length === 0 && explicitlyAbsentRequired.length === 0 && supportHits.length >= (claim.minimum_support_hits ?? minimumSupportHits) && score >= minimumEvidenceScore,
         diagnostic_level: confirmationBlocked ? "suspected_only" : requiredConfirmation ? "confirmation_evidence_present" : "visual_differential"
       };
     })

@@ -67,3 +67,15 @@ No production integration until held-out and independently reviewed evaluation d
 - revises rankings appropriately when discriminating evidence changes;
 - abstains on underspecified and open-set cases;
 - preserves source provenance and crop boundaries.
+## Adversarial step 2 — revision, contradictions, and next observation
+
+- `adversarial-reasoning.test.mjs` adds paired vague→discriminating cases, explicit counter-evidence, wrong-crop inputs, negative-vs-positive lab-test semantics, fabricated-confirmation checks, and coexistence of independent causes.
+- `next-observation-selector.mjs` selects one currently unobserved crop-linked feature, prioritizing specificity and separation of the leading candidates. It does not infer the feature from an image or free text; it only chooses what a human/model adapter should ask/check next. Laboratory tests are not suggested as the first field observation by default.
+- **Bug found and fixed:** a claim with enough positive support could still pass despite an explicitly observed contradiction. The controller now blocks differential eligibility when a mapped contradiction or explicitly absent required sign is present; the contradiction remains visible in the audit output.
+- The selector and controller remain research-only. Their deterministic tests validate software behavior, not biological diagnostic accuracy.
+
+Additional commands:
+
+```bash
+node --test research/reasoning-controller-v1-2026-12-11/adversarial-reasoning.test.mjs
+```
