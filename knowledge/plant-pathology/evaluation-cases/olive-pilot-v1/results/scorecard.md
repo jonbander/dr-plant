@@ -42,6 +42,14 @@ Rows = reference label; columns = top-1 prediction. Full CSV is included as `con
 - **Healthy** was poorly recognized (1/7 top-1); five healthy references were top-1 called *Aculus olearius*. The model over-predicted Aculus (9 guesses vs 6 reference cases) and under-predicted Healthy (3 guesses vs 7 references).
 - Two low-confidence cases were flagged for abstention; both top-1 guesses matched the reference label, while confidence/abstention behavior was inconsistent.
 
+## Reference-label taxonomy and leaf-surface caveat from subsequent review (dossier 38)
+
+Five of seven Healthy references were top-1 called the source “Aculus olearius” class. Direct image review suggests several show the naturally silvery lower surface of mature olive leaves, which is covered by peltate trichomes; this is a plausible visual confounder, not a proven explanation for every case. The selected images lacked leaf-side metadata.
+
+A Benaki Phytopathological Institute regional Greek eriophyid review reports *Aculus olearius* on inflorescences/young fruit in its observations, while other olive eriophyids have documented leaf symptoms. This makes the dataset's species-specific label unverified for leaf-only images without specimen/microscopy; it does not prove the Turkish source labels false. The result remains 45% top-1 agreement with source visual labels, not a species-confirmed diagnostic score. The pack has not been retested after this knowledge review.
+
+Detailed review: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/38-olive-pilot-error-driven-mite-taxonomy-and-leaf-surface-differential-2026-12-11.md
+
 ## Interpretation and limits
 
 This is a 20-case **semi-blind image-label matching pilot**, not a fully independent Gold diagnostic test. Dataset identity and source category set were known in-session; only case-to-label mapping remained sealed. Images are detached leaves on a controlled light background, not in-situ canopy scenes. Labels were assigned by an agricultural engineer with subject-matter expertise according to the source paper, but no case-specific laboratory confirmation is stated. The sample contains only three source classes and does not test cercosporiosis, Xylella-associated scorch, abiotic stress or the full olive differential.

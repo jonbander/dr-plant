@@ -27,3 +27,7 @@ Alshammari et al. (2022), *Olive Disease Classification Based on Vision Transfor
 Full archive audit: 3,400 images at 800×600. SHA-256 scan found 84 exact-duplicate groups (78 pairs, three triplets, two quadruplets and one quintet), 94 excess copies, 178 file records involved, 24 duplicate groups crossing train/test, and zero cross-class duplicate groups. All duplicate-group members were excluded from the case pool, leaving 3,222 eligible images. The selected 20 images have zero exact duplicates and zero pHash pairs at Hamming distance ≤8.
 
 The sample contains six cases per each of three source classes plus two randomly selected extra class cases. The case unit is one image/leaf; no tree/orchard metadata is available. Scores are agreement with the source visual labels, not confirmed pathogen identification or Syrian/Mediterranean field validation.
+
+## Taxonomy/leaf-surface caveat
+
+The source class “Aculus olearius” is not independently verified for leaf-only images by mite specimen or microscopy. Mature olive leaves naturally have a silvery lower surface due to peltate trichomes, which plausibly confounded some Healthy cases. This does not prove the source labels false; see the post-test review: https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/38-olive-pilot-error-driven-mite-taxonomy-and-leaf-surface-differential-2026-12-11.md
