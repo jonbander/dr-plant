@@ -104,3 +104,10 @@ Dossier 48 deepens the disease biology and foliar differential for all four crop
 
 ### Dossier 53–54 gate update
 The focused written gaps in grape anthracnose/Botrytis, citrus Phytophthora/root and nutrition, walnut abiotic/senescence, and olive Verticillium/abiotic differential were addressed in dossier 53. Dossier 54 completed a manual taxonomy/synonym and source-to-claim consistency review for the high-impact claims and overclaims. Track A now has two remaining operational tasks: (1) package the normalized knowledge into a machine-readable, source-linked corpus and run duplicate/contradiction lint; (2) complete a written-only adversarial assessment with newly authored text cases. Images and local field cases remain Track B, not blockers.
+
+
+### Dossier 55 — Track A closure and research-injection trigger (2026-12-11)
+
+**Track A is now CLOSED** for the defined leaf-first four-crop scope. Dossiers 48–53 closed the focused written gaps; dossier 54 reconciled the high-impact taxonomy and source-to-claim conflicts; `knowledge-pack-v1.json` contains 29 structured source-linked claims and passed schema/duplicate validation; dossier 55 records a 14-case written-only adversarial coverage assessment. The authored-key rubric result is not an independent blind model score.
+
+**User-authorized next step is triggered:** begin an isolated, reversible research-only knowledge-injection experiment. Preserve current weights, production runtime, labels and manifests. Compare retrieval-based source-linked injection against direct context injection. Do not wait for images. Track B remains open and separate; it is required for field-performance claims, local status and production promotion, not for this research experiment.
