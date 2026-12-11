@@ -111,3 +111,5 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - [54 — Four-crop taxonomy and source-to-claim consistency audit](54-four-crop-taxonomy-and-source-to-claim-consistency-audit-2026-12-11.md)
 - [Knowledge Pack V1 — source-linked structured JSON](knowledge-pack-v1.json)
 - [55 — Knowledge pack validation and written assessment closure](55-knowledge-pack-validation-and-written-assessment-closure-2026-12-11.md)
+
+- Research-only injection experiment V1: [report](../../research/knowledge-injection-v1/EXPERIMENT_REPORT.md), [retriever](../../research/knowledge-injection-v1/retrieve.mjs), [tests](../../research/knowledge-injection-v1/retrieve.test.mjs).
