@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -103,4 +103,13 @@ test('narrative contrast summaries are not accepted as discriminating rules', ()
   const normalized=normalizeContrastOutput({contrast_rules:{'GRAPE-MITES-001':'A general summary without a supported differential discriminator.'},unresolved_questions:[]});
   assert.deepEqual(normalized.contrast_rules,[]);
   assert.ok(normalized.unresolved_questions[0].includes('No accepted discriminator'));
+});
+
+
+test('application normalization requires an explicit source claim ID', () => {
+  const normalized=normalizeApplicationOutput({application_rules:[{observed_sign:'serpentine mines',condition:'species confirmation still needs limits',rule:'Apply CITRUS-LEAFMINER-001 source claim'}]},['CITRUS-LEAFMINER-001']);
+  assert.deepEqual(normalized.application_rules[0].source_claim_ids,['CITRUS-LEAFMINER-001']);
+  assert.ok(normalized.application_rules[0].rule.startsWith('If the case explicitly shows'));
+  const invalid=normalizeApplicationOutput({application_rules:[{observed_sign:'yellowing',condition:'unknown',rule:'Apply a claim'}]},['CITRUS-LEAFMINER-001']);
+  assert.deepEqual(invalid.application_rules[0].source_claim_ids,[]);
 });
