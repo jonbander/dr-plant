@@ -505,3 +505,14 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 74. **Chaisiri et al. (2022), Diaporthe citri: A Fungal Pathogen Causing Melanose Disease.** https://doi.org/10.3390/plants11121600 — review of dead-wood inoculum, pycnidia/conidia, splash dispersal and molecular identification.
 75. **2016 Mediterranean citrus Alternaria isolate study.** https://doi.org/10.1371/journal.pone.0163255 — Italy/Spain isolate diversity and pathogenicity evidence.
 76. **EPPO PM 7/44 (2), citrus canker (2023).** https://doi.org/10.1111/epp.12913 — official diagnostic boundary retained from dossier 45.
+
+
+## Grapevine powdery mildew and olive mite/vascular differential — dossier 51 (2026-12-11)
+
+77. **INRAE Ephytia — Grapevine Powdery Mildew, main symptoms.** https://ephytia.inrae.fr/en/Contents/view/6968/Grapevine-Main-symptoms — full page read for leaf, shoot, inflorescence and berry symptom progression.
+78. **INRAE Ephytia — Grapevine Powdery Mildew, biology and epidemiology.** https://ephytia.inrae.fr/en/C/7006/Grapevine-Biology-epidemiology — full page read for overwintering, primary inoculum, conidia, polycyclic spread and moisture/cultivar context.
+79. **UC IPM — Olive Mite (*Oxycenus maxwelli*).** https://ipm.ucanr.edu/agriculture/olive/olive-mite/ — full page read for eriophyid biology and leaf/bud/flower injury.
+80. **International Olive Council — Production Techniques in Olive Growing, eriophyid mite section.** https://www.internationaloliveoil.org/wp-content/uploads/2019/12/Olivicultura_eng.pdf — species list and historic Mediterranean range statements.
+81. **UC IPM — Olive Peacock Spot.** https://ipm.ucanr.edu/agriculture/olive/peacock-spot/ — lesion/latency/defoliation reference.
+82. **UC IPM — Olive Verticillium Wilt.** https://ipm.ucanr.edu/agriculture/olive/verticillium-wilt/ — symptom and biology extract; full page retrieval unavailable in this pass.
+83. **Frontiers in Plant Science (2023), Confronting stresses affecting olive cultivation from the holobiont perspective.** https://doi.org/10.3389/fpls.2023.1261754 — olive mite guilds and stress interactions.
