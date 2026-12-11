@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -112,4 +112,16 @@ test('application normalization requires an explicit source claim ID', () => {
   assert.ok(normalized.application_rules[0].rule.startsWith('If the case explicitly shows'));
   const invalid=normalizeApplicationOutput({application_rules:[{observed_sign:'yellowing',condition:'unknown',rule:'Apply a claim'}]},['CITRUS-LEAFMINER-001']);
   assert.deepEqual(invalid.application_rules[0].source_claim_ids,['CITRUS-LEAFMINER-001']);
+});
+
+
+test('self-test normalization labels code-derived counterfactuals and preserves source IDs', () => {
+  const normalized=normalizeSelfTestOutput({
+    counterfactual_tests:[{test:'If the case shows black fecal specks, consider thrips feeding.',source_claim_id:'GRAPE-THRIPS-001'}],
+    abstention_boundary:'No relevant pest signs are observed.'
+  },['GRAPE-THRIPS-001']);
+  assert.equal(normalized.counterfactual_tests.length,1);
+  assert.ok(normalized.counterfactual_tests[0].changed_observation.includes('Remove the observed sign'));
+  assert.equal(normalized.counterfactual_tests[0].normalization_origin,'code_derived_from_model_proposed_positive_sign_not_model_authored_counterfactual');
+  assert.equal(normalized.abstention_boundary.required_action,'abstain_or_ask');
 });
