@@ -9,6 +9,7 @@
 - `public_manifest.json`: case IDs and non-answer-revealing source-wide context. It does not contain the sealed labels, source row indexes, vineyard IDs, source filenames, image URLs, or precise coordinates.
 - `results/answer_key_public.csv`: reference labels, published after the first run was completed. This pack is now unlocked and must not be reused as a new blind test.
 - `results/first_semi_blind_run_predictions.csv`: submitted top-1/top-3 guesses and confidence before key opening.
+- `results/confusion_matrix.csv` and `results/scorecard.md`: metrics, confusion matrix and limitations.
 - `results/scorecard.md`: metrics, confusion matrix and limitations. The original private key has been sanitized for public release; signed URLs and unreliable case-level weather/lighting fields are omitted.
 
 ## Blind run instructions
