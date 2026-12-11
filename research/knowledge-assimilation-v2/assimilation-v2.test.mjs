@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const pilot = JSON.parse(readFileSync(new URL('./pilots/insects-mites/pilot-cases.json', import.meta.url), 'utf8'));
 import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory, deterministicScopeGate, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
