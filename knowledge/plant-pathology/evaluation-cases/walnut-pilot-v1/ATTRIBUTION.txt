@@ -1,0 +1,2 @@
+Dataset: A Labeled Walnut Leaf Disease Original Image Dataset, Mendeley Data v3, DOI 10.17632/b67kf865yr.3, dataset record CC BY 4.0.
+Images were re-encoded to remove EXIF and assigned opaque IDs; source attribution and license are retained here.
