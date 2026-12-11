@@ -100,3 +100,5 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - Extend with reviewed disease dossiers and update the evidence register as sources are read.
 
 - [46 — Grapevine and walnut authoritative foliar differential cross-check](46-grapevine-walnut-authoritative-foliar-differential-crosscheck-2026-12-11.md)
+
+- [47 — Four-crop theoretical pest and foliar pathology closure expansion](47-four-crop-theoretical-pest-and-foliar-pathology-closure-expansion-2026-12-11.md)
