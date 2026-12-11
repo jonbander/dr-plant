@@ -295,3 +295,10 @@ Dossier 36 is the canonical cross-crop summary and next-step gate: https://githu
 The low lemon pilot score is now interpreted against a source-label ontology audit. The dataset paper explicitly states that Citrus Canker and Bacterial Blight look similar and labeling was difficult; the two labels use broad Xanthomonas nomenclature without pathovar/case-specific lab evidence. “Curl Virus,” “Deficiency Leaf,” “Dry Leaf,” and “Spider Mites” are also broad syndrome/folder labels, not uniformly causal diagnoses.
 
 Dossier 37 adds authoritative symptom patterns for canker, anthracnose, nutrient deficiency, citrus mites, sooty mould, leafminer and HLB-versus-deficiency. It emphasizes leaf age, vein-pattern symmetry, both-surface inspection, signs versus symptoms and appropriate lab/microscopy confirmation. This is a reference update only; the unlocked lemon pack has not been retested and remains development material.
+
+
+## Olive error-driven knowledge closure — dossier 38 (2026-12-11)
+
+The pilot's Healthy-vs-source-“Aculus olearius” confusion is now reviewed against leaf anatomy and eriophyid taxonomy. Mature olive leaves naturally have dense peltate trichomes on the lower surface, producing a silvery/gray appearance; several Healthy images predicted as mite-associated show that surface. This is a plausible confounder, not a proven case-by-case cause.
+
+A regional Greek eriophyid source reports *Aculus olearius* on inflorescences/young fruit in its observations, while other olive eriophyids (including *Oxycenus maxwelli* and *Ditrymacus athiasella*) have documented leaf symptoms. This makes the dataset's leaf-only species attribution unverified without mite specimens/microscopy; it does not prove the Turkish source labels false. Dossier 38 refines peacock spot versus cercosporiosis and preserves the species-confirmation boundary. The unlocked olive pack has not been retested.
