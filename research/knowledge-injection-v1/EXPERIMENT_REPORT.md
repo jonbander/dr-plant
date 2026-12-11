@@ -51,3 +51,10 @@ The lexical baseline can retrieve relevant source-linked theory and preserve unc
 ## 5. Status
 
 Research-only knowledge injection V1 started. The theoretical reference remains closed for its defined scope. The current runtime and all model weights remain unchanged. Track B field validation remains open.
+
+
+## 6. Executed test result — Box Node runtime
+
+Command: `node --test research/knowledge-injection-v1/retrieve.test.mjs`
+
+Result: **11 passed, 0 failed** (Node v24.21.0). The first run after adding HLB Arabic cues surfaced an outdated expected top-1 in the earlier regression case; the expected result was corrected to HLB because asymmetric midrib mottle plus psyllids made it the intended leading differential, with nutrient deficiency retained as an alternative. The rerun passed all 11 tests. The CLI context builder was also run on an Arabic HLB-like description; it returned HLB first, nutrient deficiency second, and included the requirement for validated molecular testing and the regional-status limitation.
