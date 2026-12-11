@@ -412,3 +412,15 @@ The 2026 olive review materially updates older single-species olive anthracnose 
 | Citrus abiotic/nutrient mimics | Existing dossier 17/22 plus physiological framework | L2 | Leaf age, nutrient mobility, root-zone and soil/tissue context | Crop/cultivar-specific diagnostic standards |
 
 Dossier 50 consolidates the written citrus disease differential. It explicitly separates visual suspicion from laboratory/official confirmation and prevents Florida thresholds, cultivar susceptibility or resistance reports from being transferred to Syria. No image acquisition or model/training/runtime change.
+
+
+## Grapevine powdery mildew and olive mite/vascular differential — dossier 51 (2026-12-11)
+
+| Topic | Sources read | Current theoretical level | Key additions | Remaining boundary |
+|---|---|---:|---|---|
+| Grapevine powdery mildew | INRAE Ephytia full symptom and biology pages | L3 | Full organ-specific symptom progression; bud mycelium vs cleistothecia; wind-dispersed conidia; polycyclic cycle; no free-water requirement; berry cracking and Botrytis/sour-rot secondary entry | Keep cultivar/season values regional; don't infer genotype from flag shoot |
+| Olive eriophyid mite guild | IOC production guide; UC IPM *O. maxwelli*; 2023 review | L2–L3 | Multiple species and organs; sickle-shaped leaves, bud/flower effects; magnification and specimen ID required | Current Syrian species checklist and specimen-backed local records |
+| Olive peacock spot | UC IPM | L3 | Latency, retained leaves, lower-canopy bias and seasonal defoliation observation bias | Regional seasonal model and local cultivar response |
+| Olive Verticillium wilt | UC IPM extract | L2 | Early branch wilt, possible absence of obvious xylem darkening in olive, strain/cultivar/inoculum effects | Full source read, lab differential and local evidence |
+
+Dossier 51 closes a full-text reading gap for grape powdery mildew and deepens the olive mite/vascular differential. No local prevalence is inferred. No image acquisition or model/training/runtime change.
