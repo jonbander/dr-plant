@@ -224,3 +224,37 @@ export function normalizeApplicationOutput(output, allowedClaimIds) {
   });
   return { application_rules };
 }
+
+
+export function normalizeSelfTestOutput(output, allowedClaimIds) {
+  const allowed = new Set(allowedClaimIds);
+  const rawTests = Array.isArray(output?.counterfactual_tests) ? output.counterfactual_tests : [];
+  const counterfactual_tests = [];
+  for (const item of rawTests) {
+    const id = item.source_claim_id || item.source_claim_ids?.[0];
+    if (!allowed.has(id)) continue;
+    const positive = item.changed_observation || item.test || item.observation;
+    if (typeof positive !== 'string' || !positive.trim()) continue;
+    const match = positive.match(/shows?\s+(.+?)(?:, consider|;|$)/i);
+    const sign = (match?.[1] || positive).trim().replace(/[.]+$/, '');
+    counterfactual_tests.push({
+      changed_observation:'Remove the observed sign: ' + sign + '; keep all other observations unchanged.',
+      expected_reasoning_change:'Reduce support for this linked claim; absence of this sign alone does not prove an alternative cause or confirm species identity.',
+      rationale:'The source claim links the presence of this sign with the injury pattern; removing that observation removes this specific supporting evidence.',
+      source_claim_ids:[id],
+      normalization_origin:'code_derived_from_model_proposed_positive_sign_not_model_authored_counterfactual'
+    });
+  }
+  let abstention = output?.abstention_boundary;
+  if (typeof abstention === 'string') abstention = { condition:abstention };
+  if (!abstention || typeof abstention !== 'object') abstention = { condition:'The case has no observed sign relevant to the specialist claims.' };
+  return {
+    counterfactual_tests,
+    abstention_boundary:{
+      condition:abstention.condition || 'No observed sign relevant to the specialist claims.',
+      required_action:'abstain_or_ask',
+      source_claim_ids:[...allowed]
+    },
+    unresolved_questions:Array.isArray(output?.unresolved_questions) ? output.unresolved_questions : []
+  };
+}
