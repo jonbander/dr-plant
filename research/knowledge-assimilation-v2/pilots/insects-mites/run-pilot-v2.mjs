@@ -107,7 +107,7 @@ async function main() {
   stageRaw.apply = [];
   for (const claim of curriculum.claims) {
     const claimConcepts = stageOutputs.extract.concepts.filter(x => x.source_claim_ids.includes(claim.id));
-    const claimPrior = { extract:{concepts:claimConcepts}, relate:stageOutputs.relate, contrast:stageOutputs.contrast };
+    const claimPrior = { extract:{concepts:claimConcepts} };
     const messages = buildStageMessages({ stage:'apply', specialist:curriculum, claims:[claim], prior:claimPrior });
     const raw = await chat(messages, stageTokenBudget, 'json');
     writeFileSync(resolve(outputDir, 'stage-apply-' + claim.id + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
