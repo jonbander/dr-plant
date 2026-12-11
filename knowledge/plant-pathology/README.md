@@ -106,3 +106,4 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - [49 — Mediterranean grape, walnut and olive disease deep reading](49-mediterranean-grape-walnut-olive-disease-deep-reading-2026-12-11.md)
 - [50 — Citrus disease differential and epidemiology deep reading](50-citrus-disease-differential-and-epidemiology-deep-reading-2026-12-11.md)
 - [51 — Grapevine powdery mildew and olive mite/vascular differential](51-grape-powdery-mildew-and-olive-mite-vascular-differential-2026-12-11.md)
+- [52 — Four-crop theoretical scope inventory and gap register](52-four-crop-theoretical-scope-inventory-and-gap-register-2026-12-11.md)
