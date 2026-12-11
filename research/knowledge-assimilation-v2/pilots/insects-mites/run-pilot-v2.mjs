@@ -63,9 +63,30 @@ async function main() {
   const allowedIds = curriculum.claims.map(c => c.id);
   const stageOutputs = {};
   const stageRaw = {};
-  let prior = {};
-  for (const stage of STAGES) {
-    const messages = buildStageMessages({ stage, specialist: curriculum, claims: curriculum.claims, prior });
+  const extractedConcepts = [];
+
+  // Extract one source claim per call to prevent the small model collapsing
+  // multiple crops and pests into one generic concept.
+  stageRaw.extract = [];
+  for (const claim of curriculum.claims) {
+    const messages = buildStageMessages({ stage:'extract', specialist:curriculum, claims:[claim], prior:{} });
+    const raw = await chat(messages, stageTokenBudget, 'json');
+    writeFileSync(resolve(outputDir, 'stage-extract-' + claim.id + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
+    assertNotTruncated(raw, stageTokenBudget, 'extract-' + claim.id);
+    const parsed = parseModelJson(raw.text);
+    const validation = validateStageOutput('extract', parsed, [claim.id]);
+    stageRaw.extract.push({ claim_id:claim.id, ...raw, parsed, validation });
+    if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:extract:' + claim.id + ':' + validation.errors.join(','));
+    extractedConcepts.push(...parsed.concepts);
+    writeFileSync(resolve(outputDir, 'stage-extract-' + claim.id + '.json'), JSON.stringify(stageRaw.extract.at(-1), null, 2) + '\n');
+    console.log('validated extract for ' + claim.id);
+  }
+  stageOutputs.extract = { concepts:extractedConcepts };
+  writeFileSync(resolve(outputDir, 'stage-extract.json'), JSON.stringify(stageOutputs.extract, null, 2) + '\n');
+
+  let prior = { extract:stageOutputs.extract };
+  for (const stage of STAGES.filter(x => x !== 'extract')) {
+    const messages = buildStageMessages({ stage, specialist:curriculum, claims:curriculum.claims, prior });
     const raw = await chat(messages, stageTokenBudget, 'json');
     writeFileSync(resolve(outputDir, 'stage-' + stage + '-raw.json'), JSON.stringify(raw, null, 2) + '\n');
     assertNotTruncated(raw, stageTokenBudget, stage);
@@ -74,7 +95,7 @@ async function main() {
     stageRaw[stage] = { ...raw, parsed, validation };
     if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
     stageOutputs[stage] = parsed;
-    prior = { ...prior, [stage]: parsed };
+    prior = { ...prior, [stage]:parsed };
     writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
     console.log('validated stage ' + stage);
   }
