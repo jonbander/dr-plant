@@ -52,7 +52,7 @@ test("14 written assessment cases retrieve the expected leading claim", () => {
     ["grapevine", "basal internode dark lesions cracking bleached canes black pycnidia", "GRAPE-PHOMOPSIS-001"],
     ["grapevine", "powdery gray white colonies leaves shoots stunted flag shoots", "GRAPE-POWDERY-001"],
     ["citrus", "lemon serpentine leafminer mines raised corky lesions yellow halos canker", "CITRUS-CANKER-001"],
-    ["citrus", "asymmetric blotchy mottle across midrib small leaves psyllids nutrient deficiency", "CITRUS-NUTRIENT-001"],
+    ["citrus", "asymmetric blotchy mottle across midrib small leaves psyllids nutrient deficiency", "CITRUS-HLB-001"],
     ["citrus", "poor drainage soft roots cortex sloughs collar bark lesions yellow foliage", "CITRUS-PHYTOPHTHORA-001"],
     ["walnut", "walnut leaf petiole shoot lesions dark acervuli infected leaf litter wet spring", "WALNUT-ANTHRACNOSE-001"],
     ["walnut", "late spring frost black leaves flowers shoots synchronized cold night", "WALNUT-ABIOTIC-001"],
