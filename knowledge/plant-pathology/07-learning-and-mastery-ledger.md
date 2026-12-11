@@ -445,3 +445,8 @@ Dossier 52 reconciles the prior broad “reference foundation adequate” wordin
 | Olive drought/salinity/nutrition | Mediterranean drought/salinity study; olive nutrient study | L2 | Stress changes leaf physiology; visible nutrient deficiency in mature field olive may be uncommon; tissue/context needed |
 
 Dossier 53 closes the specific written gaps identified in dossier 52 at reference level. Some sources are search extracts rather than full-text reads; those claims remain provisional. Track A's remaining work is now primarily ontology/synonym normalization, source-to-claim and contradiction audit, then a written-only adversarial reasoning assessment. No images are required. No model/training/runtime/weights/labels changed.
+
+
+## Four-crop taxonomy and source-to-claim consistency audit — dossier 54 (2026-12-11)
+
+Dossier 54 manually reconciles accepted-name candidates, historical synonyms, syndrome labels, folder-label cautions, evidence classes and source-to-claim support. It rejects several overclaims: flag shoot as genotype proof; Leaf Blight as *Pseudocercospora*; generic citrus bacterial labels as confirmed canker; leafminer as canker vector; walnut brown spots as species-specific; olive peacock spot and Cercospora as one disease; olive anthracnose as a single *Colletotrichum* species; olive leaf-only mite species claims; scorch as Xylella/Verticillium proof. Remaining Track A: machine-readable packaging, duplicate/contradiction lint and written-only adversarial reasoning. No model/training/runtime/weights/labels changed.
