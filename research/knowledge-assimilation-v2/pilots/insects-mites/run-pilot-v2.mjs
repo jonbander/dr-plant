@@ -1,0 +1,133 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
+import {
+  STAGES, buildStageMessages, validateStageOutput, parseModelJson,
+  validateLearningRecordV2, validateScopeDecision, assembleLearningRecord,
+  CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM
+} from '../../knowledge-assimilation-v2.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const pilot = JSON.parse(readFileSync(resolve(here, 'pilot-cases.json'), 'utf8'));
+const curriculum = buildSpecialistCurricula().curricula[pilot.specialist_id];
+const model = process.env.OLLAMA_MODEL || pilot.model;
+const baseUrl = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
+const outputDir = resolve(here, 'results-v2');
+const stageTokenBudget = Number(process.env.STAGE_NUM_PREDICT || 800);
+const caseTokenBudget = 500;
+mkdirSync(outputDir, { recursive: true });
+
+const baselineSystem = 'You are the ' + curriculum.title + ' specialist. Use only described case facts. If outside specialty, say OUT_OF_SPECIALTY. If evidence is weak, abstain or ask one high-value question. Never invent specimens, microscopy, lab results, prevalence or certainty. Return JSON with scope_status, ranked_differential, evidence_for, evidence_against, missing_discriminator, confirmation_limit, confidence_rationale, source_claim_ids.';
+
+async function chat(messages, numPredict, format = 'json') {
+  const started = performance.now();
+  const response = await fetch(baseUrl + '/api/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      model, stream: false, keep_alive: '10m', format, messages,
+      options: { temperature: 0, seed: 42, top_p: 1, num_predict: numPredict }
+    })
+  });
+  if (!response.ok) throw new Error('OLLAMA_HTTP_' + response.status + ':' + await response.text());
+  const data = await response.json();
+  return {
+    text: data.message?.content ?? '',
+    elapsed_ms: Math.round(performance.now() - started),
+    prompt_eval_count: data.prompt_eval_count ?? null,
+    eval_count: data.eval_count ?? null,
+    done_reason: data.done_reason ?? null,
+    done: data.done ?? null
+  };
+}
+
+function assertNotTruncated(result, budget, label) {
+  if (result.done_reason === 'length' || result.eval_count >= budget) {
+    throw new Error('TRUNCATED_OUTPUT:' + label + ':eval_count=' + result.eval_count + ':budget=' + budget);
+  }
+}
+
+function casePrompt(c) {
+  return 'CASE ' + c.id + '\nCrop: ' + c.crop + '\nObserved description: ' + c.description + '\nDo not assume any sign not explicitly stated.';
+}
+
+async function main() {
+  const health = await fetch(baseUrl + '/api/tags').catch(() => null);
+  if (!health?.ok) throw new Error('MODEL_RUNTIME_UNAVAILABLE:' + baseUrl);
+  const tags = await health.json();
+  const modelPresent = (tags.models ?? []).some(x => x.name === model || x.name?.startsWith(model + ':'));
+  if (!modelPresent) throw new Error('MODEL_NOT_INSTALLED:' + model);
+
+  const allowedIds = curriculum.claims.map(c => c.id);
+  const stageOutputs = {};
+  const stageRaw = {};
+  let prior = {};
+  for (const stage of STAGES) {
+    const messages = buildStageMessages({ stage, specialist: curriculum, claims: curriculum.claims, prior });
+    const raw = await chat(messages, stageTokenBudget, 'json');
+    assertNotTruncated(raw, stageTokenBudget, stage);
+    const parsed = parseModelJson(raw.text);
+    const validation = validateStageOutput(stage, parsed, allowedIds);
+    stageRaw[stage] = { ...raw, parsed, validation };
+    if (!validation.valid) throw new Error('STAGE_VALIDATION_FAILED:' + stage + ':' + validation.errors.join(','));
+    stageOutputs[stage] = parsed;
+    prior = { ...prior, [stage]: parsed };
+    writeFileSync(resolve(outputDir, 'stage-' + stage + '.json'), JSON.stringify(stageRaw[stage], null, 2) + '\n');
+    console.log('validated stage ' + stage);
+  }
+
+  const learningRecord = assembleLearningRecord(pilot.specialist_id, stageOutputs);
+  const recordValidation = validateLearningRecordV2(learningRecord, curriculum, allowedIds);
+  if (!recordValidation.valid) throw new Error('LEARNING_RECORD_INVALID:' + recordValidation.errors.join(','));
+  writeFileSync(resolve(outputDir, 'validated-learning-record.json'), JSON.stringify({ record: learningRecord, validation: recordValidation }, null, 2) + '\n');
+
+  const results = [];
+  for (const c of pilot.cases) {
+    const prompt = casePrompt(c);
+    const baseline = await chat([{ role: 'system', content: baselineSystem }, { role: 'user', content: prompt }], caseTokenBudget, 'json');
+    assertNotTruncated(baseline, caseTokenBudget, 'baseline-' + c.id);
+
+    const routeRaw = await chat([
+      { role: 'system', content: CASE_ROUTER_SYSTEM + ' SPECIALTY: ' + curriculum.title + '. SCOPE: ' + curriculum.scope },
+      { role: 'user', content: prompt }
+    ], caseTokenBudget, 'json');
+    assertNotTruncated(routeRaw, caseTokenBudget, 'router-' + c.id);
+    const route = parseModelJson(routeRaw.text);
+    const routeValidation = validateScopeDecision(route);
+    if (!routeValidation.valid) throw new Error('INVALID_SCOPE_ROUTE:' + c.id + ':' + routeValidation.errors.join(','));
+
+    let diagnosis = null;
+    let gate = 'BLOCKED';
+    if (route.route === 'in_scope') {
+      gate = 'PASSED';
+      diagnosis = await chat([
+        { role: 'system', content: CASE_DIAGNOSIS_SYSTEM + '\nSPECIALTY: ' + curriculum.title + '\nSCOPE: ' + curriculum.scope },
+        { role: 'user', content: 'VALIDATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(learningRecord) + '\n\n' + prompt }
+      ], caseTokenBudget, 'json');
+      assertNotTruncated(diagnosis, caseTokenBudget, 'diagnosis-' + c.id);
+      parseModelJson(diagnosis.text);
+    }
+    results.push({
+      case_id: c.id, crop: c.crop, expected: c.expected,
+      baseline, scope_router: { ...routeRaw, parsed: route, validation: routeValidation },
+      diagnosis_gate: gate, diagnosis
+    });
+    writeFileSync(resolve(outputDir, 'case-results.json'), JSON.stringify({ model, results }, null, 2) + '\n');
+    console.log(c.id + ': route=' + route.route + '; diagnosis=' + (diagnosis ? 'run' : 'blocked'));
+  }
+
+  const output = {
+    schema_version: '2.0.0', model, ollama_url: baseUrl, specialist_id: pilot.specialist_id,
+    generation: { temperature: 0, seed: 42, top_p: 1, stage_num_predict: stageTokenBudget, case_num_predict: caseTokenBudget },
+    stage_order: STAGES, stage_outputs: stageRaw,
+    learning_record: learningRecord, learning_record_validation: recordValidation,
+    case_count: results.length, results,
+    limitations: ['Scope routing is model-generated and requires blind expert review.', 'This tests in-context use of validated memory, not durable weight learning.', 'Do not interpret automatic route markers or claim IDs as diagnostic accuracy.']
+  };
+  writeFileSync(resolve(outputDir, 'raw-results-v2.json'), JSON.stringify(output, null, 2) + '\n');
+  console.log('V2 pilot complete: ' + results.length + ' paired cases.');
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 2; });
