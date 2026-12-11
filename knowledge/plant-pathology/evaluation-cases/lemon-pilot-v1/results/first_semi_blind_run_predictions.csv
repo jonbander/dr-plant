@@ -1,0 +1,21 @@
+case_id,top1,top2,top3,confidence_pct,abstain_flag
+LEMON-1746751F,Healthy Leaf,Deficiency Leaf,Spider Mites,75,false
+LEMON-17DB8494,Bacterial Blight,Anthracnose,Citrus Canker,40,true
+LEMON-203F9029,Dry Leaf,Deficiency Leaf,Sooty Mould,70,false
+LEMON-31D861B7,Citrus Canker,Anthracnose,Bacterial Blight,50,false
+LEMON-38C79454,Deficiency Leaf,Bacterial Blight,Citrus Canker,40,true
+LEMON-47208CFF,Dry Leaf,Deficiency Leaf,Bacterial Blight,80,false
+LEMON-5CB21806,Curl Virus,Spider Mites,Leafminer or mechanical injury,65,false
+LEMON-6068399F,Dry Leaf,Anthracnose,Bacterial Blight,70,false
+LEMON-63D90456,Bacterial Blight,Spider Mites,Dry Leaf,40,true
+LEMON-67337265,Citrus Leafminer,Curl Virus,Spider Mites,75,false
+LEMON-6E54B9B5,Spider Mites,Sooty Mould,Deficiency Leaf,70,false
+LEMON-790B02A0,Citrus Canker,Anthracnose,Bacterial Blight,50,false
+LEMON-9D6F7E5F,Deficiency Leaf,Sooty Mould,Spider Mites,45,false
+LEMON-B0369CA4,Anthracnose,Citrus Canker,Bacterial Blight,55,false
+LEMON-C1D94BEB,Deficiency Leaf,Healthy Leaf,Curl Virus,55,false
+LEMON-C8BB668F,Sooty Mould,Spider Mites,Anthracnose,65,false
+LEMON-DA893CDC,Deficiency Leaf,Dry Leaf,Bacterial Blight,45,true
+LEMON-DCEBF252,Dry Leaf,Deficiency Leaf,Anthracnose,85,false
+LEMON-F0774C43,Sooty Mould,Deficiency Leaf,Spider Mites,45,false
+LEMON-F2230946,Curl Virus,Spider Mites,Bacterial Blight,60,false

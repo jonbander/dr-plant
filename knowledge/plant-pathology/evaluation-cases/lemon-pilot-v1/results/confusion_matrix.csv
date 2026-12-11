@@ -1,0 +1,10 @@
+actual_reference_label,Anthracnose,Bacterial Blight,Citrus Canker,Curl Virus,Deficiency Leaf,Dry Leaf,Healthy Leaf,Sooty Mould,Spider Mites
+Anthracnose,1,0,1,0,0,0,0,0,0
+Bacterial Blight,0,1,0,0,0,0,0,1,1
+Citrus Canker,0,0,0,0,1,1,0,0,0
+Curl Virus,0,0,0,1,0,0,0,0,0
+Deficiency Leaf,0,1,0,1,0,0,0,0,0
+Dry Leaf,0,0,0,0,0,3,0,0,0
+Healthy Leaf,0,0,0,0,1,0,1,0,0
+Sooty Mould,0,0,0,0,1,0,0,1,0
+Spider Mites,0,0,1,0,1,0,0,0,0
