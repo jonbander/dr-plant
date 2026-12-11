@@ -68,7 +68,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits; files 28–29 document the grape pilot case pack and its first semi-blind result (55% top-1, 70% top-3), without claiming full blind Gold validation.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits; files 28–29 document the grape pilot (55% top-1, 70% top-3), and files 30–32 document citrus source qualification and the lemon pilot (40% top-1, 60% top-3); both are semi-blind Silver exploratory tests, not Gold validation.
 
 ## Development rules
 
