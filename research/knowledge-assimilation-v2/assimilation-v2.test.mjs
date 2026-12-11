@@ -81,3 +81,10 @@ test('diagnosis validator rejects cross-crop candidates and foreign claims', () 
   assert.ok(result.errors.includes('candidate_crop_mismatch:0'));
   assert.ok(result.errors.some(x=>x.includes('candidate_out_of_scope_source')));
 });
+
+
+test('extract stage requires one distinct concept per supplied claim', () => {
+  const result = validateStageOutput('extract', {concepts:[{name:'generic pest knowledge',summary:'all pests',source_claim_ids:['GRAPE-MITES-001','GRAPE-THRIPS-001']}]}, ['GRAPE-MITES-001','GRAPE-THRIPS-001']);
+  assert.equal(result.valid,false);
+  assert.ok(result.errors.includes('extract_requires_distinct_concept_per_claim'));
+});
