@@ -369,3 +369,15 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **UC IPM Citrus Anthracnose**: symptoms/signs including twig dieback, premature leaf drop, dark fruit staining and postharvest decay. https://ipm.ucanr.edu/agriculture/citrus/anthracnose/
 - **UC IPM Citrus Leafminer**: serpentine mines and leaf distortion/curl in young flush. https://ipm.ucanr.edu/home-and-landscape/citrus-leafminer/
 - **Tipu et al. (2021), Heliyon 7(11):e08387**, HLB vs nutrient deficiency visual symptom comparison; asymmetry across midrib is a clue but visual symptoms are not definitive. https://pmc.ncbi.nlm.nih.gov/articles/PMC8605348/
+
+
+## Olive pilot error-driven morphology/taxonomy sources — dossier 38 (2026-12-11)
+
+- **Koudounas et al. (2015)**, olive leaf non-glandular trichomes, Frontiers in Plant Science 6:633, DOI 10.3389/fpls.2015.00633. Mature leaves have dense peltate trichomes on the lower/abaxial surface, a natural silvery visual confounder. https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2015.00633/full
+- **Benaki Phytopathological Institute (2013)**, “Eriophyoids in Greek orchards and grapevine,” Vol. 6 Issue 1, p. 11. Its regional observations place *Aculus olearius* on olive inflorescences/young fruit, while other eriophyids (e.g., *Ditrymacus athiasella*, *Oxycenus maxwelli*, *Aculops benakii*) have documented leaf symptoms. This is a taxonomic caution, not proof the Turkish dataset label is wrong. https://bpi.gr/publications/Volume%206%2C%20Issue%201%2C%20January%202013/files/assets/basic-html/page11.html
+- **UC IPM Olive Mite (*Oxycenus maxwelli*)**: leaf/bud/inflorescence feeding, sickle-shaped leaves, discoloration and distortion; mite is difficult to see without magnification. https://ipm.ucanr.edu/agriculture/olive/olive-mite/
+- **Buonaurio et al. (2023)**, updated *Venturia oleaginea* peacock-spot review, Frontiers Plant Science 13:1061136, DOI 10.3389/fpls.2022.1061136. https://pmc.ncbi.nlm.nih.gov/articles/PMC9868462/
+- **UC IPM Peacock Spot** and **PNW Handbook (March 2026)**: circular dark spots, concentric rings, yellow halos and canopy/defoliation context. https://ipm.ucanr.edu/agriculture/olive/peacock-spot/ ; https://pnwhandbooks.org/node/31431/print
+- **UC IPM Mycocentrospora/Cercosporiosis** and **Al-Nazer & Sghaier-Hammami (2026)** review, DOI 10.15835/nbha54415504: diffuse upper blotches versus lead-grey lower sporulation; microscopy boundary. https://ipm.ucanr.edu/agriculture/olive/mycocentrospora/ ; https://notulaebotanicae.ro/index.php/nbha/article/download/15504/10283/80723
+- **Fernández et al. (2024)**, Chemical and structural heterogeneity of olive leaves and their trichomes, Communications Biology 7:352, DOI 10.1038/s42003-024-06053-4: https://pmc.ncbi.nlm.nih.gov/articles/PMC10960044/
+- **2026 Frontiers olive leaf anatomy study**, DOI 10.3389/fpls.2026.1783046: https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1783046/full
