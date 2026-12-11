@@ -431,3 +431,15 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **IPPC DP 25, revised March 2025**: *X. fastidiosa* sampling/detection, xylem-rich petioles/midribs and mature symptomatic attached tissue; dead necrotic tissue can interfere; scorch can mimic water/physiological stress. https://assets.ippc.int/static/media/files/publication/en/2025/03/DP_25_Xylella_Rev_2025-03-10_No-Covers.pdf
 - **EPPO Global Database Xylella datasheet**: PCR and molecular subspecies assignment evidence. https://gd.eppo.int/taxon/XYLEFA/datasheet
 - Dossier 45 records absence of a walnut-Xaj-specific EPPO PM7 protocol in the current catalogue as a bounded standards gap, not proof no other validated national/laboratory methods exist.
+
+## Additional crop-specific sources — dossier 46
+
+25. **INRAE Ephytia — Grapevine index of diseases, vectors, pests and auxiliaries.** https://ephytia.inrae.fr/en/C/6045/Grapevine-Grapevine-Index-of-diseases-and-pests — inspected crop index spanning fungal, bacterial, phytoplasma, viral, non-parasitic, mite and insect categories.
+
+26. **American Phytopathological Society — Diseases of Grape.** https://www.apsnet.org/edcenter/resources/commonnames/Pages/Grape.aspx — taxonomy/common-name glossary inspected for *Pseudocercospora vitis* and Esca complex naming boundary.
+
+27. **UC IPM — Walnut Anthracnose.** https://ipm.ucanr.edu/agriculture/walnut/anthracnose/ — inspected symptom/sign, multi-organ and epidemiology description, with California-specific cultivar/geography limits.
+
+28. **Pacific Northwest Plant Disease Management Handbook — Walnut Anthracnose (March 2026).** https://pnwhandbooks.org/node/3661/print — inspected current symptom and disease-cycle description for *Ophiognomonia leptostyla*.
+
+29. **Argentina SINAVIMO — *Ophiognomonia leptostyla*.** https://www.sinavimo.gob.ar/plaga/ophiognomonia-leptostyla — inspected national surveillance host/status and symptom entry; presence statement applies to Argentina, not Syria.
