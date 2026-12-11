@@ -356,3 +356,16 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **2026 MDPI/Kaggle 954-image olive dataset**, controlled lightbox; dataset-specific Kaggle license not verified: https://www.mdpi.com/2073-4395/16/11/1057 ; https://www.kaggle.com/datasets/serhathoca/zeytin
 - Roboflow candidate records: HAhmedAI https://universe.roboflow.com/hahmedai-whou6/olive-s-leaf-diseases ; Baraah https://universe.roboflow.com/baraah/olive-bpehy ; new-olive-data https://universe.roboflow.com/workspace-nukcs/new-olive-data-mez6i ; Yarmouk University https://universe.roboflow.com/yarmouk-university-pcyng/olive-plant . Dossier 33 documents declared licenses and missing provenance/label validation.
 - Dossiers 34–35 document the 20-case olive pilot pack and semi-blind results. The selected images are detached leaves on a light background; top-1 was 45%, macro F1≈0.42; nominal top-3 is not meaningful because all three source classes were enumerated in each differential.
+
+
+## Citrus error-driven differential sources — dossier 37 (2026-12-11)
+
+- **Siam et al. lemon dataset paper** (Data in Brief 58, 111244; DOI 10.1016/j.dib.2024.111244): source class definitions and explicit warning that Citrus Canker and Bacterial Blight look similar and labeling was difficult. https://pmc.ncbi.nlm.nih.gov/articles/PMC11732584/
+- **UF/IFAS CH159**, citrus disease identification: greasy spot, scab, melanose, canker and other leaf symptoms. https://ask.ifas.ufl.edu/publication/CH159
+- **EPPO XANTCI datasheet**, *Xanthomonas citri* pv. *citri*: detailed canker lesion progression and detection/confirmation context. https://gd.eppo.int/taxon/XANTCI/download/datasheet_pdf
+- **UF/IFAS CH142**, citrus nutrient deficiency/toxicity guide: leaf-age and vein-pattern-specific nitrogen, magnesium, manganese, zinc and iron signs. https://ask.ifas.ufl.edu/publication/CH142
+- **UF/IFAS CH179 and CG002**, citrus mite identification/production guide: red/Texas/six-spotted mites and rust mites, feeding surfaces, stippling, bronzing, eggs and webbing. https://ask.ifas.ufl.edu/publication/CH179 ; https://ask.ifas.ufl.edu/publication/CG002
+- **USDA/IDTools Citrus Diseases — Anthracnose**: tan flat circular leaf lesions with purple margin; colonizes injured/senescent tissue; stress/mite injury may predispose. https://idtools.org/citrus_diseases/index.cfm?packageID=2&entityID=163
+- **UC IPM Citrus Anthracnose**: symptoms/signs including twig dieback, premature leaf drop, dark fruit staining and postharvest decay. https://ipm.ucanr.edu/agriculture/citrus/anthracnose/
+- **UC IPM Citrus Leafminer**: serpentine mines and leaf distortion/curl in young flush. https://ipm.ucanr.edu/home-and-landscape/citrus-leafminer/
+- **Tipu et al. (2021), Heliyon 7(11):e08387**, HLB vs nutrient deficiency visual symptom comparison; asymmetry across midrib is a clue but visual symptoms are not definitive. https://pmc.ncbi.nlm.nih.gov/articles/PMC8605348/
