@@ -68,7 +68,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits; files 28–29 document the grape pilot (55% top-1, 70% top-3), and files 30–32 document citrus source qualification and the lemon pilot (40% top-1, 60% top-3); files 33–35 document olive source qualification and its controlled-background pilot (45% top-1, macro F1≈0.42; nominal top-3 not informative); file 36 consolidates the four-crop pilot baseline; files 37–38 record error-driven citrus and olive differential reviews. These remain semi-blind exploratory tests and knowledge updates, not Gold validation.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits; files 28–29 document the grape pilot (55% top-1, 70% top-3), and files 30–32 document citrus source qualification and the lemon pilot (40% top-1, 60% top-3); files 33–35 document olive source qualification and its controlled-background pilot (45% top-1, macro F1≈0.42; nominal top-3 not informative); file 36 consolidates the four-crop pilot baseline; files 37–38 record error-driven citrus and olive differential reviews; files 39–40 document the walnut pilot pack and semi-blind results (85% top-1 within four narrow source categories). These remain semi-blind exploratory tests and knowledge updates, not Gold validation.
 
 
 ## Recent evaluation and error-driven knowledge dossiers
@@ -82,6 +82,8 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - [36 — Four-crop pilot summary and error-driven priorities](36-four-crop-pilot-summary-and-error-driven-knowledge-closure-priorities-2026-12-11.md)
 - [37 — Citrus pilot error-driven diagnostic ontology review](37-citrus-pilot-error-driven-diagnostic-ontology-and-differential-closure-2026-12-11.md)
 - [38 — Olive pilot error-driven mite taxonomy and leaf-surface review](38-olive-pilot-error-driven-mite-taxonomy-and-leaf-surface-differential-2026-12-11.md)
+- [39 — Walnut pilot case pack v1 preparation](39-walnut-pilot-case-pack-v1-preparation-2026-12-11.md)
+- [40 — Walnut pilot semi-blind results](40-walnut-pilot-semi-blind-results-2026-12-11.md)
 
 ## Development rules
 
