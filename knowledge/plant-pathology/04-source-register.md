@@ -335,3 +335,13 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 
 
 - **GVLiD: GrapeVine Leaf identification of the Diseases**, Mendeley Data v5, DOI 10.17632/wkymf8bhcg.5, CC BY 4.0. Dataset paper: Gayakwad et al., *Scientific Data* 13, 1203 (2026), DOI 10.1038/s41597-026-07431-9. Paper reports expert verification and inter-/intra-rater κ; the HF mirror row audit found vineyard ID and class-count/date metadata discrepancies. Dossier 27 gives the qualification boundary. https://data.mendeley.com/datasets/wkymf8bhcg/5 ; https://www.nature.com/articles/s41597-026-07431-9 ; https://huggingface.co/datasets/Project-AgML/gvlid_grapevine_leaf_disease
+
+
+## Citrus/lemon dataset qualification sources — dossier 30 (2026-12-11)
+
+- **Citrus Fruits and Leaves dataset**, Mendeley Data v2, DOI 10.17632/3f83gxmv57.2, CC BY 4.0; 759 image archive audited directly, with 609 leaves/150 fruits and no exact duplicates. Original paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC6731382/ ; data record: https://data.mendeley.com/datasets/3f83gxmv57/2
+- **Comprehensive Lemon Leaf Disease Dataset**, Mendeley Data v1, DOI 10.17632/44nrn4593f.1, dataset record CC BY 4.0. Original 1,354-image archive audited directly; exact duplicate groups and one cross-class conflict were identified and excluded from the pilot. Article: Siam et al., Data in Brief 58 (2024), 111244, DOI 10.1016/j.dib.2024.111244. https://data.mendeley.com/datasets/44nrn4593f/1 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11732584/
+- **CitrusUAT**, Zenodo record 8294078, DOI 10.5281/zenodo.8294078, CC BY 4.0. Dataset paper reports qPCR-confirmed HLB for a subset and controlled portable-studio acquisition; archive was not obtained in this pass. https://zenodo.org/records/8294078 ; https://data.niaid.nih.gov/resources?id=zenodo_8294077
+- **Multi-format sweet orange leaf dataset**, Mendeley Data v2, DOI 10.17632/f7cr74mwpj.2, CC BY 4.0. Described as field-collected and pathologist-labeled; original 5.03 GB archive not directly inspected. https://data.mendeley.com/datasets/f7cr74mwpj/2 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC11295629/
+- **Qiu et al. citrus complex-background dataset**, PMC10711083; article/supplement reviewed, but raw image archive not found accessible. Reference-only pending data access. https://pmc.ncbi.nlm.nih.gov/articles/PMC10711083/
+- Dossier 30 records direct archive hashes, class counts, license and case-quality caveats. Dossiers 31–32 record the lemon pilot pack and its semi-blind result.
