@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0.0",
+  "title": "DrPlant four-crop theoretical knowledge pack",
+  "created": "2026-12-11",
+  "status": "research_only_not_runtime_enabled",
+  "scope": [
+    "grapevine",
+    "citrus",
+    "walnut",
+    "olive"
+  ],
+  "rules": {
+    "symptom_is_not_cause": true,
+    "preserve_source_label": true,
+    "allow_mixed_causes": true,
+    "allow_abstention": true,
+    "no_local_prevalence_inference": true,
+    "no_treatment_recommendation_from_leaf_image": true,
+    "confirmation_required_for_regulated_or_species_level_claims": true
+  },
+  "evidence_classes": [
+    "symptom",
+    "sign",
+    "association",
+    "pathogenicity",
+    "causal_confirmation",
+    "field_confirmed"
+  ],
+  "claims": [
+    {
+      "id": "GRAPE-DOWNY-001",
+      "crop": "grapevine",
+      "topic": "downy_mildew",
+      "statement": "Plasmopara viticola is an oomycete; young leaves may show oily translucent lesions that become angular or necrotic, with white underside sporulation under favorable humidity.",
+      "evidence_class": "symptom_and_sign",
+      "confidence": "high_reference",
+      "differential": [
+        "powdery_mildew",
+        "abiotic_chlorosis",
+        "spray_residue"
+      ],
+      "follow_up": [
+        "inspect corresponding upper/lower surfaces",
+        "record leaf age and wetness history",
+        "microscopy if uncertain"
+      ],
+      "sources": [
+        "D14",
+        "D48"
+      ],
+      "limits": [
+        "weather thresholds from California/French sources are not Syrian thresholds"
+      ]
+    },
+    {
+      "id": "GRAPE-POWDERY-001",
+      "crop": "grapevine",
+      "topic": "powdery_mildew",
+      "statement": "Erysiphe necator forms superficial powdery colonies on green tissues and can overwinter as dormant bud mycelium or cleistothecia; it does not require a free-water film in the same way as downy mildew.",
+      "evidence_class": "biology_and_symptom",
+      "confidence": "high_reference",
+      "differential": [
+        "downy_mildew",
+        "erineum_mite",
+        "dust_or_residue"
+      ],
+      "follow_up": [
+        "inspect both leaf surfaces and shoots",
+        "check colony structure",
+        "do not infer genotype from flag shoots"
+      ],
+      "sources": [
+        "D16",
+        "D51"
+      ],
+      "limits": [
+        "cultivar sensitivity and seasonal timing vary by region"
+      ]
+    },
+    {
+      "id": "GRAPE-ESCA-001",
+      "crop": "grapevine",
+      "topic": "trunk_disease_foliar_expression",
+      "statement": "Esca/GLSD, Eutypa and Botryosphaeria dieback can produce overlapping foliar symptoms; leaf appearance alone cannot identify the wood pathogen.",
+      "evidence_class": "syndrome_differential",
+      "confidence": "high_reference",
+      "differential": [
+        "nutrient_stress",
+        "water_stress",
+        "heat_injury",
+        "other_leaf_spots"
+      ],
+      "follow_up": [
+        "record recurrence on same vine",
+        "inspect trunk/cane and pruning history",
+        "laboratory confirmation for causal taxa"
+      ],
+      "sources": [
+        "D05",
+        "D12",
+        "D48"
+      ],
+      "limits": [
+        "do not map leaf syndrome to a single fungus"
+      ]
+    },
+    {
+      "id": "GRAPE-BLACKROT-001",
+      "crop": "grapevine",
+      "topic": "black_rot",
+      "statement": "Guignardia bidwellii can produce leaf lesions with dark margins and pycnidia, plus lesions on petioles, tendrils, shoots and mummified berries.",
+      "evidence_class": "symptom_and_sign",
+      "confidence": "high_reference",
+      "differential": [
+        "phomopsis",
+        "anthracnose",
+        "downy_mildew",
+        "hail"
+      ],
+      "follow_up": [
+        "look for pycnidia and multi-organ pattern",
+        "record phenology"
+      ],
+      "sources": [
+        "D49"
+      ],
+      "limits": [
+        "single brown leaf spot is not species confirmation"
+      ]
+    },
+    {
+      "id": "GRAPE-PHOMOPSIS-001",
+      "crop": "grapevine",
+      "topic": "excoriose",
+      "statement": "Diaporthe ampelina (historic Phomopsis viticola) is associated with basal young-shoot lesions after budbreak, pycnidia, leaf spots and bleached wood; young tissues are especially susceptible.",
+      "evidence_class": "symptom_sign_and_biology",
+      "confidence": "high_reference",
+      "differential": [
+        "anthracnose",
+        "black_rot",
+        "hail"
+      ],
+      "follow_up": [
+        "inspect basal internodes, buds and canes",
+        "check pycnidia"
+      ],
+      "sources": [
+        "D49"
+      ],
+      "limits": [
+        "preserve historic synonym as alias"
+      ]
+    },
+    {
+      "id": "GRAPE-ANTHRACNOSE-001",
+      "crop": "grapevine",
+      "topic": "anthracnose",
+      "statement": "Elsinoe ampelina may cause vein-associated shot-hole leaf lesions, elongated young-shoot cankers and bird's-eye berry spots; hail and excoriose are important mimics.",
+      "evidence_class": "symptom",
+      "confidence": "high_reference",
+      "differential": [
+        "excoriose",
+        "hail",
+        "black_rot"
+      ],
+      "follow_up": [
+        "inspect leaves, shoots, tendrils and berries",
+        "seek lab confirmation if species-level attribution matters"
+      ],
+      "sources": [
+        "D53"
+      ],
+      "limits": [
+        "French reference not local prevalence evidence"
+      ]
+    },
+    {
+      "id": "GRAPE-BOTRYTIS-001",
+      "crop": "grapevine",
+      "topic": "botrytis",
+      "statement": "Botrytis cinerea can affect cool-wet leaves, senescent flower parts, rachis and berries; dense gray sporulation is a sign, and wounds/compact clusters can support spread.",
+      "evidence_class": "symptom_and_sign",
+      "confidence": "high_reference",
+      "differential": [
+        "sour_rot",
+        "other_bunch_rots",
+        "downy_mildew_brown_rot"
+      ],
+      "follow_up": [
+        "separate leaf, flower, rachis and berry symptoms",
+        "inspect gray sporulation and wound context"
+      ],
+      "sources": [
+        "D53"
+      ],
+      "limits": [
+        "not all grape rot or leaf necrosis is Botrytis"
+      ]
+    },
+    {
+      "id": "GRAPE-MITES-001",
+      "crop": "grapevine",
+      "topic": "eriophyid_mites",
+      "statement": "Colomerus vitis erineum injury can produce upper-surface blisters paired with lower-surface felt-like erineum; mite species identification requires magnification or microscopy.",
+      "evidence_class": "symptom_and_specimen_boundary",
+      "confidence": "high_reference",
+      "differential": [
+        "powdery_mildew",
+        "downy_mildew",
+        "other_eriophyids"
+      ],
+      "follow_up": [
+        "inspect both leaf surfaces",
+        "collect specimens for microscopy"
+      ],
+      "sources": [
+        "D20",
+        "D47"
+      ],
+      "limits": [
+        "visual symptom does not establish mite strain/species"
+      ]
+    },
+    {
+      "id": "GRAPE-THRIPS-001",
+      "crop": "grapevine",
+      "topic": "thrips",
+      "statement": "Thrips feeding may cause silvering, scars, distorted young tissue and black fecal specks, but injury pattern alone is not species-specific.",
+      "evidence_class": "syndrome",
+      "confidence": "moderate_reference",
+      "differential": [
+        "mite_injury",
+        "abrasion",
+        "spray_injury"
+      ],
+      "follow_up": [
+        "tap shoots over white card",
+        "collect specimens and identify life stage"
+      ],
+      "sources": [
+        "D43",
+        "D47"
+      ],
+      "limits": [
+        "local species occurrence needs specimen-backed records"
+      ]
+    },
+    {
+      "id": "CITRUS-CANKER-001",
+      "crop": "citrus",
+      "topic": "citrus_canker",
+      "statement": "Xanthomonas citri subsp. citri can cause raised corky crater-like lesions on leaves, fruit and stems; young lesions may be water-soaked with yellow halos.",
+      "evidence_class": "symptom_and_official_diagnostic_boundary",
+      "confidence": "high_reference",
+      "differential": [
+        "scab",
+        "melanose",
+        "alternaria_brown_spot",
+        "mechanical_injury"
+      ],
+      "follow_up": [
+        "refer suspected regulated disease to official lab/plant-health protocol"
+      ],
+      "sources": [
+        "D45",
+        "D48",
+        "D50"
+      ],
+      "limits": [
+        "do not declare confirmed canker from a leaf image"
+      ]
+    },
+    {
+      "id": "CITRUS-LEAFMINER-001",
+      "crop": "citrus",
+      "topic": "leafminer",
+      "statement": "Phyllocnistis citrella larvae make serpentine mines in young expanding leaves; galleries can create wounds that increase citrus canker susceptibility, but the leafminer is not the canker bacterium vector.",
+      "evidence_class": "symptom_and_interaction",
+      "confidence": "high_reference",
+      "differential": [
+        "mechanical_scratch",
+        "leaf_distortion"
+      ],
+      "follow_up": [
+        "inspect mine and frass on young flush"
+      ],
+      "sources": [
+        "D47",
+        "D50"
+      ],
+      "limits": [
+        "wound interaction is not pathogen transmission"
+      ]
+    },
+    {
+      "id": "CITRUS-HLB-001",
+      "crop": "citrus",
+      "topic": "huanglongbing",
+      "statement": "HLB-associated blotchy mottle is often asymmetric across the midrib; psyllid presence, HLB-like symptoms and pathogen infection are three distinct propositions.",
+      "evidence_class": "symptom_and_confirmation_boundary",
+      "confidence": "high_reference",
+      "differential": [
+        "zinc_manganese_deficiency",
+        "root_stress",
+        "other_chlorosis"
+      ],
+      "follow_up": [
+        "whole-tree context and validated molecular testing"
+      ],
+      "sources": [
+        "D45",
+        "D47",
+        "D50"
+      ],
+      "limits": [
+        "Florida ACP/CLas evidence does not establish Syrian status"
+      ]
+    },
+    {
+      "id": "CITRUS-SCAB-001",
+      "crop": "citrus",
+      "topic": "scab",
+      "statement": "Elsinoe fawcettii-associated scab can produce raised corky wart-like lesions and distortion of young leaves; host and pathotype context matter.",
+      "evidence_class": "symptom",
+      "confidence": "moderate_reference",
+      "differential": [
+        "canker",
+        "mite_injury",
+        "mechanical_scarring"
+      ],
+      "follow_up": [
+        "inspect young leaves and fruit; confirm organism when required"
+      ],
+      "sources": [
+        "D48",
+        "D50"
+      ],
+      "limits": [
+        "search-extract source in dossier 50; species assignment remains bounded"
+      ]
+    },
+    {
+      "id": "CITRUS-GREASY-001",
+      "crop": "citrus",
+      "topic": "greasy_spot",
+      "statement": "Zasmidium citri-griseum (historic Mycosphaerella citri) can cause lower-surface swelling/greasy lesions with corresponding upper-surface mottling; long latency can separate infection from visible symptoms.",
+      "evidence_class": "symptom_and_biology",
+      "confidence": "high_reference",
+      "differential": [
+        "nutrient_chlorosis",
+        "senescence",
+        "other_leaf_spots"
+      ],
+      "follow_up": [
+        "inspect both surfaces and leaf-litter/season context"
+      ],
+      "sources": [
+        "D48",
+        "D50"
+      ],
+      "limits": [
+        "Florida seasonality not transferable"
+      ]
+    },
+    {
+      "id": "CITRUS-MELANOSE-001",
+      "crop": "citrus",
+      "topic": "melanose",
+      "statement": "Diaporthe citri is associated with dead-twig inoculum; rain-splash conidia can infect leaves, shoots and fruit during warm wet periods.",
+      "evidence_class": "biology_and_symptom",
+      "confidence": "high_reference",
+      "differential": [
+        "canker",
+        "scab",
+        "mite_or_chemical_injury"
+      ],
+      "follow_up": [
+        "inspect dead twigs and organ distribution",
+        "molecular testing for difficult Diaporthe species"
+      ],
+      "sources": [
+        "D16",
+        "D50"
+      ],
+      "limits": [
+        "visual lesions do not establish species"
+      ]
+    },
+    {
+      "id": "CITRUS-ALTERNARIA-001",
+      "crop": "citrus",
+      "topic": "alternaria_brown_spot",
+      "statement": "Alternaria brown spot is strongly host/cultivar-dependent; airborne inoculum can arise from canopy lesions and infected leaf litter, and young flush is an important susceptible tissue.",
+      "evidence_class": "biology_and_pathogenicity_context",
+      "confidence": "high_reference",
+      "differential": [
+        "canker",
+        "scab",
+        "melanose",
+        "spray_injury"
+      ],
+      "follow_up": [
+        "record cultivar, flush age and wetness history"
+      ],
+      "sources": [
+        "D16",
+        "D50"
+      ],
+      "limits": [
+        "Florida cultivar rankings and resistance status are not Syrian facts"
+      ]
+    },
+    {
+      "id": "CITRUS-PHYTOPHTHORA-001",
+      "crop": "citrus",
+      "topic": "phytophthora_root_rot",
+      "statement": "Phytophthora nicotianae or P. palmivora can damage fibrous roots, crown or foot; foliage yellowing, poor growth, leaf drop and twig dieback are secondary whole-tree effects.",
+      "evidence_class": "root_pathology_and_secondary_symptoms",
+      "confidence": "high_reference",
+      "differential": [
+        "HLB",
+        "salinity",
+        "waterlogging",
+        "nutrient_deficiency"
+      ],
+      "follow_up": [
+        "inspect fine roots and collar bark",
+        "review drainage, irrigation and rootstock"
+      ],
+      "sources": [
+        "D53"
+      ],
+      "limits": [
+        "leaf-only diagnosis is not possible"
+      ]
+    },
+    {
+      "id": "CITRUS-NUTRIENT-001",
+      "crop": "citrus",
+      "topic": "nutrient_and_abiotic",
+      "statement": "Citrus nutrient-like chlorosis can be caused or amplified by pH, salinity, flooding, root disease and herbicide injury; leaf age and tissue/soil tests are required before naming an element.",
+      "evidence_class": "physiological_differential",
+      "confidence": "high_reference",
+      "differential": [
+        "HLB",
+        "Phytophthora",
+        "herbicide_injury",
+        "water_stress"
+      ],
+      "follow_up": [
+        "record leaf age, root condition, soil pH/EC and tissue analysis"
+      ],
+      "sources": [
+        "D50",
+        "D53"
+      ],
+      "limits": [
+        "color alone cannot diagnose N, Fe, Mn, Zn or Mg"
+      ]
+    },
+    {
+      "id": "WALNUT-XAJ-001",
+      "crop": "walnut",
+      "topic": "bacterial_blight",
+      "statement": "Xanthomonas arboricola pv. juglandis can affect green walnut tissues; bud/canker inoculum, rainfall, phenology and cultivar influence disease risk.",
+      "evidence_class": "biology_and_symptom",
+      "confidence": "high_reference",
+      "differential": [
+        "Ophiognomonia_anthracnose",
+        "other_leaf_fungi",
+        "frost",
+        "chemical_injury"
+      ],
+      "follow_up": [
+        "inspect flowers, nuts, shoots and leaves",
+        "use validated laboratory identification"
+      ],
+      "sources": [
+        "D42",
+        "D45",
+        "D48",
+        "D49"
+      ],
+      "limits": [
+        "no dedicated EPPO PM7 identified in current catalogue check"
+      ]
+    },
+    {
+      "id": "WALNUT-ANTHRACNOSE-001",
+      "crop": "walnut",
+      "topic": "anthracnose",
+      "statement": "Ophiognomonia leptostyla (historic Gnomonia/Marssonina names) can cause multi-organ lesions and dark acervuli; infected fallen leaves support primary inoculum and wet spring conditions favor spread.",
+      "evidence_class": "symptom_sign_and_biology",
+      "confidence": "high_reference",
+      "differential": [
+        "Xaj",
+        "other_leaf_fungi",
+        "abiotic_necrosis"
+      ],
+      "follow_up": [
+        "inspect petioles, shoots and fruit",
+        "microscopy/molecular testing when species matters"
+      ],
+      "sources": [
+        "D46",
+        "D49"
+      ],
+      "limits": [
+        "multiple fungi can cause walnut leaf necrosis"
+      ]
+    },
+    {
+      "id": "WALNUT-APHID-001",
+      "crop": "walnut",
+      "topic": "aphids",
+      "statement": "Chromaphis juglandicola and Callaphis juglandis occupy different leaf surfaces/feeding sites; honeydew and natural enemies modify the canopy syndrome.",
+      "evidence_class": "pest_biology_and_damage",
+      "confidence": "high_reference",
+      "differential": [
+        "other_sap_feeders",
+        "sooty_mold",
+        "abiotic_yellowing"
+      ],
+      "follow_up": [
+        "inspect both surfaces and honeydew/natural enemies"
+      ],
+      "sources": [
+        "D47"
+      ],
+      "limits": [
+        "species requires specimen characters"
+      ]
+    },
+    {
+      "id": "WALNUT-ABIOTIC-001",
+      "crop": "walnut",
+      "topic": "frost_senescence_nutrition",
+      "statement": "Walnut frost can blacken leaves, flowers and shoots; nutrient patterns depend on leaf age, and some deficiencies such as phosphorus are not visually distinctive in walnut.",
+      "evidence_class": "physiological_differential",
+      "confidence": "moderate_reference",
+      "differential": [
+        "Xaj",
+        "Ophiognomonia",
+        "drought",
+        "chemical_injury",
+        "normal_senescence"
+      ],
+      "follow_up": [
+        "record weather, phenology, canopy exposure and leaf/tissue analysis"
+      ],
+      "sources": [
+        "D48",
+        "D53"
+      ],
+      "limits": [
+        "generic woody-plant scorch patterns are not walnut-specific diagnosis"
+      ]
+    },
+    {
+      "id": "OLIVE-PEACOCK-001",
+      "crop": "olive",
+      "topic": "peacock_spot",
+      "statement": "Venturia oleaginea (historic Spilocaea oleagina) can cause circular dark upper-surface spots, sometimes with halos; latent infection and premature leaf drop can bias visual surveys.",
+      "evidence_class": "symptom_and_biology",
+      "confidence": "high_reference",
+      "differential": [
+        "Pseudocercospora_leaf_spot",
+        "sooty_mold",
+        "mite_injury",
+        "senescence"
+      ],
+      "follow_up": [
+        "inspect both surfaces, lower canopy and seasonal history"
+      ],
+      "sources": [
+        "D24",
+        "D48",
+        "D51"
+      ],
+      "limits": [
+        "California wetness thresholds are not local thresholds"
+      ]
+    },
+    {
+      "id": "OLIVE-CERCOSPORA-001",
+      "crop": "olive",
+      "topic": "cercosporiosis",
+      "statement": "Pseudocercospora cladosporioides (older Mycocentrospora/Cercospora names) may produce upper chlorosis and underside dark conidial growth; species-level causal evidence varies by survey.",
+      "evidence_class": "symptom_and_sign",
+      "confidence": "moderate_reference",
+      "differential": [
+        "peacock_spot",
+        "other_leaf_fungi",
+        "natural_silvering"
+      ],
+      "follow_up": [
+        "inspect lower surface and use microscopy/molecular confirmation when needed"
+      ],
+      "sources": [
+        "D24",
+        "D48",
+        "D54"
+      ],
+      "limits": [
+        "do not merge with peacock spot"
+      ]
+    },
+    {
+      "id": "OLIVE-ANTHRACNOSE-001",
+      "crop": "olive",
+      "topic": "anthracnose",
+      "statement": "Olive anthracnose is associated with multiple Colletotrichum species/complexes with variable virulence; morphology and colony colour alone do not support reliable species-level assignment.",
+      "evidence_class": "review_and_taxonomy",
+      "confidence": "high_reference",
+      "differential": [
+        "peacock_spot",
+        "cercosporiosis",
+        "other_fruit_rot"
+      ],
+      "follow_up": [
+        "fruit/twig context, multilocus identification and pathogenicity evidence"
+      ],
+      "sources": [
+        "D49",
+        "D54"
+      ],
+      "limits": [
+        "no Syrian prevalence inference"
+      ]
+    },
+    {
+      "id": "OLIVE-MITE-001",
+      "crop": "olive",
+      "topic": "eriophyid_mites",
+      "statement": "Olive eriophyid mites are a multi-species guild; Oxycenus maxwelli may injure upper leaf surfaces, succulent shoots and buds, with sickle-shaped leaves and flower-bud effects.",
+      "evidence_class": "pest_biology_and_damage",
+      "confidence": "moderate_reference",
+      "differential": [
+        "natural_lower_leaf_silvering",
+        "other_mites",
+        "nutrient_stress"
+      ],
+      "follow_up": [
+        "inspect buds, shoots and leaf surfaces; collect specimens"
+      ],
+      "sources": [
+        "D47",
+        "D51"
+      ],
+      "limits": [
+        "IOC species range is historical and not a current local checklist"
+      ]
+    },
+    {
+      "id": "OLIVE-VERTICILLIUM-001",
+      "crop": "olive",
+      "topic": "verticillium_wilt",
+      "statement": "Verticillium dahliae can cause early-season sudden wilt on one or more branches; obvious xylem darkening may be absent in olive.",
+      "evidence_class": "syndrome_and_diagnostic_caveat",
+      "confidence": "moderate_reference",
+      "differential": [
+        "Xylella",
+        "drought",
+        "salinity",
+        "root_damage"
+      ],
+      "follow_up": [
+        "inspect branch distribution, roots/soil and obtain laboratory testing"
+      ],
+      "sources": [
+        "D51",
+        "D53"
+      ],
+      "limits": [
+        "UC IPM source extract only; do not diagnose from leaf scorch alone"
+      ]
+    },
+    {
+      "id": "OLIVE-XYLELLA-001",
+      "crop": "olive",
+      "topic": "xylella_decline",
+      "statement": "Xylella fastidiosa-associated scorch/decline cannot be confirmed by leaf-margin scorch; use official sampling and molecular diagnostic protocols.",
+      "evidence_class": "official_diagnostic_boundary",
+      "confidence": "high_reference",
+      "differential": [
+        "Verticillium",
+        "drought",
+        "salinity",
+        "root_damage"
+      ],
+      "follow_up": [
+        "follow EPPO PM 7/24 and IPPC DP25 sampling guidance"
+      ],
+      "sources": [
+        "D45",
+        "D48",
+        "D54"
+      ],
+      "limits": [
+        "no local status claim"
+      ]
+    },
+    {
+      "id": "CROSS-OPENSET-001",
+      "crop": "cross_crop",
+      "topic": "abstention",
+      "statement": "When signs, tissue context or evidence do not distinguish plausible causes, return unresolved or a ranked differential and request targeted follow-up rather than forcing a closed-set label.",
+      "evidence_class": "diagnostic_rule",
+      "confidence": "high",
+      "differential": [
+        "mixed_cause",
+        "unknown_disease",
+        "abiotic_mimic"
+      ],
+      "follow_up": [
+        "ask one targeted context question",
+        "recommend microscopy/lab confirmation when needed"
+      ],
+      "sources": [
+        "D01",
+        "D03",
+        "D25",
+        "D54"
+      ],
+      "limits": [
+        "this is a reasoning rule, not a disease claim"
+      ]
+    }
+  ]
+}
