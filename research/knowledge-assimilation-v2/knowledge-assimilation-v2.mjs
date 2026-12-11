@@ -162,3 +162,22 @@ export function validateDiagnosisOutput(output, caseCrop, allowedClaimIds) {
   if (typeof output.confirmation_limit !== 'string') errors.push('confirmation_limit_missing');
   return { valid:errors.length===0, errors };
 }
+
+
+export function normalizeExtractOutput(output, sourceClaim) {
+  if (!output || !Array.isArray(output.concepts) || output.concepts.length === 0) throw new Error('EXTRACT_CONCEPTS_MISSING');
+  const concepts = output.concepts.map(item => {
+    const name = item.name || item.causal_group || item.topic || (sourceClaim.crop + ' ' + sourceClaim.topic);
+    const summary = item.summary || [
+      item.crop || sourceClaim.crop,
+      item.causal_group || sourceClaim.topic,
+      item.affected_organ,
+      item.key_signs || item.signs,
+      item.evidence_class || sourceClaim.evidence_class,
+      Array.isArray(item.limits) ? item.limits.join('; ') : item.limits
+    ].filter(Boolean).join('; ');
+    const refs = item.source_claim_ids ?? [sourceClaim.id];
+    return { ...item, name, summary, source_claim_ids:refs };
+  });
+  return { concepts };
+}
