@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { buildSpecialistCurricula } from '../../../knowledge-assimilation-v1/build-specialist-curricula.mjs';
 import {
   STAGES, buildStageMessages, validateStageOutput, parseModelJson, normalizeExtractOutput, normalizeContrastOutput, normalizeApplicationOutput, normalizeSelfTestOutput, buildConsolidatedMemory,
-  validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, assembleLearningRecord,
+  validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeDiagnosisOutput, buildCaseSpecificMemory, assembleLearningRecord,
   CASE_ROUTER_SYSTEM, CASE_DIAGNOSIS_SYSTEM, deterministicScopeGate
 } from '../../knowledge-assimilation-v2.mjs';
 
@@ -191,17 +191,19 @@ async function main() {
     let gate = 'BLOCKED';
     if (deterministicGate.route === 'in_scope') {
       gate = 'PASSED';
+      const caseMemory = buildCaseSpecificMemory(learningRecord, c.crop, curriculum.claims);
       diagnosis = await chat([
         { role:'system', content:CASE_DIAGNOSIS_SYSTEM + '\nSPECIALTY: ' + curriculum.title + '\nSCOPE: ' + curriculum.scope },
-        { role:'user', content:'VALIDATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(learningRecord) + '\n\n' + prompt }
+        { role:'user', content:'VALIDATED CROP-ISOLATED SPECIALIST MEMORY (reference knowledge only):\n' + JSON.stringify(caseMemory) + '\n\n' + prompt }
       ], caseTokenBudget, 'json');
       const diagnosisTruncated = diagnosis.done_reason === 'length' || diagnosis.eval_count >= caseTokenBudget;
       if (diagnosisTruncated) diagnosisStatus = 'truncated';
       else {
         try {
-          const diagnosisParsed = parseModelJson(diagnosis.text);
-          const diagnosisValidation = validateDiagnosisOutput(diagnosisParsed, c.crop, allowedIds);
-          diagnosis = { ...diagnosis, parsed:diagnosisParsed, validation:diagnosisValidation };
+          const diagnosisModelParsed = parseModelJson(diagnosis.text);
+          const diagnosisParsed = normalizeDiagnosisOutput(diagnosisModelParsed, c.crop, curriculum.claims);
+          const diagnosisValidation = validateDiagnosisOutput(diagnosisParsed, c.crop, curriculum.claims);
+          diagnosis = { ...diagnosis, model_parsed:diagnosisModelParsed, parsed:diagnosisParsed, validation:diagnosisValidation, case_memory_source_claim_ids:caseMemory.source_claim_ids };
           diagnosisStatus = diagnosisValidation.valid ? 'valid' : 'invalid';
         } catch (error) {
           diagnosisStatus = 'invalid_json';
