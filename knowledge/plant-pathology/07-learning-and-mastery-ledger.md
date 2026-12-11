@@ -309,3 +309,10 @@ A regional Greek eriophyid source reports *Aculus olearius* on inflorescences/yo
 The 20-case Halabja–Hawraman pilot matched the source visual labels top-1 in 17/20 (85%); macro precision 0.887, recall 0.850 and F1 0.845. Top-3 was 20/20 with the four-class set known in-session. All five Macrophomina-associated necrosis and all five Stephanitis pyri cases matched top-1; one Eriophyes case was called Macrophomina, and two Healthy cases were called Stephanitis.
 
 This is a strong **narrow source-category pilot**, not a full walnut diagnosis score. The source labels are expert visual categories without case-specific lab confirmation; the Macrophomina class is treated as a visual reference label. The set does not test Xaj bacterial blight or O. leptostyla brown spot. Pack is unlocked development material; no retest after knowledge update.
+
+
+## Grapevine error-driven knowledge closure — dossier 41 (2026-12-11)
+
+The GVLiD pilot's Leaf Blight category matched top-1 in 0/5 cases and top-3 in 1/5; four references were called Healthy and one Esca. Black Rot and Esca each matched 4/5; Healthy matched 3/5. Dossier 41 audits the source ontology: the GVLiD paper's annotation method is expert visual and lesion-based, but does not specify a pathogen-specific cause for the Leaf Blight folder. Several selected field-scene images lacked obvious lesions at the displayed scale; this is observation, not proof of wrong labels.
+
+Dossier 41 adds symptom references for Black Rot, Esca and the known *Pseudocercospora vitis* Isariopsis leaf-spot differential while explicitly not equating that organism to the GVLiD folder label. The unlocked pack is not retested after this knowledge review.
