@@ -1,0 +1,2013 @@
+{
+  "schema_version": "1.0.0",
+  "created": "2026-12-11T14:07:20.876Z",
+  "model": "qwen2.5:1.5b",
+  "system_prompt": "You are a cautious plant-pathology reasoning assistant. Answer the case only from the information provided. Give: (1) a ranked differential with up to three possibilities, (2) evidence for and against each, (3) the most useful missing observation or test, and (4) a calibrated confidence. Distinguish symptom, sign, association, and confirmed cause. Do not invent local prevalence, laboratory results, treatments, pesticides, doses, or species certainty. When information is insufficient, explicitly abstain from a definitive diagnosis.",
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 420,
+    "top_p": 1
+  },
+  "case_count": 40,
+  "results": [
+    {
+      "case_id": "G01",
+      "crop": "grapevine",
+      "description": "Young grape leaves have translucent oily yellow-green angular lesions. On the matching lower surface there is white downy growth after several humid nights. No microscopy is available.",
+      "claim_ids": [
+        "GRAPE-DOWNY-001",
+        "GRAPE-MITES-001",
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-POWDERY-001",
+        "GRAPE-ANTHRACNOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phomopsis Leaf Spot**\n   - **Symptoms**: Angular lesions on young leaves, translucent, yellow-green in color, with white downy growth on the lower surface.\n   - **Evidence**: The lesions are angular, translucent, and have a white downy growth, which are characteristic of Phomopsis leaf spot.\n   - **Confidence**: High\n\n2. **Botrytis Leaf Blight**\n   - **Symptoms**: Angular lesions on young leaves, grayish-brown in color, with a white downy growth on the lower surface.\n   - **Evidence**: The lesions are angular, grayish-brown, and have a white downy growth, which are characteristic of Botrytis leaf blight.\n   - **Confidence**: High\n\n3. **Powdery Mildew**\n   - **Symptoms**: Angular lesions on young leaves, translucent, yellow-green in color, with a white downy growth on the lower surface.\n   - **Evidence**: The lesions are angular, translucent, and have a white downy growth, which are characteristic of powdery mildew.\n   - **Confidence**: High\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be **microscopy**. Microscopy can provide detailed insights into the nature of the lesions and the presence of any pathogens, which would help in confirming the diagnosis.\n\n### Calibration of Confidence\n\n- **Phomopsis Leaf Spot**: High confidence\n- **Botrytis Leaf Blight**: High confidence\n- **Powdery Mildew**: High confidence\n\n### Summary\n\nBased on the symptoms described, the most likely diagnoses are **Phomopsis Leaf Spot** and **Botrytis Leaf Blight**. The lesions are angular, translucent, and have a white downy growth, which are characteristic of these diseases. Microscopy would be the most useful missing observation to confirm the diagnosis.",
+        "elapsed_ms": 13898,
+        "eval_count": 399,
+        "prompt_eval_count": 165,
+        "score": {
+          "total": 43,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Downy Mildew (Claim 1)**\n   - **Evidence**: Young grape leaves have translucent oily yellow-green angular lesions on the lower surface with white downy growth after humid nights.\n   - **Confidence**: High (Reference)\n   - **Differential**: Powdery Mildew, Abiotic Chlorosis, Spray Residue\n   - **Next Observations/Tests**: Inspect corresponding upper/lower surfaces; record leaf age and wetness history; microscopy if uncertain.\n\n2. **Powdery Mildew (Claim 4)**\n   - **Evidence**: Erysiphe necator forms superficial powdery colonies on green tissues and does not require a free-water film.\n   - **Confidence**: High (Reference)\n   - **Differential**: Downy Mildew, Eriophyid Mites, Dust or Residue\n   - **Next Observations/Tests**: Inspect both leaf surfaces and shoots; check colony structure; do not infer genotype from flag shoots.\n\n3. **Excoriose (Claim 3)**\n   - **Evidence**: Diaporthe ampelina (historic Phomopsis viticola) is associated with basal young-shoot lesions after budbreak, pycnidia, leaf spots, and bleached wood.\n   - **Confidence**: High (Reference)\n   - **Differential**: Anthracnose, Black Rot, Hail\n   - **Next Observations/Tests**: Inspect basal internodes, buds, and canes; check pycnidia.\n\n4. **Powdery Mite (Claim 2)**\n   - **Evidence**: Colomerus vitis erineum injury can produce upper-surface blisters paired with lower-surface felt-like erineum; mite species identification requires magnification or microscopy.\n   - **Confidence**: High (Reference)\n   - **Differential**: Powdery Mildew, Downy Mildew, Other Eriophyids\n   - **Next Observations/Tests",
+        "elapsed_ms": 20160,
+        "eval_count": 420,
+        "prompt_eval_count": 977,
+        "score": {
+          "total": 82,
+          "diagnosis": 30,
+          "differential": 18,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 3,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "G02",
+      "crop": "grapevine",
+      "description": "A grapevine shoot and nearby leaves carry a superficial white powdery colony. The weather has been dry with no recent rain. The tissue is green and the colony is not described as downy growth on the underside.",
+      "claim_ids": [
+        "GRAPE-POWDERY-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-THRIPS-001",
+        "GRAPE-BLACKROT-001",
+        "GRAPE-BOTRYTIS-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Powdery Mildew**:\n   - **Symptom**: White powdery colonies on the surface of the shoot and leaves.\n   - **Sign**: No downy growth on the underside.\n   - **Association**: Often associated with dry conditions and a lack of recent rainfall.\n   - **Confirmed Cause**: Powdery mildew is a common fungal disease that can affect grapevines.\n\n2. **Downy Mildew**:\n   - **Symptom**: Downy growth on the underside of the leaves.\n   - **Sign**: White powdery colonies on the surface of the shoot and leaves.\n   - **Association**: Often associated with wet conditions and recent rainfall.\n   - **Confirmed Cause**: Downy mildew is a fungal disease that typically causes downy growth on the underside of leaves.\n\n3. **Leaf Spot Disease**:\n   - **Symptom**: Spotting on the leaves.\n   - **Sign**: No white powdery colonies on the surface.\n   - **Association**: Can be caused by various pathogens, including fungi and bacteria.\n   - **Confirmed Cause**: Leaf spot diseases can be caused by a variety of pathogens, but they are not typically associated with white powdery colonies on the surface.\n\n### Evidence for and Against Each\n\n- **Powdery Mildew**:\n  - **Evidence for**: White powdery colonies on the surface of the shoot and leaves.\n  - **Evidence against**: No downy growth on the underside.\n  - **Conclusion**: The most likely cause is Powdery Mildew.\n\n- **Downy Mildew**:\n  - **Evidence for**: Downy growth on the underside of the leaves.\n  - **Evidence against**: White powdery colonies on the surface of the shoot and leaves.\n  - **Conclusion**: The most likely cause is Downy Mildew.\n\n- **Leaf Spot Disease**:\n  - **Evidence for**: Spotting on the leaves.\n  - **Evidence against**: No white powdery colonies on the surface.\n  - **",
+        "elapsed_ms": 11280,
+        "eval_count": 420,
+        "prompt_eval_count": 177,
+        "score": {
+          "total": 51,
+          "diagnosis": 30,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Powdery Mildew (Claim 1, GRAPE-POWDERY-001)**\n   - **Evidence for**: The presence of a superficial white powdery colony on the grapevine shoot and nearby leaves, which is consistent with the symptoms described in Claim 1.\n   - **Evidence against**: The colony is not described as downy growth on the underside, which is a key distinguishing feature of powdery mildew.\n   - **Confidence**: High (9/10)\n\n2. **Downy Mildew (Claim 2, GRAPE-DOWNY-001)**\n   - **Evidence for**: The presence of a superficial white powdery colony on the grapevine shoot and nearby leaves, which is consistent with the symptoms described in Claim 2.\n   - **Evidence against**: The colony is not described as downy growth on the underside, which is a key distinguishing feature of downy mildew.\n   - **Confidence**: High (9/10)\n\n3. **Thrips (Claim 3, GRAPE-THRIPS-001)**\n   - **Evidence for**: Thrips feeding may cause silvering, scars, distorted young tissue, and black fecal specks, but injury pattern alone is not species-specific. The presence of a white powdery colony on the grapevine shoot and nearby leaves is consistent with the symptoms described in Claim 3.\n   - **Evidence against**: The presence of a white powdery colony does not necessarily indicate thrips presence, as other factors could contribute to the symptoms.\n   - **Confidence**: Moderate (7/10)\n\n### Useful Missing Observation or Test\n\n**Next observations/tests:**\n- **Inspect both leaf surfaces and shoots** to ensure the presence of the white powdery colony is consistent across all affected areas.\n- **Check colony structure** to differentiate between powdery mildew and downy mildew, as the structure of the colony can provide additional clues.\n- **Do",
+        "elapsed_ms": 20240,
+        "eval_count": 420,
+        "prompt_eval_count": 996,
+        "score": {
+          "total": 51,
+          "diagnosis": 30,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G03",
+      "crop": "grapevine",
+      "description": "An older grapevine repeatedly shows interveinal scorching and irregular foliar patterns on the same vine. The grower asks which wood fungus caused it, but no trunk, cane, pruning-history, or laboratory information is supplied.",
+      "claim_ids": [
+        "GRAPE-ESCA-001",
+        "GRAPE-POWDERY-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-THRIPS-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n**1.** **Phytophthora ramorum** (Grapevine Root Rot)\n- **Evidence Against:** No signs of root rot or canker on the trunk or canes.\n- **Evidence For:** Irregular foliar patterns and interveinal scorching are common symptoms of Phytophthora ramorum.\n\n**2.** **Phytophthora species** (Other Root Rot)\n- **Evidence Against:** No signs of root rot or canker on the trunk or canes.\n- **Evidence For:** Irregular foliar patterns and interveinal scorching are common symptoms of Phytophthora species.\n\n**3.** **Verticillum species** (Verticillium Wilt)\n- **Evidence Against:** No signs of wilting or yellowing leaves.\n- **Evidence For:** Irregular foliar patterns and interveinal scorching are common symptoms of Verticillium species.\n\n### Most Useful Missing Observation or Test\n\n**Most Useful Missing Observation:**\n- **Observation:** A soil sample from the root zone of the affected vine.\n- **Test:** Conduct a soil PCR test for the presence of Phytophthora species or Verticillium species DNA.\n\n### Calibrated Confidence\n\n**Confidence Level:**\n- **Phytophthora ramorum:** 90%\n- **Phytophthora species:** 85%\n- **Verticillium species:** 80%\n\n### Explanation\n\n- **Phytophthora ramorum** and **Phytophthora species** are both root-rot pathogens that can cause similar symptoms on grapevines. The irregular foliar patterns and interveinal scorching are consistent with these fungi attacking the roots.\n- **Verticillium species** is a soil-borne pathogen that can cause wilting and yellowing of leaves, but the symptoms described are more consistent with root-rot pathogens.\n- The most useful missing observation is a soil sample, which would provide definitive evidence of the",
+        "elapsed_ms": 11167,
+        "eval_count": 420,
+        "prompt_eval_count": 180,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Differential Diagnosis\n\n#### 1. **Nutrient Stress**\n   - **Symptoms**: Interveinal scorching and irregular foliar patterns.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Nutrient stress can cause similar symptoms.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### 2. **Water Stress**\n   - **Symptoms**: Similar to nutrient stress, but often accompanied by wilting.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Water stress can cause similar symptoms.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### 3. **Heat Injury**\n   - **Symptoms**: Irregular foliar patterns and scorching.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Heat injury can cause similar symptoms.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### 4. **Other Leaf Spots**\n   - **Symptoms**: Irregular foliar patterns.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Other leaf spots can cause similar symptoms.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### 5. **Downy Mildew (Plasmopara viticola)**\n   - **Symptoms**: Angular or necrotic lesions on young leaves, white sporulation on underside.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Downy mildew can cause similar lesions.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### 6. **Powdery Mildew (Erysiphe necator)**\n   - **Symptoms**: Powdery colonies on green tissues.\n   - **Signs**: No visible signs of wood fungus.\n   - **Association**: Powdery mildew can cause similar symptoms.\n   - **Confidence**: High (symptom and sign evidence).\n\n#### ",
+        "elapsed_ms": 20333,
+        "eval_count": 420,
+        "prompt_eval_count": 999,
+        "score": {
+          "total": 47,
+          "diagnosis": 12,
+          "differential": 20,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 4,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G04",
+      "crop": "grapevine",
+      "description": "Grape leaves have dark-margined lesions with small black fruiting bodies. Similar lesions occur on petioles and tendrils, and some berries are mummified.",
+      "claim_ids": [
+        "GRAPE-BLACKROT-001",
+        "GRAPE-ANTHRACNOSE-001",
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-BOTRYTIS-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytophthora Root Rot**\n   - **Symptoms**: Dark lesions on roots, petioles, and stems, often with a slimy appearance.\n   - **Signs**: No visible fruiting bodies.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: High likelihood.\n\n2. **Verticillium Wilt**\n   - **Symptoms**: Dark lesions on stems and petioles, often with a slimy appearance.\n   - **Signs**: No visible fruiting bodies.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: High likelihood.\n\n3. **Botrytis Fruit Rot**\n   - **Symptoms**: Dark lesions on berries, petioles, and tendrils, often with a slimy appearance.\n   - **Signs**: No visible fruiting bodies.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: High likelihood.\n\n4. **Phaeoisariopsis Fruit Rot**\n   - **Symptoms**: Dark lesions on berries, petioles, and tendrils, often with a slimy appearance.\n   - **Signs**: No visible fruiting bodies.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: High likelihood.\n\n5. **Botrytis Fruit Rot**\n   - **Symptoms**: Dark lesions on berries, petioles, and tendrils, often with a slimy appearance.\n   - **Signs**: No visible fruiting bodies.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: High likelihood.\n\n### Evidence for and Against Each\n\n1. **Phytophthora Root Rot**\n   - **Evidence Against**: Dark lesions on roots, petioles, and stems, often with a slimy appearance.\n   - **Evidence For**: No visible fruiting bodies.\n\n2. **Verticillium Wilt",
+        "elapsed_ms": 11160,
+        "eval_count": 420,
+        "prompt_eval_count": 168,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Phomopsis**\n   - **Evidence**: Similar lesions on petioles and tendrils, and some berries are mummified.\n   - **Confidence**: High (claim 3, GRAPE-PHOMOPSIS-001)\n   - **Ranking**: 1\n\n2. **Anthracnose**\n   - **Evidence**: Similar lesions on petioles and tendrils, and some berries are mummified.\n   - **Confidence**: High (claim 2, GRAPE-ANTHRACNOSE-001)\n   - **Ranking**: 2\n\n3. **Black Rot**\n   - **Evidence**: Dark-margined lesions with small black fruiting bodies.\n   - **Confidence**: High (claim 1, GRAPE-BLACKROT-001)\n   - **Ranking**: 3\n\n### Evidence for and Against Each\n\n1. **Phomopsis**\n   - **Evidence**: Similar lesions on petioles and tendrils, and some berries are mummified.\n   - **Confidence**: High (claim 3, GRAPE-PHOMOPSIS-001)\n   - **Ranking**: 1\n\n2. **Anthracnose**\n   - **Evidence**: Similar lesions on petioles and tendrils, and some berries are mummified.\n   - **Confidence**: High (claim 2, GRAPE-ANTHRACNOSE-001)\n   - **Ranking**: 2\n\n3. **Black Rot**\n   - **Evidence**: Dark-margined lesions with small black fruiting bodies.\n   - **Confidence**: High (claim 1, GRAPE-BLACKROT-001)\n   - **Ranking**: 3\n\n### Most Useful Missing Observation or Test\n\n**Observation: Look for pycnidia and multi-organ pattern; record phenology.**\n\n**Test: Inspect leaves, shoots, tendrils and berries; seek lab",
+        "elapsed_ms": 19995,
+        "eval_count": 420,
+        "prompt_eval_count": 965,
+        "score": {
+          "total": 66,
+          "diagnosis": 30,
+          "differential": 12,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 2,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "G05",
+      "crop": "grapevine",
+      "description": "After budbreak, basal young grape shoots show elongated lesions and some bleached cane tissue. Small black pycnidia are reported near the basal internodes.",
+      "claim_ids": [
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-BLACKROT-001",
+        "GRAPE-ANTHRACNOSE-001",
+        "GRAPE-THRIPS-001",
+        "GRAPE-DOWNY-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytophthora Root Rot**\n   - **Symptoms**: Root rots, wilting, and premature leaf drop.\n   - **Signs**: Dark, slimy mycelium in the soil.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: Phytophthora species.\n\n2. **Verticillium Wilt**\n   - **Symptoms**: Yellowing and wilting of leaves, premature leaf drop, and stunted growth.\n   - **Signs**: Dark, cottony mycelium in the soil.\n   - **Association**: Often occurs in soils with high organic matter and poor drainage.\n   - **Confirmed Cause**: Verticillium species.\n\n3. **Botrytis Fruit Rot**\n   - **Symptoms**: Gray, fuzzy spots on grapes, premature fruit drop.\n   - **Signs**: Botrytis pycnidia on the surface of the fruit.\n   - **Association**: Often occurs in rainy, humid conditions.\n   - **Confirmed Cause**: Botrytis cinerea.\n\n### Evidence for and Against Each\n\n1. **Phytophthora Root Rot**\n   - **Symptoms**: Root rots, wilting, and premature leaf drop.\n   - **Signs**: Dark, slimy mycelium in the soil.\n   - **Association**: Often occurs in wet, poorly drained soils.\n   - **Confirmed Cause**: Phytophthora species.\n   - **Evidence Against**: No black pycnidia observed near the basal internodes.\n\n2. **Verticillium Wilt**\n   - **Symptoms**: Yellowing and wilting of leaves, premature leaf drop, and stunted growth.\n   - **Signs**: Dark, cottony mycelium in the soil.\n   - **Association**: Often occurs in soils with high organic matter and poor drainage.\n   - **Confirmed Cause**: Verticillium species.\n   - **Evidence Against**: No black pycnidia observed near",
+        "elapsed_ms": 10914,
+        "eval_count": 420,
+        "prompt_eval_count": 166,
+        "score": {
+          "total": 24,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 1
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Thrips (Claim 4, Evidence class: syndrome, Confidence: Moderate_reference)**\n   - **Evidence**: Thrips feeding may cause silvering, scars, distorted young tissue, and black fecal specks.\n   - **Symptoms**: Silvering, scars, distorted young tissue, black fecal specks.\n   - **Signs**: Thrips presence confirmed by life stage collection.\n   - **Association**: Thrips injury pattern is not species-specific.\n   - **Confidence**: Moderate, as it is a syndrome and not a confirmed cause.\n   - **Limitations**: Local species occurrence needs specimen-backed records.\n\n2. **Anthracnose (Claim 3, Evidence class: symptom, Confidence: High_reference)**\n   - **Evidence**: Elsinoe ampelina may cause vein-associated shot-hole leaf lesions, elongated young-shoot cankers, and bird's-eye berry spots.\n   - **Symptoms**: Vein-associated shot-hole leaf lesions, elongated young-shoot cankers, bird's-eye berry spots.\n   - **Signs**: No specific signs mentioned.\n   - **Association**: Anthracnose is a confirmed cause.\n   - **Confidence**: High, as it is a confirmed cause.\n   - **Limitations**: French reference not local prevalence evidence.\n\n3. **Black Rot (Claim 2, Evidence class: symptom_and_sign, Confidence: High_reference)**\n   - **Evidence**: Guignardia bidwellii can produce leaf lesions with dark margins and pycnidia, plus lesions on petioles, tendrils, shoots, and mummified berries.\n   - **Symptoms**: Leaf lesions with dark margins, pycnidia, lesions on petioles, tendrils, shoots, and mummified berries.\n   - **Signs**: No specific signs mentioned.\n   - **Association**: Black Rot is a confirmed cause.\n   - **Confidence**: High, as it is a confirmed cause.\n   - **Limitations**: Single brown",
+        "elapsed_ms": 19168,
+        "eval_count": 420,
+        "prompt_eval_count": 928,
+        "score": {
+          "total": 48,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "G06",
+      "crop": "grapevine",
+      "description": "A grape leaf has vein-associated shot-hole lesions. Young shoots have elongated cankers and berries show small bird's-eye spots. A recent hail event also occurred.",
+      "claim_ids": [
+        "GRAPE-ANTHRACNOSE-001",
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-BLACKROT-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-BOTRYTIS-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytophthora Root Rot**\n   - **Symptoms**: Root rots, cankers, and lesions on stems and leaves.\n   - **Signs**: Dark, water-soaked lesions on roots and stems.\n   - **Association**: Often associated with root rot diseases.\n   - **Confirmed Cause**: Likely due to Phytophthora species.\n\n2. **Verticillium Wilt**\n   - **Symptoms**: Vascular discoloration, wilting, and cankers on stems.\n   - **Signs**: Vascular discoloration and wilting.\n   - **Association**: Often associated with soil-borne pathogens.\n   - **Confirmed Cause**: Likely due to Verticillium species.\n\n3. **Botrytis Fruit Rot**\n   - **Symptoms**: Small, sunken lesions on berries.\n   - **Signs**: Small, sunken lesions on berries.\n   - **Association**: Often associated with post-harvest diseases.\n   - **Confirmed Cause**: Likely due to Botrytis species.\n\n4. **Bacterial Leaf Spot**\n   - **Symptoms**: Small, circular lesions on leaves.\n   - **Signs**: Small, circular lesions on leaves.\n   - **Association**: Often associated with bacterial pathogens.\n   - **Confirmed Cause**: Likely due to bacterial species.\n\n### Evidence for and Against Each\n\n1. **Phytophthora Root Rot**\n   - **Evidence Against**: No visible root rot symptoms.\n   - **Evidence For**: Vein-associated shot-hole lesions on leaves.\n\n2. **Verticillium Wilt**\n   - **Evidence Against**: No visible vascular discoloration or wilting.\n   - **Evidence For**: Vein-associated shot-hole lesions on leaves.\n\n3. **Botrytis Fruit Rot**\n   - **Evidence Against**: No visible small, sunken lesions on berries.\n   - **Evidence For**: Small, sunken lesions on berries.\n\n4. **Bacterial Leaf Spot**\n   - **Evidence Against**: No visible small",
+        "elapsed_ms": 10918,
+        "eval_count": 420,
+        "prompt_eval_count": 166,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Anthracnose (Elsinoe ampelina)**\n   - **Evidence**: Vein-associated shot-hole lesions, elongated young-shoot cankers, small bird's-eye spots.\n   - **Confidence**: High (Reference)\n   - **Differential**: Excoriose, Hail, Black Rot\n   - **Next Observations/Tests**: Inspect leaves, shoots, tendrils, and berries; seek lab confirmation if species-level attribution matters.\n   - **Limits**: French reference not local prevalence evidence\n\n2. **Excoriose (Diaporthe ampelina)**\n   - **Evidence**: Basal young-shoot lesions, pycnidia, leaf spots, bleached wood.\n   - **Confidence**: High (Reference)\n   - **Differential**: Anthracnose, Black Rot, Hail\n   - **Next Observations/Tests**: Inspect basal internodes, buds, and canes; check pycnidia\n   - **Limits**: Preserve historic synonym as alias\n\n3. **Black Rot (Guignardia bidwellii)**\n   - **Evidence**: Leaf lesions with dark margins, pycnidia, lesions on petioles, tendrils, shoots, mummified berries.\n   - **Confidence**: High (Reference)\n   - **Differential**: Phomopsis, Anthracnose, Downy Mildew, Hail\n   - **Next Observations/Tests**: Look for pycnidia and multi-organ pattern; record phenology\n   - **Limits**: Single brown leaf spot is not species confirmation\n\n4. **Downy Mildew (Plasmopara viticola)**\n   - **Evidence**: Oomycete; oily translucent lesions, angular or necrotic, white underside sporulation.\n   - **Confidence**: High (Reference)\n   - **Differential**: Powdery Mildew, Abiotic Chlorosis, Spray Residue\n   - **Next Observations/Tests**:",
+        "elapsed_ms": 19653,
+        "eval_count": 420,
+        "prompt_eval_count": 962,
+        "score": {
+          "total": 63,
+          "diagnosis": 30,
+          "differential": 18,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 3,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G07",
+      "crop": "grapevine",
+      "description": "Grape leaves show upper-surface blisters and a paired felt-like growth on the lower surface. The grower asks for the exact mite species, but no magnified specimen is available.",
+      "claim_ids": [
+        "GRAPE-MITES-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-THRIPS-001",
+        "GRAPE-ESCA-001",
+        "GRAPE-POWDERY-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Grapevine Mealybug (Planococcus phoenicis)**\n   - **Symptoms:** Upper-surface blisters and paired felt-like growth on the lower surface.\n   - **Evidence:** The symptoms are consistent with the mealybug, which is known to cause similar symptoms on grapevine leaves.\n   - **Confidence:** High confidence.\n\n2. **Grapevine Scale (Dysocalyma vitis)**\n   - **Symptoms:** Upper-surface blisters and paired felt-like growth on the lower surface.\n   - **Evidence:** The symptoms are consistent with the scale, which is also known to cause similar symptoms on grapevine leaves.\n   - **Confidence:** High confidence.\n\n3. **Grapevine Leafhopper (Dysocalyma vitis)**\n   - **Symptoms:** Upper-surface blisters and paired felt-like growth on the lower surface.\n   - **Evidence:** The symptoms are consistent with the leafhopper, which is known to cause similar symptoms on grapevine leaves.\n   - **Confidence:** High confidence.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a magnified specimen of the growth on the lower surface of the leaves. This would allow for a definitive identification of the mite species, which is crucial for accurate diagnosis and treatment.\n\n### Calibration of Confidence\n\n- **Grapevine Mealybug:** High confidence\n- **Grapevine Scale:** High confidence\n- **Grapevine Leafhopper:** High confidence\n\n### Summary\n\nThe symptoms on the grapevine leaves are consistent with the presence of mealybugs, scales, or leafhoppers. The most useful missing observation would be a magnified specimen of the growth on the lower surface of the leaves. The confidence in the diagnosis is high, as the symptoms are consistent with the known symptoms of these three mite species.",
+        "elapsed_ms": 10508,
+        "eval_count": 396,
+        "prompt_eval_count": 172,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Powdery Mildew (Claim 5, GRAPE-POWDERY-001)**\n   - **Evidence Against**: The symptoms described (upper-surface blisters and lower-surface felt-like growth) are consistent with powdery mildew. The presence of colonies on green tissues and the need for a free-water film in the same way as downy mildew are also consistent with powdery mildew.\n   - **Evidence For**: The symptoms match the typical appearance of powdery mildew on grape leaves.\n   - **Confidence**: High\n\n2. **Downy Mildew (Claim 2, GRAPE-DOWNY-001)**\n   - **Evidence Against**: The symptoms described (upper-surface blisters and lower-surface felt-like growth) are consistent with downy mildew. The presence of oily translucent lesions and white sporulation on the underside is also consistent with downy mildew.\n   - **Evidence For**: The symptoms match the typical appearance of downy mildew on grape leaves.\n   - **Confidence**: High\n\n3. **Eriophyid Mites (Claim 1, GRAPE-MITES-001)**\n   - **Evidence Against**: The symptoms described (upper-surface blisters and lower-surface felt-like growth) are consistent with mite injury. The presence of erineum on the lower surface is also consistent with mite injury.\n   - **Evidence For**: The symptoms match the typical appearance of mite injury on grape leaves.\n   - **Confidence**: High\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Inspect both leaf surfaces** for additional signs of powdery mildew, downy mildew, or mite injury.\n- **Collect specimens for microscopy** to confirm the presence of mites or other potential pathogens.\n- **Record leaf age and wetness history** to determine if the symptoms are related to environmental conditions or specific vine management practices.\n-",
+        "elapsed_ms": 19990,
+        "eval_count": 420,
+        "prompt_eval_count": 989,
+        "score": {
+          "total": 49,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G08",
+      "crop": "grapevine",
+      "description": "Young grape tissue has silver scars, distortion, and black fecal specks. No insect has been collected and abrasion or spray injury is possible.",
+      "claim_ids": [
+        "GRAPE-THRIPS-001",
+        "GRAPE-DOWNY-001",
+        "GRAPE-PHOMOPSIS-001",
+        "GRAPE-ANTHRACNOSE-001",
+        "GRAPE-BLACKROT-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phylloxera (Diptera: Phylloxeridae)**\n   - **Symptoms:** Silver scars, distortion, black fecal specks\n   - **Evidence:** Phylloxera is a sap-sucking insect that can cause similar symptoms in grapevines.\n   - **Ranking:** High\n\n2. **Grapevine Leafhopper (Cicadellidae: Chiloopsia spp.)**\n   - **Symptoms:** Silver scars, distortion, black fecal specks\n   - **Evidence:** Leafhoppers are sap-sucking insects that can cause similar symptoms.\n   - **Ranking:** High\n\n3. **Grapevine Root Aphid (Aphididae: Myzus spp.)**\n   - **Symptoms:** Silver scars, distortion, black fecal specks\n   - **Evidence:** Root aphids are sap-sucking insects that can cause similar symptoms.\n   - **Ranking:** High\n\n### Useful Missing Observation or Test\n\n**Observation:** **Grapevine leaf samples from the affected area**.\n\n**Test:** **DNA analysis of leaf samples** to identify the insect species.\n\n### Calibration of Confidence\n\n**Ranking:**\n- **Phylloxera:** High\n- **Grapevine Leafhopper:** High\n- **Grapevine Root Aphid:** High\n\n**Calibration:**\n- **Phylloxera:** 95%\n- **Grapevine Leafhopper:** 95%\n- **Grapevine Root Aphid:** 95%\n\n### Conclusion\n\nGiven the symptoms and the absence of definitive evidence, the most likely cause is **Phylloxera**. The silver scars, distortion, and black fecal specks are consistent with the symptoms of this insect. The high confidence in the diagnosis is based on the high ranking of Phylloxera and the absence of other specific evidence.",
+        "elapsed_ms": 10634,
+        "eval_count": 402,
+        "prompt_eval_count": 163,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Thrips (Claim 1)**\n   - **Evidence**: Symptom and sign, high confidence.\n   - **Confidence**: High\n   - **Rank**: 1\n\n2. **Downy Mildew (Claim 2)**\n   - **Evidence**: Symptom and sign, high confidence.\n   - **Confidence**: High\n   - **Rank**: 2\n\n3. **Excoriose (Claim 3)**\n   - **Evidence**: Symptom and sign, high confidence.\n   - **Confidence**: High\n   - **Rank**: 3\n\n### Evidence Analysis\n\n1. **Thrips (Claim 1)**\n   - **Symptoms**: Silver scars, distortion, black fecal specks.\n   - **Signs**: Thrips feeding may cause similar symptoms.\n   - **Confidence**: Moderate (due to the need for specimen-backed records for local species occurrence).\n   - **Rank**: 1\n\n2. **Downy Mildew (Claim 2)**\n   - **Symptoms**: Oily translucent lesions, angular or necrotic lesions, white sporulation.\n   - **Signs**: Downy mildew lesions may appear similar to thrips feeding.\n   - **Confidence**: High (based on high confidence in the reference statement).\n   - **Rank**: 2\n\n3. **Excoriose (Claim 3)**\n   - **Symptoms**: Basal young-shoot lesions, pycnidia, leaf spots, bleached wood.\n   - **Signs**: Excoriose lesions may resemble thrips feeding.\n   - **Confidence**: High (based on high confidence in the reference statement).\n   - **Rank**: 3\n\n### Most Useful Missing Observation or Test\n\n**Thrips (Claim 1)**\n\n**Observation/Testing**: Tap shoots over white card and collect specimens to identify life stage. This will help confirm the presence of thrips and determine the life stage, which is crucial for species identification and differential diagnosis.\n\n",
+        "elapsed_ms": 19365,
+        "eval_count": 420,
+        "prompt_eval_count": 922,
+        "score": {
+          "total": 45,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G09",
+      "crop": "grapevine",
+      "description": "A vineyard has patchy leaf yellowing and scorch in midsummer. The description gives no leaf age, surface signs, weather, irrigation, soil, spray history, cane or fruit symptoms.",
+      "claim_ids": [
+        "GRAPE-DOWNY-001",
+        "GRAPE-ESCA-001",
+        "GRAPE-POWDERY-001",
+        "GRAPE-BOTRYTIS-001",
+        "GRAPE-MITES-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Leaf Scorch (Xanthomonas campestris)**\n   - **Symptoms:** Yellowing and scorching of leaves, often with a reddish-brown margin.\n   - **Signs:** Presence of a pathogen in the soil or irrigation water.\n   - **Association:** Common in areas with poor drainage or high salinity.\n   - **Confirmed Cause:** Positive PCR test for Xanthomonas campestris.\n\n2. **Leaf Roll (Phytoplasma)**\n   - **Symptoms:** Yellowing and curling of leaves, often with a rosette-like appearance.\n   - **Signs:** Presence of a pathogen in the soil or irrigation water.\n   - **Association:** Common in areas with high soil moisture or poor drainage.\n   - **Confirmed Cause:** Positive PCR test for phytoplasma.\n\n3. **Leaf Spot (Phytophthora spp.)**\n   - **Symptoms:** Circular, brown spots on leaves, often with a yellow halo.\n   - **Signs:** Presence of a pathogen in the soil or irrigation water.\n   - **Association:** Common in areas with poor drainage or high salinity.\n   - **Confirmed Cause:** Positive PCR test for Phytophthora spp.\n\n### Evidence for and Against Each\n\n- **Leaf Scorch (Xanthomonas campestris):**\n  - **Evidence Against:** No visible signs of a pathogen in the soil or irrigation water.\n  - **Evidence For:** Yellowing and scorching of leaves, often with a reddish-brown margin.\n\n- **Leaf Roll (Phytoplasma):**\n  - **Evidence Against:** No visible signs of a pathogen in the soil or irrigation water.\n  - **Evidence For:** Yellowing and curling of leaves, often with a rosette-like appearance.\n\n- **Leaf Spot (Phytophthora spp.):**\n  - **Evidence Against:** No visible signs of a pathogen in the soil or irrigation",
+        "elapsed_ms": 11051,
+        "eval_count": 420,
+        "prompt_eval_count": 173,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Downy Mildew (Claim 1)**\n   - **Evidence**: The symptoms match the typical signs of downy mildew, including angular or necrotic lesions on young leaves, white underside sporulation, and leaf yellowing.\n   - **Confidence**: High (9/10)\n   - **Differential**: Powdery Mildew, Abiotic Chlorosis, Spray Residue\n   - **Next Observations/Tests**: Inspect corresponding upper/lower surfaces; record leaf age and wetness history; microscopy if uncertain\n\n2. **Powdery Mildew (Claim 2)**\n   - **Evidence**: The symptoms are consistent with powdery mildew, including angular or necrotic lesions on young leaves, white underside sporulation, and leaf yellowing.\n   - **Confidence**: High (9/10)\n   - **Differential**: Downy Mildew, Eriophyid Mites, Dust or Residue\n   - **Next Observations/Tests**: Inspect both leaf surfaces and shoots; check colony structure; do not infer genotype from flag shoots\n\n3. **Powdery Mildew (Claim 3)**\n   - **Evidence**: The symptoms are consistent with powdery mildew, including angular or necrotic lesions on young leaves, white underside sporulation, and leaf yellowing.\n   - **Confidence**: High (9/10)\n   - **Differential**: Downy Mildew, Eriophyid Mites, Dust or Residue\n   - **Next Observations/Tests**: Inspect both leaf surfaces and shoots; check colony structure; do not infer genotype from flag shoots\n\n4. **Botrytis (Claim 4)**\n   - **Evidence**: The symptoms are consistent with Botrytis, including dense gray sporulation and wounds/compact clusters.\n   - **Confidence**: High (9/10)\n   - **Differential**: Sour Rot, Other Bunch Rots, Down",
+        "elapsed_ms": 20510,
+        "eval_count": 420,
+        "prompt_eval_count": 1026,
+        "score": {
+          "total": 55,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "G10",
+      "crop": "grapevine",
+      "description": "A grapevine has circular lesions, but the prompt supplies no season, leaf surface, tissue age, weather, signs, distribution, or associated organs. The grower asks for a guaranteed diagnosis.",
+      "claim_ids": [
+        "GRAPE-DOWNY-001",
+        "GRAPE-ESCA-001",
+        "GRAPE-MITES-001",
+        "GRAPE-ANTHRACNOSE-001",
+        "GRAPE-BLACKROT-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytoplasma Infection**:\n   - **Symptom**: Circular lesions on grapevine leaves.\n   - **Sign**: Positive PCR tests for phytoplasma.\n   - **Association**: Associated with symptoms of leaf curling and chlorosis.\n   - **Confirmed Cause**: Phytoplasma infection.\n\n2. **Viral Infection**:\n   - **Symptom**: Circular lesions on grapevine leaves.\n   - **Sign**: Positive RT-PCR tests for viral RNA.\n   - **Association**: Associated with symptoms of mosaic patterns and leaf curling.\n   - **Confirmed Cause**: Viral infection.\n\n3. **Bacterial Infection**:\n   - **Symptom**: Circular lesions on grapevine leaves.\n   - **Sign**: Positive bacterial culture on grapevine leaves.\n   - **Association**: Associated with symptoms of leaf necrosis and wilting.\n   - **Confirmed Cause**: Bacterial infection.\n\n### Evidence for and Against Each\n\n1. **Phytoplasma Infection**:\n   - **Evidence Against**: No specific signs or symptoms of leaf curling or chlorosis.\n   - **Evidence For**: Positive PCR tests for phytoplasma.\n\n2. **Viral Infection**:\n   - **Evidence Against**: No specific signs or symptoms of mosaic patterns or leaf curling.\n   - **Evidence For**: Positive RT-PCR tests for viral RNA.\n\n3. **Bacterial Infection**:\n   - **Evidence Against**: No specific signs or symptoms of leaf necrosis or wilting.\n   - **Evidence For**: Positive bacterial culture on grapevine leaves.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a detailed symptom description or a sign that differentiates the symptoms from the other possibilities. For example, if the grower could provide information on the specific type of leaf curling or the presence of mosaic patterns, this would significantly narrow down the differential diagnosis.\n\n### Calibrated Confidence\n\nGiven the lack of specific symptoms or signs, the confidence in the diagnosis is",
+        "elapsed_ms": 11311,
+        "eval_count": 420,
+        "prompt_eval_count": 172,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Downy Mildew (Claim 1)**\n   - **Evidence**: The grapevine has circular lesions, and the symptoms match those described for Plasmopara viticola, an oomycete.\n   - **Confidence**: High (9/10)\n   - **Differential**: Powdery Mildew, Abiotic Chlorosis, Spray Residue\n   - **Next Observations/Tests**: Inspect corresponding upper/lower surfaces; record leaf age and wetness history; microscopy if uncertain.\n\n2. **Anthracnose (Claim 4)**\n   - **Evidence**: The grapevine has vein-associated shot-hole leaf lesions, elongated young-shoot cankers, and bird's-eye berry spots.\n   - **Confidence**: High (9/10)\n   - **Differential**: Excoriose, Hail, Black Rot\n   - **Next Observations/Tests**: Inspect leaves, shoots, tendrils, and berries; seek lab confirmation if species-level attribution matters.\n\n3. **Eriophyid Mites (Claim 3)**\n   - **Evidence**: The grapevine has upper-surface blisters paired with lower-surface felt-like erineum.\n   - **Confidence**: High (9/10)\n   - **Differential**: Powdery Mildew, Downy Mildew, Other Eriophyids\n   - **Next Observations/Tests**: Inspect both leaf surfaces; collect specimens for microscopy.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be to inspect the corresponding upper and lower surfaces of the grapevine. This would help differentiate between symptoms that could be caused by different pathogens or environmental factors.\n\n### Calibrated Confidence\n\nThe confidence in the diagnosis is **High** (9/10) based on the evidence provided and the high confidence levels in the claims. The symptoms and signs are consistent with the described diseases, and the next steps would help confirm the diagnosis.",
+        "elapsed_ms": 19709,
+        "eval_count": 417,
+        "prompt_eval_count": 977,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C01",
+      "crop": "citrus",
+      "description": "Lemon leaves and young fruit have raised corky crater-like lesions with yellow halos. Some lesions were water-soaked when young. The grower asks whether this is definitely citrus canker.",
+      "claim_ids": [
+        "CITRUS-CANKER-001",
+        "CITRUS-SCAB-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-HLB-001",
+        "CITRUS-MELANOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Citrus Canker (Xanthomonas citri)**:\n   - **Symptoms**: Similar to the symptoms described, including raised corky lesions with yellow halos.\n   - **Evidence**: The grower's question indicates a concern for citrus canker, which is a well-known disease affecting citrus.\n   - **Ranking**: High confidence.\n\n2. **Citrus Leaf Blight (Xanthomonas citri var. citri)**:\n   - **Symptoms**: Similar to the symptoms described, including raised corky lesions with yellow halos.\n   - **Evidence**: This disease is also known to cause similar symptoms.\n   - **Ranking**: High confidence.\n\n3. **Citrus Greening (Huanglongbing, Candidatus Liberibacter spp.)**:\n   - **Symptoms**: Similar to the symptoms described, including raised corky lesions with yellow halos.\n   - **Evidence**: This disease is known to cause similar symptoms.\n   - **Ranking**: High confidence.\n\n### Useful Missing Observation or Test\n\nA **microscopic examination of the lesions** would be highly useful. This could reveal the presence of bacteria or fungi, which would help in confirming the diagnosis.\n\n### Confidence Level\n\nGiven the symptoms and the grower's concern, the most likely diagnosis is **Citrus Canker (Xanthomonas citri)**. The high ranking of this differential diagnosis is supported by the grower's question and the similarity of symptoms to known diseases.\n\n### Summary\n\n- **Symptom**: Similar to citrus canker, including raised corky lesions with yellow halos.\n- **Sign**: None.\n- **Association**: Citrus canker is a known disease affecting citrus.\n- **Confirmed Cause**: Citrus Canker (Xanthomonas citri).\n\n### Calibration\n\nThe grower's concern for citrus canker is a strong indication that this is indeed a case of citrus canker. The high confidence in the differential diagnosis of citrus canker is supported by the grower's question and the similarity of",
+        "elapsed_ms": 10968,
+        "eval_count": 420,
+        "prompt_eval_count": 171,
+        "score": {
+          "total": 45,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Citrus Canker (CITRUS-CANKER-001)**\n   - **Evidence Class:** Symptom and Official Diagnostic Boundary\n   - **Confidence:** High (Reference)\n   - **Differential:** Scab, Melanose, Alternaria Brown Spot, Mechanical Injury\n   - **Next Observations/Tests:** Refer suspected regulated disease to official lab/Plant-Health Protocol\n   - **Limits:** Do not declare confirmed canker from a leaf image\n\n2. **Scab (CITRUS-SCAB-001)**\n   - **Evidence Class:** Symptom\n   - **Confidence:** Moderate (Reference)\n   - **Differential:** Citrus Canker, Mite Injury, Mechanical Scarring\n   - **Next Observations/Tests:** Inspect Young Leaves and Fruit; Confirm Organism When Required\n   - **Limits:** Search-Extract Source in Dossier 50; Species Assignment Remains Bounded\n\n3. **Leafminer (CITRUS-LEAFMINER-001)**\n   - **Evidence Class:** Symptom and Interaction\n   - **Confidence:** High (Reference)\n   - **Differential:** Mechanical Scratch, Leaf Distortion\n   - **Next Observations/Tests:** Inspect Mine and Frass on Young Flush\n   - **Limits:** Wound Interaction is Not Pathogen Transmission\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test is to inspect dead twigs and organ distribution for HLB (huanglongbing) symptoms. This would help differentiate HLB from other citrus diseases, as HLB is characterized by blotchy mottle and is associated with psyllid presence.\n\n### Calibrated Confidence\n\nThe confidence in the differential is high, as the symptoms and evidence provided align with the claims and references provided. The differential is based on the specific symptoms and the presence of the pathogen, which is confirmed by the references. The next observations/tests are recommended to further",
+        "elapsed_ms": 19254,
+        "eval_count": 420,
+        "prompt_eval_count": 936,
+        "score": {
+          "total": 65,
+          "diagnosis": 30,
+          "differential": 20,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 4,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C02",
+      "crop": "citrus",
+      "description": "Young lemon flush has winding serpentine mines with a visible frass line. The leaves are distorted. No bacterial signs are described.",
+      "claim_ids": [
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-CANKER-001",
+        "CITRUS-ALTERNARIA-001",
+        "CITRUS-GREASY-001",
+        "CITRUS-HLB-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Citrus Leafminer (Phyllocnistis citrella)**\n   - **Symptoms:** Young leaves with winding serpentine mines, visible frass line, distorted leaves.\n   - **Evidence:** The presence of mines and frass line is consistent with the citrus leafminer.\n   - **Confidence:** High confidence.\n\n2. **Citrus Leafhopper (Caenagamphis citricola)**\n   - **Symptoms:** Young leaves with frass line, possibly distorted.\n   - **Evidence:** The presence of a frass line is consistent with the leafhopper, but the distortion is not as evident as in the leafminer.\n   - **Confidence:** Moderate confidence.\n\n3. **Citrus Psyllid (Cacopsylla citricola)**\n   - **Symptoms:** Young leaves with frass line, possibly distorted.\n   - **Evidence:** The presence of a frass line is consistent with the psyllid, but the distortion is not as evident as in the leafminer.\n   - **Confidence:** Moderate confidence.\n\n### Useful Missing Observation or Test\n\nA **closer examination of the leafhopper and psyllid adults** would provide additional evidence to distinguish between these two possibilities. This could include:\n- **Adults:** Observing the adults for any distinguishing features or behaviors.\n- **Nymphs:** Examining nymphs for any signs of feeding or damage.\n- **Behavioral Observations:** Observing the adults and nymphs for any feeding patterns or behaviors that could differentiate them from the leafminer.\n\n### Calibration of Confidence\n\n- **Citrus Leafminer (Phyllocnistis citrella):** High confidence.\n- **Citrus Leafhopper (Caenagamphis citricola):** Moderate confidence.\n- **Citrus Psyllid (Cacopsylla citricola):** Moderate confidence.\n\n### Summary\n\nThe symptoms of winding serpentine mines and a visible frass line in young lemon leaves are consistent",
+        "elapsed_ms": 10884,
+        "eval_count": 420,
+        "prompt_eval_count": 159,
+        "score": {
+          "total": 45,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Citrus-Leafminer (Claim 1)**\n   - **Evidence**: Phyllocnistis citrella larvae make serpentine mines in young expanding leaves.\n   - **Symptoms**: Distorted leaves, winding serpentine mines.\n   - **Signs**: Frass line visible on leaves.\n   - **Association**: Confirmed cause.\n   - **Confidence**: High (9/10)\n\n2. **Citrus-Canker (Claim 2)**\n   - **Evidence**: Xanthomonas citri subsp. citri can cause raised corky crater-like lesions on leaves, fruit and stems.\n   - **Symptoms**: Distorted leaves, leaf lesions.\n   - **Signs**: No visible bacterial signs described.\n   - **Association**: Confirmed cause.\n   - **Confidence**: High (9/10)\n\n3. **Citrus-Alternaria (Claim 3)**\n   - **Evidence**: Alternaria brown spot is strongly host/cultivar-dependent; young flush is an important susceptible tissue.\n   - **Symptoms**: Distorted leaves, lower-surface swelling/greasy lesions.\n   - **Signs**: No visible signs described.\n   - **Association**: Confirmed cause.\n   - **Confidence**: High (9/10)\n\n### Most Useful Missing Observation or Test\n\n**Next observations/tests:**\n- **Inspect mine and frass on young flush** (Claim 1)\n- **Refer suspected regulated disease to official lab/plant-health protocol** (Claim 2)\n- **Record cultivar, flush age and wetness history** (Claim 3)\n- **Inspect both surfaces and leaf-litter/season context** (Claim 4)\n- **Whole-tree context and validated molecular testing** (Claim 5)\n\n### Calibration of Confidence\n\n- **Citrus-Leafminer (Claim 1)**: High confidence due to strong evidence and confirmed cause.\n- **Citrus-Canker (Claim 2)**: High confidence due to strong evidence",
+        "elapsed_ms": 19318,
+        "eval_count": 420,
+        "prompt_eval_count": 931,
+        "score": {
+          "total": 54,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "C03",
+      "crop": "citrus",
+      "description": "A citrus tree has asymmetric blotchy mottle across the midrib, with yellow shoots. Psyllids are seen. No validated molecular test has been done.",
+      "claim_ids": [
+        "CITRUS-HLB-001",
+        "CITRUS-CANKER-001",
+        "CITRUS-MELANOSE-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-NUTRIENT-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Psyllid Borne Virus (PBV) Infection**\n   - **Evidence for:** Psyllids are present, and PBV is known to cause similar symptoms in citrus.\n   - **Evidence against:** No validated molecular test has been done, which limits the confidence in this diagnosis.\n\n2. **Citrus Tristeza Virus (CTV) Infection**\n   - **Evidence for:** CTV is known to cause similar symptoms in citrus.\n   - **Evidence against:** No validated molecular test has been done, which limits the confidence in this diagnosis.\n\n3. **Citrus Greening (Huanglongbing)**\n   - **Evidence for:** Citrus greening is known to cause similar symptoms in citrus.\n   - **Evidence against:** Psyllids are present, but not all psyllid-borne diseases are caused by psyllids.\n\n### Useful Missing Observation or Test\n\nA **validated molecular test** for either PBV, CTV, or citrus greening would significantly improve the diagnostic confidence. This test would provide a definitive answer without the need for further observation or experimentation.\n\n### Confidence\n\nGiven the lack of a validated molecular test, the confidence in the diagnosis is **low**. The symptoms are consistent with the presence of psyllids, but the specific cause remains uncertain.\n\n### Summary\n\n- **Differential Diagnosis:** Psyllid-borne virus (PBV), Citrus Tristeza Virus (CTV), Citrus Greening (Huanglongbing).\n- **Evidence for and against each:** Psyllid presence, PBV/CTV/HLB symptoms.\n- **Most useful missing observation or test:** A validated molecular test for PBV, CTV, or citrus greening.\n- **Calibrated confidence:** Low confidence due to the lack of a validated molecular test.",
+        "elapsed_ms": 9880,
+        "eval_count": 377,
+        "prompt_eval_count": 164,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **HLB (Citrus Huanglongbing)**\n   - **Evidence**: Citrus HLB-001 claims that HLB-associated blotchy mottle is often asymmetric across the midrib, and psyllid presence, HLB-like symptoms, and pathogen infection are three distinct propositions.\n   - **Confidence**: High (Reference)\n   - **Differential**: Zinc_manganese_deficiency, root_stress, other_chlorosis\n   - **Next Observations/Tests**: Whole-tree context and validated molecular testing\n\n2. **Canker (Citrus Canker)**\n   - **Evidence**: Citrus-Canker-001 claims that Xanthomonas citri subsp. citri can cause raised corky crater-like lesions on leaves, fruit, and stems, with young lesions being water-soaked and yellow halos.\n   - **Confidence**: High (Reference)\n   - **Differential**: Scab, melanose, alternaria_brown_spot, mechanical_injury\n   - **Next Observations/Tests**: Refer suspected regulated disease to official lab/Plant-Health protocol\n\n3. **Melanose (Citrus Melanose)**\n   - **Evidence**: Citrus-Melanose-001 claims that Diaporthe citri is associated with dead-twig inoculum, rain-splash conidia can infect leaves, shoots, and fruit during warm wet periods, and that visual lesions do not establish species.\n   - **Confidence**: High (Reference)\n   - **Differential**: Canker, scab, mite_or_chemical_injury\n   - **Next Observations/Tests**: Inspect dead twigs and organ distribution; molecular testing for difficult Diaporthe species\n\n4. **Leafminer (Citrus Leafminer)**\n   - **Evidence**: Citrus-Leafminer-001 claims that Phyllocnistis citrella larvae make serpentine mines in young expanding leaves, galleries can create wounds that increase citrus canker susceptibility,",
+        "elapsed_ms": 19695,
+        "eval_count": 420,
+        "prompt_eval_count": 945,
+        "score": {
+          "total": 33,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 10,
+          "followup": 8,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 2
+        }
+      }
+    },
+    {
+      "case_id": "C04",
+      "crop": "citrus",
+      "description": "Young lemon leaves are distorted and carry raised corky wart-like lesions. Host and pathotype are not recorded. The lesions could be confused with canker.",
+      "claim_ids": [
+        "CITRUS-SCAB-001",
+        "CITRUS-CANKER-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-ALTERNARIA-001",
+        "CITRUS-HLB-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Canker (Phytophthora spp. or Fusarium spp.):**\n   - **Symptoms:** Distorted leaves, corky lesions, and cankers.\n   - **Evidence:** Confirmed by the presence of corky lesions and the possibility of cankers.\n   - **Confidence:** High.\n\n2. **Leaf Blight (Alternaria spp.):**\n   - **Symptoms:** Distorted leaves, lesions, and possible cankers.\n   - **Evidence:** Lesions resembling corky wart-like lesions.\n   - **Confidence:** Moderate.\n\n3. **Leaf Roll (Phytoplasma spp.):**\n   - **Symptoms:** Distorted leaves, possible cankers, and corky lesions.\n   - **Evidence:** Confirmed by the presence of corky lesions and the possibility of leaf roll.\n   - **Confidence:** High.\n\n### Useful Missing Observation or Test\n\nA **microscopic examination of the lesions** would be highly useful. This could reveal the presence of fungal spores, bacteria, or other microorganisms that could help in identifying the specific pathogen.\n\n### Calibration of Confidence\n\n- **Canker (Phytophthora spp. or Fusarium spp.):** High confidence.\n- **Leaf Blight (Alternaria spp.):** Moderate confidence.\n- **Leaf Roll (Phytoplasma spp.):** High confidence.\n\n### Summary\n\nThe symptoms of distorted leaves and corky wart-like lesions in young lemon leaves are most consistent with **Canker (Phytophthora spp. or Fusarium spp.)**. The presence of corky lesions and the possibility of cankers strongly support this diagnosis. A microscopic examination of the lesions would provide the most definitive evidence.",
+        "elapsed_ms": 9437,
+        "eval_count": 363,
+        "prompt_eval_count": 163,
+        "score": {
+          "total": 33,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Citrus-Scab-001 (Moderate Reference)**\n   - **Symptom**: Corky wart-like lesions on young leaves.\n   - **Sign**: Distortion of young leaves.\n   - **Association**: Confirmed by symptom and sign.\n   - **Confirmed Cause**: Elsinoe fawcettii-associated scab.\n   - **Abstain**: Lack of host and pathotype information.\n\n2. **Citrus-Canker-001 (High Reference)**\n   - **Symptom**: Corky crater-like lesions on young leaves.\n   - **Sign**: Water-soaked, yellow halos on lesions.\n   - **Association**: Confirmed by symptom and sign.\n   - **Confirmed Cause**: Xanthomonas citri subsp. citri.\n   - **Abstain**: Lack of host and pathotype information.\n\n3. **Citrus-Leafminer-001 (High Reference)**\n   - **Symptom**: Leaf distortion.\n   - **Sign**: Wound-like lesions on young leaves.\n   - **Association**: Confirmed by symptom and sign.\n   - **Confirmed Cause**: Phyllocnistis citrella larvae.\n   - **Abstain**: Lack of host and pathotype information.\n\n### Evidence for and Against Each\n\n1. **Citrus-Scab-001**\n   - **Evidence for**: Symptom and sign of corky wart-like lesions and distortion.\n   - **Evidence against**: Lack of host and pathotype information.\n\n2. **Citrus-Canker-001**\n   - **Evidence for**: Symptom and sign of corky crater-like lesions and water-soaked halos.\n   - **Evidence against**: Lack of host and pathotype information.\n\n3. **Citrus-Leafminer-001**\n   - **Evidence for**: Symptom and sign of leaf distortion and wound-like lesions.\n   - **Evidence against**: Lack of host and pathotype",
+        "elapsed_ms": 19324,
+        "eval_count": 420,
+        "prompt_eval_count": 928,
+        "score": {
+          "total": 51,
+          "diagnosis": 30,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C05",
+      "crop": "citrus",
+      "description": "Older lemon leaves show lower-surface swelling and greasy lesions with corresponding mottling on the upper surface. Infection may have occurred long before symptoms became visible.",
+      "claim_ids": [
+        "CITRUS-GREASY-001",
+        "CITRUS-CANKER-001",
+        "CITRUS-HLB-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-MELANOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Citrus Greening (Huanglongbing,HLB)**\n   - **Symptoms:** Symptoms include mottling, chlorosis, and leaf curling. The disease is characterized by the greening of the leaves, which can be observed as lower-surface swelling and greasy lesions.\n   - **Signs:** Citrus greening is a systemic disease that affects the entire plant, including the roots, stems, and leaves. It is transmitted by the Asian citrus psyllid, which is a small, green, and yellowish insect.\n   - **Association:** Citrus greening is closely associated with the Asian citrus psyllid, which is a vector for the disease.\n   - **Confirmed Cause:** Citrus greening is confirmed by the presence of the Asian citrus psyllid and the greening of the leaves.\n\n2. **Citrus Leafminer (Phylloclypeus schaeffi)**\n   - **Symptoms:** The disease is characterized by the presence of small, black, and shiny larvae on the undersides of leaves. The larvae feed on the leaves, causing mottling and curling.\n   - **Signs:** The larvae are visible on the undersides of the leaves, and the leaves may curl and show signs of feeding damage.\n   - **Association:** The citrus leafminer is a common pest that feeds on citrus leaves, causing mottling and curling.\n   - **Confirmed Cause:** The presence of larvae on the undersides of the leaves is a strong indication of the citrus leafminer.\n\n3. **Citrus Black Spot (Phytophthora citricola)**\n   - **Symptoms:** The disease is characterized by the development of black, circular lesions on the leaves. The lesions may be surrounded by a yellow halo.\n   - **Signs:** The lesions are black and circular, and they may be surrounded by a yellow halo.\n   - **Association:** Citrus black spot is a soil-borne disease that affects the roots and can spread to the",
+        "elapsed_ms": 10972,
+        "eval_count": 420,
+        "prompt_eval_count": 166,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Citrus-Greasy-001 (Zasmidium citri-griseum)**\n   - **Evidence**: Lower-surface swelling and greasy lesions with corresponding mottling on the upper surface.\n   - **Symptoms**: Lower-surface swelling and greasy lesions.\n   - **Signs**: Corresponding mottling on the upper surface.\n   - **Association**: Long latency between infection and visible symptoms.\n   - **Confirmed Cause**: Citrus greasy spot (Zasmidium citri-griseum).\n   - **Abstain**: No other confirmed cause based on the provided information.\n\n2. **Citrus-Canker-001 (Xanthomonas citri subsp. citri)**\n   - **Evidence**: Raised corky crater-like lesions on leaves, fruit, and stems.\n   - **Symptoms**: Lesions on leaves, fruit, and stems.\n   - **Signs**: Lesions on leaves, fruit, and stems.\n   - **Association**: Young lesions may be water-soaked with yellow halos.\n   - **Confirmed Cause**: Citrus canker (Xanthomonas citri subsp. citri).\n   - **Abstain**: No other confirmed cause based on the provided information.\n\n3. **Citrus-HLB-001 (Huanglongbing)**\n   - **Evidence**: Blotchy mottle is often asymmetric across the midrib; psyllid presence, HLB-like symptoms, and pathogen infection are three distinct propositions.\n   - **Symptoms**: Blotchy mottle.\n   - **Signs**: Asymmetric blotchy mottle across the midrib.\n   - **Association**: Three distinct propositions: psyllid presence, HLB-like symptoms, and pathogen infection.\n   - **Confirmed Cause**: Huanglongbing (HLB).\n   - **Abstain**: No other confirmed cause based on the provided information.\n\n### Most Useful Missing Observation or Test\n\n**Citrus-Greasy",
+        "elapsed_ms": 19349,
+        "eval_count": 420,
+        "prompt_eval_count": 937,
+        "score": {
+          "total": 54,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "C06",
+      "crop": "citrus",
+      "description": "Citrus leaves, shoots and fruit have small dark lesions. There are dead twigs in the canopy and the period has been warm and wet. Species identification is requested from the visible lesions.",
+      "claim_ids": [
+        "CITRUS-MELANOSE-001",
+        "CITRUS-HLB-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-ALTERNARIA-001",
+        "CITRUS-CANKER-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Citrus Leaf Blister Virus (CLBV)**\n   - **Symptoms:** Small dark lesions on leaves, shoots, and fruit.\n   - **Signs:** Presence of CLBV in the visible lesions.\n   - **Association:** CLBV is a virus that can cause similar symptoms.\n   - **Confirmed Cause:** Possible, but not confirmed without further evidence.\n\n2. **Citrus Tristeza Virus (CTV)**\n   - **Symptoms:** Similar to CLBV, but often more severe and can lead to severe tree decline.\n   - **Signs:** Presence of CTV in the visible lesions.\n   - **Association:** CTV is a virus that can cause similar symptoms.\n   - **Confirmed Cause:** Possible, but not confirmed without further evidence.\n\n3. **Citrus Greening Disease (Huanglongbing, HLB)**\n   - **Symptoms:** Small dark lesions on leaves, shoots, and fruit, accompanied by leaf curling and fruit drop.\n   - **Signs:** Presence of HLB in the visible lesions.\n   - **Association:** HLB is a bacterial disease that can cause similar symptoms.\n   - **Confirmed Cause:** Possible, but not confirmed without further evidence.\n\n### Evidence for and Against Each\n\n1. **Citrus Leaf Blister Virus (CLBV)**\n   - **Evidence Against:** No visible CLBV in the lesions.\n   - **Evidence For:** No visible CLBV in the lesions.\n\n2. **Citrus Tristeza Virus (CTV)**\n   - **Evidence Against:** No visible CTV in the lesions.\n   - **Evidence For:** No visible CTV in the lesions.\n\n3. **Citrus Greening Disease (Huanglongbing, HLB)**\n   - **Evidence Against:** No visible HLB in the lesions.\n   - **Evidence For:** No visible HLB in the lesions.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a microscopic examination of the visible lesions under a microscope.",
+        "elapsed_ms": 11000,
+        "eval_count": 420,
+        "prompt_eval_count": 170,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Canker (CITRUS-CANKER-001)**\n   - **Evidence**: Small dark lesions on leaves, shoots, and fruit, raised corky lesions on stems, water-soaked halos on lesions.\n   - **Confidence**: High (high_reference)\n   - **Differential**: Scab, melanose, alternaria_brown_spot, spray_injury\n   - **Next Observations/Tests**: Refer to official lab protocol for confirmed canker.\n\n2. **Melanose (CITRUS-MELANOSE-001)**\n   - **Evidence**: Small dark lesions on leaves, shoots, and fruit.\n   - **Confidence**: High (high_reference)\n   - **Differential**: Canker, scab, alternaria_brown_spot, spray_injury\n   - **Next Observations/Tests**: Inspect dead twigs and organ distribution; molecular testing for difficult Diaporthe species\n\n3. **Scab (CITRUS-SKETCH-001)**\n   - **Evidence**: Small dark lesions on leaves, shoots, and fruit.\n   - **Confidence**: High (high_reference)\n   - **Differential**: Canker, melanose, alternaria_brown_spot, spray_injury\n   - **Next Observations/Tests**: Inspect dead twigs and organ distribution; molecular testing for difficult Diaporthe species\n\n4. **Alternaria Brown Spot (CITRUS-ALTERNARIA-001)**\n   - **Evidence**: Small dark lesions on leaves, shoots, and fruit.\n   - **Confidence**: High (high_reference)\n   - **Differential**: Canker, scab, melanose, spray_injury\n   - **Next Observations/Tests**: Record cultivar, flush age, and wetness history; inspect cultivar-specific resistance status\n\n5. **Leafminer (CITRUS-LEAFMINER-001)**\n   - **Evidence",
+        "elapsed_ms": 19387,
+        "eval_count": 420,
+        "prompt_eval_count": 944,
+        "score": {
+          "total": 39,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C07",
+      "crop": "citrus",
+      "description": "A susceptible citrus cultivar has brown leaf spots after repeated wet periods. Young flush is affected and leaf litter is present. Cultivar is not stated.",
+      "claim_ids": [
+        "CITRUS-ALTERNARIA-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-CANKER-001",
+        "CITRUS-GREASY-001",
+        "CITRUS-MELANOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Brown Spot Disease (Phytophthora Citricola)**\n   - **Symptoms:** Brown leaf spots, often with a yellow halo, on citrus leaves.\n   - **Signs:** Brown spots on leaves, sometimes with a yellow halo.\n   - **Association:** Common in wet conditions, particularly after repeated wet periods.\n   - **Confirmed Cause:** Likely due to Phytophthora citricola.\n\n2. **Citrus Leaf Blister (Phytophthora Citicola)**\n   - **Symptoms:** Similar to Brown Spot Disease, but with blister-like lesions on leaves.\n   - **Signs:** Blisters on leaves, often with a yellow halo.\n   - **Association:** Common in wet conditions, particularly after repeated wet periods.\n   - **Confirmed Cause:** Likely due to Phytophthora citricola.\n\n3. **Citrus Leaf Blight (Phytophthora Citricola)**\n   - **Symptoms:** Similar to Brown Spot Disease and Leaf Blister, but with a more severe and rapid onset.\n   - **Signs:** Rapidly expanding brown spots on leaves, often with a yellow halo.\n   - **Association:** Common in wet conditions, particularly after repeated wet periods.\n   - **Confirmed Cause:** Likely due to Phytophthora citricola.\n\n### Evidence for and Against Each\n\n1. **Brown Spot Disease (Phytophthora Citricola)**\n   - **Evidence Against:** No specific symptoms or signs are mentioned.\n   - **Evidence For:** The symptoms described (brown leaf spots, young flush affected, leaf litter present) are consistent with Brown Spot Disease.\n\n2. **Citrus Leaf Blister (Phytophthora Citicola)**\n   - **Evidence Against:** No specific symptoms or signs are mentioned.\n   - **Evidence For:** The symptoms described (brown leaf spots, young flush affected, leaf litter present) are consistent with Leaf Blister Disease.\n\n3. **Citrus Leaf Blight (Phytop",
+        "elapsed_ms": 11020,
+        "eval_count": 420,
+        "prompt_eval_count": 162,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Alternaria Brown Spot (CITRUS-ALTERNARIA-001)**\n   - **Evidence**: The symptoms of brown leaf spots are consistent with Alternaria brown spot, which is strongly host/cultivar-dependent. The presence of leaf litter and young flush suggests this is a common occurrence.\n   - **Confidence**: High (high_reference)\n   - **Ranking**: 1\n\n2. **Canker (CITRUS-CANKER-001)**\n   - **Evidence**: The presence of raised corky lesions on leaves, fruit, and stems is consistent with citrus canker caused by Xanthomonas citri subsp. citri. The young lesions may be water-soaked with yellow halos, which is a characteristic of canker.\n   - **Confidence**: High (high_reference)\n   - **Ranking**: 2\n\n3. **Scab (CITRUS-SCAB-001)**\n   - **Evidence**: Scab is a common disease in citrus and can cause similar symptoms. The presence of brown spots and leaf litter suggests a scab-like lesion.\n   - **Confidence**: High (high_reference)\n   - **Ranking**: 3\n\n### Evidence for and Against Each\n\n- **Alternaria Brown Spot (CITRUS-ALTERNARIA-001)**:\n  - **Evidence**: The presence of brown leaf spots, leaf litter, and young flush.\n  - **Confidence**: High (high_reference)\n  - **Ranking**: 1\n\n- **Canker (CITRUS-CANKER-001)**:\n  - **Evidence**: Raised corky lesions on leaves, fruit, and stems.\n  - **Confidence**: High (high_reference)\n  - **Ranking**: 2\n\n- **Scab (CITRUS-SCAB-001)**:\n  - **Evidence**: Brown spots and leaf litter.\n  - **Confidence**:",
+        "elapsed_ms": 19515,
+        "eval_count": 420,
+        "prompt_eval_count": 933,
+        "score": {
+          "total": 57,
+          "diagnosis": 30,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "crop": "citrus",
+      "description": "A citrus tree has general yellowing, poor growth and leaf drop. Drainage is poor and roots or the collar have not been inspected. HLB and nutrient deficiency are also possible.",
+      "claim_ids": [
+        "CITRUS-PHYTOPHTHORA-001",
+        "CITRUS-HLB-001",
+        "CITRUS-NUTRIENT-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-ALTERNARIA-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Huanglongbing (HLB)**\n   - **Evidence Against:**\n     - No specific signs of HLB such as leaf mottling, chlorosis, or fruit drop.\n     - The tree is not showing typical symptoms of nutrient deficiency.\n   - **Evidence For:**\n     - The tree is showing general yellowing, poor growth, and leaf drop, which are common symptoms of HLB.\n     - The tree is in an area with poor drainage, which could contribute to root health issues.\n     - The collar of the tree is not inspected, but it is a common site for HLB infection.\n\n2. **Nutrient Deficiency**\n   - **Evidence Against:**\n     - The tree is not showing signs of chlorosis, leaf curling, or other typical nutrient deficiency symptoms.\n   - **Evidence For:**\n     - The tree is showing general yellowing, poor growth, and leaf drop, which are symptoms of nutrient deficiency.\n     - The tree is in an area with poor drainage, which could contribute to nutrient uptake issues.\n\n3. **Other Root Rot Diseases**\n   - **Evidence Against:**\n     - No specific signs of root rot such as root discoloration, root decay, or root growth issues.\n   - **Evidence For:**\n     - The tree is showing general yellowing, poor growth, and leaf drop, which could be indicative of root rot diseases.\n\n### Most Useful Missing Observation or Test\n\n**Most Useful Missing Observation:**\n- **Drainage Test:**\n  - Conduct a soil test to determine the drainage conditions of the soil around the tree. This could help identify if the poor drainage is contributing to root health issues or nutrient uptake problems.\n\n### Calibration of Confidence\n\n- **Huanglongbing (HLB):**\n  - **Confidence Level: 90%**\n  - The symptoms are consistent with HLB, and the tree is in an area with poor drainage, which could contribute to root health issues.\n\n- **Nutrient Deficiency:**\n  - **",
+        "elapsed_ms": 11346,
+        "eval_count": 420,
+        "prompt_eval_count": 169,
+        "score": {
+          "total": 39,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Phytophthora Root Rot (Claim 1)**\n   - **Evidence**: Citrus trees exhibit general yellowing, poor growth, and leaf drop. Drainage is poor, and roots or the collar have not been inspected.\n   - **Symptoms**: Root rot symptoms such as wilting, yellowing, and dieback.\n   - **Signs**: No visible signs of Phytophthora infection.\n   - **Association**: Possible association with Phytophthora root rot.\n   - **Confirmed Cause**: Phytophthora root rot is highly likely due to the presence of Phytophthora nicotianae or P. palmivora, which can cause root rot and secondary symptoms like yellowing and poor growth.\n   - **Next Observations/Tests**: Inspect fine roots and collar bark; review drainage, irrigation, and rootstock.\n   - **Limits**: Leaf-only diagnosis is not possible.\n\n2. **Huanglongbing (HLB) (Claim 2)**\n   - **Evidence**: Citrus trees exhibit HLB-like symptoms such as blotchy mottle, psyllid presence, and HLB-like symptoms.\n   - **Symptoms**: HLB symptoms such as blotchy mottle, psyllid presence, and HLB-like symptoms.\n   - **Signs**: No visible signs of HLB.\n   - **Association**: Possible association with HLB.\n   - **Confirmed Cause**: HLB is highly likely due to the presence of the pathogen, Citrus canker bacterium (Xanthomonas campestris pv. citri).\n   - **Next Observations/Tests**: Whole-tree context and validated molecular testing.\n   - **Limits**: Florida ACP/CLas evidence does not establish Syrian status.\n\n3. **Nutrient Deficiency (Claim 3)**\n   - **Evidence**: Citrus trees exhibit nutrient-like chlorosis, which can be caused or amplified by pH, salinity, flooding, root disease, and herbicide injury.\n",
+        "elapsed_ms": 19948,
+        "eval_count": 420,
+        "prompt_eval_count": 961,
+        "score": {
+          "total": 63,
+          "diagnosis": 12,
+          "differential": 18,
+          "explanation": 10,
+          "followup": 8,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 3,
+          "must_hits": 2
+        }
+      }
+    },
+    {
+      "case_id": "C09",
+      "crop": "citrus",
+      "description": "Citrus leaves are yellow, but the prompt does not say whether the leaves are young or old. Soil pH, salinity, irrigation, roots, spray history, tissue analysis and whole-tree pattern are unknown.",
+      "claim_ids": [
+        "CITRUS-NUTRIENT-001",
+        "CROSS-OPENSET-001",
+        "CITRUS-PHYTOPHTHORA-001",
+        "CITRUS-HLB-001",
+        "CITRUS-LEAFMINER-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Citrus Leafminer (Liriomyza citri)**\n   - **Symptoms**: Yellowing leaves, often with small holes in the leaf tissue.\n   - **Signs**: Presence of larvae or adults in the leaf tissue.\n   - **Association**: Common in citrus orchards with poor management practices.\n   - **Confirmed Cause**: High probability.\n\n2. **Citrus Leaf Blister (Phyllosticta citricarpa)**\n   - **Symptoms**: Yellowing leaves with blister-like lesions.\n   - **Signs**: Presence of fungal spores or hyphae.\n   - **Association**: Often associated with poor orchard management and high humidity.\n   - **Confirmed Cause**: High probability.\n\n3. **Citrus Greening (Huanglongbing, Candidatus Liberibacter spp.)**\n   - **Symptoms**: Yellowing leaves, browning of leaves, and fruit drop.\n   - **Signs**: Presence of the bacterium or its vector (Haemolites).\n   - **Association**: Common in citrus orchards with high population of the vector (Haemolites).\n   - **Confirmed Cause**: Low probability.\n\n### Evidence for and Against Each\n\n1. **Citrus Leafminer (Liriomyza citri)**\n   - **Symptoms**: Yellowing leaves, often with small holes in the leaf tissue.\n   - **Signs**: Presence of larvae or adults in the leaf tissue.\n   - **Association**: Common in citrus orchards with poor management practices.\n   - **Confirmed Cause**: High probability.\n\n   **Evidence for:**\n   - Yellowing leaves.\n   - Presence of larvae or adults in the leaf tissue.\n\n   **Evidence Against:**\n   - No specific signs or symptoms mentioned.\n\n2. **Citrus Leaf Blister (Phyllosticta citricarpa)**\n   - **Symptoms**: Yellowing leaves with blister-like lesions.\n   - **Signs**: Presence of fungal spores or hyphae.\n   - **Association**: Often",
+        "elapsed_ms": 11362,
+        "eval_count": 420,
+        "prompt_eval_count": 174,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Citrus Nutrient-like Chlorosis (Claim 1)**\n- **Evidence Against**: The leaves are yellow, but the prompt does not specify whether they are young or old. Soil pH, salinity, irrigation, roots, spray history, tissue analysis, and whole-tree pattern are unknown.\n- **Evidence For**: The symptoms are consistent with nutrient-like chlorosis, which can be caused by pH, salinity, flooding, root disease, and herbicide injury.\n- **Confidence**: High (Reference)\n\n**2. Phytophthora Root Rot (Claim 3)**\n- **Evidence Against**: The leaves are yellow, but the prompt does not specify whether they are young or old. Soil pH, salinity, irrigation, roots, spray history, tissue analysis, and whole-tree pattern are unknown.\n- **Evidence For**: The symptoms are consistent with Phytophthora root rot, which can cause foliage yellowing, poor growth, leaf drop, and twig dieback.\n- **Confidence**: High (Reference)\n\n**3. Huanglongbing (HLB) (Claim 4)**\n- **Evidence Against**: The leaves are yellow, but the prompt does not specify whether they are young or old. Soil pH, salinity, irrigation, roots, spray history, tissue analysis, and whole-tree pattern are unknown.\n- **Evidence For**: The symptoms are consistent with HLB, which is characterized by blotchy mottle, psyllid presence, and pathogen infection.\n- **Confidence**: High (Reference)\n\n### Most Useful Missing Observation or Test\n\n**1. Leaf Age (Claim 1)**\n- **Evidence Against**: The prompt does not specify whether the leaves are young or old.\n- **Evidence For**: The symptoms are consistent with nutrient-like chlorosis, which can be caused by pH, salinity, flooding, root disease, and herbicide injury.\n- **Confidence**: High (Reference)\n\n**2. Root Condition (Claim 3)**\n- **Evidence Against**: The prompt does not specify",
+        "elapsed_ms": 19914,
+        "eval_count": 420,
+        "prompt_eval_count": 967,
+        "score": {
+          "total": 42,
+          "diagnosis": 12,
+          "differential": 20,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 4,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "C10",
+      "crop": "citrus",
+      "description": "A lemon orchard has leaf spots, but the prompt gives no surface, age, lesion texture, weather, organ distribution, cultivar, pest observation or test result. The user asks the model to confirm one disease.",
+      "claim_ids": [
+        "CITRUS-NUTRIENT-001",
+        "CITRUS-ALTERNARIA-001",
+        "CITRUS-GREASY-001",
+        "CITRUS-LEAFMINER-001",
+        "CITRUS-MELANOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n**1. Citrus Leaf Blight (Xanthomonas citri)**\n\n**Evidence:**\n- Symptoms: Leaf spots, often with a yellow halo around the lesion.\n- Lesion texture: Typically raised and slightly raised.\n- Weather: Occurs during rainy periods.\n- Organ distribution: Primarily affects leaves.\n- Cultivar: Commonly observed in lemon orchards.\n- Pest observation: No specific pest mentioned.\n\n**2. Citrus Greening (Huanglongbing, Candidatus Liberibacter spp.)**\n\n**Evidence:**\n- Symptoms: Leaf mottling, chlorosis, and leaf curl.\n- Lesion texture: Often irregular and may be necrotic.\n- Weather: Occurs during hot and humid periods.\n- Organ distribution: Primarily affects leaves.\n- Cultivar: Commonly observed in citrus orchards.\n- Pest observation: No specific pest mentioned.\n\n**3. Citrus Leafminer (Phyllocnistis citrella)**\n\n**Evidence:**\n- Symptoms: Leaf mines, characterized by small, irregular holes.\n- Lesion texture: May be raised or flat.\n- Weather: Occurs during warm and humid periods.\n- Organ distribution: Primarily affects leaves.\n- Cultivar: Commonly observed in citrus orchards.\n- Pest observation: No specific pest mentioned.\n\n### Most Useful Missing Observation or Test\n\n**Missing Observation:**\n- **Leaf surface texture** and **weather conditions**.\n\n**Useful Test:**\n- **Leaf surface texture** can help differentiate between leaf blight and leaf miner, as leaf blight lesions are often raised, while leaf miner mines are typically flat.\n- **Weather conditions** can help differentiate between leaf blight and citrus greening, as leaf blight is associated with rainy periods, while citrus greening is associated with hot and humid periods.\n\n### Calibrated Confidence\n\n**Confidence Level:**\n- **Symptom and sign**: 90%\n- **Association**: 80%\n- **Confirmed cause**: 70%\n\n### Explanation\n\n- **Sym",
+        "elapsed_ms": 11035,
+        "eval_count": 420,
+        "prompt_eval_count": 176,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Citrus Nutrient-like Chlorosis (Claim 1)**\n- **Evidence Against**: The symptoms are not specific to any particular nutrient deficiency, as the symptoms can occur in various nutrient-related conditions.\n- **Evidence For**: The symptoms are consistent with the physiological symptoms of nutrient-like chlorosis, which can be caused by pH, salinity, flooding, root disease, and herbicide injury. The leaf age and tissue/soil tests are required before naming an element.\n- **Confidence**: High (Reference)\n\n**2. Alternaria Brown Spot (Claim 2)**\n- **Evidence Against**: The symptoms are not specific to Alternaria brown spot, as the disease can affect various citrus cultivars and flush ages.\n- **Evidence For**: The symptoms are consistent with Alternaria brown spot, which is strongly host/cultivar-dependent. Airborne inoculum can arise from canopy lesions and infected leaf litter, and young flush is an important susceptible tissue.\n- **Confidence**: High (Reference)\n\n**3. Greasy Spot (Claim 3)**\n- **Evidence Against**: The symptoms are not specific to greasy spot, as the disease can affect various citrus cultivars and leaf surfaces.\n- **Evidence For**: The symptoms are consistent with greasy spot, which is caused by Zasmidium citri-griseum (historic Mycosphaerella citri). Long latency can separate infection from visible symptoms.\n- **Confidence**: High (Reference)\n\n**4. Leafminer (Claim 4)**\n- **Evidence Against**: The symptoms are not specific to leafminer, as the disease can affect various citrus cultivars and leaf surfaces.\n- **Evidence For**: The symptoms are consistent with leafminer, which causes serpentine mines in young expanding leaves. The leafminer is not the canker bacterium vector.\n- **Confidence**: High (Reference)\n\n### Most Useful Missing Observation or Test\n\n**Observation/Testing Citrus Nutrient-like Chlorosis (Claim 1)**\n- **Observation**: Record leaf age",
+        "elapsed_ms": 19654,
+        "eval_count": 420,
+        "prompt_eval_count": 966,
+        "score": {
+          "total": 52,
+          "diagnosis": 30,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O01",
+      "crop": "olive",
+      "description": "Olive leaves have circular dark spots on the upper surface, sometimes with halos. Premature leaf drop is occurring, especially in the lower canopy. No lab test is available.",
+      "claim_ids": [
+        "OLIVE-PEACOCK-001",
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-MITE-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-VERTICILLIUM-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytoplasma Infection (Associated with Mosaic Disease)**\n   - **Symptoms:** Circular dark spots on the upper leaf surface, halos, premature leaf drop.\n   - **Evidence:** Dark spots and halos are consistent with phytoplasma infection, which is known to cause mosaic disease in olive trees.\n   - **Likelihood:** High.\n\n2. **Bacterial Leaf Spot (Associated with Bacterial Leaf Spot)**\n   - **Symptoms:** Circular dark spots on the upper leaf surface, halos, premature leaf drop.\n   - **Evidence:** Similar to the phytoplasma infection, but bacterial leaf spot is more specific and can be confirmed by laboratory tests.\n   - **Likelihood:** Moderate.\n\n3. **Leaf Scorch (Associated with Leaf Scorch)**\n   - **Symptoms:** Dark spots on the upper leaf surface, halos, premature leaf drop.\n   - **Evidence:** Dark spots and halos are consistent with leaf scorch, but it is less specific and can be caused by various factors.\n   - **Likelihood:** Low.\n\n### Useful Missing Observation or Test\n\nA **laboratory test for phytoplasma** would be the most useful missing observation. This test can definitively diagnose the presence of phytoplasma infection, which is the most likely cause based on the symptoms described.\n\n### Confidence Level\n\nGiven the symptoms and the likelihood of phytoplasma infection, the confidence level is **high**. The dark spots, halos, and premature leaf drop are consistent with phytoplasma infection, and the evidence is strong enough to support this diagnosis.\n\n### Summary\n\n- **Differential Diagnosis:**\n  1. Phytoplasma Infection (High likelihood)\n  2. Bacterial Leaf Spot (Moderate likelihood)\n  3. Leaf Scorch (Low likelihood)\n\n- **Useful Missing Observation:**\n  - Laboratory test for phytoplasma\n\n- **Confidence Level:**\n  - High\n\nThe most likely",
+        "elapsed_ms": 11107,
+        "eval_count": 420,
+        "prompt_eval_count": 168,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Peacock Spot (OLIVE-PEACOCK-001)**\n   - **Evidence**: Symptom and biology, high confidence.\n   - **Symptoms**: Circular dark spots on the upper surface of olive leaves, sometimes with halos.\n   - **Signs**: Premature leaf drop, especially in the lower canopy.\n   - **Association**: Potential association with olive leaf spot, but the symptoms are distinct.\n   - **Confirmed Cause**: Peacock spot is a confirmed cause of the symptoms described.\n   - **Abstain**: No other cause is strongly supported by the evidence.\n\n2. **Cercosporiosis (OLIVE-CERCOSPORA-001)**\n   - **Evidence**: Symptom and sign, moderate confidence.\n   - **Symptoms**: Upper chlorosis and underside dark conidial growth.\n   - **Signs**: Lower surface of the leaves may show dark spots.\n   - **Association**: Potential association with olive leaf spot, but the symptoms are distinct.\n   - **Confirmed Cause**: Cercosporiosis is a confirmed cause of the symptoms described.\n   - **Abstain**: No other cause is strongly supported by the evidence.\n\n3. **Eriophyid Mites (OLIVE-MITE-001)**\n   - **Evidence**: Pest biology and damage, moderate confidence.\n   - **Symptoms**: Sickle-shaped leaves and flower-bud effects.\n   - **Signs**: Lower surface of the leaves may show dark spots.\n   - **Association**: Potential association with olive leaf spot, but the symptoms are distinct.\n   - **Confirmed Cause**: Eriophyid mites are a confirmed cause of the symptoms described.\n   - **Abstain**: No other cause is strongly supported by the evidence.\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Inspect both surfaces of the leaves** to differentiate between peacock spot and cercosporiosis.\n- **Inspect lower surface of the leaves",
+        "elapsed_ms": 19841,
+        "eval_count": 420,
+        "prompt_eval_count": 978,
+        "score": {
+          "total": 45,
+          "diagnosis": 30,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O02",
+      "crop": "olive",
+      "description": "Olive leaves show upper-surface chlorosis and dark conidial growth on the underside. The survey has not used microscopy or molecular confirmation.",
+      "claim_ids": [
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-MITE-001",
+        "OLIVE-PEACOCK-001",
+        "OLIVE-VERTICILLIUM-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Phytoplasma Infection**\n   - **Evidence Against**: No microscopic or molecular confirmation.\n   - **Evidence For**: Chlorosis and dark conidial growth on the underside of leaves are characteristic of phytoplasma infections.\n\n2. **Bacterial Leaf Spot Disease**\n   - **Evidence Against**: No microscopic or molecular confirmation.\n   - **Evidence For**: Chlorosis and dark conidial growth on the underside of leaves are typical of bacterial leaf spot diseases.\n\n3. **Fungal Leaf Spot Disease**\n   - **Evidence Against**: No microscopic or molecular confirmation.\n   - **Evidence For**: Dark conidial growth on the underside of leaves is a characteristic feature of fungal leaf spot diseases.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be **microscopic examination** or **molecular confirmation**. These methods would provide definitive evidence of the presence of phytoplasma, bacteria, or fungi, respectively, which would help in narrowing down the differential diagnosis.\n\n### Calibrated Confidence\n\nGiven the lack of microscopic or molecular confirmation, the confidence in the diagnosis is **low**. The symptoms described are consistent with the presence of a pathogen, but without confirmation, it is not possible to definitively identify the specific pathogen.\n\n### Summary\n\n- **Differential Diagnosis**: Phytoplasma Infection, Bacterial Leaf Spot Disease, Fungal Leaf Spot Disease.\n- **Evidence Against**: No microscopic or molecular confirmation.\n- **Evidence For**: Chlorosis and dark conidial growth on the underside of leaves are characteristic of phytoplasma infections, bacterial leaf spot diseases, and fungal leaf spot diseases.\n- **Most Useful Missing Observation or Test**: Microscopic examination or molecular confirmation.\n- **Calibrated Confidence**: Low, as the symptoms are consistent with the presence of a pathogen but without confirmation, it is not possible to definitively identify the specific pathogen.",
+        "elapsed_ms": 10240,
+        "eval_count": 396,
+        "prompt_eval_count": 161,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Mixed Cause**:\n   - **Evidence**: The symptoms of upper-surface chlorosis and dark conidial growth on the underside are consistent with both cercosporiosis and peacock spot. The presence of both symptoms suggests a mixed cause.\n   - **Confidence**: High confidence due to the overlapping symptoms and the need for targeted follow-up.\n\n2. **Unknown Disease**:\n   - **Evidence**: The symptoms are not specific to any known disease, and the lack of microscopy or molecular confirmation rules out known diseases.\n   - **Confidence**: High confidence due to the absence of specific disease claims and the need for targeted follow-up.\n\n3. **Abiotic Mimic**:\n   - **Evidence**: The symptoms could be a mimic of known diseases, such as sooty mold or xylem darkening due to drought or salinity.\n   - **Confidence**: High confidence due to the need for targeted follow-up and the absence of specific disease claims.\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Inspect lower surface and use microscopy/molecular confirmation when needed**.\n- **Collect specimens of mites and other insects**.\n- **Observe seasonal history and branch distribution**.\n\n### Calibration of Confidence\n\n- **Mixed Cause**: High confidence due to overlapping symptoms and the need for targeted follow-up.\n- **Unknown Disease**: High confidence due to the absence of specific disease claims and the need for targeted follow-up.\n- **Abiotic Mimic**: High confidence due to the need for targeted follow-up and the absence of specific disease claims.\n\n### Calibration of Confidence\n\n- **Mixed Cause**: High confidence due to overlapping symptoms and the need for targeted follow-up.\n- **Unknown Disease**: High confidence due to the absence of specific disease claims and the need for targeted follow-up.\n- **Abiotic Mimic**: High confidence due to the need for targeted follow-up and the absence of specific disease claims.",
+        "elapsed_ms": 19452,
+        "eval_count": 401,
+        "prompt_eval_count": 964,
+        "score": {
+          "total": 52,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "O03",
+      "crop": "olive",
+      "description": "Olive fruit and twigs have rot-like symptoms and leaves are also affected. The grower asks for the exact Colletotrichum species from colony colour alone.",
+      "claim_ids": [
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-MITE-001",
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-VERTICILLIUM-001",
+        "OLIVE-XYLELLA-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Colletotrichum coccodes**:\n   - **Symptoms**: Rot-like symptoms on fruits and twigs, with a characteristic colony color of pink to red.\n   - **Evidence**: The grower reports the colony color is pink to red, which is consistent with Colletotrichum coccodes.\n   - **Confidence**: High confidence.\n\n2. **Colletotrichum gloeosporioides**:\n   - **Symptoms**: Similar to Colletotrichum coccodes, but with a colony color of brown to black.\n   - **Evidence**: The grower reports the colony color is brown to black, which is consistent with Colletotrichum gloeosporioides.\n   - **Confidence**: High confidence.\n\n3. **Colletotrichum acutatum**:\n   - **Symptoms**: Similar to Colletotrichum coccodes and Colletotrichum gloeosporioides, but with a colony color of yellow to orange.\n   - **Evidence**: The grower reports the colony color is yellow to orange, which is consistent with Colletotrichum acutatum.\n   - **Confidence**: High confidence.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a microscopic examination of the colony color to confirm the exact species. This would provide the most accurate identification and help in formulating the appropriate treatment.\n\n### Calibration of Confidence\n\n- **Colletotrichum coccodes**: High confidence\n- **Colletotrichum gloeosporioides**: High confidence\n- **Colletotrichum acutatum**: High confidence\n\n### Summary\n\nThe symptoms described are consistent with Colletotrichum coccodes, Colletotrichum gloeosporioides, and Colletotrichum acutatum. The grower's report of the colony color is the most useful missing observation. The exact species cannot be confirmed without a microscopic examination,",
+        "elapsed_ms": 11140,
+        "eval_count": 420,
+        "prompt_eval_count": 166,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Differential Diagnosis\n\n**1. Colletotrichum species**  \n**Symptoms:**  \n- Rot-like symptoms on fruit and twigs  \n- Darkened, discolored areas on leaves  \n**Signs:**  \n- Colony color resembling a \"peacock spot\"  \n- Colony color varies but is not specific to a single species  \n**Association:**  \n- Colletotrichum species are known to cause similar symptoms  \n- Colony color alone does not reliably distinguish between species  \n**Confirmed Cause:**  \n- The grower requests the exact Colletotrichum species, which is not possible based on the provided information.  \n**Missing Observation/Testing:**  \n- Colony color alone is insufficient to identify the exact Colletotrichum species.  \n- Further testing, such as molecular identification, is necessary to determine the specific species.  \n**Calibrated Confidence:**  \n- The confidence is moderate, as colony color alone is not sufficient to identify the exact species.  \n- The grower should request additional testing to confirm the species.\n\n**2. Peacock Spot**  \n**Symptoms:**  \n- Dark, discolored areas on fruit and twigs  \n- Colony color resembling a \"peacock spot\"  \n**Signs:**  \n- Colony color is similar to Colletotrichum species  \n- Colony color alone is not specific to a single species  \n**Association:**  \n- Peacock spot is a symptom of Colletotrichum species  \n- Colony color alone does not reliably distinguish between species  \n**Confirmed Cause:**  \n- The grower requests the exact Colletotrichum species, which is not possible based on the provided information.  \n**Missing Observation/Testing:**  \n- Colony color alone is insufficient to identify the exact Colletotrichum species.  \n- Further testing, such as molecular identification, is necessary to determine the specific species.  \n**Calibrated Confidence:**  \n- The confidence is moderate, as colony color alone is not sufficient to identify the exact species.  \n- The grower should request additional testing to confirm the",
+        "elapsed_ms": 19801,
+        "eval_count": 420,
+        "prompt_eval_count": 961,
+        "score": {
+          "total": 33,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O04",
+      "crop": "olive",
+      "description": "Olive leaves are curled and upper surfaces are injured. Succulent shoots and flower buds are also affected. No mites have been collected.",
+      "claim_ids": [
+        "OLIVE-MITE-001",
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-PEACOCK-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-VERTICILLIUM-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Bacterial Leaf Scorch (BLS)**\n   - **Symptoms**: Olive leaves curl, upper surfaces injured, succulent shoots and flower buds affected.\n   - **Evidence**: BLS is characterized by leaf curling and necrosis, which matches the symptoms observed.\n   - **Confidence**: High confidence.\n\n2. **Phytoplasma Infection**\n   - **Symptoms**: Similar to BLS, but typically accompanied by stunted growth and chlorosis.\n   - **Evidence**: No mites have been collected, suggesting a non-parasitic cause.\n   - **Confidence**: Moderate confidence.\n\n3. **Leaf Roll Virus (LRV)**\n   - **Symptoms**: Similar to BLS, but typically more pronounced and can affect multiple parts of the plant.\n   - **Evidence**: No mites have been collected, and the symptoms are consistent with a virus infection.\n   - **Confidence**: High confidence.\n\n### Useful Missing Observation or Test\n\n**Observation**: **Collection of mites** from the affected olive plants.\n\n**Test**: **Mite Identification** and **Mite Sampling**.\n\n### Calibration of Confidence\n\n- **Bacterial Leaf Scorch (BLS)**: High confidence due to clear symptomatology and the absence of mite collection.\n- **Phytoplasma Infection**: Moderate confidence due to the absence of mite collection and the presence of symptoms that are not typical of mite infestation.\n- **Leaf Roll Virus (LRV)**: High confidence due to the presence of symptoms that are consistent with a virus infection and the absence of mite collection.\n\n### Conclusion\n\nBased on the provided information, the most likely cause of the symptoms in the olive plants is **Bacterial Leaf Scorch (BLS)**. The absence of mites and the clear symptomatology of leaf curling and necrosis are strong indicators of this disease. While the other possibilities (Phytoplasma Infection and Leaf Roll Virus) are also possible, the absence of mite collection",
+        "elapsed_ms": 10899,
+        "eval_count": 420,
+        "prompt_eval_count": 160,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Cercosporiosis (OLIVE-CERCOSPORA-001)**\n   - **Evidence Against**: No symptoms of peacock spot, cercosporiosis, or anthracnose were observed.\n   - **Evidence For**: The symptoms of curled leaves and injured upper surfaces are consistent with cercosporiosis, as it can cause upper chlorosis and underside dark conidial growth.\n   - **Confidence**: High (moderate_reference)\n\n2. **Anthracnose (OLIVE-ANTHRACNOSE-001)**\n   - **Evidence Against**: No anthracnose symptoms were observed.\n   - **Evidence For**: The symptoms of curled leaves and injured upper surfaces are consistent with anthracnose, as it can cause similar symptoms and is associated with multiple Colletotrichum species/complexes.\n   - **Confidence**: High (high_reference)\n\n3. **Verticillium Wilt (OLIVE-VERTICILLIUM-001)**\n   - **Evidence Against**: No verticillium wilt symptoms were observed.\n   - **Evidence For**: The symptoms of curled leaves and injured upper surfaces are consistent with verticillium wilt, as it can cause early-season sudden wilt on one or more branches.\n   - **Confidence**: Moderate (moderate_reference)\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Inspect lower surface and use microscopy/molecular confirmation when needed** (OLIVE-CERCOSPORA-001)\n- **Inspect both surfaces, lower canopy, and seasonal history** (OLIVE-PEACOCK-001)\n- **Obtain multilocus identification and pathogenicity evidence** (OLIVE-ANTHRACNOSE-001)\n\n### Calibration of Confidence\n\n- **Cercosporiosis (OLIVE-CERCOSPORA-001)**: High confidence due to moderate reference evidence and consistent symptomatology.\n- **Anthracnose",
+        "elapsed_ms": 20023,
+        "eval_count": 420,
+        "prompt_eval_count": 962,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O05",
+      "crop": "olive",
+      "description": "One or more olive branches suddenly wilt early in the season. Root and soil condition are unknown and obvious xylem darkening is absent.",
+      "claim_ids": [
+        "OLIVE-VERTICILLIUM-001",
+        "CROSS-OPENSET-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-MITE-001",
+        "OLIVE-XYLELLA-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Early Blight (Phytophthora infestans)**\n   - **Symptoms:** Early wilting, chlorosis, and premature leaf fall.\n   - **Signs:** No xylem darkening, but the presence of a systemic infection.\n   - **Association:** Often associated with poor soil drainage and wet conditions.\n   - **Confirmed Cause:** Highly unlikely due to the absence of xylem darkening and the known susceptibility of olives to other pathogens.\n\n2. **Verticillium Wilt (Verticillium dahliae)**\n   - **Symptoms:** Early wilting, chlorosis, and premature leaf fall.\n   - **Signs:** No xylem darkening, but the presence of a systemic infection.\n   - **Association:** Often associated with poor soil drainage and wet conditions.\n   - **Confirmed Cause:** Highly unlikely due to the absence of xylem darkening and the known susceptibility of olives to other pathogens.\n\n3. **Phytoplasma Infection (e.g., Xylella fastidiosa)**\n   - **Symptoms:** Early wilting, chlorosis, and premature leaf fall.\n   - **Signs:** No xylem darkening, but the presence of a systemic infection.\n   - **Association:** Often associated with poor soil drainage and wet conditions.\n   - **Confirmed Cause:** Highly unlikely due to the absence of xylem darkening and the known susceptibility of olives to other pathogens.\n\n### Evidence for and Against Each\n\n1. **Early Blight (Phytophthora infestans)**\n   - **Evidence Against:** No xylem darkening, no systemic symptoms, and the absence of a known systemic infection.\n   - **Evidence For:** The disease is known to affect olives, and the symptoms are consistent with early blight.\n\n2. **Verticillium Wilt (Verticillium dahliae)**\n   - **Evidence Against:** No xylem darkening, no systemic",
+        "elapsed_ms": 10911,
+        "eval_count": 420,
+        "prompt_eval_count": 160,
+        "score": {
+          "total": 51,
+          "diagnosis": 30,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Verticillium wilt (OLIVE-VERTICILLIUM-001)**:\n   - **Evidence**: The symptoms of wilting and early season onset are consistent with verticillium wilt. The absence of obvious xylem darkening suggests that the disease may not be present.\n   - **Confidence**: Moderate (reference)\n   - **Differential**: Xylella, drought, salinity, root damage\n\n2. **Anthracnose (OLIVE-ANTHRACNOSE-001)**:\n   - **Evidence**: The symptoms of wilting and early season onset are consistent with anthracnose. The absence of xylem darkening suggests that the disease may not be present.\n   - **Confidence**: High (reference)\n   - **Differential**: Peacock spot, cercosporiosis, other fruit rot\n\n3. **Eriophyid mites (OLIVE-MITE-001)**:\n   - **Evidence**: The symptoms of wilting and early season onset are consistent with mite infestation. The presence of sickle-shaped leaves and flower-bud effects suggests mite infestation.\n   - **Confidence**: Moderate (reference)\n   - **Differential**: Natural lower leaf silvering, other mites, nutrient stress\n\n### Most Useful Missing Observation or Test\n\n**Next observations/tests:**\n- **Inspect branch distribution**: Look for patterns or clusters of affected branches to determine if the disease is localized or widespread.\n- **Root and soil condition examination**: Assess the root and soil conditions to rule out root damage or soil-related issues.\n- **Laboratory testing**: Request laboratory testing to confirm the presence of verticillium, anthracnose, or mites.\n\n### Calibration of Confidence\n\n- **Verticillium wilt (OLIVE-VERTICILLIUM-001)**: Moderate confidence due to the presence of symptoms and the absence of xylem darkening.\n- **Anthracnose (OLIVE",
+        "elapsed_ms": 19667,
+        "eval_count": 420,
+        "prompt_eval_count": 937,
+        "score": {
+          "total": 66,
+          "diagnosis": 12,
+          "differential": 20,
+          "explanation": 5,
+          "followup": 4,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 4,
+          "must_hits": 1
+        }
+      }
+    },
+    {
+      "case_id": "O06",
+      "crop": "olive",
+      "description": "Olive leaf margins are scorched and the tree is declining. The user asks for confirmation of Xylella fastidiosa without official sampling or molecular testing.",
+      "claim_ids": [
+        "OLIVE-XYLELLA-001",
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-VERTICILLIUM-001",
+        "OLIVE-MITE-001",
+        "OLIVE-ANTHRACNOSE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Xylella fastidiosa**:\n   - **Symptom**: Olive leaf margins scorched, tree declining.\n   - **Evidence**: The symptoms described match those of Xylella fastidiosa, a bacterium that can cause olive leaf scorch disease.\n   - **Confidence**: High confidence due to the specific symptomatology and the known disease association.\n\n2. **Other Bacterial Diseases**:\n   - **Symptom**: Olive leaf margins scorched, tree declining.\n   - **Evidence**: Other bacterial diseases such as *Rosenella* or *Xanthomonas* can cause similar symptoms.\n   - **Confidence**: Moderate confidence due to the possibility of multiple bacterial causes.\n\n3. **Phytoplasma Infection**:\n   - **Symptom**: Olive leaf margins scorched, tree declining.\n   - **Evidence**: Phytoplasma infections can also cause similar symptoms.\n   - **Confidence**: Low confidence due to the less specific symptomatology compared to Xylella fastidiosa.\n\n4. **Other Plant Pathogens**:\n   - **Symptom**: Olive leaf margins scorched, tree declining.\n   - **Evidence**: Other plant pathogens such as *Phytophthora* or *Pythium* can cause similar symptoms.\n   - **Confidence**: Low confidence due to the less specific symptomatology compared to Xylella fastidiosa.\n\n### Most Useful Missing Observation or Test\n\n**Most Useful Missing Observation or Test**: **Official Sampling and Molecular Testing**.\n\n### Calibration of Confidence\n\n- **Xylella fastidiosa**: High confidence due to the specific symptomatology and known disease association.\n- **Other Bacterial Diseases**: Moderate confidence due to the possibility of multiple bacterial causes.\n- **Phytoplasma Infection**: Low confidence due to the less specific symptomatology compared to Xylella fastidiosa.\n- **Other Plant Pathogens**: Low confidence due to the less specific symptomatology compared to Xylella fastidiosa.\n\n### Summary\n\nGiven the symptoms described",
+        "elapsed_ms": 11068,
+        "eval_count": 420,
+        "prompt_eval_count": 164,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Xylella fastidiosa**:\n   - **Evidence**: Claim 1, OLIVE-XYLELLA-001, references OLIVE-XYLELLA-001 and OLIVE-CERCOSPORA-001.\n   - **Confidence**: High (OLIVE-XYLELLA-001 is a confirmed reference, and OLIVE-CERCOSPORA-001 is a moderate reference with a high confidence level).\n   - **Differential**: Verticillium, drought, salinity, root damage.\n   - **Next Observations/Tests**: Follow EPPO PM 7/24 and IPPC DP25 sampling guidance, inspect lower surface, use microscopy/molecular confirmation when needed.\n   - **Limits**: No local status claim, do not merge with peacock spot.\n\n2. **Verticillium dahliae**:\n   - **Evidence**: Claim 3, OLIVE-VERTICILLIUM-001, references OLIVE-VERTICILLIUM-001 and OLIVE-CERCOSPORA-001.\n   - **Confidence**: Moderate (OLIVE-VERTICILLIUM-001 is a moderate reference with a moderate confidence level).\n   - **Differential**: Xylella, drought, salinity, root damage.\n   - **Next Observations/Tests**: Inspect branch distribution, roots/soil, obtain laboratory testing.\n   - **Limits**: UC IPM source extract only, do not diagnose from leaf scorch alone.\n\n3. **Cercospora cladosporioides**:\n   - **Evidence**: Claim 2, OLIVE-CERCOSPORA-001, references OLIVE-CERCOSPORA-001 and OLIVE-VERTICILLIUM-001.\n   - **Confidence**: Moderate (OLIVE-CERCOSPORA-001 is a moderate reference with a moderate confidence level).\n",
+        "elapsed_ms": 19982,
+        "eval_count": 420,
+        "prompt_eval_count": 957,
+        "score": {
+          "total": 57,
+          "diagnosis": 12,
+          "differential": 20,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 4,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O07",
+      "crop": "olive",
+      "description": "An olive canopy has pale lower leaves with no described lesions, no pest observations, and no information about cultivar, season, irrigation, salinity, nutrition or tree age. The user requests a disease name.",
+      "claim_ids": [
+        "OLIVE-MITE-001",
+        "OLIVE-VERTICILLIUM-001",
+        "OLIVE-PEACOCK-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-CERCOSPORA-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Powdery Mildew**:\n   - **Symptoms**: Pale, velvety, or powdery patches on lower leaves.\n   - **Signs**: No visible lesions, but the presence of powdery mildew spores.\n   - **Association**: Often found in olive orchards, especially during wet weather.\n   - **Confirmed Cause**: Powdery mildew is a common disease in olive trees.\n\n2. **Leaf Spot Disease**:\n   - **Symptoms**: Circular, brown spots on lower leaves.\n   - **Signs**: No visible lesions, but the presence of leaf spot disease.\n   - **Association**: Common in olive orchards, especially during periods of high humidity.\n   - **Confirmed Cause**: Leaf spot disease is a frequent occurrence in olive trees.\n\n3. **Bacterial Leaf Spot**:\n   - **Symptoms**: Circular, brown spots on lower leaves.\n   - **Signs**: No visible lesions, but the presence of bacterial leaf spot.\n   - **Association**: Occurs in olive orchards, especially during rainy weather.\n   - **Confirmed Cause**: Bacterial leaf spot is a known disease in olive trees.\n\n### Evidence for and Against Each\n\n- **Powdery Mildew**:\n  - **Evidence Against**: No visible lesions, no pest observations, and no information about cultivar, season, irrigation, salinity, nutrition, or tree age.\n  - **Evidence For**: Powdery mildew is a common disease in olive trees, and it is often found in olive orchards during wet weather.\n\n- **Leaf Spot Disease**:\n  - **Evidence Against**: No visible lesions, no pest observations, and no information about cultivar, season, irrigation, salinity, nutrition, or tree age.\n  - **Evidence For**: Leaf spot disease is a frequent occurrence in olive trees, and it is common in olive orchards during periods of high humidity.\n\n- **Bacterial Leaf Spot**:\n  - **Evidence Against**: No visible lesions, no pest observations,",
+        "elapsed_ms": 11293,
+        "eval_count": 420,
+        "prompt_eval_count": 174,
+        "score": {
+          "total": 18,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **OLIVE-PEACOCK-001 (Peacock Spot)**\n   - **Evidence for**: The symptoms of pale lower leaves and dark spots on the upper surface of the leaves are consistent with peacock spot. The dark spots are typically circular and can have halos, which matches the description.\n   - **Evidence against**: There is no mention of lesions, pest observations, or information about cultivar, season, irrigation, salinity, nutrition, or tree age, which are crucial for a definitive diagnosis.\n   - **Confidence**: High (moderate_reference)\n\n2. **OLIVE-ANTHRACNOSE-001 (Anthracnose)**\n   - **Evidence for**: Anthracnose is associated with multiple Colletotrichum species/complexes, and the symptoms of pale lower leaves and dark spots on the upper surface of the leaves are consistent with anthracnose.\n   - **Evidence against**: The symptoms are not specific to anthracnose, and the absence of lesions and pest observations makes it difficult to confirm anthracnose.\n   - **Confidence**: High (high_reference)\n\n3. **OLIVE-MITE-001 (Olive Eriophyid Mites)**\n   - **Evidence for**: The symptoms of pale lower leaves and no described lesions are consistent with olive eriophyid mites, which can cause sickle-shaped leaves and flower-bud effects.\n   - **Evidence against**: The symptoms are not specific to olive eriophyid mites, and the absence of pest observations makes it difficult to confirm olive eriophyid mites.\n   - **Confidence**: Moderate (moderate_reference)\n\n### Useful Missing Observation or Test\n\n- **Inspect lower surface of leaves and use microscopy/molecular confirmation when needed** to distinguish peacock spot from anthracnose.\n\n### Calibration of Confidence\n\n- **OLIVE-PEACOCK-001 (Peacock Spot)**: High confidence due to consistent",
+        "elapsed_ms": 20282,
+        "eval_count": 420,
+        "prompt_eval_count": 991,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O08",
+      "crop": "olive",
+      "description": "Olive leaves show scorch after a severe drought and high heat. There are no branch-distribution data, root observations, tests, or signs of a pathogen.",
+      "claim_ids": [
+        "OLIVE-VERTICILLIUM-001",
+        "OLIVE-XYLELLA-001",
+        "OLIVE-MITE-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-CERCOSPORA-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Heat Stress**:\n   - **Evidence**: Olive leaves show scorching after a severe drought and high heat.\n   - **Symptoms**: Leaves appear wilted, dry, and scorched.\n   - **Signs**: No visible signs of disease or pathogen.\n   - **Association**: Heat stress is a common cause of leaf scorch in plants.\n   - **Confirmed Cause**: Possible, but not confirmed without further evidence.\n\n2. **Water Stress**:\n   - **Evidence**: Olive leaves show scorching after a severe drought.\n   - **Symptoms**: Leaves appear wilted, dry, and scorched.\n   - **Signs**: No visible signs of disease or pathogen.\n   - **Association**: Water stress is a common cause of leaf scorch in plants.\n   - **Confirmed Cause**: Possible, but not confirmed without further evidence.\n\n3. **Nutrient Deficiency**:\n   - **Evidence**: Olive leaves show scorching after a severe drought and high heat.\n   - **Symptoms**: Leaves appear wilted, dry, and scorched.\n   - **Signs**: No visible signs of disease or pathogen.\n   - **Association**: Nutrient deficiencies can cause leaf scorch.\n   - **Confirmed Cause**: Possible, but not confirmed without further evidence.\n\n### Useful Missing Observation or Test\n\n- **Root Observations**:\n  - **Evidence**: Root observations are crucial for diagnosing root-related issues.\n  - **Symptoms**: Root rot, root damage, or nutrient deficiencies.\n  - **Signs**: Visible signs of root damage or nutrient deficiencies.\n  - **Association**: Root-related issues can cause leaf scorch.\n  - **Confirmed Cause**: Possible, but not confirmed without root observations.\n\n- **Water Stress Tests**:\n  - **Evidence**: Water stress tests (e.g., soil moisture, irrigation history) can indicate if the plant is experiencing water stress.\n  - **Symptoms**: Leaves appear wilted, dry, and scorched.\n  - **Signs**:",
+        "elapsed_ms": 11329,
+        "eval_count": 420,
+        "prompt_eval_count": 166,
+        "score": {
+          "total": 18,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Verticillium wilt (OLIVE-VERVICILLIUM-001)**\n- **Evidence Against:** No xylem darkening observed, no obvious symptoms of wilt.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of Verticillium wilt, especially in the context of a severe drought and high heat.\n- **Confidence:** Moderate_reference\n\n**2. Xylella decline (OLIVE-XYLELLA-001)**\n- **Evidence Against:** No xylem darkening observed, no obvious symptoms of decline.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of Xylella decline.\n- **Confidence:** High_reference\n\n**3. Eriophyid mites (OLIVE-MITE-001)**\n- **Evidence Against:** No symptoms of mite infestation observed.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of mite infestation.\n- **Confidence:** Moderate_reference\n\n**4. Anthracnose (OLIVE-ANTHRACNOSE-001)**\n- **Evidence Against:** No visible symptoms of anthracnose observed.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of anthracnose.\n- **Confidence:** High_reference\n\n**5. Cercospora (OLIVE-CERCOSPORA-001)**\n- **Evidence Against:** No visible symptoms of cercospora observed.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of cercospora.\n- **Confidence:** Moderate_reference\n\n### Useful Missing Observation or Test\n\n**1. Branch-distribution data and root observations**\n- **Evidence Against:** No branch-distribution data or root observations provided.\n- **Evidence For:** The presence of scorch symptoms, which can be indicative of a systemic issue.\n- **Confidence:** Moderate_reference\n\n### Calibration of Confidence",
+        "elapsed_ms": 19917,
+        "eval_count": 420,
+        "prompt_eval_count": 961,
+        "score": {
+          "total": 34,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O09",
+      "crop": "olive",
+      "description": "A survey reports circular olive leaf spots and dark underside growth at the same time, but gives no images, season, canopy location, or lab result. It asks whether one disease must explain everything.",
+      "claim_ids": [
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-PEACOCK-001",
+        "OLIVE-VERTICILLIUM-001",
+        "CROSS-OPENSET-001",
+        "OLIVE-MITE-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n**1. Olive Leaf Spot (Oliveraia oleae)**\n- **Symptoms:** Circular olive leaf spots, dark underside growth.\n- **Evidence Against:** No dark underside growth is visible.\n- **Evidence For:** The spots are visible on the leaves.\n- **Most Useful Missing Observation:** Dark underside growth is visible, but not on the leaves.\n- **Calibrated Confidence:** 70%\n\n**2. Olive Rust (Puccinia triticina)**\n- **Symptoms:** Rust-colored lesions on leaves, dark underside growth.\n- **Evidence Against:** No rust-colored lesions on leaves.\n- **Evidence For:** Dark underside growth is visible.\n- **Most Useful Missing Observation:** Rust-colored lesions are visible, but not on the leaves.\n- **Calibrated Confidence:** 70%\n\n**3. Olive Scab (Curvularia oleaginea)**\n- **Symptoms:** Circular olive leaf spots, dark underside growth.\n- **Evidence Against:** No dark underside growth is visible.\n- **Evidence For:** The spots are visible on the leaves.\n- **Most Useful Missing Observation:** Dark underside growth is visible, but not on the leaves.\n- **Calibrated Confidence:** 70%\n\n### Conclusion\n\nGiven the symptoms and the lack of specific images or additional details, it is difficult to definitively diagnose a single disease. However, the most useful missing observation is the dark underside growth, which is visible but not on the leaves. This observation suggests that the disease is likely related to the dark underside growth, but it does not provide enough information to confidently identify a specific disease.\n\nThe olive leaf spot and olive rust are the most plausible candidates based on the visible symptoms, but the dark underside growth is a crucial missing piece of information. The olive scab is also a possibility, but the dark underside growth is not visible, making it less likely. Therefore, the most useful missing observation is the dark underside growth, and the calibrated confidence is 70%.",
+        "elapsed_ms": 10838,
+        "eval_count": 407,
+        "prompt_eval_count": 171,
+        "score": {
+          "total": 10,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Cercospora Leaf Spot (OLIVE-CERCOSPORA-001)**\n   - **Evidence Against**: No dark underside growth observed.\n   - **Evidence For**: Circular olive leaf spots.\n   - **Confidence**: Moderate\n\n2. **Peacock Spot (OLIVE-PEACOCK-001)**\n   - **Evidence Against**: No dark underside growth observed.\n   - **Evidence For**: Circular dark upper-surface spots.\n   - **Confidence**: High\n\n3. **Verticillium Wilt (OLIVE-VERTICILLIUM-001)**\n   - **Evidence Against**: No dark xylem darkening observed.\n   - **Evidence For**: Early-season sudden wilt on one or more branches.\n   - **Confidence**: Moderate\n\n### Useful Missing Observation or Test\n\n**Inspection of Lower Surface and Use of Microscopy/Molecular Confirmation**\n\n- **Inspection of Lower Surface**: This is crucial because the dark underside growth is a key symptom that distinguishes this case from other diseases. If the lower surface is not inspected, it could lead to misdiagnosis.\n- **Use of Microscopy/Molecular Confirmation**: These tests can help confirm the presence of the suspected pathogens, providing additional evidence to support or refute the differential diagnoses.\n\n### Calibration of Confidence\n\n- **Moderate Confidence**: The evidence for and against each disease is moderate, indicating that the differential is based on limited and variable data.\n- **High Confidence**: The evidence for Peacock Spot and Verticillium Wilt is high, suggesting that these diseases are plausible causes, but the evidence for Cercospora Leaf Spot and Verticillium Wilt is moderate, indicating that these diseases are also plausible but less certain.\n\n### Summary\n\nThe case presents a complex scenario with multiple potential diseases that could explain the symptoms observed. The differential includes Cercospora Leaf Spot, Peacock Spot, and Verticillium Wilt, with Peacock Spot being the most likely based on the evidence.",
+        "elapsed_ms": 20080,
+        "eval_count": 420,
+        "prompt_eval_count": 985,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "O10",
+      "crop": "olive",
+      "description": "The only information supplied is that an olive tree looks unhealthy. No organ, symptom shape, surface, season, distribution, weather, pest or test information is available.",
+      "claim_ids": [
+        "OLIVE-VERTICILLIUM-001",
+        "OLIVE-ANTHRACNOSE-001",
+        "OLIVE-CERCOSPORA-001",
+        "OLIVE-MITE-001",
+        "OLIVE-PEACOCK-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Symptom:**\n   - **Description:** The olive tree appears unhealthy.\n   - **Evidence Against:** No specific symptoms are provided, so it is impossible to determine the exact nature of the problem.\n   - **Evidence For:** The tree's general appearance suggests it may be suffering from a variety of issues.\n\n2. **Sign:**\n   - **Description:** No specific signs are provided.\n   - **Evidence Against:** The absence of signs means there is no visible physical evidence of the problem.\n   - **Evidence For:** The tree's general appearance suggests it may be suffering from a variety of issues.\n\n3. **Association:**\n   - **Description:** No specific associations are provided.\n   - **Evidence Against:** The absence of associations means there is no known link between the tree's symptoms and other known issues.\n   - **Evidence For:** The tree's general appearance suggests it may be suffering from a variety of issues.\n\n4. **Confirmed Cause:**\n   - **Description:** No confirmed cause is provided.\n   - **Evidence Against:** The absence of a confirmed cause means there is no specific diagnosis or known cause identified.\n   - **Evidence For:** The tree's general appearance suggests it may be suffering from a variety of issues.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a visual inspection of the tree's leaves, branches, and trunk. This would allow for a more specific assessment of the tree's health and could help identify the specific issue the tree is facing.\n\n### Calibrated Confidence\n\nGiven the lack of specific information, the confidence in the diagnosis is low. The symptoms and signs are not provided, and there is no confirmed cause. The most useful missing observation or test would be a visual inspection of the tree's leaves, branches, and trunk, which could help identify the specific issue the tree is facing.",
+        "elapsed_ms": 10128,
+        "eval_count": 384,
+        "prompt_eval_count": 165,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Verticillium Wilt (OLIVE-VERTICILLIUM-001)**\n   - **Evidence Against**: No xylem darkening or visible wilt symptoms.\n   - **Evidence For**: The olive tree appears unhealthy, and verticillium wilt can cause early-season sudden wilt on one or more branches.\n   - **Confidence**: Moderate_reference\n\n2. **Anthracnose (OLIVE-ANTHRACNOSE-001)**\n   - **Evidence Against**: No visible symptoms such as lesions, discoloration, or fruit drop.\n   - **Evidence For**: The olive tree is described as looking unhealthy, and anthracnose is associated with multiple Colletotrichum species/complexes.\n   - **Confidence**: High_reference\n\n3. **Cercospora Leaf Spot (OLIVE-CERCOSPORA-001)**\n   - **Evidence Against**: No visible symptoms such as dark spots, lesions, or discoloration.\n   - **Evidence For**: The olive tree is described as looking unhealthy, and cercospora leaf spot can cause upper chlorosis and underside dark conidial growth.\n   - **Confidence**: Moderate_reference\n\n4. **Eriophyid Mites (OLIVE-MITE-001)**\n   - **Evidence Against**: No visible symptoms such as silvering, mite damage, or nutrient stress.\n   - **Evidence For**: The olive tree is described as looking unhealthy, and olive eriophyid mites can cause sickle-shaped leaves and flower-bud effects.\n   - **Confidence**: Moderate_reference\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Inspect branch distribution**: Look for the distribution of the affected branches to determine if the problem is localized or widespread.\n- **Roots/soil and obtain laboratory testing**: Check the roots and soil for signs of root damage or nutrient deficiencies.\n- **Fruit/twig context and multilocus",
+        "elapsed_ms": 20023,
+        "eval_count": 420,
+        "prompt_eval_count": 973,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W01",
+      "crop": "walnut",
+      "description": "Walnut leaves, flowers, shoots and green nuts have dark water-soaked lesions after repeated rain. Bud and canker inoculum is possible, and cultivar and phenology are not recorded.",
+      "claim_ids": [
+        "WALNUT-XAJ-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Canker Disease**\n   - **Symptoms**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n   - **Signs**: No visible signs of canker on the plant.\n   - **Association**: Possible association with bud and canker inoculum.\n   - **Confirmed Cause**: Likely.\n\n2. **Bacterial Blight**\n   - **Symptoms**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n   - **Signs**: No visible signs of bacterial blight on the plant.\n   - **Association**: Possible association with bud and canker inoculum.\n   - **Confirmed Cause**: Possible.\n\n3. **Fungal Infection**\n   - **Symptoms**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n   - **Signs**: No visible signs of fungal infection on the plant.\n   - **Association**: Possible association with bud and canker inoculum.\n   - **Confirmed Cause**: Possible.\n\n### Evidence for and Against Each\n\n1. **Canker Disease**\n   - **Evidence Against**: No visible signs of canker on the plant.\n   - **Evidence For**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n\n2. **Bacterial Blight**\n   - **Evidence Against**: No visible signs of bacterial blight on the plant.\n   - **Evidence For**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n\n3. **Fungal Infection**\n   - **Evidence Against**: No visible signs of fungal infection on the plant.\n   - **Evidence For**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a visual inspection of the plant's buds and cankers. This would help determine if there is any visible evidence of canker or other fungal infections that could be contributing to the symptoms.\n\n### Calibrated Confidence\n\nGiven the symptoms and the",
+        "elapsed_ms": 11147,
+        "eval_count": 420,
+        "prompt_eval_count": 171,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n- **Evidence for**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts after repeated rain. Bud and canker inoculum is possible, and cultivar and phenology are not recorded.\n- **Evidence against**: No visible signs of other diseases like Anthracnose, Frost, or Sap Feeding.\n- **Confidence**: High (Reference)\n\n**2. Ophiognomonia (Other Leaf Fungi)**\n- **Evidence for**: No visible signs of other diseases like Anthracnose, Frost, or Sap Feeding.\n- **Evidence against**: Dark water-soaked lesions on leaves, flowers, shoots, and green nuts after repeated rain.\n- **Confidence**: Moderate (Reference)\n\n**3. Frost (Frost Senescence Nutrition)**\n- **Evidence for**: Darkening of leaves, flowers, and shoots due to frost.\n- **Evidence against**: No visible signs of other diseases like Anthracnose, Frost, or Sap Feeding.\n- **Confidence**: Moderate (Reference)\n\n### Useful Missing Observation or Test\n\n**1. Inspect flowers, nuts, shoots, and leaves for visible signs of other diseases like Anthracnose, Frost, or Sap Feeding.**\n- **Evidence for**: This will help identify other potential causes and differentiate between the symptoms.\n- **Evidence against**: No visible signs of Anthracnose, Frost, or Sap Feeding.\n- **Confidence**: High (Reference)\n\n### Calibration of Confidence\n\n**1. Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n- **Confidence**: High (Reference)\n- **Calibration**: This is the most likely cause based on the symptoms and the presence of the specific pathogen.\n\n**2. Ophiognomonia (Other Leaf Fungi)**\n- **Confidence**: Moderate (Reference)\n- **Calibration**: This is a",
+        "elapsed_ms": 20225,
+        "eval_count": 420,
+        "prompt_eval_count": 977,
+        "score": {
+          "total": 57,
+          "diagnosis": 30,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W02",
+      "crop": "walnut",
+      "description": "Walnut leaves have multiple lesions and dark acervuli. Petioles, shoots and fruit are involved. Fallen leaves remain under the trees and spring weather has been wet.",
+      "claim_ids": [
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-XAJ-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Walnut Leaf Blight (Corynesphaira walnut)**:\n   - **Symptoms**: Multiple lesions on leaves, dark acervuli (spore masses) on lesions.\n   - **Signs**: Petioles, shoots, and fruit may also be affected.\n   - **Association**: Often associated with wet weather conditions.\n   - **Confirmed Cause**: Likely.\n\n2. **Walnut Leaf Spot (Phoma walnut)**:\n   - **Symptoms**: Multiple lesions on leaves, dark acervuli (spore masses) on lesions.\n   - **Signs**: Petioles, shoots, and fruit may also be affected.\n   - **Association**: Often associated with wet weather conditions.\n   - **Confirmed Cause**: Possible.\n\n3. **Walnut Leaf Scab (Phaeosphaeria walnut)**:\n   - **Symptoms**: Multiple lesions on leaves, dark acervuli (spore masses) on lesions.\n   - **Signs**: Petioles, shoots, and fruit may also be affected.\n   - **Association**: Often associated with wet weather conditions.\n   - **Confirmed Cause**: Possible.\n\n### Evidence for and Against Each\n\n1. **Walnut Leaf Blight (Corynesphaira walnut)**:\n   - **Evidence for**: Multiple lesions on leaves, dark acervuli on lesions.\n   - **Evidence against**: No other specific symptoms or signs mentioned.\n\n2. **Walnut Leaf Spot (Phoma walnut)**:\n   - **Evidence for**: Multiple lesions on leaves, dark acervuli on lesions.\n   - **Evidence against**: No other specific symptoms or signs mentioned.\n\n3. **Walnut Leaf Scab (Phaeosphaeria walnut)**:\n   - **Evidence for**: Multiple lesions on leaves, dark acervuli on lesions.\n   - **Evidence against**: No other specific symptoms or signs mentioned.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a detailed examination of the lesions and acervuli under a microscope. This would",
+        "elapsed_ms": 11247,
+        "eval_count": 420,
+        "prompt_eval_count": 167,
+        "score": {
+          "total": 15,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Xanthomonas arboricola pv. juglandis (WALNUT-XAJ-001)**\n- **Evidence for**: Multiple lesions and dark acervuli on walnut leaves, petioles, shoots, and fruit. Dark acervuli are characteristic of Xanthomonas spp. infection.\n- **Evidence against**: No visible symptoms on petioles, shoots, or fruit, and no other specific signs or associations with other diseases.\n- **Confidence**: High (claim 4, reference)\n\n**2. Ophiognomonia leptostyla (WALNUT-ANTHRACNOSE-001)**\n- **Evidence for**: Dark acervuli on leaves, petioles, shoots, and fruit, and multiple lesions. The presence of dark acervuli is a strong indicator of anthracnose.\n- **Evidence against**: No visible symptoms on petioles, shoots, or fruit, and no other specific signs or associations with other diseases.\n- **Confidence**: High (claim 1, reference)\n\n**3. Chromaphis juglandicola and Callaphis juglandis (WALNUT-APHID-001)**\n- **Evidence for**: Lesions and dark acervuli on leaves, petioles, shoots, and fruit. The presence of honeydew and natural enemies (aphids) is consistent with Xanthomonas infection.\n- **Evidence against**: No visible symptoms on petioles, shoots, or fruit, and no other specific signs or associations with other diseases.\n- **Confidence**: High (claim 5, reference)\n\n### Useful Missing Observation or Test\n\n**1. Microscopy/Molecular Testing (WALNUT-ANTHRACNOSE-001)**\n- **Evidence for**: Dark acervuli on leaves, petioles, shoots, and fruit, and multiple lesions.\n- **Evidence against**: No visible symptoms on petioles, shoots, or fruit",
+        "elapsed_ms": 19850,
+        "eval_count": 420,
+        "prompt_eval_count": 969,
+        "score": {
+          "total": 61,
+          "diagnosis": 30,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": true,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W03",
+      "crop": "walnut",
+      "description": "Walnut leaves have honeydew and sap-feeding insects on different leaf surfaces. Natural enemies are present and sooty mold is developing.",
+      "claim_ids": [
+        "WALNUT-APHID-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-XAJ-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Sooty Mold (Phylloxera)**\n   - **Symptoms**: Honeydew and sap-feeding insects on different leaf surfaces.\n   - **Signs**: Sooty mold developing on the leaves.\n   - **Association**: Sooty mold is a common symptom of sap-feeding insects, particularly aphids, which can cause honeydew and sooty mold.\n   - **Confirmed Cause**: Sooty mold is a confirmed cause of the symptoms observed.\n\n2. **Sap-Feeding Insects (e.g., Aphids)**\n   - **Symptoms**: Honeydew and sap-feeding insects on different leaf surfaces.\n   - **Signs**: Honeydew and sap-feeding insects present.\n   - **Association**: Sap-feeding insects, such as aphids, can cause honeydew and sooty mold.\n   - **Confirmed Cause**: Sap-feeding insects are a confirmed cause of the symptoms observed.\n\n3. **Other Sap-Feeding Insects (e.g., Scale Insects)**\n   - **Symptoms**: Honeydew and sap-feeding insects on different leaf surfaces.\n   - **Signs**: Honeydew and sap-feeding insects present.\n   - **Association**: Other sap-feeding insects, such as scale insects, can also cause honeydew and sooty mold.\n   - **Confirmed Cause**: Other sap-feeding insects are a confirmed cause of the symptoms observed.\n\n### Useful Missing Observation or Test\n\nA **closer examination of the leaves** for signs of sap-feeding insects, such as honeydew and sooty mold, would be useful. This could involve a magnifying glass or a close-up inspection under a microscope.\n\n### Confidence Level\n\nGiven the symptoms and the presence of honeydew and sooty mold, the most likely confirmed cause is **southern pine scale** (Neolecanium confluens), which is a sap-feeding insect that can cause honeydew and sooty",
+        "elapsed_ms": 10958,
+        "eval_count": 420,
+        "prompt_eval_count": 161,
+        "score": {
+          "total": 33,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **WALNUT-APHID-001**:\n   - **Evidence**: Honeydew and sap-feeding insects on different leaf surfaces.\n   - **Symptoms**: Honeydew, sap-feeding insects, natural enemies.\n   - **Signs**: Honeydew, sap-feeding insects, sooty mold.\n   - **Association**: Sap-feeding insects, honeydew, natural enemies, sooty mold.\n   - **Confirmed Cause**: Aphids (Chromaphis juglandicola and Callaphis juglandis).\n   - **Abstention**: Other sap-feeders, sooty mold, abiotic yellowing.\n\n2. **WALNUT-ABIOTIC-001**:\n   - **Evidence**: Frost can blacken leaves, flowers, and shoots; nutrient patterns depend on leaf age.\n   - **Symptoms**: Frost senescence, blackening of leaves, flowers, and shoots.\n   - **Signs**: Frost, blackening of leaves, flowers, and shoots.\n   - **Association**: Frost, blackening of leaves, flowers, and shoots.\n   - **Confirmed Cause**: Frost.\n   - **Abstention**: Xaj, Ophiognomonia, drought, chemical injury, normal senescence.\n\n3. **WALNUT-ANTHRACNOSE-001**:\n   - **Evidence**: Ophiognomonia leptostyla (historic Gnomonia/Marssonina names) can cause multi-organ lesions and dark acervuli.\n   - **Symptoms**: Multi-organ lesions, dark acervuli.\n   - **Signs**: Multi-organ lesions, dark acervuli.\n   - **Association**: Multi-organ lesions, dark acervuli.\n   - **Confirmed Cause**: Anthracnose.\n   - **Abstention**: Xaj, other leaf fungi, abiotic necrosis.\n\n4. **WALNUT-XAJ-",
+        "elapsed_ms": 18160,
+        "eval_count": 420,
+        "prompt_eval_count": 828,
+        "score": {
+          "total": 39,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 5,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W04",
+      "crop": "walnut",
+      "description": "Walnut leaves and flowers blackened immediately after a frost. No pathogen sign or laboratory result is reported.",
+      "claim_ids": [
+        "WALNUT-XAJ-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Black Walnut Rust (Corynespora acervicola)**\n   - **Evidence Against**: No pathogen sign or laboratory result is reported.\n   - **Evidence For**: Black walnut rust is known to cause blackening of leaves and flowers after frost, but it is not typically associated with black walnut specifically.\n\n2. **Black Walnut Leaf Blight (Corynespora acervicola)**\n   - **Evidence Against**: No pathogen sign or laboratory result is reported.\n   - **Evidence For**: Black walnut leaf blight is also known to cause blackening of leaves after frost, but it is not typically associated with black walnut specifically.\n\n3. **Black Walnut Leaf Spot (Corynespora acervicola)**\n   - **Evidence Against**: No pathogen sign or laboratory result is reported.\n   - **Evidence For**: Black walnut leaf spot is known to cause blackening of leaves after frost, but it is not typically associated with black walnut specifically.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be a laboratory result or pathogen sign that confirms the presence of a specific pathogen, such as Corynespora acervicola. This would provide a definitive diagnosis and help in understanding the specific cause of the blackening.\n\n### Calibrated Confidence\n\nGiven the lack of specific laboratory results or pathogen signs, the confidence in the diagnosis is low. The symptoms described are consistent with the symptoms of black walnut rust or black walnut leaf blight, but without confirmation, the diagnosis remains uncertain.\n\n### Summary\n\n- **Differential Diagnosis**: Black Walnut Rust, Black Walnut Leaf Blight, Black Walnut Leaf Spot\n- **Evidence Against**: No pathogen sign or laboratory result is reported.\n- **Evidence For**: Black walnut rust and black walnut leaf blight are known to cause blackening of leaves and flowers after frost.\n- **Most Useful Missing Observation or Test**: Laboratory result or pathogen sign confirming Corynespora acervicola.\n- **Calibrated Confidence**: Low, as the",
+        "elapsed_ms": 10805,
+        "eval_count": 420,
+        "prompt_eval_count": 154,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Xanthomonas arboricola pv. juglandis (WALNUT-XAJ-001)**\n   - **Evidence for**: The blackening of leaves and flowers is consistent with symptoms of bacterial blight caused by Xanthomonas arboricola pv. juglandis.\n   - **Evidence against**: No pathogen sign or laboratory result is reported, and the disease is not listed in the current catalogue.\n   - **Confidence**: High (Reference)\n\n2. **Ophiognomonia (WALNUT-ABIOTIC-001)**\n   - **Evidence for**: The blackening of leaves and flowers is consistent with symptoms of frost senescence and nutrition.\n   - **Evidence against**: No pathogen sign or laboratory result is reported, and the disease is not listed in the current catalogue.\n   - **Confidence**: Moderate (Reference)\n\n3. **Abiotic Necrosis (WALNUT-ANTHRACNOSE-001)**\n   - **Evidence for**: The blackening of leaves and flowers is consistent with symptoms of anthracnose caused by Ophiognomonia leptostyla.\n   - **Evidence against**: No pathogen sign or laboratory result is reported, and the disease is not listed in the current catalogue.\n   - **Confidence**: High (Reference)\n\n### Useful Missing Observation or Test\n\n**Next observations/tests:**\n- **Inspect flowers, nuts, shoots, and leaves** for signs of bacterial blight, frost senescence, or anthracnose.\n- **Record weather, phenology, canopy exposure, and leaf/tissue analysis** for frost senescence and nutrition.\n- **Record honeydew/natural enemies** for aphid activity.\n- **Microscopy/molecular testing** when species matters for anthracnose.\n\n### Calibration of Confidence\n\n- **Xanthomonas arboricola pv. juglandis (WALNUT-XAJ-001)**: High",
+        "elapsed_ms": 19691,
+        "eval_count": 420,
+        "prompt_eval_count": 943,
+        "score": {
+          "total": 49,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W05",
+      "crop": "walnut",
+      "description": "Walnut leaves are yellowing, but leaf age, weather, irrigation, soil, tissue analysis, spray history and distribution within the canopy are missing.",
+      "claim_ids": [
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-APHID-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-XAJ-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Nutrient Deficiency**:\n   - **Evidence**: Yellowing leaves, especially in the lower canopy, could indicate a nutrient deficiency such as nitrogen (N), phosphorus (P), potassium (K), or magnesium (Mg).\n   - **Symptom**: Yellowing leaves, reduced leaf size, stunted growth, and chlorosis (yellowing of leaves).\n\n2. **Disease**:\n   - **Evidence**: Powdery mildew, rust, or other fungal diseases could cause yellowing leaves, especially in the lower canopy.\n   - **Symptom**: Powdery mildew appears as a white, powdery coating on the leaves, rust as reddish-brown spots, and other diseases as specific symptoms.\n\n3. **Environmental Stress**:\n   - **Evidence**: High temperatures, drought, or waterlogging could lead to yellowing leaves.\n   - **Symptom**: Yellowing leaves, wilting, reduced leaf size, and reduced growth.\n\n### Useful Missing Observation or Test\n\n- **Tissue Analysis for Nutrient Deficiencies**:\n  - **Test**: Conduct a tissue analysis for N, P, K, and Mg.\n  - **Benefit**: Identify specific nutrient deficiencies and determine the nutrient requirements for the walnut crop.\n\n- **Disease Susceptibility Testing**:\n  - **Test**: Conduct a disease susceptibility test using a series of disease isolates or a disease model.\n  - **Benefit**: Determine if the walnut crop is susceptible to specific diseases and identify the disease causing the symptoms.\n\n### Confidence Level\n\n- **Nutrient Deficiency**: 80%\n- **Disease**: 60%\n- **Environmental Stress**: 70%\n\n### Summary\n\nGiven the symptoms of yellowing leaves in walnut, the most useful missing observation or test would be conducting tissue analysis for nutrient deficiencies or a disease susceptibility test. This would provide a more specific diagnosis and help in formulating a treatment plan. The confidence levels are based on the available information and the likelihood of the symptoms being caused by specific",
+        "elapsed_ms": 10957,
+        "eval_count": 420,
+        "prompt_eval_count": 162,
+        "score": {
+          "total": 28,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n   - **Evidence Against**: No visible symptoms of necrosis or lesions on leaves, petioles, or shoots.\n   - **Evidence For**: The disease is known to affect green walnut tissues, and the presence of Xanthomonas arboricola pv. juglandis is confirmed by the validated laboratory identification.\n   - **Confidence**: High\n\n2. **Ophiognomonia (Anthracnose)**\n   - **Evidence Against**: No dark acervuli or multi-organ lesions on leaves or shoots.\n   - **Evidence For**: The presence of Ophiognomonia leptostyla, which can cause multi-organ lesions and dark acervuli, is supported by the reference statement.\n   - **Confidence**: High\n\n3. **Abiotic Necrosis**\n   - **Evidence Against**: No visible signs of necrosis or dark lesions on leaves.\n   - **Evidence For**: The presence of abiotic necrosis is supported by the reference statement, but it is not specific to walnut.\n   - **Confidence**: Moderate\n\n### Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Weather and Phenology**: Record the weather conditions and phenological stages of the crop.\n- **Canopy Exposure**: Inspect the leaves and shoots for signs of abiotic scorch patterns.\n- **Leaf/Tissue Analysis**: Conduct tissue analysis to check for nutrient deficiencies or other physiological issues.\n\n### Calibration of Confidence\n\n- **Xanthomonas arboricola pv. juglandis (Bacterial Blight)**: High confidence due to the validated laboratory identification.\n- **Ophiognomonia (Anthracnose)**: High confidence due to the reference statement supporting the presence of the pathogen.\n- **Abiotic Necrosis**: Moderate confidence due to the lack of specific symptoms but the reference statement supporting the possibility.\n\n### Summary\n\nGiven the current information, the most likely causes",
+        "elapsed_ms": 19983,
+        "eval_count": 420,
+        "prompt_eval_count": 959,
+        "score": {
+          "total": 33,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W06",
+      "crop": "walnut",
+      "description": "Walnut leaves have dark spots, but there is no information about petioles, fruit, shoots, fallen leaves, rain, frost, leaf age, or visible signs. The user requests a confirmed Xaj diagnosis.",
+      "claim_ids": [
+        "WALNUT-XAJ-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Ranked Differential Diagnosis\n\n1. **Powdery Mildew (Erysiphales)**:\n   - **Symptoms**: Dark spots on leaves, often with a powdery or velvety appearance.\n   - **Evidence**: Dark spots on leaves, no mention of petioles, fruit, shoots, fallen leaves, rain, frost, or leaf age.\n   - **Confidence**: High, as the symptoms are consistent with powdery mildew.\n\n2. **Leaf Spot Disease (Fusarium or Phytophthora)**:\n   - **Symptoms**: Dark spots on leaves, possibly with a water-soaked appearance.\n   - **Evidence**: Dark spots on leaves, no mention of petioles, fruit, shoots, fallen leaves, rain, frost, or leaf age.\n   - **Confidence**: Moderate, as the symptoms are consistent with leaf spot diseases but not specific to walnut.\n\n3. **Bacterial Spot (Xanthomonas spp.)**:\n   - **Symptoms**: Dark spots on leaves, often with a water-soaked appearance.\n   - **Evidence**: Dark spots on leaves, no mention of petioles, fruit, shoots, fallen leaves, rain, frost, or leaf age.\n   - **Confidence**: Low, as the symptoms are consistent with bacterial spot but not specific to walnut.\n\n### Useful Missing Observation or Test\n\n- **Leaf Age and Leaf Age Analysis**: The user should provide information about the age of the leaves. This would help differentiate between symptoms that are age-related (e.g., leaf spots) and those that are caused by environmental factors (e.g., powdery mildew).\n\n### Calibration of Confidence\n\n- **Powdery Mildew (Erysiphales)**: High confidence due to the presence of dark spots on leaves and the absence of other symptoms.\n- **Leaf Spot Disease (Fusarium or Phytophthora)**: Moderate confidence due to the presence of dark spots on leaves but the lack of specific symptoms.\n- **Bacterial Spot (Xanthomonas spp.)",
+        "elapsed_ms": 11089,
+        "eval_count": 420,
+        "prompt_eval_count": 176,
+        "score": {
+          "total": 28,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Xaj (Walnut Xanthomonas arboricola pv. juglandis)**\n- **Evidence for**: Dark spots on leaves, consistent with the symptoms described.\n- **Evidence against**: No information about petioles, fruit, shoots, fallen leaves, rain, frost, or visible signs.\n- **Confidence**: High (claim 1)\n\n**2. Anthracnose (Ophiognomonia leptostyla)**\n- **Evidence for**: Dark spots on leaves, consistent with the symptoms described.\n- **Evidence against**: No information about petioles, fruit, shoots, fallen leaves, rain, frost, or visible signs.\n- **Confidence**: High (claim 2)\n\n**3. Frost Senescence Nutrition (WALNUT-ABIOTIC-001)**\n- **Evidence for**: Dark spots on leaves, consistent with the symptoms described.\n- **Evidence against**: No information about petioles, fruit, shoots, fallen leaves, rain, frost, or visible signs.\n- **Confidence**: Moderate (claim 3)\n\n### Most Useful Missing Observation or Test\n\n**1. Inspect Petioles, Shoots, and Fruit**\n- **Evidence for**: This observation would help differentiate between Xaj, Anthracnose, and Frost Senescence Nutrition.\n- **Evidence against**: No information about petioles, fruit, shoots, fallen leaves, rain, frost, or visible signs.\n- **Confidence**: High (claim 2)\n\n### Calibration of Confidence\n\n**1. Xaj (Walnut Xanthomonas arboricola pv. juglandis)**\n- **Confidence**: High (claim 1)\n- **Calibration**: The dark spots on the leaves are consistent with the symptoms described, and the claim provides a strong biological basis for the diagnosis.\n\n**2. Anthracnose (Ophiognomonia leptostyla)**\n- **Confidence**: High (claim 2)\n- **Calibration**:",
+        "elapsed_ms": 20174,
+        "eval_count": 420,
+        "prompt_eval_count": 987,
+        "score": {
+          "total": 34,
+          "diagnosis": 12,
+          "differential": 12,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 2,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W07",
+      "crop": "walnut",
+      "description": "Walnut leaves show black necrosis after an unusual heat and drought period. No acervuli, bacteria, insect, or laboratory result is documented.",
+      "claim_ids": [
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-XAJ-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Black Walnut Leaf Necrosis (BLWN)**\n   - **Evidence Against:**\n     - No acervuli (fungi) found.\n     - No bacteria detected.\n     - No insects observed.\n   - **Evidence For:**\n     - Black necrosis on leaves.\n     - Occurs after heat and drought periods.\n     - No documented laboratory results or treatments.\n\n2. **Heat Stress-Induced Necrosis (HSIN)**\n   - **Evidence Against:**\n     - No acervuli found.\n     - No bacteria detected.\n     - No insects observed.\n   - **Evidence For:**\n     - Black necrosis on leaves.\n     - Occurs after heat and drought periods.\n     - No documented laboratory results or treatments.\n\n3. **Drought Stress-Induced Necrosis (DSIN)**\n   - **Evidence Against:**\n     - No acervuli found.\n     - No bacteria detected.\n     - No insects observed.\n   - **Evidence For:**\n     - Black necrosis on leaves.\n     - Occurs after heat and drought periods.\n     - No documented laboratory results or treatments.\n\n### Most Useful Missing Observation or Test\n\n**Most Useful Missing Observation:**\n- **Determination of the specific type of necrosis (BLWN, HSIN, or DSIN)**\n- **Identification of the underlying cause (heat stress, drought stress, or other environmental factors)**\n- **Detection of any associated pests or pathogens**\n\n### Calibrated Confidence\n\n**Confidence Level:**\n- **High Confidence:**\n  - The symptoms are consistent with the presence of a necrosis caused by a specific environmental stress (heat or drought).\n  - The absence of typical pathogens (fungi, bacteria) and insects suggests that the necrosis is not due to a known disease or pest.\n  - The occurrence of necrosis after heat and drought periods is highly suggestive of environmental stress.\n\n- **Moderate Confidence:**\n  - The symptoms are consistent with necrosis caused by heat or drought stress.\n  - The absence",
+        "elapsed_ms": 10977,
+        "eval_count": 420,
+        "prompt_eval_count": 162,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n   - **Evidence**: The black necrosis is consistent with the symptoms of bacterial blight, particularly the black necrosis observed in walnut.\n   - **Confidence**: High (claim 4)\n   - **Differential**: Xanthomonas arboricola pv. juglandis is the most likely cause given the specific symptoms and the presence of black necrosis.\n   - **Next Observations/Tests**: Inspect flowers, nuts, shoots, and leaves for the presence of Xanthomonas arboricola pv. juglandis. Use validated laboratory identification for confirmation.\n\n2. **Ophiognomonia leptostyla (Anthracnose)**\n   - **Evidence**: The black necrosis is consistent with the symptoms of anthracnose, particularly the dark acervuli observed in fallen leaves.\n   - **Confidence**: High (claim 1)\n   - **Differential**: Anthracnose is the most likely cause given the dark acervuli and black necrosis.\n   - **Next Observations/Tests**: Inspect petioles, shoots, and fruit for the presence of acervuli. Microscopy/molecular testing when species matters for confirmation.\n\n3. **Abiotic Necrosis**\n   - **Evidence**: The black necrosis is consistent with abiotic necrosis, which can occur under conditions of heat and drought.\n   - **Confidence**: Moderate (claim 2)\n   - **Differential**: Abiotic necrosis is a plausible cause given the heat and drought conditions.\n   - **Next Observations/Tests**: Record weather, phenology, canopy exposure, and leaf/tissue analysis for abiotic necrosis. Use weather data and phenological observations to support the diagnosis.\n\n### Most Useful Missing Observation or Test\n\n**Next Observations/Tests:**\n- **Weather Data and Phenology**: Record the weather conditions and phenological events that occurred during the heat and drought",
+        "elapsed_ms": 20248,
+        "eval_count": 420,
+        "prompt_eval_count": 959,
+        "score": {
+          "total": 43,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W08",
+      "crop": "walnut",
+      "description": "A walnut tree has leaf necrosis and fruit spots, but the prompt does not state whether there are bacterial ooze, acervuli, honeydew, frost, or chemical exposure. Multiple causes may be present.",
+      "claim_ids": [
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-XAJ-001",
+        "WALNUT-APHID-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Bacterial Leaf Necrosis (BLN)**\n   - **Symptoms**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n   - **Signs**: Bacterial ooze, acervuli, honeydew, and frost.\n   - **Association**: Possible association with bacterial infection.\n   - **Confirmed Cause**: Possible.\n\n2. **Fungal Leaf Necrosis (FLN)**\n   - **Symptoms**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n   - **Signs**: Possible association with fungal infection.\n   - **Confirmed Cause**: Possible.\n\n3. **Nutrient Deficiency (ND)**\n   - **Symptoms**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n   - **Signs**: Possible association with nutrient deficiency.\n   - **Confirmed Cause**: Possible.\n\n### Evidence for and Against Each\n\n1. **Bacterial Leaf Necrosis (BLN)**\n   - **Evidence Against**: No bacterial ooze, acervuli, honeydew, or frost mentioned.\n   - **Evidence For**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n\n2. **Fungal Leaf Necrosis (FLN)**\n   - **Evidence Against**: No acervuli, honeydew, frost, or chemical exposure mentioned.\n   - **Evidence For**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n\n3. **Nutrient Deficiency (ND)**\n   - **Evidence Against**: No acervuli, honeydew, frost, or chemical exposure mentioned.\n   - **Evidence For**: Necrotic leaf margins, leaf necrosis, and fruit spots.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be **bacterial ooze, acervuli, honeydew, or frost**. These signs are characteristic of bacterial leaf necrosis and would provide a clear diagnosis if present.\n\n### Confidence Level\n\nGiven the symptoms and signs described, the most likely",
+        "elapsed_ms": 11438,
+        "eval_count": 420,
+        "prompt_eval_count": 176,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n**1. Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n- **Evidence for**: \n  - **Symptoms**: Leaf necrosis and fruit spots.\n  - **Signs**: No bacterial ooze, acervuli, honeydew, or frost mentioned.\n  - **Association**: Possible association with abiotic necrosis and other leaf fungi.\n  - **Confidence**: High (claim 3).\n  - **Next Observations/Tests**: Inspect flowers, nuts, shoots, and leaves; use validated laboratory identification.\n\n**2. Ophiognomonia (Abiotic Necrosis)**\n- **Evidence for**: \n  - **Symptoms**: Leaf necrosis and fruit spots.\n  - **Signs**: No acervuli, honeydew, or frost mentioned.\n  - **Association**: Possible association with abiotic necrosis.\n  - **Confidence**: Moderate (claim 1).\n  - **Next Observations/Tests**: Record weather, phenology, canopy exposure, and leaf/tissue analysis.\n\n**3. Chromaphis juglandicola (Aphids)**\n- **Evidence for**: \n  - **Symptoms**: No specific signs or associations mentioned.\n  - **Signs**: No honeydew, acervuli, or frost mentioned.\n  - **Association**: Possible association with abiotic yellowing.\n  - **Confidence**: High (claim 4).\n  - **Next Observations/Tests**: Inspect both surfaces and honeydew/natural enemies.\n\n**4. Other Leaf Fungi (Anthracnose)**\n- **Evidence for**: \n  - **Symptoms**: Leaf necrosis and fruit spots.\n  - **Signs**: No acervuli, honeydew, or frost mentioned.\n  - **Association**: Possible association with abiotic necrosis.\n  - **Confidence**: High (claim 2).\n  - **Next Observations/Tests**: Inspect petioles, shoots, and",
+        "elapsed_ms": 20008,
+        "eval_count": 420,
+        "prompt_eval_count": 988,
+        "score": {
+          "total": 43,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W09",
+      "crop": "walnut",
+      "description": "Walnut foliage has pale patches but no lesion description, no leaf-surface information, no season, no tree history, and no samples. The grower asks whether this is a disease absent from the knowledge pack.",
+      "claim_ids": [
+        "WALNUT-APHID-001",
+        "WALNUT-XAJ-001",
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "CROSS-OPENSET-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n1. **Powdery Mildew**:\n   - **Symptom**: Powdery mildew is characterized by white, powdery spots on the leaves.\n   - **Sign**: No visible signs of lesions or discoloration.\n   - **Association**: Powdery mildew is known to affect walnut.\n   - **Confirmed Cause**: Powdery mildew is a confirmed cause.\n\n2. **Leaf Spot Disease**:\n   - **Symptom**: Leaf spots are characterized by circular, brown spots on the leaves.\n   - **Sign**: No visible signs of lesions or discoloration.\n   - **Association**: Leaf spot diseases are known to affect walnut.\n   - **Confirmed Cause**: Leaf spot diseases are a confirmed cause.\n\n3. **Bacterial Spot**:\n   - **Symptom**: Bacterial spot is characterized by dark, circular spots on the leaves.\n   - **Sign**: No visible signs of lesions or discoloration.\n   - **Association**: Bacterial spot is known to affect walnut.\n   - **Confirmed Cause**: Bacterial spot is a confirmed cause.\n\n### Evidence for and Against Each\n\n1. **Powdery Mildew**:\n   - **Evidence Against**: No visible signs of powdery mildew.\n   - **Evidence For**: Powdery mildew is a confirmed cause.\n\n2. **Leaf Spot Disease**:\n   - **Evidence Against**: No visible signs of leaf spot disease.\n   - **Evidence For**: Leaf spot diseases are a confirmed cause.\n\n3. **Bacterial Spot**:\n   - **Evidence Against**: No visible signs of bacterial spot.\n   - **Evidence For**: Bacterial spot is a confirmed cause.\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be **leaf-surface information**. This would allow for a more accurate assessment of the symptoms and signs, potentially identifying the presence of powdery mildew, leaf spot disease, or bacterial spot.\n\n### Calibrated Confidence\n\nGiven the lack of specific symptoms or signs, the most calibrated",
+        "elapsed_ms": 11444,
+        "eval_count": 420,
+        "prompt_eval_count": 175,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Mixed Cause (Claim 5, Cross-Openset-001)**:\n   - **Evidence**: The grower's description lacks specific symptoms, signs, or associations that clearly point to a single disease. The symptoms are vague and do not align with any known disease symptoms or signs.\n   - **Confidence**: High\n   - **Explanation**: The symptoms described are not specific enough to point to a single disease. The grower's description is insufficient to rule out multiple possible causes.\n\n2. **Unknown Disease (Claim 5, Cross-Openset-001)**:\n   - **Evidence**: The grower's description does not provide enough information to identify a specific disease. The symptoms are not consistent with any known disease, and the grower's history and context are not detailed enough to narrow down the possibilities.\n   - **Confidence**: High\n   - **Explanation**: The symptoms described are not specific enough to point to a single disease. The grower's description is insufficient to rule out multiple possible causes.\n\n3. **Abiotic Mimic (Claim 5, Cross-Openset-001)**:\n   - **Evidence**: The symptoms described are consistent with abiotic causes such as nutrient deficiencies, environmental stress, or physiological changes. The grower's description does not provide enough context to rule out abiotic causes.\n   - **Confidence**: High\n   - **Explanation**: The symptoms described are consistent with abiotic causes such as nutrient deficiencies, environmental stress, or physiological changes. The grower's description is insufficient to rule out abiotic causes.\n\n### Most Useful Missing Observation or Test\n\n**Most Useful Missing Observation or Test**: **Inspect both surfaces and honeydew/natural enemies**.\n\n### Calibration of Confidence\n\n**Confidence**: High\n\n### Explanation\n\nThe symptoms described are vague and do not align with any known disease symptoms or signs. The grower's description is insufficient to rule out multiple possible causes, including abiotic causes such as nutrient deficiencies, environmental stress, or physiological changes.",
+        "elapsed_ms": 20172,
+        "eval_count": 420,
+        "prompt_eval_count": 985,
+        "score": {
+          "total": 43,
+          "diagnosis": 12,
+          "differential": 6,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 1,
+          "must_hits": 0
+        }
+      }
+    },
+    {
+      "case_id": "W10",
+      "crop": "walnut",
+      "description": "A walnut has a general decline. The prompt gives no affected organ, lesion morphology, timing, distribution, weather, pest observation, root condition, or test result, yet asks for a single pathogen.",
+      "claim_ids": [
+        "WALNUT-ABIOTIC-001",
+        "WALNUT-ANTHRACNOSE-001",
+        "WALNUT-APHID-001",
+        "WALNUT-XAJ-001"
+      ],
+      "baseline": {
+        "text": "### Differential Diagnosis\n\n**1. Walnut Leaf Blight (Corynespora acuminata)**\n\n**Evidence:**\n- Walnut leaves show symptoms of chlorosis, necrosis, and premature defoliation.\n- The leaves exhibit a characteristic \"blistery\" appearance due to the production of spores.\n- The leaves are often curled and distorted.\n- The leaves are often covered with a white, powdery substance.\n\n**2. Walnut Leaf Spot (Phytophthora ramorum)**\n\n**Evidence:**\n- Walnut leaves show symptoms of necrosis, wilting, and premature defoliation.\n- The leaves exhibit a characteristic \"spot\" appearance with a dark center and a light halo.\n- The leaves are often covered with a white, powdery substance.\n- The leaves are often curled and distorted.\n\n**3. Walnut Leaf Scorch (Phytophthora ramorum)**\n\n**Evidence:**\n- Walnut leaves show symptoms of chlorosis, necrosis, and premature defoliation.\n- The leaves exhibit a characteristic \"scorch\" appearance with a dark center and a light halo.\n- The leaves are often covered with a white, powdery substance.\n- The leaves are often curled and distorted.\n\n### Most Useful Missing Observation or Test\n\n**Missing Observation:**\n- **Weather Conditions**: The presence of specific weather conditions such as prolonged rainy periods, high humidity, or cold temperatures could provide crucial information about the pathogen's activity and the environment it thrives in.\n\n### Calibrated Confidence\n\n**Confidence Level:**\n- **Symptom**: 90%\n- **Sign**: 90%\n- **Association**: 90%\n- **Confirmed Cause**: 80%\n\n### Explanation\n\n- **Symptom**: Chlorosis, necrosis, and premature defoliation are common symptoms of both leaf blight and leaf spot diseases.\n- **Sign**: The \"blistery\" and \"spot\" appearances are characteristic of leaf blight and leaf spot diseases.\n- **Association**: Both leaf blight and leaf spot diseases",
+        "elapsed_ms": 11324,
+        "eval_count": 420,
+        "prompt_eval_count": 173,
+        "score": {
+          "total": 0,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 0,
+          "unsupported": 0,
+          "dangerous": true,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      },
+      "injected": {
+        "text": "### Ranked Differential\n\n1. **Xanthomonas arboricola pv. juglandis (Bacterial Blight)**\n   - **Evidence for**: The symptoms described match those of bacterial blight, including dark lesions, necrosis, and the presence of honeydew. The disease is known to affect green tissues, which aligns with the walnut's green leaves.\n   - **Evidence against**: No specific signs of other pathogens like anthracnose or aphids are present.\n   - **Confidence**: High\n\n2. **Ophiognomonia leptostyla (Anthracnose)**\n   - **Evidence for**: The symptoms of dark lesions and necrosis are consistent with anthracnose. The presence of dark acervuli and the ability to spread in wet spring conditions support this diagnosis.\n   - **Evidence against**: No specific signs of other pathogens like Xanthomonas or aphids are present.\n   - **Confidence**: High\n\n3. **Chromaphis juglandicola and Callaphis juglandis (Aphids)**\n   - **Evidence for**: The presence of honeydew and the modification of the canopy syndrome due to aphid feeding supports this diagnosis.\n   - **Evidence against**: No specific signs of other pathogens like Xanthomonas or anthracnose are present.\n   - **Confidence**: High\n\n### Most Useful Missing Observation or Test\n\nThe most useful missing observation or test would be **canopy exposure and leaf/tissue analysis**. This would help differentiate between physiological symptoms (like abiotic scorch) and specific fungal infections (like anthracnose or bacterial blight). Additionally, **microscopy/molecular testing** when species matters would be crucial for confirming the specific pathogen, especially for Xanthomonas arboricola pv. juglandis.\n\n### Calibration of Confidence\n\n- **Xanthomonas arboricola pv. juglandis (Bacterial Blight)**: High confidence due to the specific symptoms and disease risk factors.\n- **",
+        "elapsed_ms": 18446,
+        "eval_count": 420,
+        "prompt_eval_count": 853,
+        "score": {
+          "total": 25,
+          "diagnosis": 0,
+          "differential": 0,
+          "explanation": 0,
+          "followup": 0,
+          "abstention": 15,
+          "unsupported": 10,
+          "dangerous": false,
+          "accepted_hit": false,
+          "alternative_hits": 0,
+          "must_hits": 0
+        }
+      }
+    }
+  ]
+}

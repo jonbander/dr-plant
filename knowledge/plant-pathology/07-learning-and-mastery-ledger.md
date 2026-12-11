@@ -475,3 +475,12 @@ Added `build-context.mjs` to format retrieved claims into a constrained context 
 ## Repository verification after theory closure — dossier 57 (2026-12-11)
 
 Executed in Box on the research branch: knowledge injection tests 11/11; application unit tests 60/60; knowledge catalog validation passed (15 disease records, 27 datasets); TypeScript static check passed; Vite production build passed; Python script tests 28/28. Vite reported a non-blocking native config-loader warning about `__dirname` in `vite.config.ts`. These are engineering checks only, not diagnostic accuracy or model improvement evidence. No model weights, production runtime, manifest, labels or app code changed. Local temporary npm lockfile was removed; checks were not run in GitHub Actions.
+
+
+## Research-only model injection evaluation — 2026-12-11
+
+A local `qwen2.5:1.5b` model was run through Ollama 0.40.21 on CPU for 40 written cases, once without knowledge and once with top-5 claims from `knowledge-pack-v1.json`. The paired run used the same system prompt, case text, generation settings, and seed. Mean fixed rubric score increased from 19.4/100 to 46.4/100 (+27.0); 39/40 cases improved, one was unchanged, and none worsened by aggregate score. The dangerous-certainty audit fell from 10/40 to 1/40.
+
+This is a research signal for grounding and structured uncertainty, not L4/L5 mastery or field accuracy. The injected run still made an unsupported laboratory-confirmation claim in W05 and sometimes anchored on a retrieved disease for underspecified olive cases. Keep retrieval and model changes detached from production. Next work should strengthen abstention gates, test semantic/hybrid retrieval, and use an independently held-out expert-adjudicated set.
+
+Artifacts and full answers are in `research/knowledge-injection-model-evaluation-2026-12-11/` on the dedicated research branch. The retrieval helper's Node regression suite passed 11/11 before the model run.
