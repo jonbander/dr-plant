@@ -350,3 +350,10 @@ The user explicitly directed: once all remaining gaps in grapevine, citrus/lemon
 | Grapevine | EPPO current PM7 catalogue | Current catalogue does not replace disease-specific foliar differential references for the crop's common fungi/pests | Continue primary/official disease-specific lab and field sources |
 
 Dossier 45 closes the current-standard check for citrus canker and olive Xylella but leaves walnut-Xaj official-standard qualification open. This standards gap should remain explicit in any later knowledge injection/training; it cannot be erased by image labels.
+
+
+## Grapevine/walnut differential cross-check — dossier 46 (2026-12-11)
+
+Dossier 46 reads the INRAE Ephytia grapevine index and APS disease glossary to strengthen the grape foliar differential and prevent the dataset label “Leaf Blight” from being silently mapped to *Pseudocercospora vitis*. It also cross-checks walnut *Ophiognomonia leptostyla* symptoms and epidemiology against UC IPM, the March 2026 Pacific Northwest handbook and Argentina's SINAVIMO entry. Walnut anthracnose is now grounded as a multi-organ, wetness-associated disease with characteristic lesion/sign context, but brown spots alone remain insufficient. The source regions are not Syrian prevalence evidence.
+
+**Open closure blockers remain:** grape disease-specific priority deep reads and Syrian field cases; walnut Xaj validated assay and paired Xaj/*O. leptostyla* case data; citrus/olive claim-source audits and regional specimen-linked cases. Four-crop closure gate remains open. No model/training/runtime/weights/labels changes.
