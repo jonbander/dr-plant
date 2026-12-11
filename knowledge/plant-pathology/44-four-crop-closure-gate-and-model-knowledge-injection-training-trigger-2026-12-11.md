@@ -100,3 +100,7 @@ The user explicitly clarified that the immediate objective is a coherent **writt
 
 ### Status after dossier 48
 Dossier 48 deepens the disease biology and foliar differential for all four crops. Track A remains **in progress**, because the project still needs a systematic crop-by-crop priority inventory and final source-to-claim audit. Track B remains open by definition. The previous checklist items asking for Syrian field photos, image dataset access or specimen-linked image cases are now explicitly assigned to Track B and must not be treated as theoretical blockers.
+
+
+### Dossier 53–54 gate update
+The focused written gaps in grape anthracnose/Botrytis, citrus Phytophthora/root and nutrition, walnut abiotic/senescence, and olive Verticillium/abiotic differential were addressed in dossier 53. Dossier 54 completed a manual taxonomy/synonym and source-to-claim consistency review for the high-impact claims and overclaims. Track A now has two remaining operational tasks: (1) package the normalized knowledge into a machine-readable, source-linked corpus and run duplicate/contradiction lint; (2) complete a written-only adversarial assessment with newly authored text cases. Images and local field cases remain Track B, not blockers.
