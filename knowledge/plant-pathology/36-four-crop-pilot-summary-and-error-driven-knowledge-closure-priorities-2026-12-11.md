@@ -58,3 +58,8 @@ For a future true blind batch:
 
 ## Olive source-label caveat after dossier 38
 The olive pilot's five Healthy→Aculus top-1 errors plausibly reflect the naturally silvery abaxial trichomes of mature olive leaves; the sample's leaf-side orientation was unknown. The source label “Aculus olearius” is also taxonomically unverified for leaf-only images: a Greek eriophyid reference reports this species on inflorescences/young fruit in its regional observations, while other olive mites have leaf symptoms. See dossier 38. This reinforces that the 45% result is controlled-background visual label matching, not species-confirmed diagnosis.
+
+
+## Walnut pilot artifact pointers
+- Pack preparation: dossier 39 — https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/39-walnut-pilot-case-pack-v1-preparation-2026-12-11.md
+- Semi-blind results: dossier 40 — https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/40-walnut-pilot-semi-blind-results-2026-12-11.md
