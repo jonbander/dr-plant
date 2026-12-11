@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
+import { STAGES, buildStageMessages, validateStageOutput, parseModelJson, validateLearningRecordV2, validateScopeDecision, validateDiagnosisOutput, normalizeExtractOutput, normalizeContrastOutput, assembleLearningRecord } from './knowledge-assimilation-v2.mjs';
 
 const claims = [
   { id:'GRAPE-MITES-001', crop:'grapevine', topic:'eriophyid mite injury', statement:'Blisters and erineum are associated with eriophyid mite injury.' },
@@ -96,4 +96,11 @@ test('single-claim extraction normalizer assigns deterministic provenance and re
   assert.equal(normalized.concepts[0].name,'eriophyid mites');
   assert.ok(normalized.concepts[0].summary.includes('paired blisters'));
   assert.deepEqual(normalized.concepts[0].source_claim_ids,['GRAPE-MITES-001']);
+});
+
+
+test('narrative contrast summaries are not accepted as discriminating rules', () => {
+  const normalized=normalizeContrastOutput({contrast_rules:{'GRAPE-MITES-001':'A general summary without a supported differential discriminator.'},unresolved_questions:[]});
+  assert.deepEqual(normalized.contrast_rules,[]);
+  assert.ok(normalized.unresolved_questions[0].includes('No accepted discriminator'));
 });
