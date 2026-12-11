@@ -44,6 +44,8 @@ This foundation is organized around four linked layers:
 - [25 — Four-crop knowledge closure audit and differential reasoning check](25-four-crop-knowledge-closure-audit-2026-12-11.md)
 - [26 — Independent field-case evaluation protocol and dataset qualification](26-independent-field-case-evaluation-protocol-and-dataset-qualification-2026-12-11.md)
 - [27 — Direct archive intake and dataset quality audit](27-direct-archive-intake-and-dataset-quality-audit-2026-12-11.md)
+- [28 — Grapevine pilot case pack v1 preparation](28-grapevine-pilot-case-pack-v1-preparation-2026-12-11.md)
+- [29 — Grapevine pilot semi-blind results and error analysis](29-grapevine-pilot-semi-blind-results-2026-12-11.md)
 
 ## Important diagnostic rule
 
@@ -66,7 +68,7 @@ This is a **V1 foundation**, not an exhaustive textbook. It intentionally distin
 
 ## Knowledge consistency control
 
-The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits.
+The collection is audited after every 2–3 substantive dossiers and whenever new evidence changes taxonomy, causal interpretation, diagnostic morphology or regional distribution. File 07 is the single current mastery ledger; files 15 and 19 record cross-file consistency audits, while files 16–18 and 20–24 record subsequent crop gap-closure reading; file 25 is the four-crop closure audit, file 26 defines independent field-case qualification, and file 27 records direct archive quality checks and candidate dataset limits; files 28–29 document the grape pilot case pack and its first semi-blind result (55% top-1, 70% top-3), without claiming full blind Gold validation.
 
 ## Development rules
 
