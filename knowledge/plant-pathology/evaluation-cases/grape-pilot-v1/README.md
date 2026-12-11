@@ -7,11 +7,13 @@
 - `images/`: 20 anonymized, metadata-stripped individual 1080×1080 JPG cases.
 - `sheets/`: four contact sheets, five cases each, with opaque case IDs only.
 - `public_manifest.json`: case IDs and non-answer-revealing source-wide context. It does not contain the sealed labels, source row indexes, vineyard IDs, source filenames, image URLs, or precise coordinates.
-- The answer key is deliberately not in this public branch. It is stored separately under the sealed audit workspace on Box until the diagnostic batch is complete.
+- `results/answer_key_public.csv`: reference labels, published after the first run was completed. This pack is now unlocked and must not be reused as a new blind test.
+- `results/first_semi_blind_run_predictions.csv`: submitted top-1/top-3 guesses and confidence before key opening.
+- `results/scorecard.md`: metrics, confusion matrix and limitations. The original private key has been sanitized for public release; signed URLs and unreliable case-level weather/lighting fields are omitted.
 
 ## Blind run instructions
 
-For a fair run, use a fresh ChatGPT conversation and upload only the four contact sheets (or individual images) plus the prompt in `blind_run_prompt.md`. Do not upload this README, the manifest, the source article, or any answer key. Do not search the web, dataset pages, GitHub, or source folders during the run. Complete all case responses before the key is opened.
+The first semi-blind run has already been completed. Since the key and scorecard are now public, this v1 pack is development/reference material. For a future fair run, create a new case pack and use a fresh conversation with no dataset identity or answer key available.
 
 ## Source and attribution
 

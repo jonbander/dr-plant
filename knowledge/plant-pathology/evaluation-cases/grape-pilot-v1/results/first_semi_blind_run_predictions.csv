@@ -1,0 +1,21 @@
+case_id,top1,top2,top3,confidence_pct,abstain_flag
+GVLID-0BAC5BD4,Healthy,Esca,Abiotic stress,50,false
+GVLID-18DC1C47,Black Rot,Esca,Leaf Blight,35,false
+GVLID-46D02088,Esca,Leaf Blight,Black Rot,70,false
+GVLID-4F197179,Healthy,Black Rot,Leaf Blight,45,false
+GVLID-575B383E,Healthy,Esca,Nutrient deficiency,40,false
+GVLID-812B6485,Healthy,Unspecified disease,Image too blurry,20,true
+GVLID-94A647E2,Healthy,Esca,Abiotic stress,40,false
+GVLID-A30F5E4E,Esca,Leaf Blight,Abiotic stress,45,false
+GVLID-A88C1E98,Black Rot,Leaf Blight,Esca,55,false
+GVLID-AA2E2E92,Black Rot,Leaf Blight,Esca,50,false
+GVLID-AB806D7E,Black Rot,Leaf Blight,Healthy,60,false
+GVLID-B711A8B4,Esca,Leaf Blight,Black Rot,60,false
+GVLID-D47F977E,Esca,Leaf Blight,Black Rot,85,false
+GVLID-D6ACF719,Healthy,Unspecified disease,Image too blurry,20,true
+GVLID-D8DC8615,Healthy,Esca,Abiotic stress,45,false
+GVLID-F12B9868,Esca,Leaf Blight,Black Rot,65,false
+GVLID-F49C9F91,Black Rot,Leaf Blight,Esca,55,false
+GVLID-F5A4D6B1,Healthy,Esca,Nutrient deficiency,45,false
+GVLID-F5EF55EF,Esca,Leaf Blight,Black Rot,70,false
+GVLID-F8BA7324,Leaf Blight,Black Rot,Esca,40,false
