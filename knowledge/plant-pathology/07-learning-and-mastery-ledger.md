@@ -455,3 +455,8 @@ Dossier 54 manually reconciles accepted-name candidates, historical synonyms, sy
 ## Structured four-crop knowledge pack V1 — 2026-12-11
 
 Created `knowledge-pack-v1.json` with 29 source-linked claims (grapevine 9, citrus 8, walnut 4, olive 6, cross-crop rule 1; total 28? Actual manifest count: 29). The pack records evidence class, confidence, differentials, follow-up observations and regional/diagnostic limits. Schema validation found 29 unique IDs, zero duplicate IDs and zero records missing required fields. This is a retrieval/injection candidate only; no model was trained and no runtime was changed.
+
+
+## Theoretical reference closure — dossier 55 (2026-12-11)
+
+**Track A CLOSED** for the defined leaf-first grapevine/citrus/walnut/olive scope. The 29-claim source-linked JSON pack passed structural validation (29 unique IDs, no exact duplicate statements, all required differential/follow-up/limits fields present). A new 14-case synthetic text-only assessment had source-backed expected reasoning, alternatives, uncertainty and next tests for all cases. Its 70/70 authored-key rubric is explicitly not an independent blind model score. Track B (local prevalence, field photos, specimens/lab cases, Gold testing, L4/L5 and deployment) remains open and separate. Per the user's trigger, begin an isolated, reversible research-only retrieval/knowledge-injection experiment; preserve production weights/runtime/labels. No training or runtime change yet.
