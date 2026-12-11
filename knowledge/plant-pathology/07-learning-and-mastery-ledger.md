@@ -362,3 +362,26 @@ Dossier 46 reads the INRAE Ephytia grapevine index and APS disease glossary to s
 ## Four-crop theoretical pest knowledge expansion — dossier 47 (2026-12-11)
 
 The user clarified that theoretical written knowledge—not image acquisition—is the immediate closure requirement. Dossier 47 therefore expands pest biology, symptom mechanisms, phenology, differential diagnosis and ecological interactions for all four crops. It covers grapevine eriophyid/spider mites, leafhoppers and thrips; citrus leafminer, Asian citrus psyllid/HLB vector boundary, four phytophagous mite families and soft-bodied sap-feeders; walnut aphid species, blister mite, husk fly/codling moth/navel orangeworm and their disease/abiotic mimics; olive fruit fly, black/armored scales, psyllid, mite guilds and foliar disease differential. It explicitly prevents transferring Florida/California thresholds or pest status to Syria. **Image datasets are not a prerequisite for completing the theory phase.** Empirical model validation remains a separate track. No training/model/runtime/labels/weights changes.
+
+
+## Four-crop foliar disease mechanisms — dossier 48 (2026-12-11)
+
+| Crop/topic | Evidence read | Current theoretical level | Consolidated learning | Remaining theoretical work |
+|---|---|---:|---|---|
+| Grapevine downy mildew | UC IPM disease page, full page lines 41–60 | L3 | Oomycete biology, oospore/litter survival, wetness-dependent infection, oil spots, sporulation and tissue-stage effects | Cross-check with Mediterranean primary studies and compare latent/abiotic mimics |
+| Grapevine powdery mildew | UC IPM source page search extract; full page fetch failed | L2 provisional | Superficial colony differential and distinct free-water relationship | Read a full primary/official source; verify life cycle and symptom progression |
+| Grapevine trunk disease foliar expression | UC IPM timing and existing Esca/Eutypa/Botryosphaeria dossiers | L2–L3 | Leaf syndrome cannot identify trunk pathogen; wood/pruning context required | Consolidate abiotic and cultivar-specific matrix |
+| Citrus canker | UF/IFAS 2026–2029 guide; USDA APHIS | L3 | Lesion architecture, young-tissue susceptibility, rain/wind spread and leafminer-wound interaction; regulated confirmation boundary | Mediterranean/local standards and regional evidence remain separate |
+| Citrus scab and greasy spot | UF/IFAS disease identification guide search extract | L2–L3 provisional | Corky wart-like distortion vs lower-surface greasy swelling with upper-surface mottling | Full source retrieval and Mediterranean cultivar/season reading |
+| Citrus HLB | UF/IFAS 2026–2029 guide | L3 | Asymmetric blotchy mottle, psyllid vector vs pathogen diagnosis, molecular confirmation boundary | Regional status/official local protocol, not needed for theory closure |
+| Walnut Xaj | UC IPM Walnut Blight full page | L3 | Green-tissue susceptibility, bud/canker survival, wetness and phenology; leaf-only diagnosis insufficient | Validated assay source and Mediterranean primary differential |
+| Walnut O. leptostyla | UC IPM/PNW/APS cross-check plus earlier dossier | L2–L3 | Multi-organ anthracnose, litter inoculum and wetness; historic synonym handling | Deeper primary microscopy/phylogeny and causal comparisons |
+| Olive peacock spot | UC IPM full source search result | L3 | Circular dark lesions, halo, wetness, latency and defoliation | Mediterranean cultivar/latent-infection primary studies |
+| Olive cercosporiosis | UC IPM Mycocentrospora full page | L3 | Upper chlorosis paired with underside black conidial dust; humid-coastal ecology; synonym caveat | Current taxonomy and Mediterranean primary molecular studies |
+| Olive knot | UC IPM source search result | L2–L3 | Woody galls, wounds and rain-associated infection; not a leaf-only diagnosis | Current diagnostic protocol and local status |
+| Olive Xylella/Verticillium | EPPO/IPPC dossier 45 and prior decline dossier | L2–L3 | Vascular decline/scorch requires tissue context and laboratory confirmation | No local prevalence inference; maintain separate validation track |
+
+### Gate correction from user clarification
+Theoretical knowledge closure is now explicitly separated from empirical/local validation. No images are required for the written theory gate. Once the crop-priority inventory, source-to-claim audit, taxonomy/contradiction review and written-only adversarial reasoning assessment are complete, begin the authorized isolated/reversible knowledge-injection or training experiment. Local images, specimen-linked cases, Gold tests and L4/L5 validation remain separate empirical gates and do not block that research experiment.
+
+No model, weights, runtime, labels or training changed in dossier 48.
