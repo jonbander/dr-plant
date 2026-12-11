@@ -400,3 +400,13 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 - **INRAE Ephytia — Esca main symptoms**: cultivar-dependent tiger-stripe/interveinal necrosis and apoplectic drying. https://ephytia.inrae.fr/en/C/6969/Grapevine-Main-symptoms
 - **Plant Disease (2018) grapevine trunk disease review**: Esca foliar pattern variability and trunk-disease context. https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-04-17-0512-FE
 - **Michigan State University Grape IPM scouting guide (2020)**: Leaf blight/Isariopsis leaf spot caused by *Pseudocercospora vitis*, lesion morphology and late-season/defoliation context. This is a known disease differential, but dossier 41 does not equate it with GVLiD's unspecified Leaf Blight label. https://www.canr.msu.edu/grapes/uploads/files/GrapeGuide-PDF-final2020.pdf
+
+
+## Walnut core-disease differential and dataset qualification sources — dossier 42 (2026-12-11)
+
+- **CDFA (2024), California Pest Rating Proposal: Xanthomonas arboricola pv. juglandis (Walnut blight)**: water-soaked translucent onset, greasy brown/black necrosis, circular-to-angular lesions with yellow-green halo. https://blogs.cdfa.ca.gov/Section3162/wp-content/uploads/2024/10/Xanthomonas-arboricola-pv.-juglandis.pdf
+- **Kim et al. (2021), Plant Pathology Journal 37(2):137–151**, Korean Xaj field study: irregular brown leaf spots coalesce into necrotic lesions with green-yellow halos; isolates, molecular identification, pathogenicity and reisolation. DOI 10.5423/PPJ.OA.12.2020.0217: https://pmc.ncbi.nlm.nih.gov/articles/PMC8053845/
+- **Wei et al. (2025), Frontiers in Plant Science 16:1641677**, walnut brown spot severity dataset (5,120 images, expert labels, raw data by author request), DOI 10.3389/fpls.2025.1641677: https://pmc.ncbi.nlm.nih.gov/articles/PMC12532251/
+- **Yang et al. (2022), Frontiers in Microbiology 13:1016548**, Sichuan morpho-molecular walnut fungi: multiple fungi caused chlorotic-to-brown necrotic leaf lesions in pathogenicity tests, cautioning against image-only O. leptostyla attribution. DOI 10.3389/fmicb.2022.1016548: https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.1016548/full
+- **2026 Frontiers in Horticulture field-scale walnut dataset paper**, 2,850 farmer-field images in Anthracnose/Blight/Healthy classes, raw data by author request; Blight is not shown as Xaj-specific in the class table. DOI 10.3389/fhort.2026.1833509: https://www.frontiersin.org/journals/horticulture/articles/10.3389/fhort.2026.1833509/full
+- Dossier 42 records the access/license/label-semantic limits; no Xaj-specific open licensed case-level field image set was qualified in this pass.
