@@ -57,7 +57,7 @@ export function evaluateDifferential({ caseRecord, claims, minimumEvidenceScore 
       const contradicts = cleanSet(claim.contradicts);
       const supportHits = [...supports].filter(id => positive.has(id));
       const missingRequired = [...required].filter(id => !positive.has(id));
-      const contradictions = [...contradicts].filter(id => positive.has(id) || negative.has(id));
+      const contradictions = [...contradicts].filter(id => positive.has(id));
       const explicitlyAbsentRequired = [...required].filter(id => negative.has(id));
 
       // A reference statement is not a finding. Only case observations earn support.
