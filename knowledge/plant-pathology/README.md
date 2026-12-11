@@ -110,3 +110,4 @@ The collection is audited after every 2–3 substantive dossiers and whenever ne
 - [53 — Final written gaps and abiotic differential matrix](53-final-written-gaps-and-abiotic-differential-matrix-2026-12-11.md)
 - [54 — Four-crop taxonomy and source-to-claim consistency audit](54-four-crop-taxonomy-and-source-to-claim-consistency-audit-2026-12-11.md)
 - [Knowledge Pack V1 — source-linked structured JSON](knowledge-pack-v1.json)
+- [55 — Knowledge pack validation and written assessment closure](55-knowledge-pack-validation-and-written-assessment-closure-2026-12-11.md)
