@@ -105,9 +105,21 @@ URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC9357740/
 - Publication is CC BY, but image dataset redistribution/reuse conditions and field acquisition/independent case structure need checking in source/supplement.
 - **Reference-only candidate at present**; not Gold. Dataset labels do not establish lab-confirmed cause or orchard-independent blind case units.
 
-### Walnut
-- This search pass did not find a sufficiently documented, clearly licensed, expert-adjudicated natural field image set for walnut leaf bacterial blight/anthracnose with trustworthy case independence.
-- **No qualifying walnut dataset approved yet.** Do not fill the quota with generic web images, studio photos or disease-folder labels. Pursue expert field cases or a source with explicit provenance, license and diagnostic method.
+### Walnut — Halabja–Hawraman field image dataset (Mendeley Data, DOI 10.17632/b67kf865yr.3)
+URL: https://data.mendeley.com/datasets/b67kf865yr
+- Version 3 published 22 September 2026; 3,771 standardized 512×512 RGB images captured outdoors in natural orchards in the Hawraman–Halabja region of Iraqi Kurdistan during summer 2025.
+- Four classes: *Eriophyes tristriatus* blister mite (848), healthy (1,032), *Macrophomina phaseolina* charcoal rot/necrosis (800), and *Stephanitis pyri* pear lace bug (1,091).
+- Dataset description says labels were verified by expert visual inspection in collaboration with certified agricultural extension specialists; CC BY 4.0 is declared.
+- **Promising Silver candidate, not Gold:** diagnostic validation appears visual rather than lab-based; inspect files, source-tree/orchard grouping, class definitions, expert protocol and duplicate groups before blind use. Taxon-to-symptom label validity (especially *M. phaseolina* as a leaf diagnostic category) must be checked against underlying plant-pathology evidence.
+- It does not cover walnut bacterial blight Xaj or O. leptostyla anthracnose, so it does not close the main pathogen differential.
+
+### Walnut — Ophiognomonia brown-spot severity dataset candidate (Wei et al. 2025)
+Article: https://pmc.ncbi.nlm.nih.gov/articles/PMC12532251/
+- Field-collected walnut leaf brown-spot images are described, with severity grades; the article states brown spot is caused primarily by *Ophiognomonia leptostyla* in the study context.
+- Open-access article is CC BY, but **the raw image collection's public download, license, case-level expert/lab labels, and tree/orchard split independence were not established in this pass**. Treat as reference-only pending data availability/supplement verification.
+- Potentially useful for a focused anthracnose severity evaluation if actual case-level data and provenance are made accessible.
+
+Do not fill quotas with generic web images, studio photos or disease-folder labels. Walnut now has plausible field-source leads, but no dataset is yet approved for the sealed Gold set.
 
 ### Important dataset-wide caution
 The existence of a CC BY record does not automatically establish that all underlying third-party images are rights-cleared; inspect the data files, attribution, terms, authorship and any exceptions before reuse. Dataset paper labels are not a substitute for case-specific diagnostic evidence. Dataset acquisition is not yet performed by this protocol.
