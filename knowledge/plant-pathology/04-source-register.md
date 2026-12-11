@@ -558,3 +558,9 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 ## Research-only retrieval injection experiment V1 — dossier 56 (2026-12-11)
 
 101. **Internal experiment:** lexical retrieval baseline in `research/knowledge-injection-v1/` retrieves source-linked claims from the 29-record pack, with Arabic/English terms, crop filtering, differentials, follow-up and limits. Behavioral checks: 6/6 relevant claims in top 3, 5/6 exact top-1; ambiguous olive vascular query returned both Verticillium and Xylella. Unknown/empty queries abstained and cross-crop filtering passed. Full repository CI was not run.
+
+
+## Retrieval context builder and executed tests — 2026-12-11
+
+102. **Research-only formatter:** `research/knowledge-injection-v1/build-context.mjs` converts retrieved claims into a constrained context with evidence class, alternatives, next tests, limits and dossier source references; abstention is explicit.
+103. **Executed test suite:** `node --test research/knowledge-injection-v1/retrieve.test.mjs` in Box Node v24.21.0 — 11 passed, 0 failed. This is research harness validation only, not full app CI.
