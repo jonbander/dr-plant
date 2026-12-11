@@ -462,3 +462,21 @@ Dossier 27 records archive SHA-256 digests, direct image counts, exact duplicate
 43. **UC IPM — Olive Scale (*Parlatoria oleae*).** https://ipm.ucanr.edu/agriculture/olive/olive-scale/ — armored scale and fruit spotting differential.
 44. **UC IPM — Olive Psyllid (*Euphyllura olivina*).** https://ipm.ucanr.edu/agriculture/olive/olive-psyllid/ — waxy nymph colonies and phenology-based monitoring.
 45. **Daane & Johnson (2010), Olive fruit fly: managing an ancient pest in modern times.** https://pubmed.ncbi.nlm.nih.gov/19961328/ — peer-reviewed review of *Bactrocera oleae* biology, ecology, impact and biological control.
+
+
+## Four-crop foliar disease mechanisms — dossier 48 (2026-12-11)
+
+46. **UC IPM — Grape Downy Mildew (*Plasmopara viticola*).** https://ipm.ucanr.edu/agriculture/grape/downy-mildew/ — full page inspected for symptom/sign progression, oospore survival, splash dispersal, wetness and infection timing; California values retained as regional observations only.
+47. **UC IPM — Grape Powdery Mildew (*Erysiphe necator*).** https://ipm.ucanr.edu/agriculture/grape/powdery-mildew/ — source search extract reviewed for disease pressure; full-page retrieval failed in this pass, so this is not counted as a full-text read.
+48. **UC IPM — Grape treatment timing for key diseases.** https://ipm.ucanr.edu/agriculture/grape/treatment-timing-for-key-diseases/ — phenology/tissue timing and trunk-disease context.
+49. **UF/IFAS — A Guide to Citrus Disease Identification (CH159).** https://ask.ifas.ufl.edu/publication/ch159 — search extract inspected for *Zasmidium citri-griseum* greasy spot and *Elsinoë fawcettii* scab morphology.
+50. **UF/IFAS — 2026–2029 Citrus Canker guide.** https://ask.ifas.ufl.edu/publication/cg040 — current canker lesion morphology and host/tissue context.
+51. **UF/IFAS — 2026–2029 Huanglongbing guide.** https://ask.ifas.ufl.edu/publication/CG086 — blotchy mottle and ACP/CLas vector-pathogen distinction.
+52. **USDA APHIS — Citrus Canker.** https://www.aphis.usda.gov/plant-pests-diseases/citrus-diseases/citrus-canker — pathogen, lesion morphology, weather/wind/rain and leafminer-wound interaction; US regulatory instructions are not transferable.
+53. **UC IPM — Walnut Blight (*Xanthomonas arboricola* pv. *juglandis*).** https://ipm.ucanr.edu/agriculture/walnut/walnut-blight/ — full page inspected for organs, lesion progression, dormant-bud survival, rain spread and phenology.
+54. **UC IPM — Walnut Anthracnose (*Ophiognomonia leptostyla*).** https://ipm.ucanr.edu/agriculture/walnut/anthracnose/ — previously inspected in dossier 46 for multi-organ symptom and epidemiology reference.
+55. **APSnet — Diseases of Walnut.** https://www.apsnet.org/edcenter/resources/commonnames/Pages/BlackWalnut.aspx — walnut disease taxonomy and historical synonym/common-name record.
+56. **UC IPM — Olive Peacock Spot.** https://ipm.ucanr.edu/agriculture/olive/peacock-spot/ — symptom, latent infection, wetness and defoliation reference.
+57. **UC IPM — Olive Mycocentrospora / Cercospora leaf spot.** https://ipm.ucanr.edu/agriculture/olive/mycocentrospora/ — full page inspected for surface-specific symptoms, humid coastal ecology and seasonal cycle.
+58. **UC IPM — Olive Knot (*Pseudomonas savastanoi*).** https://ipm.ucanr.edu/agriculture/olive/olive-knot/ — gall morphology, wound and rainfall association; search extract inspected.
+59. **EPPO PM 7/24 (5) and IPPC DP 25** (dossier 45) — retained for Xylella diagnostic and sampling boundaries.
