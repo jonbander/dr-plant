@@ -238,3 +238,29 @@ GVLiD v5 is the current leading grapevine leaf pilot source: 3,477 high-resoluti
 | Healthy top-1 recall | 3/5 |
 
 **Interpretation:** this semi-blind Silver run is a useful failure-finding pilot, not expert mastery. It exposes a major Leaf Blight–Healthy confusion. The key and predictions are published after the run in the case-pack branch; v1 is now development/reference material. L4 remains not achieved, and L5 field validation is not achieved. Four-crop case preparation remains in progress.
+
+
+## Lemon pilot semi-blind result and citrus source readiness — dossier 32 (2026-12-11)
+
+| Measure | Outcome |
+|---|---:|
+| Lemon image cases | 20; nine source classes, two each plus two random extra cases |
+| Top-1 reference-label match | 8/20 (40%) |
+| Top-3 reference-label inclusion | 12/20 (60%) |
+| Macro recall | 0.370 |
+| Macro precision | 0.472 |
+| Macro F1 | 0.399 |
+| Explicit abstentions | 4 |
+| Answered-only top-1 accuracy | 7/16 (43.75%) |
+| Strongest source class in this sample | Dry Leaf 3/3 top-1 |
+| Classes with 0 top-1 matches | Citrus Canker, Deficiency Leaf, Spider Mites (0/2 each) |
+
+The lemon pilot was semi-blind: source identity/class list was known in-session; case-to-label mapping stayed sealed until the prediction batch. Dataset references are expert-assisted visual labels, not case-specific lab results. It is a weak exploratory baseline and does not support expert-like citrus diagnosis.
+
+### Updated cross-crop pilot status
+- Grapevine GVLiD Silver pilot: top-1 55%, top-3 70%, macro F1≈0.50; key weakness Leaf Blight vs Healthy.
+- Lemon original dataset Silver pilot: top-1 40%, top-3 60%, macro F1≈0.40; key weakness includes Citrus Canker/Deficiency/Spider Mites and broad category confusion.
+- Both packs are unlocked development/reference material and cannot be reused as fresh blind sets.
+- **L4 remains unearned**: tests were semi-blind in the same conversation, references are visual dataset labels, the sample sizes are small, and there is no four-crop Gold batch or independent custodian.
+- CitrusUAT is a promising HLB Gold-reference lead conditional on raw image/qPCR linkage; sweet orange field dataset is a Silver lead but 5.03 GB archive was not directly audited. Morocco source remains split/tree-leaky. Walnut and olive case packs still need qualification and assembly.
+- No training, runtime, model, code, weights or integration changes.
