@@ -63,3 +63,7 @@ The olive pilot's five Healthy→Aculus top-1 errors plausibly reflect the natur
 ## Walnut pilot artifact pointers
 - Pack preparation: dossier 39 — https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/39-walnut-pilot-case-pack-v1-preparation-2026-12-11.md
 - Semi-blind results: dossier 40 — https://github.com/jonbander/dr-plant/blob/knowledge/plant-pathology-foundation-v1-2026-12-10/knowledge/plant-pathology/40-walnut-pilot-semi-blind-results-2026-12-11.md
+
+
+## Grapevine pilot error audit pointer
+Dossier 41 records the 0/5 top-1 Leaf Blight category failure and the GVLiD source ontology boundary. The dataset's Leaf Blight folder is an expert visual lesion category without a pathogen-specific definition in the paper's described annotation procedure; this is a source-label limitation, not proof of mislabeled images. Black Rot/Esca were each 4/5 top-1; Healthy was 3/5. No retest was run after knowledge review.
