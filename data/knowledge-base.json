@@ -1300,6 +1300,51 @@
         "predicted leaf crop",
         "NONE_DETECTED"
       ]
+    },
+    {
+      "id": "france-chardonnay-multispectral-yellowing-2026",
+      "name": "Multi-annual Multispectral Image Dataset of Chardonnay Grapevine Leaves with Yellowing disease and Easily Confused Symptoms",
+      "crop": "grape",
+      "plantPart": "leaf",
+      "task": "multispectral_leaf_symptom_classification_and_differential_research",
+      "source": "https://entrepot.recherche.data.gouv.fr/dataset.xhtml?persistentId=doi:10.57745/LTBIME",
+      "doi": "10.57745/LTBIME",
+      "region": "France; exact vineyard/site metadata not audited",
+      "collectionPeriod": "Multi-annual; exact years and site grouping require metadata inspection",
+      "imageCount": null,
+      "license": "Public 17.8 GB ZIP is listed, but dataset-level and per-image reuse license not verified. Article terms do not establish image-data permission.",
+      "status": "candidate_metadata_only_license_unverified",
+      "priorTraining": "No Dr.Plant training use known; archive not downloaded and hashes unavailable.",
+      "imageReuseDecision": "Metadata and URL only; do not download, redistribute, or train until dataset and per-file rights are confirmed.",
+      "notes": "Potential French Chardonnay leaf resource for multispectral study of yellowing and visually confusable symptoms. Do not map yellowing to a specific phytoplasma/pathogen without codebook and diagnostic protocol. Verify image-level provenance, seasons, vineyard groups, cultivar, spectral bands, class counts and field-vs-controlled capture. Archive size is 17.8 GB.",
+      "sourceAuditDate": "2026-12-13"
+    },
+    {
+      "id": "grapevine-leaf-variety-disease-compiled-glvd-2026",
+      "name": "Grapevine Leaf Variety & Disease Dataset (GLVD) compiled dataset",
+      "crop": "grape",
+      "plantPart": "leaf",
+      "task": "mixed_leaf_variety_and_disease_classification",
+      "source": "https://zenodo.org/records/18937397",
+      "doi": "10.5281/zenodo.18937397",
+      "region": "Authors include Politecnico di Torino, Italy; image-level capture geography is not established.",
+      "imageCount": 4326,
+      "classes": [
+        "16 grape cultivars",
+        "Bacterial Rot",
+        "Black Measles",
+        "Black Rot",
+        "Downy Mildew",
+        "Healthy Leaves",
+        "Leaf Blight",
+        "Powdery Mildew"
+      ],
+      "license": "The compilation record requires respect for original Kaggle and Mendeley source terms; no blanket license establishes rights for every embedded image.",
+      "status": "blocked_upstream_license_and_provenance_review",
+      "priorTraining": "No Dr.Plant training use known; archive not downloaded and no hash comparison performed.",
+      "imageReuseDecision": "Metadata only; do not download, redistribute, or train until upstream image rights and provenance are mapped.",
+      "notes": "Record reports 4,326 images, including 428 validation and 428 test images. Cultivar recognition and disease classification must remain separate tasks or use independent heads. Resolve source overlap, class mappings and biological groups before considering training. Author affiliation does not prove Mediterranean image provenance.",
+      "sourceAuditDate": "2026-12-13"
     }
   ],
   "contributions": [],
@@ -1403,6 +1448,11 @@
       "date": "2026-11-27",
       "change": "Integrated reviewed Mediterranean grape differential references and additional dataset/resource metadata for future audits.",
       "limitation": "New disease entries remain reference_only. New dataset records are metadata-only candidates with explicit rights/provenance gates; no new images were downloaded or used for training. Existing FieldVitis and northern-Portugal records retain the newer main-branch archive/license audit status."
+    },
+    {
+      "date": "2026-12-13",
+      "change": "Added metadata-only candidate records for a French Chardonnay multispectral yellowing dataset and the GLVD compiled grape dataset.",
+      "limitation": "Neither archive was downloaded. Image reuse rights remain unresolved; GLVD retains upstream licensing obligations. No new images were accepted, no training or model integration occurred, and Phase 0 remains blocking."
     }
   ]
 }
