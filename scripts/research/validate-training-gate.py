@@ -219,6 +219,7 @@ def verify_splits(path, near_path, image_root, grouping_unit, task):
          'group_identity_verified_by','group_identity_status','label_evidence_status','label_evidence_ref','label_evidence_sha256','label_reviewer_id','label_review_date'}
     if not rows or not req.issubset(cols): raise GateFailure('split_manifest_empty_or_missing_columns:'+','.join(sorted(req-set(cols))))
     groups=defaultdict(set); hashes=defaultdict(set); hash_counts=defaultdict(int); dup_groups=defaultdict(set)
+    class_splits=defaultdict(set)
     identity_evidence_rows=[]
     for i,r in enumerate(rows,2):
         split=r['split'].strip().lower(); group=r['group_id'].strip(); sha=r['sha256'].strip().lower(); near=r['near_duplicate_group_id'].strip()
@@ -232,6 +233,7 @@ def verify_splits(path, near_path, image_root, grouping_unit, task):
             raise GateFailure(f'biological_group_id_matches_duplicate_or_source_identifier_row_{i}')
         identity_evidence_rows.append((i,r))
         if not r['source_class'].strip(): raise GateFailure(f'missing_source_class_row_{i}')
+        class_splits[r['source_class'].strip()].add(split)
         image_rel=Path(r['image_path'].strip())
         if image_rel.is_absolute() or '..' in image_rel.parts: raise GateFailure(f'unsafe_split_image_path_row_{i}')
         for path_column in ('relative_path','processed_path'):
@@ -257,16 +259,32 @@ def verify_splits(path, near_path, image_root, grouping_unit, task):
     if any(len(v)>1 for v in hashes.values()): raise GateFailure('exact_sha256_cross_split')
     if any(n>1 for n in hash_counts.values()): raise GateFailure('exact_duplicate_images_must_be_deduplicated')
     if any(len(v)>1 for v in dup_groups.values()): raise GateFailure('near_duplicate_group_cross_split')
+    required_splits={'train','validation','test'}
+    missing_splits=sorted(required_splits-{r['split'].strip().lower() for r in rows})
+    if missing_splits: raise GateFailure('required_split_missing:'+','.join(missing_splits))
+    for class_name in sorted(class_splits):
+        missing_class_splits=sorted(required_splits-class_splits[class_name])
+        if missing_class_splits:
+            raise GateFailure(f'class_missing_from_split:{class_name}:{",".join(missing_class_splits)}')
     for row_number,row in identity_evidence_rows:
         verify_group_identity_evidence(row,image_root,grouping_unit,row_number)
     near=read_json(near_path)
     split_hash=hashlib.sha256(path.read_bytes()).hexdigest()
     if near.get('audited_manifest_sha256') != split_hash: raise GateFailure('near_duplicate_audit_manifest_hash_mismatch')
-    pairs=int(near.get('near_duplicate_pairs',0))
-    if pairs and (near.get('reviewed_pairs')!=pairs or not str(near.get('review_resolution_ref','')).strip()): raise GateFailure('near_duplicate_pairs_not_fully_reviewed')
-    if near.get('status') != 'PASS' or near.get('cross_split_pairs') != 0 or near.get('unresolved_pairs',0) != 0 or not near.get('algorithm') or not near.get('implementation') or not isinstance(near.get('threshold_hamming'),int) or near.get('algorithm') != 'drplant-dct-phash-v1':
+    pairs=near.get('near_duplicate_pairs',0)
+    if type(pairs) is not int or pairs < 0: raise GateFailure('near_duplicate_pairs_must_be_non_negative_integer')
+    reviewed=near.get('reviewed_pairs',0)
+    if type(reviewed) is not int or reviewed < 0: raise GateFailure('reviewed_pairs_must_be_non_negative_integer')
+    if pairs and (reviewed!=pairs or not str(near.get('review_resolution_ref','')).strip()): raise GateFailure('near_duplicate_pairs_not_fully_reviewed')
+    if type(near.get('cross_split_pairs')) is not int: raise GateFailure('cross_split_pairs_must_be_integer')
+    unresolved=near.get('unresolved_pairs',0)
+    if type(unresolved) is not int: raise GateFailure('unresolved_pairs_must_be_integer')
+    threshold_hamming=near.get('threshold_hamming')
+    if type(threshold_hamming) is not int: raise GateFailure('threshold_hamming_must_be_integer')
+    if not 0 <= threshold_hamming <= 63: raise GateFailure('threshold_hamming_must_be_between_0_and_63')
+    if near.get('status') != 'PASS' or near.get('cross_split_pairs') != 0 or unresolved != 0 or not near.get('algorithm') or not near.get('implementation') or near.get('algorithm') != 'drplant-dct-phash-v1':
         raise GateFailure('near_duplicate_audit_not_pass_or_incomplete')
-    return {'rows':len(rows),'unique_groups':len(groups),'group_identity_evidence_verified':len(identity_evidence_rows),'grouping_unit':grouping_unit,'splits':sorted({r['split'].strip().lower() for r in rows}),'near_duplicate_algorithm':near['algorithm']}
+    return {'rows':len(rows),'unique_groups':len(groups),'classes_verified':len(class_splits),'group_identity_evidence_verified':len(identity_evidence_rows),'grouping_unit':grouping_unit,'splits':sorted({r['split'].strip().lower() for r in rows}),'near_duplicate_algorithm':near['algorithm']}
 
 def verify_taxonomy(path):
     t=read_json(path); classes=t.get('classes')
@@ -296,21 +314,44 @@ def verify_masks(path, tasks):
     expected='lesion_mask' if 'segmentation' in tasks else 'leaf_mask'
     if m.get('status')!='PASS' or m.get('mask_type')!=expected:
         raise GateFailure(f'gold_mask_audit_not_pass_or_expected_{expected}')
+    for count_field in ('independent_reviewers','reviewed_images','double_reviewed_images','minimum_images'):
+        if type(m.get(count_field)) is not int: raise GateFailure(f'gold_mask_{count_field}_must_be_integer')
     if m.get('independent_reviewers',0)<2 or m.get('reviewed_images',0)<1 or m.get('double_reviewed_images')!=m.get('reviewed_images') or m.get('minimum_images',0)<1 or m.get('reviewed_images',0)<m.get('minimum_images',0):
         raise GateFailure('gold_mask_double_review_missing')
     reviewers=m.get('reviewer_records',[])
     if len(reviewers)<2 or any(not all(str(r.get(k,'')).strip() for k in ('reviewer_id','reviewer_role','review_date')) for r in reviewers): raise GateFailure('gold_mask_reviewer_records_incomplete')
-    metrics=m.get('agreement_metrics') or {}; thresholds=m.get('acceptance_thresholds') or {}
+    metrics=m.get('agreement_metrics'); thresholds=m.get('acceptance_thresholds')
     required_metrics={'mean_pairwise_iou','mean_pairwise_dice','boundary_f1'}
-    if not required_metrics.issubset(metrics) or not required_metrics.issubset(thresholds) or not m.get('conflict_resolution'): raise GateFailure('gold_mask_iou_dice_boundary_thresholds_or_resolution_missing')
+    if not isinstance(metrics,dict) or not isinstance(thresholds,dict) or not required_metrics.issubset(metrics) or not required_metrics.issubset(thresholds) or not m.get('conflict_resolution'): raise GateFailure('gold_mask_iou_dice_boundary_thresholds_or_resolution_missing')
     for metric, threshold in thresholds.items():
         observed=metrics.get(metric)
-        if not isinstance(observed,(int,float)): raise GateFailure(f'gold_mask_metric_missing:{metric}')
+        if type(observed) not in (int,float): raise GateFailure(f'gold_mask_metric_missing:{metric}')
+        if not math.isfinite(observed): raise GateFailure(f'gold_mask_metric_must_be_finite:{metric}')
+        if not 0 <= observed <= 1: raise GateFailure(f'gold_mask_metric_out_of_range:{metric}')
         if isinstance(threshold,dict):
+            unknown_bounds=sorted(str(k) for k in set(threshold)-{'min','max'})
+            if unknown_bounds: raise GateFailure(f'gold_mask_threshold_unknown_bounds:{metric}:'+','.join(unknown_bounds))
+            if not threshold: raise GateFailure(f'gold_mask_threshold_bounds_missing:{metric}')
+            for bound in ('min','max'):
+                if bound in threshold:
+                    value=threshold[bound]
+                    if type(value) not in (int,float): raise GateFailure(f'gold_mask_threshold_must_be_number:{metric}:{bound}')
+                    if not math.isfinite(value): raise GateFailure(f'gold_mask_threshold_must_be_finite:{metric}:{bound}')
+                    if not 0 <= value <= 1: raise GateFailure(f'gold_mask_threshold_out_of_range:{metric}:{bound}')
+            if 'min' in threshold and 'max' in threshold and threshold['min'] > threshold['max']:
+                raise GateFailure(f'gold_mask_threshold_min_above_max:{metric}')
             if 'min' in threshold and observed < threshold['min']: raise GateFailure(f'gold_mask_metric_below_threshold:{metric}')
             if 'max' in threshold and observed > threshold['max']: raise GateFailure(f'gold_mask_metric_above_threshold:{metric}')
-        elif observed < threshold: raise GateFailure(f'gold_mask_metric_below_threshold:{metric}')
-    if int(m['conflict_resolution'].get('unresolved_cases',-1)) != 0 or not str(m['conflict_resolution'].get('method','')).strip(): raise GateFailure('gold_mask_conflicts_unresolved_or_method_missing')
+        else:
+            if type(threshold) not in (int,float): raise GateFailure(f'gold_mask_threshold_must_be_number:{metric}')
+            if not math.isfinite(threshold): raise GateFailure(f'gold_mask_threshold_must_be_finite:{metric}')
+            if not 0 <= threshold <= 1: raise GateFailure(f'gold_mask_threshold_out_of_range:{metric}')
+            if observed < threshold: raise GateFailure(f'gold_mask_metric_below_threshold:{metric}')
+    conflict_resolution=m['conflict_resolution']
+    if not isinstance(conflict_resolution,dict) or not str(conflict_resolution.get('method','')).strip(): raise GateFailure('gold_mask_conflicts_unresolved_or_method_missing')
+    unresolved=conflict_resolution.get('unresolved_cases')
+    if type(unresolved) is not int or unresolved < 0: raise GateFailure('gold_mask_unresolved_cases_must_be_non_negative_integer')
+    if unresolved != 0: raise GateFailure('gold_mask_conflicts_unresolved_or_method_missing')
     return {'required':True,'status':'PASS','mask_type':m['mask_type'],'reviewed_images':m['reviewed_images'],'independent_reviewers':m['independent_reviewers']}
 
 def main():
@@ -363,7 +404,9 @@ def main():
         result['gates']['license']=license_result
         result['gates']['split']=verify_splits(split_path,near_path,root,grouping,a.expected_task)
         near_data=read_json(near_path)
-        if int(near_data.get('near_duplicate_pairs',0))>0:
+        near_pairs=near_data.get('near_duplicate_pairs',0)
+        if type(near_pairs) is not int or near_pairs < 0: raise GateFailure('near_duplicate_pairs_must_be_non_negative_integer')
+        if near_pairs>0:
             review_ref=resolve(near_path.parent,near_data.get('review_resolution_ref',''))
             review_sig=resolve(near_path.parent,near_data.get('review_resolution_signature',''))
             verify_signature(review_ref,review_sig,pub)
