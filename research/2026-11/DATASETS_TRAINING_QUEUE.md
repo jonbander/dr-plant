@@ -14,6 +14,7 @@
 | Multi-Crop Disease Dataset Roboflow V3 | Multi-crop object detection | 21,875 images reported; 30 classes; archive explicitly declares Roboflow license `Private` | Blocked: no training/reuse without explicit permission |
 | CitrusUAT | Citrus leaf abnormality / segmentation | Zenodo 8294078; license and archive annotation audit pending | Candidate; keep segmentation separate |
 | Citrus Leaf Disease Dataset | Citrus classification + COCO detection | Zenodo 11148332; archive inspected; Rights field still unverified; no model weights/ONNX redistributed | Candidate; task-specific review pending |
+| Citrus Field V1 — A Field-Based Image Dataset of Healthy and Damaged Citrus Leaves (Mendeley yc88xf9jg3/1, DOI 10.17632/yc88xf9jg3.1) | Citrus leaf visual-category classification only (Apparently Healthy / Greasy spot-like / California red scale-like / Greening-like) | Public record verified only; not downloaded; 610 images, Fès-Morocco single orchard, 14 trees, CC BY 4.0; metadata `Image_ID`/`Tree_ID`/`Leaf_ID` and 424/93/93 split are publisher claims unverified; **published split is category-specific and not demonstrably globally tree-disjoint (T06 validation/test and T04 validation/test across classes; T04/T07/T08 duplicated across quadrants in Table 4) — audit global tree leakage after download**; no lab confirmation (Greening-like ≠ confirmed HLB); overlap with old V3 DOI `szsms728jf.3` unknown and must not be assumed identical or independent; see [candidate review](../citrus-field-v1-candidate-review-2026-12-20.md) | Promising candidate — not yet training-ready; pre/post-download provenance, duplicate, global tree-disjoint split, and cross-source overlap audits required; no signed profile/split possible while trusted Ed25519 public key is absent |
 | Olive Denizli | Olive leaf classification | GitHub archive and reuse permission audit pending | Not trained |
 | Morocco Olive Diseases | Olive leaf classification | Dataset access/license unresolved | Not trained |
 | Turkey PlantDiseaseNet | Multi-crop field classification | License, archive, class definitions pending | Not trained |
@@ -22,6 +23,8 @@
 | Verticillium Olive UAV | Orchard-level remote sensing | UAV/field-level, not leaf classification | Separate model/task |
 | CampanetaOrangeFruit | Orange fruit detection | Fruit/multispectral task | Separate model/task |
 | DiaMOS | Pear leaf/fruit symptoms | Symptom labels need clinical interpretation | Auxiliary only, not named-disease classifier |
+
+**Warning on Citrus Field V1 metrics:** The publisher-reported ResNet18 result of **94.62% accuracy / 94.24% macro-F1** for Mendeley `yc88xf9jg3.1` is **not a Dr Plant result**; it has not been independently reproduced and is **not comparable** to the prior Citrus Field V3 run (86.57% / 85.76%). The two datasets are different Mendeley records, the splits/preprocessing are not shown equivalent, and V3's split-integrity audit failed (5 pHash near-duplicate pairs, 1 cross-split, 1 cross-label; 13 alternate-partition group-leakage conflicts). Do not use either number as a head-to-head benchmark.
 
 ## Prior completed models to include in the later consolidated retraining
 
