@@ -150,4 +150,12 @@ class TrainingGateTests(unittest.TestCase):
             self.assertEqual(out.returncode,2)
             self.assertFalse(json.loads(out.stdout)['research_training_allowed'])
 
+def load_tests(loader, tests, pattern):
+    preflight_path=Path(__file__).with_name('test_audit_phase0_readiness.py')
+    preflight_spec=importlib.util.spec_from_file_location('test_audit_phase0_readiness', preflight_path)
+    preflight_module=importlib.util.module_from_spec(preflight_spec)
+    preflight_spec.loader.exec_module(preflight_module)
+    tests.addTests(loader.loadTestsFromTestCase(preflight_module.Phase0UnsignedPreflightTests))
+    return tests
+
 if __name__=='__main__': unittest.main()
