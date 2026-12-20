@@ -1,0 +1,11 @@
+distance,v1_image_id,v1_path,v1_class,v1_split,v1_tree_id,v3_path,v3_label,v3_split,v3_group_id,same_class,same_split
+0,IMG_0424,train/Greening-like_Symptoms/img_095.jpg,Greening-like_Symptoms,train,T07,Greening/T07/img_108.jpg,greening-like,train,T07,true,true
+0,IMG_0426,train/Greening-like_Symptoms/img_108.jpg,Greening-like_Symptoms,train,T07,Greening/T07/img_095.jpg,greening-like,train,T07,true,true
+2,IMG_0506,train/Apparently_Healthy/img_133.jpg,Apparently_Healthy,train,T05,Healthy/T05/img_147.jpg,apparently healthy,val,T05,true,false
+2,IMG_0508,train/Apparently_Healthy/img_147.jpg,Apparently_Healthy,train,T05,Healthy/T05/img_133.jpg,apparently healthy,val,T05,true,false
+2,IMG_0528,train/Apparently_Healthy/img_134.jpg,Apparently_Healthy,train,T07,Healthy/T07/img_142.jpg,apparently healthy,train,T07,true,true
+2,IMG_0530,train/Apparently_Healthy/img_142.jpg,Apparently_Healthy,train,T07,Healthy/T07/img_134.jpg,apparently healthy,train,T07,true,true
+4,IMG_0427,train/Greening-like_Symptoms/img_120.jpg,Greening-like_Symptoms,train,T07,Healthy/T05/img_162.jpg,apparently healthy,val,T05,false,false
+4,IMG_0512,train/Apparently_Healthy/img_162.jpg,Apparently_Healthy,train,T05,Greening/T07/img_120.jpg,greening-like,train,T07,false,true
+6,IMG_0372,train/Greening-like_Symptoms/img_102.jpg,Greening-like_Symptoms,train,T05,Greening/T05/img_104.jpg,greening-like,val,T05,true,false
+6,IMG_0374,train/Greening-like_Symptoms/img_104.jpg,Greening-like_Symptoms,train,T05,Greening/T05/img_102.jpg,greening-like,val,T05,true,false

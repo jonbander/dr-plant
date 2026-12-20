@@ -81,21 +81,22 @@ These are prior project records for DOI `10.17632/szsms728jf.3` ("Field-Based Ci
 **Blocker — published split is not globally tree-disjoint.** Do not accept the paper's 424/93/93 partition as a globally tree-disjoint split. In the actual archive folders, **six** raw `Tree_ID` values cross splits (T02, T04, T06, T07, T08, T10), including **three same-class leaks** (T02 California Red Scale-like, T07 Greening-like, T10 Greasy Spot-like). The metadata also maps T04 to NE/NW, T07 to SE/SW, and T08 to NE/SE. A draft raw-Tree_ID grouping can cover all four classes in all splits (378/118/114), but it is not approved until the authors clarify physical-tree identity and quadrant assignments.
 
 **Limitations to carry into any use:**
-- **One orchard, one region** (Fès, Morocco), one collection season (July–September); no multi-site or multi-season generalization.
-- Only **14 physical trees**, 4 orchard quadrants; some trees are named as validation/test for specific categories, so category coverage and group sizes are narrow.
+- **One orchard, one region** (Fès, Morocco). The paper reports July–September collection, but archive EXIF dates span 2024 and 2026; the actual collection years/season count need author clarification. No multi-site generalization is possible from this source alone.
+- The paper claims **14 physical trees** across 4 orchard quadrants; three raw Tree_ID values map to two quadrants each, and six Tree_ID values cross published splits, so physical-tree identity and group independence are unresolved.
 - **No laboratory confirmation**; labels are expert-assigned visual categories only. "Greening-like" is not confirmed HLB, "Greasy spot-like" and "California red scale-like" are visual likenesses, and "Apparently Healthy" only means no visible symptoms.
 - **Four categories only**; mixed stress, other diseases/disorders, and classes outside these four are not covered.
 - Multiple photographs of the same leaf/tree (different angles/times) and device/condition correlations may exist, requiring duplicate/near-duplicate and group review.
 - Small sample size (610 images, 126 in the smallest class) and a single reported split; reported metrics may reflect tree/site-specific cues.
 
-## 4. Cross-source overlap risk with Citrus Field V3
+## 4. Cross-source overlap with Citrus Field V3 (confirmed)
 
-The new record (`10.17632/yc88xf9jg3.1`, 610 images) and existing V3 (`10.17632/szsms728jf.3`, 611 source images) are **different Mendeley records** and must be tracked separately. However, both are field-based citrus leaf image datasets with a Morocco-linked collection context and similar class themes, and the new paper's own provenance (Fès orchard, July–September) could overlap in source imagery, leaves, trees, or re-encoded copies with V3. They must **not** be treated as identical or independent until compared by content:
+The new record (`10.17632/yc88xf9jg3.1`, 610 images) and existing V3 (`10.17632/szsms728jf.3`, 610 audited images) are **different Mendeley records but nearly the same image corpus**. The cross-source comparison is complete:
 
-- exact **SHA-256** comparison of all files, and
-- **perceptual hash (pHash)** near-duplicate comparison across the two sources (and within the new source), including cross-label and cross-split review.
+- **609/610 images match exactly by SHA-256** (99.84% overlap); each release has one unmatched image.
+- The 609 exact matches have **zero class-label mismatches**, but **299 split assignments differ** and **67 V1 `Tree_ID` values differ from V3 `group_id`**.
+- There are five additional cross-version pHash near-duplicate pair groups at Hamming distances 0, 2, 2, 4, and 6; three cross the two versions' split assignments and one is cross-label.
 
-If any overlap is found, both sources must quarantine duplicates and avoid claiming independent external evaluation across them. Combining them for training/evaluation before this comparison is not allowed.
+Therefore, treat V1 and V3 as **two releases of one underlying image corpus**, not as independent datasets or independent validation sources. Preserve the records separately for provenance, do not concatenate their images, and do not use one as an external holdout for the other. The detailed 609-row crosswalk is in `research/manifests/reports/citrus-field-v1-v3-exact-overlap.csv`; the pair audit is in `citrus-field-v1-v3-phash-crossmatches.csv` and the summary in `citrus-field-v1-v3-overlap.json`.
 
 ## 5. Exact checks required
 
@@ -103,7 +104,7 @@ If any overlap is found, both sources must quarantine duplicates and avoid claim
 
 1. Verified Mendeley V1, DOI, publication date, contributor, CC BY 4.0 landing-page licence, and the 467 MB Download All link.
 2. Recorded the archive size, ZIP entry count, SHA-256, metadata SHA-256, and ZIP CRC result.
-3. Confirmed this DOI is distinct from V3 (`szsms728jf.3`); content overlap is still unknown.
+3. Confirmed this DOI is a distinct Mendeley record from V3 (`szsms728jf.3`); subsequent SHA/pHash comparison shows 609/610 exact image overlap, so the records are not independent.
 4. Downloaded to Box quarantine outside the Git repository; no source images were committed.
 5. Confirmed the trusted Ed25519 public key `config/training-gate/trusted-ed25519-public.pem` remains absent; no profile/split was signed.
 6. Kept intended task scope to **visual-category classification only**, not confirmed disease diagnosis or pesticide use.
@@ -123,14 +124,14 @@ If any overlap is found, both sources must quarantine duplicates and avoid claim
 
 **Decision: PROMISING CANDIDATE — NOT YET TRAINING-READY.**
 
-The source is a relevant, CC BY 4.0 field-acquired citrus dataset suitable for consideration for a **visual-category classification** research task only. The archive-level audit confirms 610 images and class-folder agreement, but also found 22 metadata split-path mismatches, six global tree-split leaks (three within the same class), three tree/quadrant conflicts, five unresolved pHash pairs (one cross-label), 30 images outside the paper-reported dimension range, and 18 Greening-like images with Samsung SM-A525M/2024 EXIF despite the paper listing Redmi 9C and iPhone 13 mini. Cross-source overlap with V3 remains unknown; the owner trust key and signed package are absent. The dataset is therefore **not training-ready**.
+The source is a relevant, CC BY 4.0 field-acquired citrus dataset suitable for consideration for a **visual-category classification** research task only. The archive-level audit confirms 610 images and class-folder agreement, but also found 22 metadata split-path mismatches, six global tree-split leaks (three within the same class), three tree/quadrant conflicts, five unresolved pHash pairs (one cross-label), 30 images outside the paper-reported dimension range, and 18 Greening-like images with Samsung SM-A525M/2024 EXIF despite the paper listing Redmi 9C and iPhone 13 mini. Cross-source overlap is confirmed: V1 and V3 share 609/610 exact SHA-256 images, with 299 split and 67 group-ID differences; they are not independent. The owner trust key and signed package are absent. The dataset is therefore **not training-ready**.
 
 - [x] Mendeley V1 record, DOI, CC BY 4.0 landing-page licence, and 467 MB archive listing verified.
 - [x] Archive downloaded to Box quarantine; SHA-256 and ZIP CRC recorded.
 - [x] 610 image count, four class counts, and actual archive split counts verified; 22 metadata split-path mismatches recorded but not silently corrected in the source.
 - [x] `Image_ID`/`Tree_ID`/`Leaf_ID` metadata join audited; 22 path mismatches and three tree/quadrant conflicts remain unresolved.
 - [x] Exact SHA-256 and pHash audits completed: zero exact duplicate groups; five near-duplicate pairs remain unresolved, including one cross-label pair.
-- [ ] Cross-source overlap with V3 (`szsms728jf.3`) audited and documented.
+- [x] Cross-source overlap with V3 audited: 609/610 exact SHA-256 matches, zero label mismatches among exact matches, 299 split differences, 67 group-ID differences; five additional pHash pair groups reviewed as unresolved.
 - [ ] Author clarifies T04/T07/T08 quadrant assignments and whether `Tree_ID` is globally unique; a global tree-disjoint split is independently reviewed and approved.
 - [ ] EXIF device/date anomalies and 30 image-dimension outliers are reconciled or individually reviewed.
 - [ ] Signed delivery manifest, profile, split, near-duplicate report, taxonomy map, and per-image evidence prepared.
@@ -142,5 +143,6 @@ The source is a relevant, CC BY 4.0 field-acquired citrus dataset suitable for c
 - Candidate review: `research/citrus-field-v1-candidate-review-2026-12-20.md`.
 - Archive audit: `research/manifests/reports/citrus-field-v1-archive-audit-2026-12-20.md` and machine-readable JSON.
 - Source audit manifest: `research/manifests/staging/citrus-field-v1-source-audit.csv`; pHash manifest and pair report are in the same staging/reports directories.
-- Queue update: separate row for `10.17632/yc88xf9jg3.1`; old Citrus Field V3 record remains separate.
+- Cross-source overlap report: `research/manifests/reports/citrus-field-v1-v3-overlap-2026-12-20.md`, JSON summary, 609-row exact overlap crosswalk, and pHash crossmatch file.
+- Queue update: V1 remains a separate provenance record, but V1/V3 are treated as the same underlying image corpus, not independent datasets.
 - Source images remain in Box quarantine and were not committed to Git. No code, model weights, image labels, production manifest, or signed gate was changed; no training was performed; no group ID was invented; no evidence status was promoted.
