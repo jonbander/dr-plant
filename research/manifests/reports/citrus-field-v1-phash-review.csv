@@ -1,0 +1,6 @@
+distance,path_a,image_id_a,class_a,split_a,tree_id_a,leaf_id_a,path_b,image_id_b,class_b,split_b,tree_id_b,leaf_id_b,cross_split,cross_label,reviewer,decision,notes
+6,train/Greening-like_Symptoms/img_102.jpg,IMG_0372,Greening-like_Symptoms,train,T05,L_160,train/Greening-like_Symptoms/img_104.jpg,IMG_0374,Greening-like_Symptoms,train,T05,L_162,False,False,,,
+0,train/Greening-like_Symptoms/img_095.jpg,IMG_0424,Greening-like_Symptoms,train,T07,L_175,train/Greening-like_Symptoms/img_108.jpg,IMG_0426,Greening-like_Symptoms,train,T07,L_175,False,False,,,
+4,train/Greening-like_Symptoms/img_120.jpg,IMG_0427,Greening-like_Symptoms,train,T07,L_196,train/Apparently_Healthy/img_162.jpg,IMG_0512,Apparently_Healthy,train,T05,L_256,False,True,,,
+2,train/Apparently_Healthy/img_133.jpg,IMG_0506,Apparently_Healthy,train,T05,L_254,train/Apparently_Healthy/img_147.jpg,IMG_0508,Apparently_Healthy,train,T05,L_254,False,False,,,
+2,train/Apparently_Healthy/img_134.jpg,IMG_0528,Apparently_Healthy,train,T07,L_264,train/Apparently_Healthy/img_142.jpg,IMG_0530,Apparently_Healthy,train,T07,L_264,False,False,,,

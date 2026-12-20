@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import { HelpCircle, ChevronLeft, Sparkles } from 'lucide-react';
 import { CROPS_DATABASE, DISEASES_DATABASE } from '../data/cropsAndDiseases';
 import { DiseasePest, ScanResult } from '../types/crop';
-import { SYMPTOM_PATTERN_OPTIONS, getSymptomCandidateId, getSymptomPatternLabel } from '../services/symptomTriage';
+import {
+  SYMPTOM_PATTERN_OPTIONS,
+  getSymptomPatternLabel,
+  getSymptomTriageOutcome,
+  isSymptomPatternAvailableForSelection,
+} from '../services/symptomTriage';
 
 interface DiagnosticWizardProps {
   onCompleteDiagnosis: (scan: ScanResult) => void;
@@ -15,10 +20,28 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
   const [primaryPattern, setPrimaryPattern] = useState<string>('');
 
   const selectedCrop = CROPS_DATABASE.find(c => c.id === selectedCropId) || CROPS_DATABASE[0];
+  const currentOutcome = primaryPattern
+    ? getSymptomTriageOutcome(selectedCropId, affectedPart, primaryPattern)
+    : null;
+
+  // Changing the crop invalidates a symptom pattern chosen for the previous crop.
+  const handleSelectCrop = (cropId: string) => {
+    setSelectedCropId(cropId);
+    if (cropId !== selectedCropId) setPrimaryPattern('');
+  };
+
+  // Changing the plant part can make a part-specific pattern (seasonal walnut leaf fall) invalid.
+  const handleSelectPart = (part: 'leaves' | 'stem' | 'fruit') => {
+    setAffectedPart(part);
+    if (!isSymptomPatternAvailableForSelection(primaryPattern, selectedCropId, part)) {
+      setPrimaryPattern('');
+    }
+  };
 
   const handleFinish = () => {
-    const isSeasonalWalnutLeafFall = selectedCropId === 'walnut' && primaryPattern === 'seasonal_leaf_senescence';
-    const candidateId = getSymptomCandidateId(selectedCropId, affectedPart, primaryPattern);
+    const outcome = getSymptomTriageOutcome(selectedCropId, affectedPart, primaryPattern);
+    const isSeasonalWalnutLeafFall = outcome.kind === 'seasonal_walnut_leaf_fall';
+    const candidateId = outcome.kind === 'candidate' ? outcome.candidateId : null;
     const matchedDisease = candidateId
       ? DISEASES_DATABASE.find((disease) => disease.id === candidateId)
       : undefined;
@@ -133,7 +156,7 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
               <button
                 key={crop.id}
                 type="button"
-                onClick={() => setSelectedCropId(crop.id)}
+                onClick={() => handleSelectCrop(crop.id)}
                 className={`p-3 rounded-2xl border text-center transition flex flex-col items-center gap-1.5 ${
                   selectedCropId === crop.id
                     ? 'bg-emerald-950/60 border-emerald-500 text-white shadow-md'
@@ -168,7 +191,7 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
             ].map((part) => (
               <div
                 key={part.id}
-                onClick={() => setAffectedPart(part.id as any)}
+                onClick={() => handleSelectPart(part.id as 'leaves' | 'stem' | 'fruit')}
                 className={`p-3.5 rounded-2xl border cursor-pointer transition ${
                   affectedPart === part.id
                     ? 'bg-emerald-950/60 border-emerald-500 text-white'
@@ -204,7 +227,9 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
         <div className="space-y-4 animate-fadeIn">
           <h3 className="text-xs font-bold text-stone-300">3. ما هو الشكل الأكثر مطابقة لما تراه بالعين؟</h3>
           <div className="space-y-2">
-            {SYMPTOM_PATTERN_OPTIONS.filter((pattern) => pattern.id !== 'seasonal_leaf_senescence' || selectedCropId === 'walnut').map((pattern) => (
+            {SYMPTOM_PATTERN_OPTIONS.filter((pattern) =>
+              isSymptomPatternAvailableForSelection(pattern.id, selectedCropId, affectedPart)
+            ).map((pattern) => (
               <div
                 key={pattern.id}
                 onClick={() => setPrimaryPattern(pattern.id)}
@@ -219,6 +244,12 @@ export const DiagnosticWizard: React.FC<DiagnosticWizardProps> = ({ onCompleteDi
               </div>
             ))}
           </div>
+
+          {currentOutcome?.kind === 'undetermined' && (
+            <div className="rounded-2xl border border-amber-500/30 bg-amber-950/30 p-3 text-[11px] text-amber-200 leading-5">
+              هذا النمط غير مرتبط بسجل مرجعي محدد لهذا المحصول والجزء المختار؛ ستكون النتيجة «أعراض غير محددة» ولن يُفرض اسم مرض.
+            </div>
+          )}
 
           <div className="flex gap-2 pt-2">
             <button

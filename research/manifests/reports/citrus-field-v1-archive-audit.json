@@ -1,0 +1,441 @@
+{
+  "status": "BLOCKED_REVIEW_REQUIRED",
+  "dataset": "A Field-Based Image Dataset of Healthy and Damaged Citrus Leaves",
+  "doi": "10.17632/yc88xf9jg3.1",
+  "license_claim": "CC BY 4.0 (publisher record)",
+  "archive_sha256": "2c47885296897ecce6ae482395eb37268ec0962040536a7b3d2d0f04e8b9a292",
+  "archive_bytes": 489812927,
+  "archive_entries": 611,
+  "archive_uncompressed_bytes": 495817764,
+  "zip_testzip": null,
+  "metadata_csv_sha256": "4f8508e138484da5b0f569eb3736b5a6ba23e57a167145c7204280a7cc992e14",
+  "metadata_rows": 610,
+  "image_files": 610,
+  "unique_image_ids": 610,
+  "unique_class_filename_keys": 610,
+  "class_counts": {
+    "California_Red_Scale-like_Signs": 157,
+    "Greasy_Spot-like_Symptoms": 166,
+    "Greening-like_Symptoms": 126,
+    "Apparently_Healthy": 161
+  },
+  "archive_split_counts": {
+    "train": 424,
+    "val": 93,
+    "test": 93
+  },
+  "metadata_relative_path_split_counts": {
+    "train": 440,
+    "val": 78,
+    "test": 92
+  },
+  "archive_split_class_counts": {
+    "train": {
+      "California_Red_Scale-like_Signs": 111,
+      "Greasy_Spot-like_Symptoms": 102,
+      "Greening-like_Symptoms": 74,
+      "Apparently_Healthy": 137
+    },
+    "val": {
+      "California_Red_Scale-like_Signs": 25,
+      "Greasy_Spot-like_Symptoms": 31,
+      "Greening-like_Symptoms": 29,
+      "Apparently_Healthy": 8
+    },
+    "test": {
+      "California_Red_Scale-like_Signs": 21,
+      "Greasy_Spot-like_Symptoms": 33,
+      "Greening-like_Symptoms": 23,
+      "Apparently_Healthy": 16
+    }
+  },
+  "metadata_split_path_mismatches": 22,
+  "metadata_split_mismatch_examples": [
+    {
+      "image_id": "IMG_0004",
+      "source_relative_path": "California_Red_Scale-like_Signs/val/img_004.jpg",
+      "actual_archive_path": "train/California_Red_Scale-like_Signs/img_004.jpg",
+      "tree_id": "T01",
+      "leaf_id": "L_001"
+    },
+    {
+      "image_id": "IMG_0052",
+      "source_relative_path": "California_Red_Scale-like_Signs/train/img_015.jpg",
+      "actual_archive_path": "val/California_Red_Scale-like_Signs/img_015.jpg",
+      "tree_id": "T02",
+      "leaf_id": "L_010"
+    },
+    {
+      "image_id": "IMG_0159",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_004.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_004.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_046"
+    },
+    {
+      "image_id": "IMG_0160",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_006.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_006.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_046"
+    },
+    {
+      "image_id": "IMG_0161",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_009.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_009.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_048"
+    },
+    {
+      "image_id": "IMG_0162",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_010.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_010.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_048"
+    },
+    {
+      "image_id": "IMG_0163",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_014.png",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_014.png",
+      "tree_id": "T10",
+      "leaf_id": "L_050"
+    },
+    {
+      "image_id": "IMG_0164",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_015.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_015.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_051"
+    },
+    {
+      "image_id": "IMG_0167",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_031.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_031.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_055"
+    },
+    {
+      "image_id": "IMG_0169",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_033.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_033.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_055"
+    },
+    {
+      "image_id": "IMG_0170",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_042.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_042.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_056"
+    },
+    {
+      "image_id": "IMG_0171",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_043.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_043.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_056"
+    },
+    {
+      "image_id": "IMG_0172",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_050.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_050.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_049"
+    },
+    {
+      "image_id": "IMG_0173",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_053.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_053.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_055"
+    },
+    {
+      "image_id": "IMG_0174",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_054.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_054.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_058"
+    },
+    {
+      "image_id": "IMG_0175",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_060.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_060.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_049"
+    },
+    {
+      "image_id": "IMG_0176",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_061.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_061.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_059"
+    },
+    {
+      "image_id": "IMG_0178",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_067.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_067.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_051"
+    },
+    {
+      "image_id": "IMG_0180",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/train/img_069.jpg",
+      "actual_archive_path": "val/Greasy_Spot-like_Symptoms/img_069.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_054"
+    },
+    {
+      "image_id": "IMG_0195",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/val/img_156.jpg",
+      "actual_archive_path": "train/Greasy_Spot-like_Symptoms/img_156.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_065"
+    },
+    {
+      "image_id": "IMG_0196",
+      "source_relative_path": "Greasy_Spot-like_Symptoms/val/img_159.jpg",
+      "actual_archive_path": "train/Greasy_Spot-like_Symptoms/img_159.jpg",
+      "tree_id": "T10",
+      "leaf_id": "L_064"
+    },
+    {
+      "image_id": "IMG_0405",
+      "source_relative_path": "Greening-like_Symptoms/train/img_053.jpg",
+      "actual_archive_path": "test/Greening-like_Symptoms/img_053.jpg",
+      "tree_id": "T07",
+      "leaf_id": "L_199"
+    }
+  ],
+  "metadata_class_vs_folder_class_mismatches": 0,
+  "global_tree_split_leakage_count": 6,
+  "global_tree_split_leakage": {
+    "T02": [
+      "train",
+      "val"
+    ],
+    "T04": [
+      "test",
+      "train",
+      "val"
+    ],
+    "T06": [
+      "test",
+      "val"
+    ],
+    "T07": [
+      "test",
+      "train"
+    ],
+    "T08": [
+      "test",
+      "train"
+    ],
+    "T10": [
+      "train",
+      "val"
+    ]
+  },
+  "within_class_tree_split_leakage_count": 3,
+  "within_class_tree_split_leakage": {
+    "T02|California_Red_Scale-like_Signs": [
+      "train",
+      "val"
+    ],
+    "T07|Greening-like_Symptoms": [
+      "test",
+      "train"
+    ],
+    "T10|Greasy_Spot-like_Symptoms": [
+      "train",
+      "val"
+    ]
+  },
+  "leaf_split_leakage_count": 0,
+  "leaf_split_leakage": {},
+  "tree_quadrant_conflict_count": 3,
+  "tree_quadrant_conflicts": {
+    "T04": [
+      "NE",
+      "NW"
+    ],
+    "T08": [
+      "NE",
+      "SE"
+    ],
+    "T07": [
+      "SE",
+      "SW"
+    ]
+  },
+  "tree_id_count": 14,
+  "tree_leaf_pair_count": 347,
+  "exact_sha256_duplicate_groups": 0,
+  "exact_sha256_duplicate_files": 0,
+  "exact_duplicate_examples": {},
+  "image_decode_failures": 0,
+  "imagemagick_version": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org",
+  "dimensions": {
+    "min_width": 211,
+    "max_width": 4160,
+    "min_height": 304,
+    "max_height": 4182,
+    "width_below_published_min_384": 19,
+    "height_below_published_min_691": 28,
+    "width_above_published_max_4160": 0,
+    "height_above_published_max_4160": 1,
+    "any_outside_published_bounds": 30
+  },
+  "exif_models": {
+    "samsung SM-A525M": 18
+  },
+  "exif_capture_year_counts": {
+    "2026": 337,
+    "2024": 18
+  },
+  "device_category_counts": {
+    "Android": 384,
+    "iPhone": 226
+  },
+  "phash_audit": {
+    "algorithm": "drplant-dct-phash-v1",
+    "threshold_hamming": 6,
+    "status": "REVIEW_REQUIRED",
+    "rows": 610,
+    "unique_phashes": 609,
+    "near_duplicate_pairs": 5,
+    "distance_counts": {
+      "0": 1,
+      "2": 2,
+      "4": 1,
+      "6": 1
+    },
+    "cross_split_pairs": 0,
+    "cross_label_pairs": 1
+  },
+  "notes": [
+    "Archive folder structure gives 424/93/93; metadata Relative_Path split values give 440/78/92 and disagree for 22 rows.",
+    "Metadata Class matches actual class folder for all 610 rows when joined by unique (Class, filename).",
+    "All 610 images decode; no exact SHA-256 duplicate groups were found.",
+    "Raw source Tree_ID values cross archive splits for six tree IDs; three same-class tree IDs also cross splits.",
+    "No (Tree_ID, Leaf_ID) pair crosses archive splits after using actual archive folders; tree-level leakage remains.",
+    "Three Tree_IDs map to two Orchard_Quadrant values each.",
+    "ImageMagick EXIF exposes a Samsung SM-A525M model on 18 images; paper lists Redmi 9C and iPhone 13 mini. EXIF date years include 2024 and 2026.",
+    "The archive-level findings are not a signed training package and do not authorize training."
+  ],
+  "source_audit_manifest": "research/manifests/staging/citrus-field-v1-source-audit.csv",
+  "research_training_allowed": false,
+  "training_authorization": "NONE",
+  "signature_verification_performed": false,
+  "production_model_enabled": false,
+  "source_audit_manifest_sha256": "7646ed1219ce1cb413a66cd259a7f68cf820db3a9d3f0afb00f59d2ad32dafbc",
+  "phash_audited_manifest": "research/manifests/staging/citrus-field-v1-phash.csv",
+  "phash_audited_manifest_sha256": "52de4d68ec8ec05353d863b01afd443b01ef29844b6c1f3b91dd41882cffef76",
+  "phash_pairs_report_sha256": "ad951792bf9e9a78e745d0ef3384d3b1fc9e0d15c945cbb9dd1912bc6b785144",
+  "image_format_counts": {
+    "JPEG": 578,
+    "PNG": 32
+  },
+  "metadata_split_mismatch_by_class": {
+    "California_Red_Scale-like_Signs": 2,
+    "Greasy_Spot-like_Symptoms": 19,
+    "Greening-like_Symptoms": 1
+  },
+  "dimension_outliers_by_class": {
+    "Greening-like_Symptoms": 15,
+    "Apparently_Healthy": 15
+  },
+  "samsung_exif_subset": {
+    "count": 18,
+    "class_counts": {
+      "Greening-like_Symptoms": 18
+    },
+    "tree_counts": {
+      "T04": 2,
+      "T05": 4,
+      "T07": 9,
+      "T08": 3
+    },
+    "archive_split_counts": {
+      "val": 2,
+      "train": 13,
+      "test": 3
+    },
+    "capture_year_counts": {
+      "2024": 18
+    }
+  },
+  "exif_date_missing_count": 255,
+  "candidate_global_tree_split": {
+    "status": "DRAFT_FEASIBILITY_ONLY_NOT_APPROVED",
+    "group_field": "source_tree_id (raw publisher Tree_ID; no new group IDs created)",
+    "assignment": {
+      "train": [
+        "T01",
+        "T02",
+        "T03",
+        "T07",
+        "T08",
+        "T09",
+        "T11",
+        "T13"
+      ],
+      "val": [
+        "T04",
+        "T06",
+        "T12"
+      ],
+      "test": [
+        "T05",
+        "T10",
+        "T14"
+      ]
+    },
+    "image_counts": {
+      "train": 378,
+      "val": 118,
+      "test": 114
+    },
+    "class_counts": {
+      "train": {
+        "Apparently_Healthy": 102,
+        "California_Red_Scale-like_Signs": 112,
+        "Greasy_Spot-like_Symptoms": 100,
+        "Greening-like_Symptoms": 64
+      },
+      "val": {
+        "Apparently_Healthy": 35,
+        "California_Red_Scale-like_Signs": 21,
+        "Greasy_Spot-like_Symptoms": 33,
+        "Greening-like_Symptoms": 29
+      },
+      "test": {
+        "Apparently_Healthy": 24,
+        "California_Red_Scale-like_Signs": 24,
+        "Greasy_Spot-like_Symptoms": 33,
+        "Greening-like_Symptoms": 33
+      }
+    },
+    "note": "One feasible global raw-Tree_ID grouping with all four classes in every split. It is not signed or approved; T04/T07/T08 quadrant conflicts and Tree_ID identity require author clarification, and test contains only three tree groups.",
+    "group_counts": {
+      "train": 8,
+      "val": 3,
+      "test": 3
+    },
+    "image_ratios": {
+      "train": 0.6197,
+      "val": 0.1934,
+      "test": 0.1869
+    }
+  },
+  "blockers": [
+    "22 metadata Relative_Path split assignments disagree with actual archive folders; source manifest preserves both and joins all rows uniquely by class plus filename.",
+    "Six raw Tree_ID values occur in more than one published archive split; three also leak within the same class.",
+    "Three Tree_ID values map to two Orchard_Quadrant values each (T04, T07, T08).",
+    "Five unresolved pHash near-duplicate pairs at Hamming distance <=6, including one cross-label pair.",
+    "Thirty images fall outside the paper-reported dimension range; 29 are below the stated minima and one exceeds the stated maximum height.",
+    "Eighteen Greening-like images expose Samsung SM-A525M EXIF, although the paper lists Redmi 9C and iPhone 13 mini; all 18 carry 2024 EXIF dates.",
+    "No author clarification, cross-source V3 overlap audit, per-image review artifact package, or owner-signed training package exists."
+  ],
+  "phash_pair_review_file": "research/manifests/reports/citrus-field-v1-phash-review.csv",
+  "phash_pair_review_sha256": "32e34b689e5721796c69487a50d4267fc8b8e02859d0ad264c8a70715064360c"
+}

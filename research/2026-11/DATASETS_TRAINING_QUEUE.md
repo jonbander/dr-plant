@@ -3,7 +3,7 @@
 | Dataset | Crop/task | Audit status | Training decision |
 |---|---|---|---|
 | ESCA-dataset V1 (Mendeley 89cnxc58kj/1) | Grapevine leaf classification, Esca/Healthy | Downloaded; 1,770 decoded; two near-duplicate healthy images quarantined | Exploratory baseline trained; not vineyard-independent |
-| GVLiD V5 (Mendeley wkymf8bhcg/5) | Grapevine leaf classification | Downloaded; 1,344 folder/metadata label conflicts; extensive exact duplicate groups | Blocked pending author clarification |
+| GVLiD V5 (Mendeley wkymf8bhcg/5) | Grapevine leaf classification | Downloaded; 1,344 folder/metadata label conflicts; extensive exact duplicate groups; see [provenance reconciliation](../gvlid-v5-provenance-reconciliation-2026-12-20.md) | Blocked pending author clarification |
 | North Portugal 2026 (Zenodo 17343473) | Grapevine field leaf classification | Paper describes 5 classes and 4 vineyard sites; Zenodo API currently returns 410 (record deleted) | Blocked: no retrievable archive |
 | Plasmopara viticola 2025 (Zenodo 17368692 v2) | Grapevine leaf classification | 280 originals audited; 1,600 augmented derivatives excluded; 1 missing vs claimed count; no complete site/plant IDs; Zenodo Rights field unverified, so model weights and image manifests withheld | Historical aggregate metrics retained only; no model weights/ONNX redistributed pending rights confirmation; not independent by vineyard/site |
 | Niphad Grape Leaf Disease Dataset V5 | Grapevine leaf classification | Downloaded; CC BY 4.0; 2,726 images, 333 extra exact copies quarantined, 415 pHash near-duplicate pairs, 4 cross-label images quarantined; no EXIF/site IDs | Exploratory 4-class MobileNetV3-Small trained and ONNX exported; not independent by site/plant |
@@ -14,6 +14,7 @@
 | Multi-Crop Disease Dataset Roboflow V3 | Multi-crop object detection | 21,875 images reported; 30 classes; archive explicitly declares Roboflow license `Private` | Blocked: no training/reuse without explicit permission |
 | CitrusUAT | Citrus leaf abnormality / segmentation | Zenodo 8294078; license and archive annotation audit pending | Candidate; keep segmentation separate |
 | Citrus Leaf Disease Dataset | Citrus classification + COCO detection | Zenodo 11148332; archive inspected; Rights field still unverified; no model weights/ONNX redistributed | Candidate; task-specific review pending |
+| Citrus Field V1 — A Field-Based Image Dataset of Healthy and Damaged Citrus Leaves (Mendeley yc88xf9jg3/1, DOI 10.17632/yc88xf9jg3.1) | Citrus leaf visual-category classification only (Apparently Healthy / Greasy spot-like / California red scale-like / Greening-like) | 467 MB archive downloaded to Box quarantine (not Git); 610 images, 14 raw Tree_IDs, CC BY 4.0. Archive audit: 22 metadata split-path mismatches; 6 Tree_IDs cross splits (3 same-class); 3 Tree_ID/quadrant conflicts; 5 unresolved pHash pairs (0 cross-split, 1 cross-label); 30 dimension outliers; 18 Greening-like images expose Samsung SM-A525M/2024 EXIF despite paper listing Redmi 9C + iPhone 13 mini. No lab confirmation (Greening-like ≠ confirmed HLB); overlap with old V3 DOI `szsms728jf.3` unknown; see [candidate review](../citrus-field-v1-candidate-review-2026-12-20.md) and [archive audit](../manifests/reports/citrus-field-v1-archive-audit-2026-12-20.md). | **Blocked — not training-ready**; author clarification, global tree-disjoint split, pHash pair review, device/date/resolution reconciliation, and cross-source overlap audit required; no signed profile/split possible while trusted Ed25519 public key is absent |
 | Olive Denizli | Olive leaf classification | GitHub archive and reuse permission audit pending | Not trained |
 | Morocco Olive Diseases | Olive leaf classification | Dataset access/license unresolved | Not trained |
 | Turkey PlantDiseaseNet | Multi-crop field classification | License, archive, class definitions pending | Not trained |
@@ -22,6 +23,8 @@
 | Verticillium Olive UAV | Orchard-level remote sensing | UAV/field-level, not leaf classification | Separate model/task |
 | CampanetaOrangeFruit | Orange fruit detection | Fruit/multispectral task | Separate model/task |
 | DiaMOS | Pear leaf/fruit symptoms | Symptom labels need clinical interpretation | Auxiliary only, not named-disease classifier |
+
+**Warning on Citrus Field V1 metrics:** The publisher-reported ResNet18 result of **94.62% accuracy / 94.24% macro-F1** for Mendeley `yc88xf9jg3.1` is **not a Dr Plant result**; it has not been independently reproduced and is **not comparable** to the prior Citrus Field V3 run (86.57% / 85.76%). The two datasets are different Mendeley records, the splits/preprocessing are not shown equivalent, and V3's split-integrity audit failed (5 pHash near-duplicate pairs, 1 cross-split, 1 cross-label; 13 alternate-partition group-leakage conflicts). Do not use either number as a head-to-head benchmark.
 
 ## Prior completed models to include in the later consolidated retraining
 

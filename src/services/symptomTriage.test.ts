@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getSymptomCandidateId, getSymptomPatternLabel, SYMPTOM_PATTERN_OPTIONS } from './symptomTriage';
+import {
+  getSymptomCandidateId,
+  getSymptomPatternLabel,
+  getSymptomTriageOutcome,
+  isSymptomPatternAvailableForSelection,
+  SYMPTOM_PATTERN_OPTIONS,
+} from './symptomTriage';
+import { CROPS_DATABASE, DISEASES_DATABASE } from '../data/cropsAndDiseases';
 
 test('grape leaf patterns map only to their corresponding candidate records', () => {
   assert.equal(getSymptomCandidateId('french_grape_leaf', 'leaves', 'white_powder'), 'grape_powdery_mildew');
@@ -77,4 +84,85 @@ test('seasonal walnut leaf senescence is a normal-state differential, never a di
   assert.equal(getSymptomCandidateId('french_grape_leaf', 'leaves', 'seasonal_leaf_senescence'), null);
   assert.equal(getSymptomCandidateId('citrus_syrian', 'leaves', 'seasonal_leaf_senescence'), null);
   assert.equal(getSymptomPatternLabel('seasonal_leaf_senescence'), 'اصفرار وتساقط أوراق الجوز في الخريف بعد اكتمال الموسم');
+});
+
+test('seasonal leaf-fall selection is available only for walnut leaves', () => {
+  assert.equal(isSymptomPatternAvailableForSelection('seasonal_leaf_senescence', 'walnut', 'leaves'), true);
+  assert.equal(isSymptomPatternAvailableForSelection('seasonal_leaf_senescence', 'walnut', 'fruit'), false);
+  assert.equal(isSymptomPatternAvailableForSelection('seasonal_leaf_senescence', 'walnut', 'stem'), false);
+  assert.equal(isSymptomPatternAvailableForSelection('seasonal_leaf_senescence', 'french_grape_leaf', 'leaves'), false);
+  assert.equal(isSymptomPatternAvailableForSelection('seasonal_leaf_senescence', 'citrus_syrian', 'leaves'), false);
+  // Every other pattern keeps its previous availability.
+  assert.equal(isSymptomPatternAvailableForSelection('white_powder', 'tomato', 'fruit'), true);
+  assert.equal(isSymptomPatternAvailableForSelection('unknown', 'olive', 'leaves'), true);
+});
+
+test('triage outcome applies seasonal leaf fall only to walnut leaves', () => {
+  assert.deepEqual(
+    getSymptomTriageOutcome('walnut', 'leaves', 'seasonal_leaf_senescence'),
+    { kind: 'seasonal_walnut_leaf_fall' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('walnut', 'fruit', 'seasonal_leaf_senescence'),
+    { kind: 'undetermined' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('walnut', 'stem', 'seasonal_leaf_senescence'),
+    { kind: 'undetermined' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('french_grape_leaf', 'leaves', 'seasonal_leaf_senescence'),
+    { kind: 'undetermined' },
+  );
+});
+
+test('triage outcome preserves candidate mapping and abstains for unsupported combinations', () => {
+  assert.deepEqual(
+    getSymptomTriageOutcome('french_grape_leaf', 'leaves', 'white_powder'),
+    { kind: 'candidate', candidateId: 'grape_powdery_mildew' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('french_grape_leaf', 'fruit', 'white_powder'),
+    { kind: 'undetermined' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('walnut', 'leaves', 'unknown'),
+    { kind: 'undetermined' },
+  );
+  assert.deepEqual(
+    getSymptomTriageOutcome('unknown_crop', 'leaves', 'white_powder'),
+    { kind: 'undetermined' },
+  );
+});
+
+test('every symptom candidate maps to an existing disease for the same crop', () => {
+  for (const crop of CROPS_DATABASE) {
+    for (const part of ['leaves', 'stem', 'fruit'] as const) {
+      for (const pattern of SYMPTOM_PATTERN_OPTIONS) {
+        const outcome = getSymptomTriageOutcome(crop.id, part, pattern.id);
+        if (outcome.kind !== 'candidate') continue;
+        const disease = DISEASES_DATABASE.find((item) => item.id === outcome.candidateId);
+        assert.ok(disease, `missing disease record ${outcome.candidateId} for ${crop.id}/${part}/${pattern.id}`);
+        assert.ok(
+          disease.targetCropIds.includes(crop.id),
+          `${outcome.candidateId} does not target ${crop.id}`,
+        );
+      }
+    }
+  }
+});
+
+test('crop disease lists reference existing disease records for that crop', () => {
+  const diseaseIds = DISEASES_DATABASE.map((disease) => disease.id);
+  assert.equal(new Set(diseaseIds).size, diseaseIds.length, 'duplicate disease id in DISEASES_DATABASE');
+  for (const crop of CROPS_DATABASE) {
+    for (const diseaseId of crop.commonDiseaseIds) {
+      const disease = DISEASES_DATABASE.find((item) => item.id === diseaseId);
+      assert.ok(disease, `${crop.id} references missing disease ${diseaseId}`);
+      assert.ok(
+        disease.targetCropIds.includes(crop.id),
+        `${diseaseId} is listed for ${crop.id} but does not target it`,
+      );
+    }
+  }
 });

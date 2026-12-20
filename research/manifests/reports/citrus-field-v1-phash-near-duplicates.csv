@@ -1,0 +1,6 @@
+image_a,image_b,label_a,label_b,split_a,split_b,hamming_distance,cross_split,cross_label
+train/Greening-like_Symptoms/img_102.jpg,train/Greening-like_Symptoms/img_104.jpg,Greening-like_Symptoms,Greening-like_Symptoms,train,train,6,False,False
+train/Greening-like_Symptoms/img_095.jpg,train/Greening-like_Symptoms/img_108.jpg,Greening-like_Symptoms,Greening-like_Symptoms,train,train,0,False,False
+train/Greening-like_Symptoms/img_120.jpg,train/Apparently_Healthy/img_162.jpg,Greening-like_Symptoms,Apparently_Healthy,train,train,4,False,True
+train/Apparently_Healthy/img_133.jpg,train/Apparently_Healthy/img_147.jpg,Apparently_Healthy,Apparently_Healthy,train,train,2,False,False
+train/Apparently_Healthy/img_134.jpg,train/Apparently_Healthy/img_142.jpg,Apparently_Healthy,Apparently_Healthy,train,train,2,False,False
