@@ -41,6 +41,47 @@ export function getSymptomPatternLabel(patternId: string): string {
 }
 
 /**
+ * Seasonal walnut leaf fall is a leaf phenomenon, so it must not be offered or
+ * applied to walnut fruit/stem. Every other pattern keeps its existing
+ * availability; unsupported crop/part/pattern combinations still abstain in
+ * getSymptomCandidateId rather than being hidden.
+ */
+export function isSymptomPatternAvailableForSelection(
+  patternId: string,
+  cropId: string,
+  affectedPart: SymptomPlantPart,
+): boolean {
+  if (patternId === 'seasonal_leaf_senescence') {
+    return cropId === 'walnut' && affectedPart === 'leaves';
+  }
+  return true;
+}
+
+export type SymptomTriageOutcome =
+  | { kind: 'candidate'; candidateId: string }
+  | { kind: 'seasonal_walnut_leaf_fall' }
+  | { kind: 'undetermined' };
+
+/**
+ * Resolves a manual symptom selection to either a reference candidate, the
+ * non-disease seasonal walnut leaf-fall explanation, or an explicit abstention.
+ */
+export function getSymptomTriageOutcome(
+  cropId: string,
+  affectedPart: SymptomPlantPart,
+  patternId: string,
+): SymptomTriageOutcome {
+  if (isSymptomPatternAvailableForSelection(patternId, cropId, affectedPart) &&
+      patternId === 'seasonal_leaf_senescence') {
+    return { kind: 'seasonal_walnut_leaf_fall' };
+  }
+  const candidateId = getSymptomCandidateId(cropId, affectedPart, patternId);
+  return candidateId
+    ? { kind: 'candidate', candidateId }
+    : { kind: 'undetermined' };
+}
+
+/**
  * Returns a candidate record only for an explicitly supported crop/part/pattern
  * combination. Generic deformation patterns intentionally stay undetermined:
  * curl, wrinkles and distortion have many infectious and non-infectious causes.
