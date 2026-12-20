@@ -3,7 +3,7 @@
 | Dataset | Crop/task | Audit status | Training decision |
 |---|---|---|---|
 | ESCA-dataset V1 (Mendeley 89cnxc58kj/1) | Grapevine leaf classification, Esca/Healthy | Downloaded; 1,770 decoded; two near-duplicate healthy images quarantined | Exploratory baseline trained; not vineyard-independent |
-| GVLiD V5 (Mendeley wkymf8bhcg/5) | Grapevine leaf classification | Downloaded; 1,344 folder/metadata label conflicts; extensive exact duplicate groups | Blocked pending author clarification |
+| GVLiD V5 (Mendeley wkymf8bhcg/5) | Grapevine leaf classification | Downloaded; 1,344 folder/metadata label conflicts; extensive exact duplicate groups; see [provenance reconciliation](../gvlid-v5-provenance-reconciliation-2026-12-20.md) | Blocked pending author clarification |
 | North Portugal 2026 (Zenodo 17343473) | Grapevine field leaf classification | Paper describes 5 classes and 4 vineyard sites; Zenodo API currently returns 410 (record deleted) | Blocked: no retrievable archive |
 | Plasmopara viticola 2025 (Zenodo 17368692 v2) | Grapevine leaf classification | 280 originals audited; 1,600 augmented derivatives excluded; 1 missing vs claimed count; no complete site/plant IDs; Zenodo Rights field unverified, so model weights and image manifests withheld | Historical aggregate metrics retained only; no model weights/ONNX redistributed pending rights confirmation; not independent by vineyard/site |
 | Niphad Grape Leaf Disease Dataset V5 | Grapevine leaf classification | Downloaded; CC BY 4.0; 2,726 images, 333 extra exact copies quarantined, 415 pHash near-duplicate pairs, 4 cross-label images quarantined; no EXIF/site IDs | Exploratory 4-class MobileNetV3-Small trained and ONNX exported; not independent by site/plant |
