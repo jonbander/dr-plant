@@ -1,0 +1,96 @@
+{
+  "status": "OVERLAP_CONFIRMED_NOT_INDEPENDENT",
+  "v1_doi": "10.17632/yc88xf9jg3.1",
+  "v3_doi": "10.17632/szsms728jf.3",
+  "v1_images": 610,
+  "v3_images": 610,
+  "exact_sha256_matches": 609,
+  "exact_overlap_fraction": 0.9983606557377049,
+  "v1_only": {
+    "path": "test/Greening-like_Symptoms/img_053.jpg",
+    "image_id": "IMG_0405",
+    "class": "Greening-like_Symptoms",
+    "tree_id": "T07",
+    "leaf_id": "L_199",
+    "sha256": "936d8582824463ef62dd7c7011ae67d5e7acd50dd1d0b6093cb6844a0dc9b4b3",
+    "nearest_cross_source_phash_distance": 16
+  },
+  "v3_only": {
+    "path": "California red scale (Aonidiella aurantii)/T01/img_001.jpg",
+    "class": "California red scale-like (Aonidiella aurantii)",
+    "group_id": "T01",
+    "sha256": "c9477dc96a976c0fbd7d523982af9cadea7529b5a092ef19e3d00d94bda83568",
+    "nearest_cross_source_phash_distance": 20
+  },
+  "exact_match_label_mismatches": 0,
+  "exact_match_split_mismatches": 299,
+  "exact_match_tree_group_mismatches": 67,
+  "v1_tree_id_to_v3_group_id_crosswalk": {
+    "T01": {
+      "T01": 47
+    },
+    "T02": {
+      "T02": 46
+    },
+    "T03": {
+      "T03": 55
+    },
+    "T04": {
+      "T04": 61
+    },
+    "T05": {
+      "T05": 48
+    },
+    "T06": {
+      "T06": 41
+    },
+    "T07": {
+      "T07": 53
+    },
+    "T08": {
+      "T010": 10,
+      "T08": 73
+    },
+    "T09": {
+      "T09": 54
+    },
+    "T10": {
+      "T010": 33,
+      "T10": 9
+    },
+    "T11": {
+      "T11": 19
+    },
+    "T12": {
+      "T12": 16
+    },
+    "T13": {
+      "T13": 20
+    },
+    "T14": {
+      "T01": 13,
+      "T02": 11
+    }
+  },
+  "non_exact_sha_phash_directional_rows": 10,
+  "non_exact_sha_phash_distance_counts": {
+    "0": 2,
+    "2": 4,
+    "4": 2,
+    "6": 2
+  },
+  "exact_overlap_csv": "research/manifests/reports/citrus-field-v1-v3-exact-overlap.csv",
+  "exact_overlap_csv_sha256": "db5638b037629a920bc8bb7ef534725e7a536467e72f375e1016ea396cea319d",
+  "phash_crossmatches_csv": "research/manifests/reports/citrus-field-v1-v3-phash-crossmatches.csv",
+  "phash_crossmatches_csv_sha256": "eef09b28e572d2180bdda0b6757ff9b08a3386b9f1c558ca291387155abf6046",
+  "decision": "Treat V1 and V3 as two releases of the same underlying image corpus, not independent datasets or independent validation sources. Preserve both records; use V1 metadata only as a candidate revision after author clarification.",
+  "non_exact_sha_phash_unique_pair_groups": 5,
+  "non_exact_sha_phash_unique_distance_counts": {
+    "0": 1,
+    "2": 2,
+    "4": 1,
+    "6": 1
+  },
+  "non_exact_sha_phash_cross_split_pair_groups": 3,
+  "non_exact_sha_phash_cross_label_pair_groups": 1
+}

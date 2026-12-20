@@ -85,7 +85,7 @@ Before a supervised training package can be prepared:
 2. Confirm whether `Tree_ID` denotes globally unique physical trees across all classes; do not inherit the published category-specific split. If clarified, create a global tree-disjoint split and record the source of group identity.
 3. Clarify the 18 Samsung/2024 Greening-like images, the 2024/2026 EXIF date spread, and the 30 image-dimension outliers.
 4. Visually review all five pHash pairs, especially the cross-label pair; record pair-level reviewer, decision, and evidence.
-5. Audit cross-source overlap against the older Citrus Field V3 record (`szsms728jf.3`) before treating the records as independent.
+5. Cross-source comparison is complete: V1 and V3 share 609/610 exact SHA-256 images, have 299 split differences and 67 Tree_ID/group_id differences, and are not independent. Preserve both source records but treat them as one underlying image corpus; do not use either as an independent holdout for the other.
 6. Build per-image evidence references for the expert-assigned visual labels, a signed delivery manifest/profile/split, and owner-controlled trusted Ed25519 verification only after the owner supplies the public trust root.
 
 **Gate state:** `research_training_allowed=false`, `training_authorization=NONE`, `signature_verification_performed=false`. The production model remains disabled. No model training, fine-tuning, label promotion, or group-ID invention occurred.
@@ -98,3 +98,7 @@ Before a supervised training package can be prepared:
 - `research/manifests/reports/citrus-field-v1-phash-audit.json` — pHash audit summary.
 - `research/manifests/reports/citrus-field-v1-phash-near-duplicates.csv` — five unresolved pair records.
 - `research/manifests/reports/citrus-field-v1-phash-review.csv` — pair review worksheet with source Tree_ID/Leaf_ID and blank reviewer/decision fields.
+- `research/manifests/reports/citrus-field-v1-v3-overlap-2026-12-20.md` — cross-version SHA/pHash overlap findings and training implications.
+- `research/manifests/reports/citrus-field-v1-v3-overlap.json` — machine-readable cross-version overlap summary.
+- `research/manifests/reports/citrus-field-v1-v3-exact-overlap.csv` — 609 exact image matches with split/group crosswalk.
+- `research/manifests/reports/citrus-field-v1-v3-phash-crossmatches.csv` — ten directional rows for five additional non-exact pHash pair groups.
