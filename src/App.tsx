@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Camera, BookOpen, Calculator, HelpCircle, History, Sparkles, 
-  WifiOff, CheckCircle2, Leaf, Shield, Info, Sprout, Share2, Award, CloudRain
+  WifiOff, CheckCircle2, Leaf, Shield, Info, Sprout, Share2, Award, CloudRain, TrendingUp
 } from 'lucide-react';
 import { CameraScanner } from './components/CameraScanner';
 import { DiagnosisResultModal } from './components/DiagnosisResultModal';
@@ -13,10 +13,11 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { ScanResult } from './types/crop';
 import { MultiDiseaseWeatherEarlyWarning } from './components/MultiDiseaseWeatherEarlyWarning';
+import { MarketPricesPanel } from './components/MarketPricesPanel';
 import { analyzePlantOffline } from './services/offlineAiVisionEngine';
 import { getOfflineScans, saveOfflineScan, updateScanNotes } from './services/historyStorage';
 
-type TabType = 'scanner' | 'encyclopedia' | 'calculator' | 'wizard' | 'history' | 'weather';
+type TabType = 'scanner' | 'encyclopedia' | 'calculator' | 'wizard' | 'history' | 'weather' | 'market';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('scanner');
@@ -128,6 +129,7 @@ export default function App() {
             { id: 'wizard', label: '🧙 المساعد التشخيصي', icon: HelpCircle },
             { id: 'history', label: `📂 سجل الفحوصات (${scansHistory.length})`, icon: History },
             { id: 'weather', label: '🌦️ إنذار الأمراض', icon: CloudRain },
+            { id: 'market', label: '📈 بورصة المحاصيل', icon: TrendingUp },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -192,6 +194,8 @@ export default function App() {
 
         {activeTab === 'weather' && <MultiDiseaseWeatherEarlyWarning />}
 
+        {activeTab === 'market' && <MarketPricesPanel />}
+
         {activeTab === 'calculator' && (
           <TreatmentDoseCalculator
             initialCrop={calcParams.cropName}
@@ -239,6 +243,7 @@ export default function App() {
           { id: 'wizard', label: 'المساعد', icon: HelpCircle },
           { id: 'history', label: 'السجل', icon: History, badge: scansHistory.length },
           { id: 'weather', label: 'الطقس', icon: CloudRain },
+          { id: 'market', label: 'السوق', icon: TrendingUp },
         ].map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
